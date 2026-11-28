@@ -842,13 +842,16 @@
             </div>
         </div>
 
-        <!-- TOP-RIGHT AUDIO, CONTROLLER & PAUSE CONTROLS -->
+        <!-- TOP-RIGHT AUDIO, CONTROLLER, TEAM & PAUSE CONTROLS -->
         <div class="absolute top-4 right-5 pointer-events-auto flex items-center gap-2">
             <div id="hud-pad-badge" class="hidden px-3 py-2 rounded-xl glass-panel text-[11px] font-black uppercase text-cyan-300 border border-cyan-400/35 shrink-0">
                 🎮 Pad
             </div>
             <button id="hud-sound-btn" onclick="toggleSoundEnabled()" title="Toggle Stadium & Game Audio" class="btn-arcade px-3.5 py-2.5 rounded-xl glass-panel text-xs font-black uppercase text-emerald-300 shrink-0">
                 🔊
+            </button>
+            <button id="hud-team-btn" onclick="openTeamManagementModal('HUD')" title="Team Management & Substitutions" class="btn-arcade px-3.5 py-2.5 rounded-xl glass-panel text-xs font-black uppercase text-amber-300 border border-amber-400/35 shrink-0">
+                🔁 Team
             </button>
             <button onclick="togglePauseMatch()" class="btn-arcade px-4 py-2.5 rounded-xl glass-panel text-xs font-black uppercase text-slate-200 shrink-0">
                 ⏸ Pause
@@ -872,9 +875,10 @@
                 <div id="hud-p1-stam" class="h-full bg-emerald-400 transition-all duration-150" style="width:100%"></div>
                 <div id="hud-p1-stam-cap" class="absolute top-0 right-0 h-full bg-rose-950/90 border-l border-rose-400/80 transition-all duration-200" style="width:0%"></div>
             </div>
-            <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] font-black">
+            <div class="grid grid-cols-4 gap-1 text-center text-[10px] font-black">
                 <div class="bg-slate-900/90 py-1 rounded-lg"><span class="text-slate-400">PAC</span> <span id="hud-p1-pac" class="text-white">88</span></div>
                 <div class="bg-slate-900/90 py-1 rounded-lg"><span class="text-slate-400">SHO</span> <span id="hud-p1-sho" class="text-white">95</span></div>
+                <div class="bg-slate-900/90 py-1 rounded-lg"><span class="text-slate-400">PAS</span> <span id="hud-p1-pas" class="text-emerald-300">90</span></div>
                 <div class="bg-slate-900/90 py-1 rounded-lg"><span class="text-slate-400">DEF</span> <span id="hud-p1-def" class="text-white">45</span></div>
             </div>
         </div>
@@ -902,9 +906,10 @@
                 <div id="hud-p2-stam" class="h-full bg-cyan-400 transition-all duration-150" style="width:100%"></div>
                 <div id="hud-p2-stam-cap" class="absolute top-0 right-0 h-full bg-rose-950/90 border-l border-rose-400/80 transition-all duration-200" style="width:0%"></div>
             </div>
-            <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] font-black">
+            <div class="grid grid-cols-4 gap-1 text-center text-[10px] font-black">
                 <div class="bg-slate-900/90 py-1 rounded-lg"><span class="text-slate-400">PAC</span> <span id="hud-p2-pac" class="text-white">97</span></div>
                 <div class="bg-slate-900/90 py-1 rounded-lg"><span class="text-slate-400">SHO</span> <span id="hud-p2-sho" class="text-white">93</span></div>
+                <div class="bg-slate-900/90 py-1 rounded-lg"><span class="text-slate-400">PAS</span> <span id="hud-p2-pas" class="text-cyan-300">84</span></div>
                 <div class="bg-slate-900/90 py-1 rounded-lg"><span class="text-slate-400">DEF</span> <span id="hud-p2-def" class="text-white">44</span></div>
             </div>
         </div>
@@ -982,6 +987,11 @@
                 </div>
             </div>
 
+            <button id="btn-open-team-mgmt" onclick="openTeamManagementModal('PAUSE')" class="w-full btn-arcade py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-black uppercase text-xs tracking-wider shadow-lg flex items-center justify-center gap-2">
+                <span>🔁 Team Management & Substitutions</span>
+                <span id="pause-subs-badge" class="px-2 py-0.5 rounded-md bg-slate-950/20 text-[10px]">0 / 5 SUBS</span>
+            </button>
+
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                 <button id="btn-start-second-half" onclick="startSecondHalfFromHalftime()" class="hidden btn-arcade py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black uppercase text-xs sm:col-span-2 shadow-lg">
                     ▶ Start 2nd Half
@@ -998,6 +1008,60 @@
                 <button onclick="quitToMainMenu()" class="btn-arcade py-3 rounded-xl bg-slate-800 text-slate-200 font-black uppercase text-xs">
                     🏠 Main Menu
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEAM MANAGEMENT & SUBSTITUTIONS MODAL -->
+    <div id="team-mgmt-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md overflow-y-auto">
+        <div class="w-full max-w-4xl rounded-3xl glass-panel p-5 md:p-6 space-y-4 my-auto border border-amber-400/35 shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-3">
+                    <div id="tm-team-flag" class="w-10 h-7 rounded overflow-hidden border border-white/20 shrink-0"></div>
+                    <div>
+                        <div class="text-[10px] font-black uppercase tracking-widest text-amber-400">📋 TEAM MANAGEMENT</div>
+                        <h2 id="tm-team-name" class="text-lg md:text-xl font-black text-white uppercase tracking-wide">ARGENTINA SQUAD</h2>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <span id="tm-subs-counter" class="px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300 uppercase">
+                        🔁 SUBS: 0 / 5
+                    </span>
+                    <button onclick="closeTeamManagementModal()" class="btn-arcade px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black uppercase text-xs">
+                        ✓ Done
+                    </button>
+                </div>
+            </div>
+
+            <!-- Team Mentality + Helper Prompt -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-slate-900/90 p-3 rounded-2xl border border-slate-800">
+                <div id="tm-status-hint" class="text-xs font-bold text-slate-300">
+                    Click a starter on the pitch, then click a bench player to make a substitution — or click another starter to swap positions.
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-[10px] font-black uppercase text-slate-400 mr-1">TACTICS:</span>
+                    <button id="tm-tac-0" onclick="setTeamMgmtTactic(0)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">🛡️ Def</button>
+                    <button id="tm-tac-1" onclick="setTeamMgmtTactic(1)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase border border-emerald-400">⚖️ Bal</button>
+                    <button id="tm-tac-2" onclick="setTeamMgmtTactic(2)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">🔥 Att</button>
+                </div>
+            </div>
+
+            <!-- Two-Column Squad Layout: Starting XI vs Substitutes Bench -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-7 bg-slate-900/75 rounded-2xl border border-slate-800 p-3 flex flex-col">
+                    <div class="flex items-center justify-between mb-2 px-1">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">⚽ ON PITCH (11)</span>
+                        <span class="text-[10px] font-bold text-slate-400">STAMINA &amp; FATIGUE CAP</span>
+                    </div>
+                    <div id="tm-pitch-list" class="space-y-1.5 max-h-[380px] overflow-y-auto pr-1"></div>
+                </div>
+                <div class="lg:col-span-5 bg-slate-900/75 rounded-2xl border border-slate-800 p-3 flex flex-col">
+                    <div class="flex items-center justify-between mb-2 px-1">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-amber-400">🪑 SUBSTITUTES BENCH (7)</span>
+                        <span class="text-[10px] font-bold text-slate-400">100% FRESH</span>
+                    </div>
+                    <div id="tm-bench-list" class="space-y-1.5 max-h-[380px] overflow-y-auto pr-1"></div>
+                </div>
             </div>
         </div>
     </div>
@@ -2420,6 +2484,20 @@ const HAIR_TONES = [0x1c1512, 0x2b1d14, 0x3d281a, 0x5c3a21, 0x8c4a1c, 0xd4a24c];
 const HAIR_STYLES = ["FRINGE", "QUIFF", "FADE", "FRINGE", "QUIFF", "AFRO", "BUN", "DREADS"];
 const POSITIONS_11 = ["GK","RB","CB","CB","LB","CM","CM","CM","RW","ST","LW"];
 const NUMBERS_11 = [1, 2, 4, 5, 3, 6, 8, 10, 7, 9, 11];
+const BENCH_POSITIONS_7 = ["GK","CB","RB","CM","CM","RW","ST"];
+const BENCH_NUMBERS_7 = [12, 13, 14, 15, 16, 17, 18];
+
+function computePlayerPassingStat(pos, att, mid, def, seed, isStar = false) {
+    let basePas;
+    if (pos === "CM") basePas = mid + 4;
+    else if (pos === "RW" || pos === "LW") basePas = Math.round(att * 0.48 + mid * 0.52) + 1;
+    else if (pos === "ST") basePas = Math.round(att * 0.42 + mid * 0.58) - (isStar ? 0 : 2);
+    else if (pos === "RB" || pos === "LB") basePas = Math.round(def * 0.42 + mid * 0.58);
+    else if (pos === "CB") basePas = Math.round(def * 0.55 + mid * 0.45) - 9;
+    else basePas = Math.round(def * 0.45 + mid * 0.35) - 8; // GK
+    const jitter = ((seed * 3) % 7) - 3;
+    return Math.max(52, Math.min(96, basePas + jitter));
+}
 
 function generateRosterForNation(idx, code, ovr, att, mid, def, starName, starOvr) {
     return POSITIONS_11.map((pos, i) => {
@@ -2430,6 +2508,7 @@ function generateRosterForNation(idx, code, ovr, att, mid, def, starName, starOv
         const pOvr = isEnglandCam ? Math.max(90, ovr) : (isStar ? starOvr : Math.max(65, Math.min(93, ovr + ((seed % 5) - 2))));
         const pac = isEnglandCam ? 92 : Math.max(64, Math.min(97, (pos === "RW" || pos === "LW" || pos === "ST" ? att + 3 : mid) + ((seed % 7) - 3)));
         const sho = isEnglandCam ? 91 : Math.max(52, Math.min(96, (pos === "ST" || pos === "RW" || pos === "LW" ? att + 2 : (pos === "CM" ? mid - 2 : 58))));
+        const pas = isEnglandCam ? 90 : computePlayerPassingStat(pos, att, mid, def, seed, isStar);
         const df = Math.max(42, Math.min(94, (pos === "GK" || pos === "CB" || pos === "RB" || pos === "LB" ? def + 2 : (pos === "CM" ? mid - 4 : 48))));
         const gkDiv = (pos === "GK") ? Math.max(70, Math.min(95, def + 3 + ((seed % 5) - 2))) : 50;
         return {
@@ -2438,6 +2517,7 @@ function generateRosterForNation(idx, code, ovr, att, mid, def, starName, starOv
             num: NUMBERS_11[i],
             pac,
             sho,
+            pas,
             def: df,
             div: gkDiv,
             ovr: pOvr,
@@ -2449,7 +2529,35 @@ function generateRosterForNation(idx, code, ovr, att, mid, def, starName, starOv
     });
 }
 
-// Sort all 90 nations strictly in alphabetical order (A-Z) and build full 11-player rosters
+function generateBenchForNation(idx, code, ovr, att, mid, def) {
+    return BENCH_POSITIONS_7.map((pos, i) => {
+        const seed = (idx * 43 + (i + 13) * 23);
+        const name = `${FIRST_INITIALS[(seed + 5) % FIRST_INITIALS.length]} ${GENERIC_SURNAMES[(seed * 11 + 3) % GENERIC_SURNAMES.length]}`;
+        const pOvr = Math.max(63, Math.min(90, ovr - 2 + ((seed % 5) - 2)));
+        const pac = Math.max(64, Math.min(95, (pos === "RW" || pos === "ST" ? att + 2 : mid) + ((seed % 7) - 3)));
+        const sho = Math.max(50, Math.min(92, (pos === "ST" || pos === "RW" ? att : (pos === "CM" ? mid - 3 : 56))));
+        const pas = computePlayerPassingStat(pos, att - 1, mid - 1, def - 1, seed, false);
+        const df = Math.max(42, Math.min(91, (pos === "GK" || pos === "CB" || pos === "RB" ? def : (pos === "CM" ? mid - 5 : 46))));
+        const gkDiv = (pos === "GK") ? Math.max(68, Math.min(92, def + 1 + ((seed % 5) - 2))) : 50;
+        return {
+            name,
+            pos,
+            num: BENCH_NUMBERS_7[i],
+            pac,
+            sho,
+            pas,
+            def: df,
+            div: gkDiv,
+            ovr: pOvr,
+            skin: SKIN_TONES[(seed + 2) % SKIN_TONES.length],
+            hair: HAIR_TONES[(seed * 3 + 1) % HAIR_TONES.length],
+            hairStyle: HAIR_STYLES[(seed * 5 + 2) % HAIR_STYLES.length],
+            beard: (seed % 4 === 0)
+        };
+    });
+}
+
+// Sort all 90 nations strictly in alphabetical order (A-Z) and build full 11-player rosters + 7-player benches
 const SORTED_RAW_90_NATIONS = [...RAW_90_NATIONS].sort((a, b) => a[0].localeCompare(b[0]));
 
 const TEAMS = SORTED_RAW_90_NATIONS.map((row, idx) => {
@@ -2458,7 +2566,8 @@ const TEAMS = SORTED_RAW_90_NATIONS.map((row, idx) => {
         name, code, flag: code, flagSpec, ovr, att, mid, def, pattern,
         primary, secondary, shorts, socks,
         awayPrimary, awaySecondary, awayShorts: primary, awaySocks: awayPrimary,
-        roster: generateRosterForNation(idx, code, ovr, att, mid, def, starName, starOvr)
+        roster: generateRosterForNation(idx, code, ovr, att, mid, def, starName, starOvr),
+        bench: generateBenchForNation(idx, code, ovr, att, mid, def)
     };
 });
 
@@ -3170,15 +3279,16 @@ const SFX = (() => {
         const gain = c.createGain();
         const isShot = (kind === 'SHOOT');
         const isCross = (kind === 'CROSS');
+        const isHeader = (kind === 'HEADER');
         osc.type = isShot ? 'triangle' : 'sine';
-        const fStart = isShot ? (175 + p * 65) : (isCross ? 158 : 138);
-        const fEnd = isShot ? 38 : 48;
-        const dur = isShot ? 0.155 : 0.105;
+        const fStart = isHeader ? (132 + p * 28) : (isShot ? (175 + p * 65) : (isCross ? 158 : 138));
+        const fEnd = isHeader ? 42 : (isShot ? 38 : 48);
+        const dur = isHeader ? 0.125 : (isShot ? 0.155 : 0.105);
 
         osc.frequency.setValueAtTime(fStart, now);
         osc.frequency.exponentialRampToValueAtTime(fEnd, now + dur);
 
-        const vol = (isShot ? 0.42 : (isCross ? 0.32 : 0.24)) * (0.65 + p * 0.45);
+        const vol = (isShot ? 0.42 : (isHeader ? 0.36 : (isCross ? 0.32 : 0.24))) * (0.65 + p * 0.45);
         gain.gain.setValueAtTime(0.001, now);
         gain.gain.linearRampToValueAtTime(vol, now + 0.006);
         gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
@@ -3188,16 +3298,16 @@ const SFX = (() => {
         osc.start(now);
         osc.stop(now + dur + 0.02);
 
-        // Crisp leather boot-contact snap burst
+        // Crisp leather boot-contact snap burst (softer duller thud for headers)
         if (noiseBuf) {
             const src = c.createBufferSource();
             src.buffer = noiseBuf;
             const filt = c.createBiquadFilter();
             filt.type = 'bandpass';
-            filt.frequency.value = isShot ? (1150 + p * 550) : 920;
-            filt.Q.value = 1.6;
+            filt.frequency.value = isHeader ? 540 : (isShot ? (1150 + p * 550) : 920);
+            filt.Q.value = isHeader ? 1.1 : 1.6;
             const nGain = c.createGain();
-            nGain.gain.setValueAtTime(vol * 0.55, now);
+            nGain.gain.setValueAtTime(vol * (isHeader ? 0.38 : 0.55), now);
             nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
             src.connect(filt);
             filt.connect(nGain);
@@ -3205,7 +3315,7 @@ const SFX = (() => {
             src.start(now, Math.random() * 1.4, 0.07);
         }
 
-        if (isShot && p > 0.55) {
+        if ((isShot || isHeader) && p > 0.55) {
             crowdExcitement = Math.min(1.0, crowdExcitement + 0.22);
         }
     }
@@ -4021,8 +4131,10 @@ class BouncingGoalNet {
     }
 
     applyBallImpact(wx, wy, wz, vx, vy, vz) {
-        const radius = 3.45;
+        const radius = 3.0;
         const speed = Math.hypot(vx, vy, vz);
+        if (speed < 0.85) return;
+        const liftY = Math.min(0.75, speed * 0.055);
         this.sheets.forEach(s => {
             const arr = s.posAttr.array;
             for (let i = 0; i < s.count; i++) {
@@ -4033,21 +4145,21 @@ class BouncingGoalNet {
                 const dz = arr[ix + 2] - wz;
                 const dist = Math.hypot(dx, dy, dz);
                 if (dist < radius) {
-                    const falloff = Math.pow(1 - dist / radius, 1.35);
-                    // Loose net billows outward along the ball's velocity vector while pulling surrounding mesh taut toward impact point
-                    const tensionPull = Math.min(0.45, speed * 0.014) * falloff;
-                    s.velX[i] += vx * falloff * 0.68;
-                    s.velY[i] += (vy + 1.6) * falloff * 0.52 - dy * tensionPull * 8.0;
-                    s.velZ[i] += vz * falloff * 0.65 - dz * tensionPull * 8.0;
+                    const falloff = Math.pow(1 - dist / radius, 1.45);
+                    // Calmer taut net billow that absorbs ball momentum cleanly without excessive springy rebound
+                    const tensionPull = Math.min(0.28, speed * 0.009) * falloff;
+                    s.velX[i] += vx * falloff * 0.36;
+                    s.velY[i] += (vy + liftY) * falloff * 0.28 - dy * tensionPull * 4.5;
+                    s.velZ[i] += vz * falloff * 0.34 - dz * tensionPull * 4.5;
                 }
             }
         });
     }
 
     update(dt) {
-        // Spring stiffness + neighbor tension smoothing creates realistic taut pocket stretch & ripple
-        const kSpring = 13.5;
-        const damping = Math.pow(0.16, dt);
+        // Balanced spring tension + stronger damping catches the ball smoothly and settles with less bounce
+        const kSpring = 10.5;
+        const damping = Math.pow(0.055, dt);
 
         this.sheets.forEach(s => {
             const arr = s.posAttr.array;
@@ -4072,10 +4184,10 @@ class BouncingGoalNet {
                     if (this.side === 1 && arr[ix] < this.goalLineX + 0.05) arr[ix] = this.goalLineX + 0.05;
                     if (this.side === -1 && arr[ix] > this.goalLineX - 0.05) arr[ix] = this.goalLineX - 0.05;
 
-                    // Allow deep taut pocket stretch up to 1.55m on high-velocity shots
+                    // Controlled realistic net pocket stretch up to 0.88m without rubbery over-bounce
                     const stretch = Math.hypot(arr[ix] - s.restX[i], arr[ix + 1] - s.restY[i], arr[ix + 2] - s.restZ[i]);
-                    if (stretch > 1.55) {
-                        const ratio = 1.55 / stretch;
+                    if (stretch > 0.88) {
+                        const ratio = 0.88 / stretch;
                         arr[ix] = s.restX[i] + (arr[ix] - s.restX[i]) * ratio;
                         arr[ix + 1] = s.restY[i] + (arr[ix + 1] - s.restY[i]) * ratio;
                         arr[ix + 2] = s.restZ[i] + (arr[ix + 2] - s.restZ[i]) * ratio;
@@ -5396,6 +5508,10 @@ const BALL = {
     pickupCooldown: 0,
     passTarget: null,
     passAssistTimer: 0,
+    isCross: false,
+    crossLandX: 0,
+    crossLandZ: 0,
+    crossTeamIdx: -1,
     lastTouchTeam: 0,
     isShot: false,
     shotOnTargetCounted: false,
@@ -5408,6 +5524,8 @@ const BALL = {
 };
 
 let tackleFeedbackRings = [];
+const MAX_SUBS_PER_MATCH = 5;
+let benchSquads = [[], []];
 
 const MATCH = {
     state: 'MENU', // MENU, PLAYING, PAUSED, GOAL_CELEBRATION, FULLTIME
@@ -5418,6 +5536,7 @@ const MATCH = {
     stoppageAnnounced: false,
     halfStoppageEvents: 0,
     score: [0, 0],
+    subsUsed: [0, 0],
     kickoffTeam: 0,
     kickoffRestriction: true,
     setPieceRestriction: null, // null | { type: 'THROW_IN'|'CORNER'|'GOAL_KICK', teamIdx, taker, timer }
@@ -5468,10 +5587,13 @@ const FORMATION_OFFSETS = [
 function spawnMatchSquads() {
     players.forEach(p => scene.remove(p.mesh.root));
     players = [];
+    benchSquads = [[], []];
+    MATCH.subsUsed = [0, 0];
 
     [0, 1].forEach(teamIdx => {
         const team = TEAMS[selectedTeams[teamIdx]];
         const sideSign = (teamIdx === 0) ? 1 : -1;
+        benchSquads[teamIdx] = (team.bench || []).map(bData => ({ ...bData, subbedOff: false }));
         team.roster.forEach((pData, idx) => {
             const isGK = (idx === 0);
             const form = FORMATION_OFFSETS[idx];
@@ -5484,7 +5606,7 @@ function spawnMatchSquads() {
                 teamIdx,
                 idx,
                 isGK,
-                data: pData,
+                data: { ...pData },
                 x: homeX,
                 z: homeZ,
                 vx: 0,
@@ -5497,6 +5619,8 @@ function spawnMatchSquads() {
                 sprintLoad: 0,
                 slideTimer: 0,
                 kickAnimTimer: 0,
+                headAnimTimer: 0,
+                headerQueueTimer: 0,
                 stumbleTimer: 0,
                 diveTimer: 0,
                 diveDuration: 0.72,
@@ -5550,6 +5674,7 @@ function recordReplayFrame(isAfterGoalLine) {
             facing: p.facing,
             slideTimer: p.slideTimer,
             kickAnimTimer: p.kickAnimTimer,
+            headAnimTimer: p.headAnimTimer || 0,
             stumbleTimer: p.stumbleTimer,
             diveTimer: p.diveTimer,
             diveDuration: p.diveDuration,
@@ -5735,19 +5860,163 @@ function getStrikingUserPlayer() {
         controlledPlayer[0] = BALL.owner;
         return BALL.owner;
     }
+    // Do not hijack aerial crosses as ground shots — let the Shoot button execute a leaping header!
+    if (!BALL.owner && BALL.isCross && BALL.y >= 0.70) {
+        return null;
+    }
     const u = controlledPlayer[0];
-    if (u && !BALL.owner && Math.hypot(BALL.x - u.x, BALL.z - u.z) < 1.95 && BALL.y < 1.65) {
+    if (u && !BALL.owner && Math.hypot(BALL.x - u.x, BALL.z - u.z) < 1.95 && BALL.y < 1.55) {
         BALL.owner = u;
         return u;
     }
     // Check if any Home teammate is right on a loose ball
-    const nearMate = players.find(p => p.teamIdx === 0 && !BALL.owner && Math.hypot(BALL.x - p.x, BALL.z - p.z) < 1.55 && BALL.y < 1.65);
+    const nearMate = players.find(p => p.teamIdx === 0 && !BALL.owner && Math.hypot(BALL.x - p.x, BALL.z - p.z) < 1.55 && BALL.y < 1.55);
     if (nearMate) {
         controlledPlayer[0] = nearMate;
         BALL.owner = nearMate;
         return nearMate;
     }
     return null;
+}
+
+// Execute an attacking header on goal OR a defensive clearing header away from danger
+function executeHeaderStrike(p) {
+    if (!p || p.isGK || BALL.owner) return false;
+    const attackSign = (p.teamIdx === 0) ? 1 : -1;
+    const attackGoalX = attackSign * (PITCH_W / 2);
+    // Attacking header if player's team crossed the ball OR player is in the attacking half near opponent goal
+    const isAttackingHeader = (p.teamIdx === BALL.crossTeamIdx) || ((p.x * attackSign) > 6.0);
+
+    BALL.owner = null;
+    BALL.isCross = false;
+    BALL.crossTeamIdx = -1;
+    BALL.lastKicker = p;
+    BALL.lastTouchTeam = p.teamIdx;
+    BALL.kickIgnoreTimer = 0.42;
+    BALL.pickupCooldown = 0.16;
+    BALL.passTarget = null;
+    BALL.passAssistTimer = 0;
+
+    p.headAnimTimer = 0.48;
+    p.headerQueueTimer = 0;
+    const inp = getPlayerInputVector();
+
+    if (isAttackingHeader) {
+        BALL.isShot = true;
+        BALL.shotOnTargetCounted = false;
+        BALL.shotOriginX = p.x;
+        BALL.shotOriginZ = p.z;
+        BALL.shotPower = 0.72;
+        BALL.shooterSho = p.data.sho || 78;
+        BALL.shooterName = p.data.name || 'STAR';
+        MATCH.stats.shots[p.teamIdx]++;
+        players.forEach(pl => { if (pl.isGK) pl.diveCommitted = false; });
+
+        const headerDist = Math.hypot(attackGoalX - p.x, -p.z);
+        BALL.shotOriginDist = headerDist;
+        const headSkill = Math.max(0, Math.min(1, (((p.data.sho || 76) * 0.65 + (p.data.ovr || 78) * 0.35) - 55) / 40));
+
+        let aimZ;
+        if (p.teamIdx === 0 && Math.abs(inp.z) > 0.08) {
+            aimZ = inp.z * 4.1;
+        } else {
+            aimZ = (p.z >= 0 ? -1 : 1) * (1.8 + Math.random() * 1.4);
+        }
+        const spreadZ = (1.35 - headSkill * 0.75) + Math.max(0, (headerDist - 12) * 0.16);
+        aimZ += (Math.random() - 0.5) * 2.0 * spreadZ;
+
+        const dx = attackGoalX - p.x;
+        const dz = aimZ - p.z;
+        const ang = Math.atan2(dz, dx);
+        p.facing = ang;
+
+        const headSpeed = 22.0 + headSkill * 5.8 + Math.random() * 1.6;
+        BALL.x = p.x + Math.cos(ang) * 0.72;
+        BALL.z = p.z + Math.sin(ang) * 0.72;
+        BALL.y = Math.max(1.55, Math.min(2.35, BALL.y));
+        BALL.vx = Math.cos(ang) * headSpeed;
+        BALL.vz = Math.sin(ang) * headSpeed;
+        // Firm downward/driven header from high balls, slight lift from lower balls
+        BALL.vy = (BALL.y > 2.0) ? (-0.9 + Math.random() * 1.4) : (0.9 + Math.random() * 1.8);
+
+        if (Math.abs(aimZ) <= GOAL_W / 2) {
+            BALL.shotOnTargetCounted = true;
+            MATCH.stats.shotsOnTarget[p.teamIdx]++;
+        }
+        tackleFeedbackRings.push({ x: p.x, z: p.z, timer: 0.45, success: true });
+        if (p.teamIdx === 0) {
+            showEventBanner(`💥 HEADER BY ${p.data.name}!`, 1.3);
+        }
+    } else {
+        // Defensive clearing header: booming clearance upfield and wide away from danger
+        BALL.isShot = false;
+        let clearZ;
+        if (p.teamIdx === 0 && Math.abs(inp.z) > 0.12) {
+            clearZ = inp.z * 0.55;
+        } else {
+            clearZ = (p.z >= 0 ? 1 : -1) * (0.28 + Math.random() * 0.25);
+        }
+        const clearAng = Math.atan2(clearZ, attackSign);
+        p.facing = clearAng;
+        const defSkill = Math.max(0, Math.min(1, ((p.data.def || 75) - 50) / 45));
+        const clearSpeed = 20.5 + defSkill * 5.2 + Math.random() * 1.5;
+
+        BALL.x = p.x + Math.cos(clearAng) * 0.72;
+        BALL.z = p.z + Math.sin(clearAng) * 0.72;
+        BALL.y = Math.max(1.55, Math.min(2.40, BALL.y));
+        BALL.vx = Math.cos(clearAng) * clearSpeed;
+        BALL.vz = Math.sin(clearAng) * clearSpeed;
+        BALL.vy = 5.4 + Math.random() * 2.3;
+
+        tackleFeedbackRings.push({ x: p.x, z: p.z, timer: 0.45, success: true });
+        if (p.teamIdx === 0) {
+            showEventBanner(`🛡️ HEADED CLEAR BY ${p.data.name}!`, 1.3);
+        }
+    }
+
+    SFX.playKick('HEADER', 0.80);
+    if (p.teamIdx === 0) {
+        triggerGamepadRumble(110, 0.35, 0.70);
+    }
+    return true;
+}
+
+// Check if the user can immediately head an incoming cross/aerial ball, or queue a timed jump-header
+function tryUserHeaderOrQueue() {
+    if (BALL.owner) return false;
+    const isAerialCandidate = BALL.isCross || BALL.y >= 0.82;
+    if (!isAerialCandidate || BALL.y < 0.52) return false;
+
+    // Pick best Home outfielder near the ball or cross landing spot
+    let u = controlledPlayer[0];
+    let best = null;
+    let bestScore = 999;
+    players.forEach(p => {
+        if (p.teamIdx !== 0 || p.isGK || p.stumbleTimer > 0) return;
+        if (p === BALL.lastKicker && BALL.kickIgnoreTimer > 0) return;
+        const dBall = Math.hypot(BALL.x - p.x, BALL.z - p.z);
+        const dLand = BALL.isCross ? Math.hypot(BALL.crossLandX - p.x, BALL.crossLandZ - p.z) : dBall;
+        const effDist = Math.min(dBall, dLand);
+        if (effDist < 5.6) {
+            const score = effDist - (p === u ? 0.55 : 0);
+            if (score < bestScore) {
+                bestScore = score;
+                best = p;
+            }
+        }
+    });
+
+    if (!best) return false;
+    controlledPlayer[0] = best;
+
+    const dBall = Math.hypot(BALL.x - best.x, BALL.z - best.z);
+    if (dBall <= 3.10 && BALL.y >= 0.65 && BALL.y <= 3.45) {
+        return executeHeaderStrike(best);
+    }
+
+    // Close to landing zone while cross is descending -> queue jump header for crisp timing!
+    best.headerQueueTimer = 0.72;
+    return true;
 }
 
 window.addEventListener('keydown', e => {
@@ -5830,7 +6099,11 @@ window.addEventListener('keydown', e => {
             switchControlledDefender(0);
         } else if (isCrossKey) {
             triggerSlideTackle(u);
-        } else if (isShootKey || isPassKey) {
+        } else if (isShootKey) {
+            if (!tryUserHeaderOrQueue()) {
+                attemptStandingTackle(u);
+            }
+        } else if (isPassKey) {
             attemptStandingTackle(u);
         }
     }
@@ -5954,7 +6227,9 @@ function triggerTouchAction(action, isDown) {
             if (!u) return;
             if (action === 'THROUGH') switchControlledDefender(0);
             else if (action === 'CROSS') triggerSlideTackle(u);
-            else if (action === 'SHOOT' || action === 'PASS') attemptStandingTackle(u);
+            else if (action === 'SHOOT') {
+                if (!tryUserHeaderOrQueue()) attemptStandingTackle(u);
+            } else if (action === 'PASS') attemptStandingTackle(u);
         }
     } else if (CHARGE.active && CHARGE.type === action) {
         const striker = getStrikingUserPlayer() || CHARGE.kicker || controlledPlayer[0];
@@ -6183,7 +6458,9 @@ function pollGamepadInput(dt) {
                     switchControlledDefender(0);
                 } else if (justPressed(2)) { // X / Square: Slide Tackle
                     triggerSlideTackle(u);
-                } else if (justPressed(0) || justPressed(1)) { // A / Cross or B / Circle: Standing Tackle
+                } else if (justPressed(1)) { // B / Circle: Header on Cross or Standing Tackle
+                    if (!tryUserHeaderOrQueue()) attemptStandingTackle(u);
+                } else if (justPressed(0)) { // A / Cross: Standing Tackle
                     attemptStandingTackle(u);
                 }
             }
@@ -6327,25 +6604,47 @@ function executeKick(kicker, actionType, rawPower) {
         CHARGE.displayPower = 0;
         CHARGE.fadeTimer = 0;
         BALL.isShot = false;
+        BALL.isCross = false;
+        BALL.crossTeamIdx = -1;
         MATCH.stats.passes[kicker.teamIdx]++;
 
+        const pasRating = (kicker.data && kicker.data.pas) ? kicker.data.pas : 76;
+        const pasSkill = Math.max(0, Math.min(1, (pasRating - 52) / 43)); // 0 at 52 PAS -> 1 at 95 PAS
         const target = findBestPassTeammate(kicker, actionType === 'THROUGH', launchAngle);
-        let speed = actionType === 'THROUGH' ? 24 : 20.5;
+        let speed = (actionType === 'THROUGH' ? 30.5 : 27.5) + pasSkill * 3.5;
 
         if (target) {
             const attackSign = (kicker.teamIdx === 0) ? 1 : -1;
-            const leadX = (actionType === 'THROUGH') ? (attackSign * 5.2) : (target.vx * 0.32);
-            const leadZ = (actionType === 'THROUGH') ? (target.vz * 0.35) : (target.vz * 0.25);
+            const rawDist = Math.hypot(target.x - kicker.x, target.z - kicker.z);
+            // Crisp, zippy pass speed scaled by distance and passing skill so the ball reaches the teammate swiftly
+            speed = (actionType === 'THROUGH')
+                ? Math.min(41.5, Math.max(26.5, 21.5 + rawDist * 0.84 + pasSkill * 4.0))
+                : Math.min(40.0, Math.max(24.5, 19.5 + rawDist * 0.90 + pasSkill * 3.8));
+
+            // Arrival-time prediction: PASS aims directly to the intended receiver's feet/stride so they don't have to chase
+            const tArrive = Math.min(1.05, rawDist / Math.max(16, speed * 0.86));
+            const leadX = (actionType === 'THROUGH')
+                ? (attackSign * (4.2 + pasSkill * 1.4) + target.vx * tArrive * 0.45)
+                : (target.vx * tArrive * 0.55);
+            const leadZ = (actionType === 'THROUGH')
+                ? (target.vz * tArrive * 0.55)
+                : (target.vz * tArrive * 0.55);
+
             const aimX = Math.max(-PITCH_W / 2 + 1.5, Math.min(PITCH_W / 2 - 1.5, target.x + leadX));
             const aimZ = Math.max(-PITCH_H / 2 + 1.5, Math.min(PITCH_H / 2 - 1.5, target.z + leadZ));
             const dx = aimX - kicker.x;
             const dz = aimZ - kicker.z;
             launchAngle = Math.atan2(dz, dx);
-            const dist = Math.hypot(dx, dz);
-            speed = Math.min(29, Math.max(15.5, dist * 1.15 + (actionType === 'THROUGH' ? 3.5 : 1.5)));
+
+            // Passing attribute controls accuracy: high-PAS players ping pinpoint passes directly to feet; low-PAS players spray wider
+            const errScale = Math.pow(1 - pasSkill, 1.35);
+            const maxAngleErr = (actionType === 'THROUGH' ? 0.145 : 0.135) * errScale + 0.005;
+            const randErr = ((Math.random() + Math.random()) - 1) * maxAngleErr; // triangular distribution centered at 0
+            launchAngle += randErr;
+            speed *= (1 + (Math.random() - 0.5) * errScale * 0.16);
 
             BALL.passTarget = target;
-            BALL.passAssistTimer = 1.45;
+            BALL.passAssistTimer = Math.max(0.85, Math.min(1.65, tArrive + 0.55));
             if (kicker.teamIdx === 0 && !target.isGK) {
                 controlledPlayer[0] = target;
             }
@@ -6360,24 +6659,74 @@ function executeKick(kicker, actionType, rawPower) {
         BALL.y = wasThrowIn ? 1.45 : (wasGkHandRelease ? 0.95 : 0.28);
         BALL.vx = Math.cos(launchAngle) * speed;
         BALL.vz = Math.sin(launchAngle) * speed;
-        BALL.vy = wasThrowIn ? 2.2 : (wasGkHandRelease ? 2.6 : ((actionType === 'THROUGH') ? 1.15 : 0.65));
+        BALL.vy = wasThrowIn ? 2.2 : (wasGkHandRelease ? 2.6 : ((actionType === 'THROUGH') ? 0.95 : 0.45));
     } else if (actionType === 'CROSS') {
         BALL.isShot = false;
+        BALL.isCross = true;
+        BALL.crossTeamIdx = kicker.teamIdx;
         MATCH.stats.passes[kicker.teamIdx]++;
-        BALL.passTarget = findBestPassTeammate(kicker, true, launchAngle);
-        BALL.passAssistTimer = BALL.passTarget ? 1.6 : 0;
-        if (kicker.teamIdx === 0 && BALL.passTarget && !BALL.passTarget.isGK) {
-            controlledPlayer[0] = BALL.passTarget;
+
+        const pasRating = (kicker.data && kicker.data.pas) ? kicker.data.pas : 76;
+        const pasSkill = Math.max(0, Math.min(1, (pasRating - 52) / 43));
+        const crossTarget = findBestPassTeammate(kicker, true, launchAngle);
+        BALL.passTarget = crossTarget;
+        BALL.passAssistTimer = crossTarget ? 1.85 : 0;
+
+        let speed = (wasGkHandRelease ? 21.5 : 18.5) + pwr * 12.5;
+        const launchVy = (wasGkHandRelease ? 7.8 : 6.9) + pwr * 5.2;
+        const launchY = wasGkHandRelease ? 0.95 : 0.35;
+
+        // Passing-assisted cross delivery: bends cross smoothly toward an open teammate in the crossing cone
+        if (crossTarget && !wasGkHandRelease) {
+            const cdx = crossTarget.x - kicker.x;
+            const cdz = crossTarget.z - kicker.z;
+            const cDist = Math.hypot(cdx, cdz);
+            const targetAng = Math.atan2(cdz, cdx);
+            let angDiff = targetAng - launchAngle;
+            while (angDiff > Math.PI) angDiff -= Math.PI * 2;
+            while (angDiff < -Math.PI) angDiff += Math.PI * 2;
+            if (Math.abs(angDiff) < 0.78 && cDist > 5.0 && cDist < 38.0) {
+                launchAngle += angDiff * (0.48 + pasSkill * 0.40);
+                // Tune horizontal pace slightly toward teammate distance while respecting player's power charge
+                const estT = (launchVy + Math.sqrt(Math.max(0, launchVy * launchVy + 2 * 19.5 * (launchY - 0.28)))) / 19.5;
+                const idealSpd = Math.max(14.5, Math.min(31.5, (cDist / Math.max(0.55, estT)) * 1.07));
+                speed = speed * 0.45 + idealSpd * 0.55;
+            }
         }
-        const speed = (wasGkHandRelease ? 21.5 : 18.5) + pwr * 12.5;
+
+        kicker.facing = launchAngle;
         BALL.x = kicker.x + Math.cos(launchAngle) * 1.05;
         BALL.z = kicker.z + Math.sin(launchAngle) * 1.05;
-        BALL.y = wasGkHandRelease ? 0.95 : 0.35;
+        BALL.y = launchY;
         BALL.vx = Math.cos(launchAngle) * speed;
         BALL.vz = Math.sin(launchAngle) * speed;
-        BALL.vy = (wasGkHandRelease ? 7.8 : 6.8) + pwr * 5.4;
+        BALL.vy = launchVy;
+
+        // Analytically predict cross landing spot so attackers & defenders can attack the drop zone for headers
+        const g = 19.5;
+        const tFlight = (launchVy + Math.sqrt(Math.max(0, launchVy * launchVy + 2 * g * Math.max(0, launchY - 0.28)))) / g;
+        const avgDrag = 1 / (1 + 0.0055 * speed * tFlight * 0.55);
+        BALL.crossLandX = Math.max(-PITCH_W / 2 + 1.0, Math.min(PITCH_W / 2 - 1.0, BALL.x + BALL.vx * tFlight * avgDrag));
+        BALL.crossLandZ = Math.max(-PITCH_H / 2 + 1.0, Math.min(PITCH_H / 2 - 1.0, BALL.z + BALL.vz * tFlight * avgDrag));
+
+        // Auto-select closest Home outfielder to the cross landing zone (attacker on Home cross, defender on Opponent cross!)
+        let bestHomeNearLand = null;
+        let bestHomeDist = 999;
+        players.forEach(p => {
+            if (p.teamIdx !== 0 || p.isGK || p === kicker) return;
+            const d = Math.hypot(BALL.crossLandX - p.x, BALL.crossLandZ - p.z);
+            if (d < bestHomeDist) {
+                bestHomeDist = d;
+                bestHomeNearLand = p;
+            }
+        });
+        if (bestHomeNearLand && (kicker.teamIdx === 0 || bestHomeDist < 16.0)) {
+            controlledPlayer[0] = bestHomeNearLand;
+        }
     } else if (actionType === 'SHOOT') {
         BALL.isShot = true;
+        BALL.isCross = false;
+        BALL.crossTeamIdx = -1;
         BALL.shotOnTargetCounted = false;
         BALL.shotOriginX = kicker.x;
         BALL.shotOriginZ = kicker.z;
@@ -6671,7 +7020,7 @@ function updateGoalReplay(dt) {
     const depthIntoGoal = Math.abs(BALL.x) - hw;
     if (depthIntoGoal > 2.35 && Math.abs(BALL.z) < GOAL_W / 2) {
         const activeNet = (REPLAY.goalSide === 1) ? rightGoalNet : leftGoalNet;
-        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.22, BALL.vy * 0.22, BALL.vz * 0.22);
+        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.14, BALL.vy * 0.14, BALL.vz * 0.14);
     }
 
     // Smoothly interpolate all 22 Players & their biomechanical animations
@@ -6693,6 +7042,7 @@ function updateGoalReplay(dt) {
 
         p.slideTimer = pA.slideTimer + (pB.slideTimer - pA.slideTimer) * alpha;
         p.kickAnimTimer = pA.kickAnimTimer + (pB.kickAnimTimer - pA.kickAnimTimer) * alpha;
+        p.headAnimTimer = (pA.headAnimTimer || 0) + ((pB.headAnimTimer || 0) - (pA.headAnimTimer || 0)) * alpha;
         p.stumbleTimer = pA.stumbleTimer + (pB.stumbleTimer - pA.stumbleTimer) * alpha;
         p.diveTimer = pA.diveTimer + (pB.diveTimer - pA.diveTimer) * alpha;
         p.diveDuration = pA.diveDuration;
@@ -7062,17 +7412,41 @@ function updateSimulation(dt) {
                 p.vx = inp.x * topSpeed;
                 p.vz = inp.z * topSpeed;
                 p.facing = Math.atan2(p.vz, p.vx);
-            } else if (!BALL.owner && BALL.passTarget === p && BALL.passAssistTimer > 0) {
-                // Gently guide the receiving player toward the incoming pass if user isn't steering away
-                const dx = BALL.x - p.x;
-                const dz = BALL.z - p.z;
+            } else if (!BALL.owner && BALL.isCross && (p.headerQueueTimer > 0 || BALL.passTarget === p)) {
+                // Step smoothly under the predicted cross drop zone when user isn't manually steering
+                const dx = BALL.crossLandX - p.x;
+                const dz = BALL.crossLandZ - p.z;
                 const d = Math.hypot(dx, dz);
-                if (d > 0.4) {
-                    p.vx = (dx / d) * baseSpeed * 0.85;
-                    p.vz = (dz / d) * baseSpeed * 0.85;
+                if (d > 0.45) {
+                    p.vx = (dx / d) * baseSpeed * 0.96;
+                    p.vz = (dz / d) * baseSpeed * 0.96;
                     p.facing = Math.atan2(dz, dx);
                 } else {
                     p.vx = 0; p.vz = 0;
+                    p.facing = Math.atan2(BALL.z - p.z, BALL.x - p.x);
+                }
+            } else if (!BALL.owner && BALL.passTarget === p && BALL.passAssistTimer > 0) {
+                // If an accurate pass is already zipping directly to the receiver's feet, hold stance and receive it instead of chasing!
+                const bSpd = Math.hypot(BALL.vx, BALL.vz);
+                const toPX = p.x - BALL.x;
+                const toPZ = p.z - BALL.z;
+                const proj = (bSpd > 0.5) ? ((toPX * BALL.vx + toPZ * BALL.vz) / bSpd) : -1;
+                const perpDist = (bSpd > 0.5) ? (Math.abs(toPX * BALL.vz - toPZ * BALL.vx) / bSpd) : 99;
+                if (proj > 0 && perpDist < 1.20 && bSpd > 8.0) {
+                    p.vx = 0;
+                    p.vz = 0;
+                    p.facing = Math.atan2(BALL.z - p.z, BALL.x - p.x);
+                } else {
+                    const dx = (BALL.x + BALL.vx * 0.12) - p.x;
+                    const dz = (BALL.z + BALL.vz * 0.12) - p.z;
+                    const d = Math.hypot(dx, dz);
+                    if (d > 0.45) {
+                        p.vx = (dx / d) * baseSpeed * 0.90;
+                        p.vz = (dz / d) * baseSpeed * 0.90;
+                        p.facing = Math.atan2(dz, dx);
+                    } else {
+                        p.vx = 0; p.vz = 0;
+                    }
                 }
             } else {
                 p.vx = 0; p.vz = 0;
@@ -7081,6 +7455,17 @@ function updateSimulation(dt) {
             updateGoalkeeperAI(p, dt);
         } else {
             updateOutfieldAI(p, dt, baseSpeed);
+        }
+
+        // Process queued user header as the crossed ball drops into aerial strike height
+        if (p.headerQueueTimer > 0) {
+            p.headerQueueTimer = Math.max(0, p.headerQueueTimer - dt);
+            if (!BALL.owner && !p.isGK && p.stumbleTimer <= 0 && !(p === BALL.lastKicker && BALL.kickIgnoreTimer > 0)) {
+                const dHead = Math.hypot(BALL.x - p.x, BALL.z - p.z);
+                if (dHead <= 3.0 && BALL.y >= 0.65 && BALL.y <= 3.40) {
+                    executeHeaderStrike(p);
+                }
+            }
         }
 
         p.x = Math.max(-PITCH_W / 2 - 1, Math.min(PITCH_W / 2 + 1, p.x + p.vx * dt));
@@ -7094,15 +7479,18 @@ function updateSimulation(dt) {
             keepOpponentAwayFromHoldingGK(p, BALL.owner, dt);
         }
 
-        // Loose Ball Pickup (Guarded by pickupCooldown, kickIgnoreTimer, stumbleTimer, and GK stand-up)
-        if (!BALL.owner && BALL.pickupCooldown <= 0 && BALL.y < 1.55 && p.stumbleTimer <= 0 && (!p.isGK || (p.gkGetUpTimer <= 0.2 && p.diveTimer <= 0))) {
+        // Loose Ball Pickup (Guarded by pickupCooldown, kickIgnoreTimer, stumbleTimer, aerial cross height, and GK stand-up)
+        const pickupHeightCap = BALL.isCross ? 0.92 : 1.55;
+        if (!BALL.owner && BALL.pickupCooldown <= 0 && BALL.y < pickupHeightCap && p.stumbleTimer <= 0 && (!p.isGK || (p.gkGetUpTimer <= 0.2 && p.diveTimer <= 0))) {
             const isIgnoredKicker = (p === BALL.lastKicker && BALL.kickIgnoreTimer > 0);
             if (!isIgnoredKicker) {
-                const pickupRadius = (p === BALL.passTarget) ? 1.42 : 1.12;
+                const pickupRadius = (p === BALL.passTarget) ? 1.52 : 1.12;
                 const dBall = Math.hypot(BALL.x - p.x, BALL.z - p.z);
                 if (dBall < pickupRadius) {
                     BALL.owner = p;
                     BALL.isShot = false;
+                    BALL.isCross = false;
+                    BALL.crossTeamIdx = -1;
                     BALL.passTarget = null;
                     BALL.passAssistTimer = 0;
                     BALL.lastTouchTeam = p.teamIdx;
@@ -7725,17 +8113,54 @@ function updateOutfieldAI(p, dt, baseSpeed) {
         p.aiDecisionCooldown = Math.max(0, p.aiDecisionCooldown - dt);
     }
 
-    // 1. Locked pass receiver sprints actively to meet incoming pass
+    // 0. Incoming Cross Aerial Duel (Both AI Attackers & AI Defenders attack the cross landing zone and contest headers!)
+    if (!BALL.owner && BALL.isCross && p !== BALL.lastKicker && p.stumbleTimer <= 0) {
+        const dLand = Math.hypot(BALL.crossLandX - p.x, BALL.crossLandZ - p.z);
+        if (dLand < 9.5) {
+            const dx = BALL.crossLandX - p.x;
+            const dz = BALL.crossLandZ - p.z;
+            if (dLand > 0.5) {
+                p.vx = (dx / dLand) * baseSpeed * 1.06;
+                p.vz = (dz / dLand) * baseSpeed * 1.06;
+                p.facing = Math.atan2(dz, dx);
+            } else {
+                p.vx = 0; p.vz = 0;
+                p.facing = Math.atan2(BALL.z - p.z, BALL.x - p.x);
+            }
+            const dBall = Math.hypot(BALL.x - p.x, BALL.z - p.z);
+            if (dBall <= 2.45 && BALL.y >= 0.85 && BALL.y <= 2.95 && BALL.vy <= 2.5) {
+                // AI contests the header (giving user a brief timing advantage when user is also in range)
+                const userClose = controlledPlayer[0] && Math.hypot(BALL.x - controlledPlayer[0].x, BALL.z - controlledPlayer[0].z) < 2.6;
+                const chance = (p.teamIdx === 1) ? (userClose ? 0.14 : 0.34) : 0.22;
+                if (Math.random() < chance) {
+                    executeHeaderStrike(p);
+                }
+            }
+            return;
+        }
+    }
+
+    // 1. Locked pass receiver receives crisp accurate passes cleanly at their feet or moves to intercept off-line passes
     if (!BALL.owner && BALL.passTarget === p && BALL.passAssistTimer > 0) {
-        const dx = (BALL.x + BALL.vx * 0.18) - p.x;
-        const dz = (BALL.z + BALL.vz * 0.18) - p.z;
-        const d = Math.hypot(dx, dz);
-        if (d > 0.35) {
-            p.vx = (dx / d) * baseSpeed * 1.08;
-            p.vz = (dz / d) * baseSpeed * 1.08;
-            p.facing = Math.atan2(dz, dx);
-        } else {
+        const bSpd = Math.hypot(BALL.vx, BALL.vz);
+        const toPX = p.x - BALL.x;
+        const toPZ = p.z - BALL.z;
+        const proj = (bSpd > 0.5) ? ((toPX * BALL.vx + toPZ * BALL.vz) / bSpd) : -1;
+        const perpDist = (bSpd > 0.5) ? (Math.abs(toPX * BALL.vz - toPZ * BALL.vx) / bSpd) : 99;
+        if (!BALL.isCross && proj > 0 && perpDist < 1.20 && bSpd > 8.0) {
             p.vx = 0; p.vz = 0;
+            p.facing = Math.atan2(BALL.z - p.z, BALL.x - p.x);
+        } else {
+            const dx = (BALL.x + BALL.vx * 0.14) - p.x;
+            const dz = (BALL.z + BALL.vz * 0.14) - p.z;
+            const d = Math.hypot(dx, dz);
+            if (d > 0.35) {
+                p.vx = (dx / d) * baseSpeed * 1.06;
+                p.vz = (dz / d) * baseSpeed * 1.06;
+                p.facing = Math.atan2(dz, dx);
+            } else {
+                p.vx = 0; p.vz = 0;
+            }
         }
         return;
     }
@@ -8177,6 +8602,10 @@ function updateBallPhysics(dt) {
                 }
             } else {
                 BALL.y = 0.28;
+                if (BALL.isCross) {
+                    BALL.isCross = false;
+                    BALL.crossTeamIdx = -1;
+                }
                 if (BALL.vy < -1.5) {
                     SFX.playBounce(BALL.vy);
                     BALL.vy = -BALL.vy * 0.48;
@@ -8187,8 +8616,9 @@ function updateBallPhysics(dt) {
                 } else {
                     BALL.vy = 0;
                 }
-                BALL.vx *= Math.pow(0.30, sdt);
-                BALL.vz *= Math.pow(0.30, sdt);
+                const groundRollRetention = (!BALL.isShot && BALL.passAssistTimer > 0) ? 0.56 : 0.30;
+                BALL.vx *= Math.pow(groundRollRetention, sdt);
+                BALL.vz *= Math.pow(groundRollRetention, sdt);
             }
 
             const hw = PITCH_W / 2;
@@ -8244,39 +8674,42 @@ function updateBallPhysics(dt) {
                     const depthIntoGoal = Math.abs(BALL.x) - hw;
                     const netSlowDepth = Math.max(0.35, netBackDepth - 0.92);
                     if (depthIntoGoal > netSlowDepth) {
-                        const impVx = BALL.vx * 0.45;
-                        const impVy = BALL.vy * 0.45;
-                        const impVz = BALL.vz * 0.45;
                         const hitSpd = Math.hypot(BALL.vx, BALL.vy, BALL.vz);
                         if (hitSpd > 5.0) SFX.playNetHit(hitSpd);
-                        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, impVx, impVy, impVz);
-                        recordReplayImpact(side, BALL.x, BALL.y, BALL.z, impVx, impVy, impVz);
+                        if (hitSpd > 2.2) {
+                            const impScale = Math.min(0.24, sdt * 22);
+                            const impVx = BALL.vx * impScale;
+                            const impVy = BALL.vy * impScale;
+                            const impVz = BALL.vz * impScale;
+                            activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, impVx, impVy, impVz);
+                            recordReplayImpact(side, BALL.x, BALL.y, BALL.z, impVx, impVy, impVz);
+                        }
                         BALL.vx *= Math.pow(0.03, sdt);
                         BALL.vz *= Math.pow(0.08, sdt);
                     }
 
                     const maxNetDepthX = side * (hw + Math.max(0.38, netBackDepth - 0.22));
                     if ((side === 1 && BALL.x > maxNetDepthX) || (side === -1 && BALL.x < maxNetDepthX)) {
-                        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 1.15, BALL.vy * 1.15, BALL.vz * 1.15);
-                        recordReplayImpact(side, BALL.x, BALL.y, BALL.z, BALL.vx * 1.15, BALL.vy * 1.15, BALL.vz * 1.15);
+                        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.68, BALL.vy * 0.68, BALL.vz * 0.68);
+                        recordReplayImpact(side, BALL.x, BALL.y, BALL.z, BALL.vx * 0.68, BALL.vy * 0.68, BALL.vz * 0.68);
                         BALL.x = maxNetDepthX;
-                        BALL.vx = -BALL.vx * 0.16;
-                        BALL.vz *= 0.35;
+                        BALL.vx = -BALL.vx * 0.08;
+                        BALL.vz *= 0.30;
                     }
 
                     const netZLimit = GOAL_W / 2 - 0.28;
                     if (Math.abs(BALL.z) > netZLimit) {
-                        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx, BALL.vy, BALL.vz);
-                        recordReplayImpact(side, BALL.x, BALL.y, BALL.z, BALL.vx, BALL.vy, BALL.vz);
+                        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.65, BALL.vy * 0.65, BALL.vz * 0.65);
+                        recordReplayImpact(side, BALL.x, BALL.y, BALL.z, BALL.vx * 0.65, BALL.vy * 0.65, BALL.vz * 0.65);
                         BALL.z = Math.sign(BALL.z) * netZLimit;
-                        BALL.vz = -BALL.vz * 0.20;
+                        BALL.vz = -BALL.vz * 0.12;
                     }
 
                     if (BALL.y > GOAL_H - 0.26) {
-                        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx, BALL.vy, BALL.vz);
-                        recordReplayImpact(side, BALL.x, BALL.y, BALL.z, BALL.vx, BALL.vy, BALL.vz);
+                        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.65, BALL.vy * 0.65, BALL.vz * 0.65);
+                        recordReplayImpact(side, BALL.x, BALL.y, BALL.z, BALL.vx * 0.65, BALL.vy * 0.65, BALL.vz * 0.65);
                         BALL.y = GOAL_H - 0.26;
-                        BALL.vy = -Math.abs(BALL.vy) * 0.20;
+                        BALL.vy = -Math.abs(BALL.vy) * 0.12;
                     }
                 } else if (MATCH.state === 'PLAYING') {
                     if (BALL.isShot) SFX.playCrowdGasp();
@@ -8586,6 +9019,43 @@ function syncPlayer3D(p, dt) {
 
     bodyGroup.rotation.x = 0;
 
+    // 2c. Athletic Leaping Header Animation (Parabolic Jump + Torso Arch & Forehead Snap Forward)
+    if (p.headAnimTimer > 0) {
+        p.headAnimTimer = Math.max(0, p.headAnimTimer - dt);
+        const progress = Math.max(0, Math.min(1, 1 - (p.headAnimTimer / 0.48)));
+        const jumpArc = Math.sin(progress * Math.PI);
+        bodyGroup.position.y = jumpArc * 0.72;
+
+        if (progress < 0.34) {
+            // Arch back at peak takeoff before snapping head forward
+            const w = progress / 0.34;
+            bodyGroup.rotation.z = 0.24 * w;
+            spineGroup.rotation.z = 0.22 * w;
+            headGroup.rotation.z = 0.28 * w;
+        } else {
+            // Explosive forehead strike snap forward & cushioned landing
+            const f = Math.sin(((progress - 0.34) / 0.66) * Math.PI);
+            bodyGroup.rotation.z = -0.34 * f;
+            spineGroup.rotation.z = -0.26 * f;
+            headGroup.rotation.z = -0.36 * f;
+        }
+        // Arms spread out for mid-air balance & knees tucked during leap
+        leftArm.shoulder.rotation.z = 0.52 * jumpArc;
+        leftArm.shoulder.rotation.x = -0.58 * jumpArc;
+        leftArm.elbow.rotation.z = 0.48;
+        rightArm.shoulder.rotation.z = 0.52 * jumpArc;
+        rightArm.shoulder.rotation.x = 0.58 * jumpArc;
+        rightArm.elbow.rotation.z = 0.48;
+
+        leftLeg.hip.rotation.z = 0.26 * jumpArc;
+        leftLeg.knee.rotation.z = -0.68 * jumpArc;
+        leftLeg.ankle.rotation.z = -0.20 * jumpArc;
+        rightLeg.hip.rotation.z = -0.18 * jumpArc;
+        rightLeg.knee.rotation.z = -0.56 * jumpArc;
+        rightLeg.ankle.rotation.z = -0.20 * jumpArc;
+        return;
+    }
+
     // 3. Two-Phase Kick Wind-Up & Follow-Through Biomechanics
     if (p.kickAnimTimer > 0) {
         p.kickAnimTimer = Math.max(0, p.kickAnimTimer - dt);
@@ -8854,7 +9324,7 @@ function renderOverheadHUDAndRadar() {
     }
 
     // Subtle Pass Receiver Target Ring when a pass is in flight
-    if (!BALL.owner && BALL.passTarget && BALL.passAssistTimer > 0 && BALL.passTarget.teamIdx === 0) {
+    if (!BALL.owner && BALL.passTarget && BALL.passAssistTimer > 0 && BALL.passTarget.teamIdx === 0 && !BALL.isCross) {
         const tc = projectToScreen(BALL.passTarget.x, 0.12, BALL.passTarget.z);
         hudCtx.save();
         hudCtx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
@@ -8862,6 +9332,35 @@ function renderOverheadHUDAndRadar() {
         hudCtx.beginPath();
         hudCtx.ellipse(tc.x, tc.y, 16, 7, 0, 0, Math.PI * 2);
         hudCtx.stroke();
+        hudCtx.restore();
+    }
+
+    // Cross Landing-Zone Target Ring & Header Prompt for Attackers and Defenders
+    if (MATCH.state === 'PLAYING' && !BALL.owner && BALL.isCross && BALL.y > 0.65) {
+        const lc = projectToScreen(BALL.crossLandX, 0.10, BALL.crossLandZ);
+        const pulse = 0.65 + 0.35 * Math.sin(performance.now() * 0.014);
+        const isUserAttackingCross = (BALL.crossTeamIdx === 0);
+        const ringColor = isUserAttackingCross ? `rgba(52, 211, 153, ${pulse})` : `rgba(251, 191, 36, ${pulse})`;
+        hudCtx.save();
+        hudCtx.strokeStyle = ringColor;
+        hudCtx.lineWidth = 2.6;
+        hudCtx.beginPath();
+        hudCtx.ellipse(lc.x, lc.y, 22, 10, 0, 0, Math.PI * 2);
+        hudCtx.stroke();
+        hudCtx.setLineDash([4, 4]);
+        hudCtx.beginPath();
+        hudCtx.ellipse(lc.x, lc.y, 12, 5.5, 0, 0, Math.PI * 2);
+        hudCtx.stroke();
+        hudCtx.setLineDash([]);
+
+        if (u && Math.hypot(BALL.crossLandX - u.x, BALL.crossLandZ - u.z) < 6.0) {
+            hudCtx.font = '900 10px Inter, sans-serif';
+            hudCtx.textAlign = 'center';
+            hudCtx.fillStyle = isUserAttackingCross ? '#6ee7b7' : '#fde68a';
+            hudCtx.shadowColor = 'rgba(0,0,0,0.9)';
+            hudCtx.shadowBlur = 4;
+            hudCtx.fillText(isUserAttackingCross ? '💥 SHOOT TO HEADER' : '🛡️ SHOOT TO HEAD CLEAR', lc.x, lc.y - 16);
+        }
         hudCtx.restore();
     }
 
@@ -9199,6 +9698,8 @@ function renderOverheadHUDAndRadar() {
         document.getElementById('hud-p1-ovr').textContent = p1.data.ovr;
         document.getElementById('hud-p1-pac').textContent = p1.data.pac;
         document.getElementById('hud-p1-sho').textContent = p1.data.sho;
+        const p1PasEl = document.getElementById('hud-p1-pas');
+        if (p1PasEl) p1PasEl.textContent = p1.data.pas || 75;
         document.getElementById('hud-p1-def').textContent = p1.data.def;
         const p1StamEl = document.getElementById('hud-p1-stam');
         p1StamEl.style.width = `${Math.round(p1.stamina)}%`;
@@ -9216,6 +9717,8 @@ function renderOverheadHUDAndRadar() {
         document.getElementById('hud-p2-ovr').textContent = p2.data.ovr;
         document.getElementById('hud-p2-pac').textContent = p2.data.pac;
         document.getElementById('hud-p2-sho').textContent = p2.data.sho;
+        const p2PasEl = document.getElementById('hud-p2-pas');
+        if (p2PasEl) p2PasEl.textContent = p2.data.pas || 75;
         document.getElementById('hud-p2-def').textContent = p2.data.def;
         document.getElementById('hud-p2-stam').style.width = `${Math.round(p2.stamina)}%`;
         const p2CapEl = document.getElementById('hud-p2-stam-cap');
@@ -10485,6 +10988,7 @@ function startKickOffMatch(mode) {
     document.getElementById('prematch-settings-screen').classList.add('hidden');
     document.getElementById('tournament-hub-screen').classList.add('hidden');
     document.getElementById('pause-modal').classList.add('hidden');
+    document.getElementById('team-mgmt-modal').classList.add('hidden');
     document.getElementById('match-hud').classList.remove('hidden');
 
     if (SETTINGS.touchEnabled) {
@@ -10502,8 +11006,293 @@ function startKickOffMatch(mode) {
     updateAuthUI();
 }
 
+const TEAM_MGMT_STATE = {
+    selectedPitchIdx: null,
+    openedFrom: 'PAUSE',
+    prevMatchState: 'PLAYING'
+};
+
+function updateSubsBadgesUI() {
+    const used = (MATCH.subsUsed && MATCH.subsUsed[0]) ? MATCH.subsUsed[0] : 0;
+    const pauseBadge = document.getElementById('pause-subs-badge');
+    if (pauseBadge) pauseBadge.textContent = `${used} / ${MAX_SUBS_PER_MATCH} SUBS`;
+    const tmCounter = document.getElementById('tm-subs-counter');
+    if (tmCounter) tmCounter.textContent = `🔁 SUBS: ${used} / ${MAX_SUBS_PER_MATCH}`;
+}
+
+function setTeamMgmtTactic(tacVal) {
+    SETTINGS.tactics[0] = tacVal;
+    SFX.playUIClick();
+    const labels = ['🛡️ TACTICS: DEFENSIVE BLOCK', '⚖️ TACTICS: BALANCED', '🔥 TACTICS: ALL OUT ATTACK'];
+    showEventBanner(labels[tacVal] || labels[1], 1.8);
+    renderTeamManagementModal();
+}
+
+function openTeamManagementModal(source = 'PAUSE') {
+    if (MATCH.state === 'MENU' || MATCH.state === 'FULLTIME' || MATCH.state === 'PENALTY_SHOOTOUT') return;
+    if (MATCH.state === 'GOAL_REPLAY') finishGoalReplay();
+
+    TEAM_MGMT_STATE.openedFrom = source;
+    TEAM_MGMT_STATE.selectedPitchIdx = null;
+
+    if (source === 'HUD') {
+        TEAM_MGMT_STATE.prevMatchState = MATCH.state;
+        if (MATCH.state === 'PLAYING') {
+            MATCH.state = 'PAUSED';
+        }
+    } else {
+        document.getElementById('pause-modal').classList.add('hidden');
+    }
+
+    CHARGE.active = false;
+    CHARGE.kicker = null;
+    renderTeamManagementModal();
+    document.getElementById('team-mgmt-modal').classList.remove('hidden');
+    SFX.playUIClick();
+}
+
+function closeTeamManagementModal() {
+    document.getElementById('team-mgmt-modal').classList.add('hidden');
+    TEAM_MGMT_STATE.selectedPitchIdx = null;
+    updateSubsBadgesUI();
+    SFX.playUIClick();
+
+    if (TEAM_MGMT_STATE.openedFrom === 'PAUSE') {
+        document.getElementById('pause-modal').classList.remove('hidden');
+    } else {
+        MATCH.state = TEAM_MGMT_STATE.prevMatchState || 'PLAYING';
+    }
+}
+
+function handleTeamMgmtPitchClick(pitchIdx) {
+    if (TEAM_MGMT_STATE.selectedPitchIdx === null) {
+        TEAM_MGMT_STATE.selectedPitchIdx = pitchIdx;
+        SFX.playUIClick();
+        renderTeamManagementModal();
+    } else if (TEAM_MGMT_STATE.selectedPitchIdx === pitchIdx) {
+        TEAM_MGMT_STATE.selectedPitchIdx = null;
+        SFX.playUIClick();
+        renderTeamManagementModal();
+    } else {
+        swapPitchPlayers(0, TEAM_MGMT_STATE.selectedPitchIdx, pitchIdx);
+    }
+}
+
+function handleTeamMgmtBenchClick(benchIdx) {
+    const bench = benchSquads[0] || [];
+    const entry = bench[benchIdx];
+    if (!entry || entry.subbedOff) return;
+    if (TEAM_MGMT_STATE.selectedPitchIdx === null) {
+        const hint = document.getElementById('tm-status-hint');
+        if (hint) {
+            hint.innerHTML = `<span class="text-amber-300">Select a player on the pitch first</span>, then click <b>#${entry.num} ${entry.name}</b> to sub them on!`;
+        }
+        return;
+    }
+    executeSubstitution(0, TEAM_MGMT_STATE.selectedPitchIdx, benchIdx);
+}
+
+function rebuildPlayerMeshLive(p) {
+    if (!p) return;
+    if (p.mesh && p.mesh.root) {
+        scene.remove(p.mesh.root);
+    }
+    const team = TEAMS[selectedTeams[p.teamIdx]];
+    p.mesh = createHumanPlayerMesh(p.teamIdx, team, p.data, p.isGK);
+    scene.add(p.mesh.root);
+    syncPlayer3D(p, 0.016);
+}
+
+function swapPitchPlayers(teamIdx, idxA, idxB) {
+    const pA = players.find(p => p.teamIdx === teamIdx && p.idx === idxA);
+    const pB = players.find(p => p.teamIdx === teamIdx && p.idx === idxB);
+    if (!pA || !pB || pA === pB) return;
+
+    const tmpData = pA.data;
+    const tmpStam = pA.stamina;
+    const tmpMax = pA.maxStamina;
+    const tmpLoad = pA.sprintLoad;
+
+    pA.data = pB.data;
+    pA.stamina = pB.stamina;
+    pA.maxStamina = pB.maxStamina;
+    pA.sprintLoad = pB.sprintLoad;
+
+    pB.data = tmpData;
+    pB.stamina = tmpStam;
+    pB.maxStamina = tmpMax;
+    pB.sprintLoad = tmpLoad;
+
+    rebuildPlayerMeshLive(pA);
+    rebuildPlayerMeshLive(pB);
+
+    TEAM_MGMT_STATE.selectedPitchIdx = null;
+    renderOverheadHUDAndRadar();
+    renderTeamManagementModal();
+    SFX.playUIClick();
+    showEventBanner(`🔄 SWAPPED: ${pA.data.name} ⇄ ${pB.data.name}`, 2.0);
+}
+
+function executeSubstitution(teamIdx, pitchIdx, benchIdx) {
+    const used = MATCH.subsUsed[teamIdx] || 0;
+    if (used >= MAX_SUBS_PER_MATCH) {
+        const hint = document.getElementById('tm-status-hint');
+        if (hint) hint.innerHTML = `<span class="text-rose-400">Maximum ${MAX_SUBS_PER_MATCH} substitutions already used!</span> You can still swap players on the pitch.`;
+        return false;
+    }
+    const bench = benchSquads[teamIdx] || [];
+    const incoming = bench[benchIdx];
+    const p = players.find(pl => pl.teamIdx === teamIdx && pl.idx === pitchIdx);
+    if (!p || !incoming || incoming.subbedOff) return false;
+
+    const outgoing = { ...p.data, subbedOff: true, outgoingStamina: Math.round(p.stamina) };
+    const freshData = { ...incoming };
+    delete freshData.subbedOff;
+    delete freshData.outgoingStamina;
+
+    p.data = freshData;
+    p.stamina = 100;
+    p.maxStamina = 100;
+    p.sprintLoad = 0;
+    p.stumbleTimer = 0;
+    p.slideTimer = 0;
+    p.headAnimTimer = 0;
+    p.headerQueueTimer = 0;
+    bench[benchIdx] = outgoing;
+
+    rebuildPlayerMeshLive(p);
+
+    MATCH.subsUsed[teamIdx] = used + 1;
+    MATCH.halfStoppageEvents = (MATCH.halfStoppageEvents || 0) + 0.5;
+    TEAM_MGMT_STATE.selectedPitchIdx = null;
+
+    renderOverheadHUDAndRadar();
+    updateSubsBadgesUI();
+    renderTeamManagementModal();
+    SFX.playUIClick();
+    showEventBanner(`🔁 SUB: #${freshData.num} ${freshData.name} ON for #${outgoing.num} ${outgoing.name}`, 3.0);
+    return true;
+}
+
+function getPosBadgeClass(pos) {
+    if (pos === 'GK') return 'bg-amber-400/20 text-amber-300 border-amber-400/40';
+    if (pos === 'CB' || pos === 'RB' || pos === 'LB') return 'bg-sky-400/20 text-sky-300 border-sky-400/40';
+    if (pos === 'CM') return 'bg-emerald-400/20 text-emerald-300 border-emerald-400/40';
+    return 'bg-rose-400/20 text-rose-300 border-rose-400/40';
+}
+
+function renderTeamManagementModal() {
+    const t0 = TEAMS[selectedTeams[0]];
+    const flagEl = document.getElementById('tm-team-flag');
+    const nameEl = document.getElementById('tm-team-name');
+    if (flagEl) flagEl.innerHTML = renderFlagSVG(t0, 40, 28);
+    if (nameEl) nameEl.textContent = `${t0.name} SQUAD`;
+    updateSubsBadgesUI();
+
+    [0, 1, 2].forEach(v => {
+        const b = document.getElementById(`tm-tac-${v}`);
+        if (!b) return;
+        const active = (SETTINGS.tactics[0] === v);
+        b.className = active
+            ? 'btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase border border-emerald-400'
+            : 'btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700';
+    });
+
+    const homePitch = players.filter(p => p.teamIdx === 0).sort((a, b) => a.idx - b.idx);
+    const bench = benchSquads[0] || [];
+    const selIdx = TEAM_MGMT_STATE.selectedPitchIdx;
+    const subsLeft = MAX_SUBS_PER_MATCH - (MATCH.subsUsed[0] || 0);
+
+    const hintEl = document.getElementById('tm-status-hint');
+    if (hintEl) {
+        if (selIdx !== null) {
+            const selP = homePitch.find(p => p.idx === selIdx);
+            hintEl.innerHTML = selP
+                ? `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click a fresh bench player to sub (${subsLeft} left) or another starter to swap.`
+                : 'Click a starter on the pitch, then click a bench player to make a substitution.';
+        } else {
+            hintEl.textContent = subsLeft > 0
+                ? 'Click a starter on the pitch, then click a bench player to make a substitution — or click another starter to swap positions.'
+                : 'All 5 substitutions used — click any two starters on the pitch to swap their positions.';
+        }
+    }
+
+    const pitchList = document.getElementById('tm-pitch-list');
+    if (pitchList) {
+        pitchList.innerHTML = homePitch.map(p => {
+            const isSel = (p.idx === selIdx);
+            const slotPos = POSITIONS_11[p.idx] || p.data.pos;
+            const stam = Math.round(p.stamina);
+            const maxStam = Math.round(p.maxStamina !== undefined ? p.maxStamina : 100);
+            const capLost = Math.max(0, Math.min(74, 100 - maxStam));
+            const stamColor = stam > 50 ? '#34d399' : (stam > 28 ? '#fbbf24' : '#f43f5e');
+            const rowCls = isSel
+                ? 'border-amber-400 bg-amber-400/15 ring-1 ring-amber-400/60'
+                : 'border-slate-800 bg-slate-950/75 hover:border-slate-600';
+            return `
+            <button type="button" onclick="handleTeamMgmtPitchClick(${p.idx})" class="w-full text-left px-2.5 py-2 rounded-xl border ${rowCls} transition-all flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-black w-9 text-center shrink-0 ${getPosBadgeClass(slotPos)}">${slotPos}</span>
+                    <span class="text-[11px] font-black text-slate-400 w-5 text-right shrink-0">#${p.data.num}</span>
+                    <div class="min-w-0">
+                        <div class="text-xs font-black text-white truncate">${p.data.name}</div>
+                        <div class="text-[9px] font-bold text-slate-400">PAC ${p.data.pac} • SHO ${p.data.sho} • <span class="text-emerald-300">PAS ${p.data.pas || 75}</span> • DEF ${p.data.def}</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <div class="w-20">
+                        <div class="flex justify-between text-[9px] font-black mb-0.5">
+                            <span style="color:${stamColor}">${stam}%</span>
+                            <span class="text-slate-500">MAX ${maxStam}%</span>
+                        </div>
+                        <div class="relative w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                            <div class="h-full" style="width:${stam}%;background:${stamColor}"></div>
+                            <div class="absolute top-0 right-0 h-full bg-rose-950/90 border-l border-rose-400/80" style="width:${capLost}%"></div>
+                        </div>
+                    </div>
+                    <span class="w-7 h-7 rounded-lg bg-slate-800 text-amber-300 font-black text-xs flex items-center justify-center border border-slate-700">${p.data.ovr}</span>
+                </div>
+            </button>`;
+        }).join('');
+    }
+
+    const benchList = document.getElementById('tm-bench-list');
+    if (benchList) {
+        benchList.innerHTML = bench.map((b, bIdx) => {
+            const disabled = !!b.subbedOff;
+            const canSubNow = (!disabled && selIdx !== null && subsLeft > 0);
+            const rowCls = disabled
+                ? 'border-slate-800/60 bg-slate-950/35 opacity-50 cursor-not-allowed'
+                : (canSubNow
+                    ? 'border-emerald-400/70 bg-emerald-500/15 hover:bg-emerald-500/25 cursor-pointer'
+                    : 'border-slate-800 bg-slate-950/75 hover:border-amber-400/40 cursor-pointer');
+            const badgeHtml = disabled
+                ? `<span class="px-1.5 py-0.5 rounded bg-rose-950/80 text-rose-300 text-[9px] font-black uppercase">SUBBED OFF</span>`
+                : (canSubNow
+                    ? `<span class="px-1.5 py-0.5 rounded bg-emerald-400 text-slate-950 text-[9px] font-black uppercase">SUB IN</span>`
+                    : `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[9px] font-black uppercase">100%</span>`);
+            return `
+            <button type="button" ${disabled ? 'disabled' : ''} onclick="handleTeamMgmtBenchClick(${bIdx})" class="w-full text-left px-2.5 py-2 rounded-xl border ${rowCls} transition-all flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-black w-9 text-center shrink-0 ${getPosBadgeClass(b.pos)}">${b.pos}</span>
+                    <span class="text-[11px] font-black text-slate-400 w-5 text-right shrink-0">#${b.num}</span>
+                    <div class="min-w-0">
+                        <div class="text-xs font-black text-white truncate">${b.name}</div>
+                        <div class="text-[9px] font-bold text-slate-400">PAC ${b.pac} • SHO ${b.sho} • <span class="text-emerald-300">PAS ${b.pas || 75}</span> • DEF ${b.def}</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    ${badgeHtml}
+                    <span class="w-7 h-7 rounded-lg bg-slate-800 text-cyan-300 font-black text-xs flex items-center justify-center border border-slate-700">${b.ovr}</span>
+                </div>
+            </button>`;
+        }).join('');
+    }
+}
+
 function populateMatchReportModal(titleText) {
     setCameraMode(SETTINGS.cameraMode || 'TELEVISION');
+    updateSubsBadgesUI();
     const t0 = TEAMS[selectedTeams[0]];
     const t1 = TEAMS[selectedTeams[1]];
     document.getElementById('pause-title').textContent = titleText;
@@ -10573,11 +11362,17 @@ function populateMatchReportModal(titleText) {
 
 function togglePauseMatch() {
     const modal = document.getElementById('pause-modal');
+    const tmModal = document.getElementById('team-mgmt-modal');
+    if (tmModal && !tmModal.classList.contains('hidden')) {
+        closeTeamManagementModal();
+        return;
+    }
     if (MATCH.state === 'PLAYING' || MATCH.state === 'GOAL_REPLAY' || MATCH.state === 'PENALTY_SHOOTOUT') {
         if (MATCH.state === 'GOAL_REPLAY') finishGoalReplay();
         MATCH.prevStateBeforePause = MATCH.state;
         MATCH.state = 'PAUSED';
         populateMatchReportModal('MATCH PAUSED');
+        document.getElementById('btn-open-team-mgmt').classList.toggle('hidden', MATCH.prevStateBeforePause === 'PENALTY_SHOOTOUT');
         document.getElementById('btn-start-second-half').classList.add('hidden');
         document.getElementById('btn-resume-match').classList.remove('hidden');
         document.getElementById('btn-tournament-continue').classList.add('hidden');
@@ -10593,6 +11388,7 @@ function openHalftimeModal() {
     const modal = document.getElementById('pause-modal');
     populateMatchReportModal('⏱️ HALF TIME — MATCH STATS');
     document.getElementById('pause-time-badge').textContent = "HT 45'";
+    document.getElementById('btn-open-team-mgmt').classList.remove('hidden');
     document.getElementById('btn-start-second-half').classList.remove('hidden');
     document.getElementById('btn-resume-match').classList.add('hidden');
     document.getElementById('btn-tournament-continue').classList.add('hidden');
@@ -10603,6 +11399,7 @@ function openHalftimeModal() {
 function startSecondHalfFromHalftime() {
     if (MATCH.state !== 'HALFTIME') return;
     document.getElementById('pause-modal').classList.add('hidden');
+    document.getElementById('team-mgmt-modal').classList.add('hidden');
     document.getElementById('btn-start-second-half').classList.add('hidden');
     MATCH.half = 2;
     MATCH.timeElapsed = 45;
@@ -10628,6 +11425,7 @@ function openFulltimeModal() {
     recordMatchResultToProfile();
     const modal = document.getElementById('pause-modal');
     populateMatchReportModal('🏁 FULL TIME — MATCH STATS');
+    document.getElementById('btn-open-team-mgmt').classList.add('hidden');
     document.getElementById('btn-start-second-half').classList.add('hidden');
     document.getElementById('btn-resume-match').classList.add('hidden');
     const isTourney = (MATCH.mode === 'WORLDCUP' || MATCH.mode === 'EURO') && TOURNAMENT.active;
@@ -10651,6 +11449,7 @@ function quitToMainMenu() {
     MATCH.state = 'MENU';
     PENALTY_STATE.active = false;
     document.getElementById('pause-modal').classList.add('hidden');
+    document.getElementById('team-mgmt-modal').classList.add('hidden');
     document.getElementById('match-hud').classList.add('hidden');
     document.getElementById('team-select-screen').classList.add('hidden');
     document.getElementById('prematch-settings-screen').classList.add('hidden');
