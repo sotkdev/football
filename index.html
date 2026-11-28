@@ -570,66 +570,6 @@
                         <option value="LUSH_SOLID">🌿 Lush Emerald Lawn</option>
                     </select>
                 </div>
-                <!-- GOALPOST TYPE SELECTOR (MAIN MENU SETTINGS ONLY) -->
-                <div id="setting-goalpost-row" class="space-y-2 p-3 rounded-2xl bg-slate-900/80 border border-slate-800">
-                    <div class="flex items-center justify-between">
-                        <span class="font-bold text-slate-300">Goalpost &amp; Net Style</span>
-                        <span id="setting-goalpost-active-label" class="text-[10px] font-black uppercase text-emerald-400">Stanchion Box</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" id="goalpost-opt-STANCHION_BOX" onclick="updateGoalpostType('STANCHION_BOX')"
-                            class="goalpost-opt-btn p-2 rounded-xl bg-slate-950 border-2 border-emerald-400 ring-2 ring-emerald-400/30 flex flex-col items-center gap-1.5 transition hover:border-emerald-300">
-                            <svg viewBox="0 0 88 52" class="w-full h-11">
-                                <rect x="0" y="38" width="88" height="14" fill="#14532d" opacity="0.55" rx="3"/>
-                                <!-- Rear black stanchion poles -->
-                                <line x1="25" y1="6" x2="25" y2="41" stroke="#0f172a" stroke-width="2.5"/>
-                                <line x1="77" y1="9" x2="77" y2="44" stroke="#0f172a" stroke-width="2.5"/>
-                                <!-- Tension cords -->
-                                <line x1="25" y1="8" x2="21" y2="12" stroke="#cbd5e1" stroke-width="1"/>
-                                <line x1="77" y1="11" x2="71" y2="15" stroke="#cbd5e1" stroke-width="1"/>
-                                <!-- Deep box net fill -->
-                                <polygon points="10,12 21,12 21,40 10,40" fill="rgba(255,255,255,0.18)" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 2"/>
-                                <polygon points="21,12 71,15 71,43 21,40" fill="rgba(255,255,255,0.16)" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 2"/>
-                                <polygon points="10,12 60,15 71,15 21,12" fill="rgba(255,255,255,0.14)" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 2"/>
-                                <polygon points="60,15 71,15 71,43 60,43" fill="rgba(255,255,255,0.22)" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 2"/>
-                                <!-- White goal frame & base -->
-                                <polyline points="10,40 21,40 71,43 60,43" fill="none" stroke="#ffffff" stroke-width="1.6"/>
-                                <polyline points="10,40 10,12 60,15 60,43" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
-                            </svg>
-                            <span class="text-[10px] font-black uppercase text-white leading-tight text-center">Stanchion Box</span>
-                        </button>
-                        <button type="button" id="goalpost-opt-TRIANGULAR_SLANT" onclick="updateGoalpostType('TRIANGULAR_SLANT')"
-                            class="goalpost-opt-btn p-2 rounded-xl bg-slate-950 border-2 border-slate-700 flex flex-col items-center gap-1.5 transition hover:border-slate-500">
-                            <svg viewBox="0 0 88 52" class="w-full h-11">
-                                <rect x="0" y="38" width="88" height="14" fill="#14532d" opacity="0.55" rx="3"/>
-                                <!-- Triangular slanted net -->
-                                <polygon points="10,12 24,40 10,40" fill="rgba(255,255,255,0.18)" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 2"/>
-                                <polygon points="10,12 60,15 76,43 24,40" fill="rgba(255,255,255,0.18)" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 2"/>
-                                <polygon points="60,15 76,43 60,43" fill="rgba(255,255,255,0.24)" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 2"/>
-                                <!-- White base & front frame -->
-                                <polyline points="10,40 24,40 76,43 60,43" fill="none" stroke="#ffffff" stroke-width="1.6"/>
-                                <polyline points="10,40 10,12 60,15 60,43" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
-                            </svg>
-                            <span class="text-[10px] font-black uppercase text-slate-300 leading-tight text-center">Slanted Triangle</span>
-                        </button>
-                        <button type="button" id="goalpost-opt-STANDARD_STADIUM" onclick="updateGoalpostType('STANDARD_STADIUM')"
-                            class="goalpost-opt-btn p-2 rounded-xl bg-slate-950 border-2 border-slate-700 flex flex-col items-center gap-1.5 transition hover:border-slate-500">
-                            <svg viewBox="0 0 88 52" class="w-full h-11">
-                                <rect x="0" y="38" width="88" height="14" fill="#14532d" opacity="0.55" rx="3"/>
-                                <!-- Standard stadium D-frame net (short top + angled rear struts) -->
-                                <polygon points="10,12 16,12 23,40 10,40" fill="rgba(255,255,255,0.18)" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 2"/>
-                                <polygon points="16,12 66,15 74,43 23,40" fill="rgba(255,255,255,0.17)" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 2"/>
-                                <polygon points="60,15 66,15 74,43 60,43" fill="rgba(255,255,255,0.24)" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 2"/>
-                                <!-- Rigid white back-frame struts & ground bars -->
-                                <polyline points="10,12 16,12 23,40 10,40" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
-                                <polyline points="60,15 66,15 74,43 60,43" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
-                                <line x1="23" y1="40" x2="74" y2="43" stroke="#ffffff" stroke-width="1.6"/>
-                                <polyline points="10,40 10,12 60,15 60,43" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
-                            </svg>
-                            <span class="text-[10px] font-black uppercase text-slate-300 leading-tight text-center">Stadium Frame</span>
-                        </button>
-                    </div>
-                </div>
                 <div class="flex items-center justify-between">
                     <span class="font-bold text-slate-300">Camera Angle</span>
                     <select id="setting-camera" onchange="setCameraMode(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 font-black text-white">
@@ -646,6 +586,16 @@
                         <option value="NIGHT">🌙 Night Floodlights</option>
                     </select>
                 </div>
+                <div class="flex items-center justify-between gap-3">
+                    <span class="font-bold text-slate-300">Stadium &amp; Game Audio</span>
+                    <div class="flex items-center gap-2">
+                        <input id="setting-volume" type="range" min="0" max="100" value="75" oninput="setSoundVolume(this.value)"
+                            class="w-24 accent-emerald-400 cursor-pointer">
+                        <button id="btn-toggle-sound" onclick="toggleSoundEnabled()" class="px-3 py-1.5 rounded-lg bg-slate-800 font-black text-emerald-400 border border-emerald-500/30">
+                            🔊 ON
+                        </button>
+                    </div>
+                </div>
                 <div class="flex items-center justify-between">
                     <span class="font-bold text-slate-300">Mobile Touch Controls</span>
                     <button id="btn-toggle-touch" onclick="toggleTouchControls()" class="px-4 py-1.5 rounded-lg bg-slate-800 font-black text-emerald-400 border border-emerald-500/30">
@@ -653,13 +603,25 @@
                     </button>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1.5 text-slate-300">
-                    <div class="font-black text-white uppercase mb-1">🎮 Keyboard Controls</div>
+                    <div class="font-black text-white uppercase mb-1">⌨️ Keyboard Controls</div>
                     <div><strong class="text-emerald-400">Move:</strong> Arrow Keys</div>
                     <div><strong class="text-emerald-400">Shoot / Clear (Hold for 4-Bar Power):</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">D</kbd> or <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Space</kbd></div>
                     <div><strong class="text-emerald-400">Short Pass / Standing Tackle:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">S</kbd></div>
                     <div><strong class="text-emerald-400">Through Ball / Switch Defender:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">W</kbd> or <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Q</kbd></div>
                     <div><strong class="text-emerald-400">Lob Cross / Sliding Tackle:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">A</kbd></div>
                     <div><strong class="text-emerald-400">Sprint Boost:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Shift</kbd> • <strong class="text-amber-300">Tactics:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">1</kbd> Def / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">2</kbd> Bal / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">3</kbd> Att</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-cyan-500/25 space-y-1.5 text-slate-300">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-black text-white uppercase">🎮 Controller (Xbox / PlayStation)</span>
+                        <span id="controller-status-badge" class="px-2 py-0.5 rounded-md bg-slate-800 text-[10px] font-black text-slate-400 uppercase">No Controller</span>
+                    </div>
+                    <div><strong class="text-cyan-400">Move / Penalty Aim:</strong> Left Stick or D-Pad</div>
+                    <div><strong class="text-cyan-400">Shoot / Clear (Hold Power):</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">B / ○</kbd></div>
+                    <div><strong class="text-cyan-400">Short Pass / Standing Tackle:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">A / ✕</kbd></div>
+                    <div><strong class="text-cyan-400">Through Ball / Switch Defender:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Y / △</kbd> or <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">LB / L1</kbd></div>
+                    <div><strong class="text-cyan-400">Lob Cross / Sliding Tackle:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">X / □</kbd></div>
+                    <div><strong class="text-cyan-400">Sprint:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">RT / R2</kbd> or <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">RB / R1</kbd> • <strong class="text-amber-300">Tactics:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Select</kbd> • <strong class="text-slate-200">Pause:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Start</kbd></div>
                 </div>
             </div>
         </div>
@@ -855,8 +817,9 @@
                 <span id="hud-half-label" class="text-slate-300 shrink-0">1ST HALF</span>
             </div>
             <div class="flex items-stretch bg-slate-900/95 w-full">
-                <div id="hud-clock" class="tabular-clock w-[92px] min-w-[92px] max-w-[92px] shrink-0 bg-emerald-400 text-slate-950 font-black text-xl flex items-center justify-center tracking-tight">
-                    00:00
+                <div id="hud-clock-box" class="w-[92px] min-w-[92px] max-w-[92px] shrink-0 bg-emerald-400 text-slate-950 flex flex-col items-center justify-center py-1 transition-colors duration-200">
+                    <div id="hud-clock" class="tabular-clock font-black text-xl leading-none tracking-tight">00:00</div>
+                    <div id="hud-stoppage-tag" class="hidden tabular-clock mt-1 px-1.5 py-0.5 rounded bg-slate-950/90 text-amber-300 font-black text-[10px] leading-none tracking-wide">+0:00 / +3'</div>
                 </div>
                 <div class="flex flex-col divide-y divide-slate-800 flex-1 min-w-0">
                     <div class="flex items-center justify-between px-3.5 py-2 gap-2">
@@ -879,8 +842,14 @@
             </div>
         </div>
 
-        <!-- TOP-RIGHT PAUSE BUTTON ONLY (Timer removed) -->
+        <!-- TOP-RIGHT AUDIO, CONTROLLER & PAUSE CONTROLS -->
         <div class="absolute top-4 right-5 pointer-events-auto flex items-center gap-2">
+            <div id="hud-pad-badge" class="hidden px-3 py-2 rounded-xl glass-panel text-[11px] font-black uppercase text-cyan-300 border border-cyan-400/35 shrink-0">
+                🎮 Pad
+            </div>
+            <button id="hud-sound-btn" onclick="toggleSoundEnabled()" title="Toggle Stadium & Game Audio" class="btn-arcade px-3.5 py-2.5 rounded-xl glass-panel text-xs font-black uppercase text-emerald-300 shrink-0">
+                🔊
+            </button>
             <button onclick="togglePauseMatch()" class="btn-arcade px-4 py-2.5 rounded-xl glass-panel text-xs font-black uppercase text-slate-200 shrink-0">
                 ⏸ Pause
             </button>
@@ -3085,57 +3054,429 @@ const GOAL_W = 10.6; // Z: -5.3 to +5.3
 const GOAL_H = 3.45;
 const GOAL_DEPTH = 3.6;
 
-const GOALPOST_TYPE_LABELS = {
-    STANCHION_BOX: 'Stanchion Box',
-    TRIANGULAR_SLANT: 'Slanted Triangle',
-    STANDARD_STADIUM: 'Stadium Frame'
-};
-
-function _loadSavedGoalpostType() {
-    try {
-        const saved = localStorage.getItem('fs_goalpost_type');
-        if (saved && GOALPOST_TYPE_LABELS[saved]) return saved;
-    } catch (e) {}
-    return 'STANCHION_BOX';
-}
-
 const SETTINGS = {
     halfMinutes: 3,
     pitchStyle: 'CLASSIC_STRIPES',
-    goalpostType: _loadSavedGoalpostType(),
     daytime: 'DAY',
     cameraMode: 'TELEVISION',
     touchEnabled: ('ontouchstart' in window) || navigator.maxTouchPoints > 0,
+    soundEnabled: true,
+    soundVolume: 0.75,
     tactics: [1, 1] // 0: Defensive, 1: Balanced, 2: Attacking
 };
 
-function syncGoalpostSettingUI() {
-    const active = SETTINGS.goalpostType || 'STANCHION_BOX';
-    const lbl = document.getElementById('setting-goalpost-active-label');
-    if (lbl) lbl.textContent = GOALPOST_TYPE_LABELS[active] || 'Stanchion Box';
-    Object.keys(GOALPOST_TYPE_LABELS).forEach(key => {
-        const btn = document.getElementById(`goalpost-opt-${key}`);
-        if (!btn) return;
-        const isSel = (key === active);
-        btn.className = isSel
-            ? 'goalpost-opt-btn p-2 rounded-xl bg-slate-950 border-2 border-emerald-400 ring-2 ring-emerald-400/30 flex flex-col items-center gap-1.5 transition hover:border-emerald-300'
-            : 'goalpost-opt-btn p-2 rounded-xl bg-slate-950 border-2 border-slate-700 flex flex-col items-center gap-1.5 transition hover:border-slate-500';
-        const span = btn.querySelector('span');
-        if (span) {
-            span.className = isSel
-                ? 'text-[10px] font-black uppercase text-white leading-tight text-center'
-                : 'text-[10px] font-black uppercase text-slate-300 leading-tight text-center';
+// ============================================================================
+// 3B. PROCEDURAL WEB AUDIO STADIUM & MATCH SOUND ENGINE (SFX)
+// ============================================================================
+const SFX = (() => {
+    let ctx = null;
+    let masterGain = null;
+    let noiseBuf = null;
+    let crowdSource = null;
+    let crowdFilter = null;
+    let crowdGain = null;
+    let crowdExcitement = 0;
+    let lastBounceMs = 0;
+    let lastNetMs = 0;
+
+    function ensureContext() {
+        if (!SETTINGS.soundEnabled) return null;
+        if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            try {
+                ctx = new AudioCtx();
+                masterGain = ctx.createGain();
+                masterGain.gain.value = SETTINGS.soundVolume;
+                masterGain.connect(ctx.destination);
+
+                // Pre-generate 2.5s reusable pink-tinted noise buffer for crowd, kicks, turf & nets
+                const len = Math.floor(ctx.sampleRate * 2.5);
+                noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+                const data = noiseBuf.getChannelData(0);
+                let b0 = 0, b1 = 0, b2 = 0, b3 = 0;
+                for (let i = 0; i < len; i++) {
+                    const white = Math.random() * 2 - 1;
+                    b0 = 0.997 * b0 + white * 0.029;
+                    b1 = 0.985 * b1 + white * 0.032;
+                    b2 = 0.950 * b2 + white * 0.048;
+                    b3 = 0.850 * b3 + white * 0.090;
+                    data[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + b3 + white * 0.12) * 1.45));
+                }
+
+                // Start continuous ambient stadium crowd murmur bed
+                crowdSource = ctx.createBufferSource();
+                crowdSource.buffer = noiseBuf;
+                crowdSource.loop = true;
+                crowdFilter = ctx.createBiquadFilter();
+                crowdFilter.type = 'bandpass';
+                crowdFilter.frequency.value = 540;
+                crowdFilter.Q.value = 0.72;
+                crowdGain = ctx.createGain();
+                crowdGain.gain.value = 0.0;
+                crowdSource.connect(crowdFilter);
+                crowdFilter.connect(crowdGain);
+                crowdGain.connect(masterGain);
+                crowdSource.start();
+            } catch (e) {
+                return null;
+            }
         }
-    });
+        if (ctx && ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+        }
+        if (masterGain && ctx) {
+            masterGain.gain.setTargetAtTime(SETTINGS.soundEnabled ? SETTINGS.soundVolume : 0, ctx.currentTime, 0.03);
+        }
+        return ctx;
+    }
+
+    function unlock() {
+        ensureContext();
+    }
+
+    function setVolume(vol01) {
+        SETTINGS.soundVolume = Math.max(0, Math.min(1, vol01));
+        if (masterGain && ctx) {
+            masterGain.gain.setTargetAtTime(SETTINGS.soundEnabled ? SETTINGS.soundVolume : 0, ctx.currentTime, 0.03);
+        }
+    }
+
+    function setEnabled(enabled) {
+        SETTINGS.soundEnabled = !!enabled;
+        if (masterGain && ctx) {
+            masterGain.gain.setTargetAtTime(SETTINGS.soundEnabled ? SETTINGS.soundVolume : 0, ctx.currentTime, 0.03);
+        }
+    }
+
+    function updateCrowd(dt, isLiveMatch, isGoal) {
+        if (!ctx || !crowdGain || !crowdFilter) return;
+        crowdExcitement = Math.max(0, crowdExcitement - dt * 0.35);
+        const baseLevel = isLiveMatch ? (isGoal ? 0.32 : 0.075) : 0.012;
+        const targetGain = Math.min(0.42, baseLevel + crowdExcitement * 0.22);
+        const targetFreq = isGoal ? 1180 : (540 + crowdExcitement * 520);
+        crowdGain.gain.setTargetAtTime(SETTINGS.soundEnabled ? targetGain : 0, ctx.currentTime, 0.14);
+        crowdFilter.frequency.setTargetAtTime(targetFreq, ctx.currentTime, 0.16);
+    }
+
+    function playKick(kind = 'PASS', power = 0.6) {
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime;
+        const p = Math.max(0.15, Math.min(1.0, power));
+
+        // Punchy leather ball thump (pitch-dropping low sine/triangle)
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        const isShot = (kind === 'SHOOT');
+        const isCross = (kind === 'CROSS');
+        osc.type = isShot ? 'triangle' : 'sine';
+        const fStart = isShot ? (175 + p * 65) : (isCross ? 158 : 138);
+        const fEnd = isShot ? 38 : 48;
+        const dur = isShot ? 0.155 : 0.105;
+
+        osc.frequency.setValueAtTime(fStart, now);
+        osc.frequency.exponentialRampToValueAtTime(fEnd, now + dur);
+
+        const vol = (isShot ? 0.42 : (isCross ? 0.32 : 0.24)) * (0.65 + p * 0.45);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+
+        // Crisp leather boot-contact snap burst
+        if (noiseBuf) {
+            const src = c.createBufferSource();
+            src.buffer = noiseBuf;
+            const filt = c.createBiquadFilter();
+            filt.type = 'bandpass';
+            filt.frequency.value = isShot ? (1150 + p * 550) : 920;
+            filt.Q.value = 1.6;
+            const nGain = c.createGain();
+            nGain.gain.setValueAtTime(vol * 0.55, now);
+            nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+            src.connect(filt);
+            filt.connect(nGain);
+            nGain.connect(masterGain);
+            src.start(now, Math.random() * 1.4, 0.07);
+        }
+
+        if (isShot && p > 0.55) {
+            crowdExcitement = Math.min(1.0, crowdExcitement + 0.22);
+        }
+    }
+
+    function playBounce(impactVy = 4.0) {
+        const nowMs = performance.now();
+        if (nowMs - lastBounceMs < 85) return;
+        lastBounceMs = nowMs;
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime;
+        const inten = Math.min(1, Math.max(0.15, Math.abs(impactVy) / 11));
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(105 + inten * 35, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.075);
+        g.gain.setValueAtTime(0.16 * inten, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.09);
+    }
+
+    function playNetHit(speed = 18) {
+        const nowMs = performance.now();
+        if (nowMs - lastNetMs < 110) return;
+        lastNetMs = nowMs;
+        const c = ensureContext();
+        if (!c || !noiseBuf) return;
+        const now = c.currentTime;
+        const inten = Math.min(1, Math.max(0.25, speed / 26));
+        const src = c.createBufferSource();
+        src.buffer = noiseBuf;
+        const filt = c.createBiquadFilter();
+        filt.type = 'highpass';
+        filt.frequency.setValueAtTime(1500, now);
+        filt.frequency.exponentialRampToValueAtTime(620, now + 0.24);
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.28 * inten, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        src.connect(filt);
+        filt.connect(g);
+        g.connect(masterGain);
+        src.start(now, Math.random() * 1.2, 0.30);
+    }
+
+    function playSave(isCatch = true) {
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime;
+        // Crisp padded goalkeeper glove slap/catch
+        if (noiseBuf) {
+            const src = c.createBufferSource();
+            src.buffer = noiseBuf;
+            const filt = c.createBiquadFilter();
+            filt.type = 'bandpass';
+            filt.frequency.value = isCatch ? 820 : 1450;
+            filt.Q.value = 1.4;
+            const g = c.createGain();
+            g.gain.setValueAtTime(isCatch ? 0.26 : 0.34, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + (isCatch ? 0.08 : 0.12));
+            src.connect(filt);
+            filt.connect(g);
+            g.connect(masterGain);
+            src.start(now, Math.random() * 1.2, 0.14);
+        }
+        crowdExcitement = Math.min(1.0, crowdExcitement + 0.45);
+    }
+
+    function playTackle(isSlide = false, wonBall = false) {
+        const c = ensureContext();
+        if (!c || !noiseBuf) return;
+        const now = c.currentTime;
+        if (isSlide) {
+            // Turf slide swoosh
+            const src = c.createBufferSource();
+            src.buffer = noiseBuf;
+            const filt = c.createBiquadFilter();
+            filt.type = 'bandpass';
+            filt.frequency.setValueAtTime(1400, now);
+            filt.frequency.exponentialRampToValueAtTime(360, now + 0.32);
+            filt.Q.value = 1.2;
+            const g = c.createGain();
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.22, now + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+            src.connect(filt);
+            filt.connect(g);
+            g.connect(masterGain);
+            src.start(now, Math.random() * 1.2, 0.36);
+        }
+        if (wonBall) {
+            playKick('PASS', 0.35);
+        }
+    }
+
+    function _whistleBlast(c, startTime, duration, freqBase = 2820) {
+        const osc1 = c.createOscillator();
+        const osc2 = c.createOscillator();
+        const lfo = c.createOscillator();
+        const lfoGain = c.createGain();
+        const gain = c.createGain();
+
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freqBase, startTime);
+        osc2.frequency.setValueAtTime(freqBase * 1.075, startTime);
+
+        // Classic referee pea-whistle 34Hz flutter trill
+        lfo.type = 'sine';
+        lfo.frequency.value = 34;
+        lfoGain.gain.value = 78;
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc1.frequency);
+
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(0.17, startTime + 0.025);
+        gain.gain.setValueAtTime(0.16, Math.max(startTime + 0.03, startTime + duration - 0.035));
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(masterGain);
+
+        osc1.start(startTime);
+        osc2.start(startTime);
+        lfo.start(startTime);
+        osc1.stop(startTime + duration + 0.02);
+        osc2.stop(startTime + duration + 0.02);
+        lfo.stop(startTime + duration + 0.02);
+    }
+
+    function playWhistle(kind = 'KICKOFF') {
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime + 0.01;
+        if (kind === 'HALFTIME') {
+            _whistleBlast(c, now, 0.24, 2860);
+            _whistleBlast(c, now + 0.34, 0.56, 2780);
+        } else if (kind === 'FULLTIME') {
+            _whistleBlast(c, now, 0.20, 2880);
+            _whistleBlast(c, now + 0.28, 0.20, 2880);
+            _whistleBlast(c, now + 0.58, 0.72, 2760);
+        } else if (kind === 'SET_PIECE') {
+            _whistleBlast(c, now, 0.22, 2840);
+        } else {
+            _whistleBlast(c, now, 0.36, 2850);
+        }
+    }
+
+    function playGoalCelebration() {
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime;
+        crowdExcitement = 1.0;
+
+        // Massive stadium cheer surge
+        if (noiseBuf) {
+            const src = c.createBufferSource();
+            src.buffer = noiseBuf;
+            src.loop = true;
+            const filt = c.createBiquadFilter();
+            filt.type = 'bandpass';
+            filt.frequency.setValueAtTime(700, now);
+            filt.frequency.exponentialRampToValueAtTime(1450, now + 0.45);
+            filt.frequency.exponentialRampToValueAtTime(860, now + 2.2);
+            filt.Q.value = 0.65;
+            const g = c.createGain();
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.38, now + 0.18);
+            g.gain.setValueAtTime(0.32, now + 1.15);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 2.4);
+            src.connect(filt);
+            filt.connect(g);
+            g.connect(masterGain);
+            src.start(now);
+            src.stop(now + 2.45);
+        }
+
+        // Uplifting stadium brass/horn chord fanfare
+        [330, 440, 554.37, 659.25].forEach((freq, idx) => {
+            const osc = c.createOscillator();
+            const filt = c.createBiquadFilter();
+            const g = c.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+            filt.type = 'lowpass';
+            filt.frequency.value = 1450;
+            g.gain.setValueAtTime(0.001, now + idx * 0.045);
+            g.gain.linearRampToValueAtTime(0.055, now + idx * 0.045 + 0.05);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 1.05 + idx * 0.05);
+            osc.connect(filt);
+            filt.connect(g);
+            g.connect(masterGain);
+            osc.start(now + idx * 0.045);
+            osc.stop(now + 1.25);
+        });
+    }
+
+    function playCrowdGasp() {
+        const c = ensureContext();
+        if (!c || !noiseBuf) return;
+        const now = c.currentTime;
+        crowdExcitement = Math.min(1.0, crowdExcitement + 0.35);
+        const src = c.createBufferSource();
+        src.buffer = noiseBuf;
+        const filt = c.createBiquadFilter();
+        filt.type = 'bandpass';
+        filt.frequency.setValueAtTime(980, now);
+        filt.frequency.exponentialRampToValueAtTime(420, now + 0.65);
+        filt.Q.value = 1.4;
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.20, now + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+        src.connect(filt);
+        filt.connect(g);
+        g.connect(masterGain);
+        src.start(now, Math.random() * 1.1, 0.75);
+    }
+
+    function playUIClick() {
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(920, now + 0.045);
+        g.gain.setValueAtTime(0.07, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.06);
+    }
+
+    return {
+        unlock, setVolume, setEnabled, updateCrowd,
+        playKick, playBounce, playNetHit, playSave, playTackle,
+        playWhistle, playGoalCelebration, playCrowdGasp, playUIClick
+    };
+})();
+
+window.addEventListener('pointerdown', () => SFX.unlock(), { passive: true });
+window.addEventListener('keydown', () => SFX.unlock(), { passive: true });
+
+function toggleSoundEnabled() {
+    SFX.setEnabled(!SETTINGS.soundEnabled);
+    syncSoundUI();
+    if (SETTINGS.soundEnabled) SFX.playUIClick();
 }
 
-function updateGoalpostType(type) {
-    if (!GOALPOST_TYPE_LABELS[type]) return;
-    SETTINGS.goalpostType = type;
-    try { localStorage.setItem('fs_goalpost_type', type); } catch (e) {}
-    if (typeof leftGoalNet !== 'undefined' && leftGoalNet) leftGoalNet.rebuild(type);
-    if (typeof rightGoalNet !== 'undefined' && rightGoalNet) rightGoalNet.rebuild(type);
-    syncGoalpostSettingUI();
+function setSoundVolume(pct) {
+    const v = Math.max(0, Math.min(100, parseFloat(pct) || 0)) / 100;
+    SFX.setVolume(v);
+    if (v > 0 && !SETTINGS.soundEnabled) SFX.setEnabled(true);
+    syncSoundUI();
+}
+
+function syncSoundUI() {
+    const on = SETTINGS.soundEnabled && SETTINGS.soundVolume > 0;
+    const btn = document.getElementById('btn-toggle-sound');
+    if (btn) btn.textContent = on ? '🔊 ON' : '🔇 MUTED';
+    const hudBtn = document.getElementById('hud-sound-btn');
+    if (hudBtn) hudBtn.textContent = on ? '🔊' : '🔇';
+    const slider = document.getElementById('setting-volume');
+    if (slider) slider.value = Math.round(SETTINGS.soundVolume * 100);
 }
 
 function syncHalfDurationSetting(val) {
@@ -3386,31 +3727,35 @@ function createWovenNetTexture(repeatX, repeatY) {
     c.width = 128; c.height = 128;
     const ctx = c.getContext('2d');
 
-    // Translucent bright white fabric sheen so the goal net body reads as crisp white from every camera angle
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+    // Open transparent interior between square mesh cords so grass & stands show cleanly through
+    ctx.clearRect(0, 0, 128, 128);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
     ctx.fillRect(0, 0, 128, 128);
 
-    // Thick pure bright white (#ffffff) diamond + hexagonal woven goal cord
-    ctx.strokeStyle = '#ffffff';
+    // Subtle dark edge halo behind white nylon cords for crisp readability against bright grass & sky
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.22)';
     ctx.lineWidth = 11.5;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
+    ctx.strokeRect(0, 0, 128, 128);
     ctx.beginPath();
-    // Primary diamond weave
-    ctx.moveTo(0, 64); ctx.lineTo(64, 0); ctx.lineTo(128, 64); ctx.lineTo(64, 128); ctx.closePath();
-    // Secondary cross-weave
-    ctx.moveTo(0, 0); ctx.lineTo(128, 128);
-    ctx.moveTo(128, 0); ctx.lineTo(0, 128);
+    ctx.moveTo(64, 0); ctx.lineTo(64, 128);
+    ctx.moveTo(0, 64); ctx.lineTo(128, 64);
     ctx.stroke();
 
-    // Bright white perimeter cell border & knot highlights so the mesh is unmistakably white
-    ctx.lineWidth = 6.5;
+    // Pure bright white braided square-grid net cords (matching reference goalpost photo!)
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 8.0;
+    ctx.lineCap = 'square';
     ctx.strokeRect(0, 0, 128, 128);
+    ctx.beginPath();
+    ctx.moveTo(64, 0); ctx.lineTo(64, 128);
+    ctx.moveTo(0, 64); ctx.lineTo(128, 64);
+    ctx.stroke();
 
+    // Crisp white knot beads at cord intersections
     ctx.fillStyle = '#ffffff';
-    [[64, 64], [0, 0], [128, 0], [0, 128], [128, 128], [64, 0], [0, 64], [64, 128], [128, 64]].forEach(([kx, ky]) => {
+    [[0, 0], [64, 0], [128, 0], [0, 64], [64, 64], [128, 64], [0, 128], [64, 128], [128, 128]].forEach(([kx, ky]) => {
         ctx.beginPath();
-        ctx.arc(kx, ky, 6.5, 0, Math.PI * 2);
+        ctx.arc(kx, ky, 5.2, 0, Math.PI * 2);
         ctx.fill();
     });
 
@@ -3418,6 +3763,7 @@ function createWovenNetTexture(repeatX, repeatY) {
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(repeatX, repeatY);
+    tex.anisotropy = 4;
     return tex;
 }
 
@@ -3428,268 +3774,198 @@ class BouncingGoalNet {
         this.goalLineX = sideSign * (PITCH_W / 2);
         this.group = new THREE.Group();
         this.sheets = [];
-        this.goalpostType = (typeof SETTINGS !== 'undefined' && SETTINGS.goalpostType) ? SETTINGS.goalpostType : 'STANCHION_BOX';
-        this.buildGoalFrameAndLooseNet(this.goalpostType);
+        this.buildGoalFrameAndLooseNet();
         scene.add(this.group);
-    }
-
-    rebuild(goalpostType) {
-        const nextType = GOALPOST_TYPE_LABELS[goalpostType] ? goalpostType : 'STANCHION_BOX';
-        this.goalpostType = nextType;
-        while (this.group.children.length > 0) {
-            const child = this.group.children[0];
-            this.group.remove(child);
-            if (child.geometry) child.geometry.dispose();
-            if (child.material) {
-                if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
-                else child.material.dispose();
-            }
-        }
-        this.sheets = [];
-        this.buildGoalFrameAndLooseNet(nextType);
     }
 
     getNetBackDepthAtY(y) {
         const v = Math.max(0, Math.min(1, y / GOAL_H));
-        if (this.goalpostType === 'TRIANGULAR_SLANT') {
-            return 0.16 + (GOAL_DEPTH - 0.16) * (1 - v);
-        }
-        if (this.goalpostType === 'STANDARD_STADIUM') {
-            const topDepth = 1.05;
-            return topDepth + (GOAL_DEPTH - topDepth) * (1 - v);
-        }
-        // STANCHION_BOX (deep box net)
-        return GOAL_DEPTH - 0.22 * v;
+        return GOAL_DEPTH - 0.16 * v;
     }
 
-    _addCylinderBetween(pA, pB, radius, mat) {
+    _addCylinderBetween(pA, pB, radius, mat, castShadow = false) {
         const diff = new THREE.Vector3().subVectors(pB, pA);
         const len = diff.length();
         if (len < 0.001) return;
-        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, len, 12), mat);
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, len, 14), mat);
         mesh.position.copy(pA).add(pB).multiplyScalar(0.5);
         mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), diff.normalize());
+        mesh.castShadow = castShadow;
         this.group.add(mesh);
     }
 
-    buildGoalFrameAndLooseNet(goalpostType = 'STANCHION_BOX') {
-        const postMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        const frameSupportMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35, metalness: 0.25 });
-        const blackPoleMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.45, metalness: 0.35 });
-        const ropeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.96 });
+    buildGoalFrameAndLooseNet() {
+        // Satin-white aluminum tubular frame matching the attached goalpost reference
+        const postMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.26, metalness: 0.10 });
+        const stanchionMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.30, metalness: 0.24 });
+        const metalHardwareMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.40, metalness: 0.65 });
+        const cordMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.55, metalness: 0.35 });
+        const whiteCordMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
 
         const halfZ = GOAL_W / 2;
         const x0 = this.goalLineX; // Exactly ±42.0m on the goal line
         const backX = x0 + this.side * GOAL_DEPTH; // Outward behind goal line (±45.6m)
+        const rPost = 0.132;
+        const rCorner = 0.24;
+        const postHeight = GOAL_H - rCorner;
 
-        // 1. Common Front Uprights, Crossbar & Ground Base Frame (shared by all 3 goalpost styles)
-        const postGeo = new THREE.CylinderGeometry(0.115, 0.115, GOAL_H, 18);
-        [-halfZ, halfZ].forEach(zPos => {
-            const p = new THREE.Mesh(postGeo, postMat);
-            p.position.set(x0, GOAL_H / 2, zPos);
-            p.castShadow = true;
-            this.group.add(p);
+        // 1. Thick Smooth Tubular Front Uprights, Rounded Corner Elbows & Crossbar
+        const postGeo = new THREE.CylinderGeometry(rPost, rPost, postHeight, 20);
+        [-1, 1].forEach(zSign => {
+            const zPos = zSign * halfZ;
+            const upright = new THREE.Mesh(postGeo, postMat);
+            upright.position.set(x0, postHeight / 2, zPos);
+            upright.castShadow = true;
+            this.group.add(upright);
 
-            // Bottom White Ground Frame Side Bar (extending outward behind goal line)
-            const sideBar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, GOAL_DEPTH, 10), postMat);
+            // Smooth 90-degree curved tubular top corner elbow connecting upright into crossbar
+            const elbow = new THREE.Mesh(new THREE.TorusGeometry(rCorner, rPost, 14, 18, Math.PI / 2), postMat);
+            elbow.rotation.y = (zSign > 0) ? -Math.PI / 2 : Math.PI / 2;
+            elbow.position.set(x0, GOAL_H - rCorner, zSign * (halfZ - rCorner));
+            elbow.castShadow = true;
+            this.group.add(elbow);
+
+            // Small metallic net-clip tabs along the rear edge of each upright
+            for (let k = 1; k <= 4; k++) {
+                const clip = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.085, 0.045), metalHardwareMat);
+                clip.position.set(x0 + this.side * (rPost + 0.015), (k / 5) * postHeight, zPos);
+                this.group.add(clip);
+            }
+
+            // Bottom White Tubular Ground Side Bar + Smooth Rear Corner Joint
+            const sideBarLen = GOAL_DEPTH - 0.14;
+            const sideBar = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.072, sideBarLen, 14), postMat);
             sideBar.rotation.z = Math.PI / 2;
-            sideBar.position.set(x0 + this.side * (GOAL_DEPTH / 2), 0.05, zPos);
+            sideBar.position.set(x0 + this.side * (sideBarLen / 2), 0.072, zPos);
+            sideBar.castShadow = true;
             this.group.add(sideBar);
+
+            const rearCornerBall = new THREE.Mesh(new THREE.SphereGeometry(0.078, 12, 12), postMat);
+            rearCornerBall.position.set(backX, 0.072, zPos);
+            this.group.add(rearCornerBall);
+
+            // Side ground anchor pegs along bottom side bars
+            [0.35, 0.72].forEach(frac => {
+                const peg = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.24, 8), metalHardwareMat);
+                peg.position.set(x0 + this.side * (GOAL_DEPTH * frac), 0.13, zPos - zSign * 0.06);
+                peg.rotation.x = zSign * 0.35;
+                this.group.add(peg);
+            });
         });
 
-        const crossbar = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, GOAL_W + 0.23, 18), postMat);
+        // Crossbar seamlessly spanning between the two rounded corner elbows
+        const crossbarLen = GOAL_W - 2 * rCorner;
+        const crossbar = new THREE.Mesh(new THREE.CylinderGeometry(rPost, rPost, crossbarLen, 20), postMat);
         crossbar.rotation.x = Math.PI / 2;
         crossbar.position.set(x0, GOAL_H, 0);
         crossbar.castShadow = true;
         this.group.add(crossbar);
 
-        // Bottom Rear Ground Frame Bar
-        const rearGroundBar = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.072, GOAL_W, 12), postMat);
+        // Bottom Rear White Tubular Ground Bar + Angled Metallic Anchor Pegs
+        const rearGroundBar = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.072, GOAL_W, 16), postMat);
         rearGroundBar.rotation.x = Math.PI / 2;
-        rearGroundBar.position.set(backX, 0.05, 0);
+        rearGroundBar.position.set(backX, 0.072, 0);
+        rearGroundBar.castShadow = true;
         this.group.add(rearGroundBar);
 
-        // 2. Shared Bright White Woven Net Materials
+        [-3.4, -1.7, 0, 1.7, 3.4].forEach(pz => {
+            const peg = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.016, 0.30, 8), metalHardwareMat);
+            peg.position.set(backX - this.side * 0.08, 0.15, pz);
+            peg.rotation.z = this.side * 0.42;
+            this.group.add(peg);
+        });
+
+        // 2. Signature Angled Outward Light-Silver Stanchion Poles, Ground Sockets & Taut Tension Cords
+        [-1, 1].forEach(zSign => {
+            const zPos = zSign * halfZ;
+            const poleBase = new THREE.Vector3(backX + this.side * 0.68, 0.0, zPos + zSign * 0.16);
+            const poleTop = new THREE.Vector3(backX + this.side * 1.24, GOAL_H + 0.08, zPos + zSign * 0.32);
+
+            // Outward-leaning silver-white tubular stanchion pole
+            this._addCylinderBetween(poleBase, poleTop, 0.056, stanchionMat, true);
+
+            // Top metallic end-cap ring on stanchion pole
+            const topCap = new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 10), stanchionMat);
+            topCap.position.copy(poleTop);
+            this.group.add(topCap);
+
+            // Small ground tension anchor pin beside the pole base (matching reference photo!)
+            const stakeBase = new THREE.Vector3(poleBase.x + this.side * 0.16, 0.0, poleBase.z + zSign * 0.06);
+            const stakeTop = new THREE.Vector3(poleBase.x + this.side * 0.24, 0.24, poleBase.z + zSign * 0.09);
+            this._addCylinderBetween(stakeBase, stakeTop, 0.022, metalHardwareMat, false);
+            const stakeHead = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.03, 10), metalHardwareMat);
+            stakeHead.position.copy(stakeTop);
+            this.group.add(stakeHead);
+
+            // Taut steel tension cord pulling upper-rear corner of the box net outward to the angled pole top
+            const netCorner = new THREE.Vector3(backX - this.side * 0.16, GOAL_H - 0.14, zPos);
+            this._addCylinderBetween(poleTop, netCorner, 0.012, cordMat, false);
+
+            // Crisp top-side white border rope connecting crossbar corner to rear upper net corner
+            this._addCylinderBetween(
+                new THREE.Vector3(x0, GOAL_H - 0.04, zPos),
+                netCorner,
+                0.022,
+                whiteCordMat,
+                false
+            );
+        });
+
+        // Top Rear White Border Rope spanning across the upper back edge of the box net
+        const rearTopCord = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, GOAL_W, 12), whiteCordMat);
+        rearTopCord.rotation.x = Math.PI / 2;
+        rearTopCord.position.set(backX - this.side * 0.16, GOAL_H - 0.14, 0);
+        this.group.add(rearTopCord);
+
+        // 3. Crisp Open Square-Grid Pure White Woven Net Sheets (Preserving identical spring tension physics!)
         const netMatBack = new THREE.MeshBasicMaterial({
             color: 0xffffff,
-            map: createWovenNetTexture(22, 9),
+            map: createWovenNetTexture(22, 8),
             transparent: true, opacity: 1.0, side: THREE.DoubleSide, depthWrite: false
         });
         const netMatRoof = new THREE.MeshBasicMaterial({
             color: 0xffffff,
-            map: createWovenNetTexture(9, 20),
+            map: createWovenNetTexture(8, 22),
             transparent: true, opacity: 1.0, side: THREE.DoubleSide, depthWrite: false
         });
         const netMatSide = new THREE.MeshBasicMaterial({
             color: 0xffffff,
-            map: createWovenNetTexture(9, 9),
+            map: createWovenNetTexture(8, 8),
             transparent: true, opacity: 1.0, side: THREE.DoubleSide, depthWrite: false
         });
 
-        if (goalpostType === 'TRIANGULAR_SLANT') {
-            // === STYLE 2 (MIDDLE IN PHOTO): CLASSIC SLANTED TRIANGULAR NET ===
-            // Clean slanted diagonal back net descending directly from crossbar to rear ground bar,
-            // with triangular side nets and zero upper back-bars or stanchions.
-            this.createLooseSheet(24, 14, (u, v) => {
-                const z = (u - 0.5) * GOAL_W;
-                const y = Math.max(0.04, v * GOAL_H);
-                const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
-                const slopeDepth = GOAL_DEPTH * (1 - v);
-                const x = x0 + this.side * Math.max(0.04, slopeDepth - sagBell * 0.22);
-                const sagY = Math.max(0.04, y - sagBell * 0.16);
-                return { x, y: sagY, z, pinned: (v === 0 || v === 1) };
-            }, netMatBack);
-
-            // Left & Right Triangular Side Sheets
-            [-1, 1].forEach(zSign => {
-                this.createLooseSheet(12, 12, (u, v) => {
-                    const maxDepthAtV = GOAL_DEPTH * (1 - v);
-                    const x = x0 + this.side * (u * maxDepthAtV);
-                    const y = Math.max(0.04, v * GOAL_H);
-                    const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
-                    const z = zSign * halfZ - zSign * sagBell * 0.18 * (1 - v * 0.75);
-                    const pinned = (u === 0 || v === 0 || v === 1 || u === 1);
-                    return { x, y, z, pinned };
-                }, netMatSide);
-            });
-            return;
-        }
-
-        if (goalpostType === 'STANDARD_STADIUM') {
-            // === STYLE 3 (RIGHT IN PHOTO): STANDARD STADIUM D-FRAME ===
-            // Short horizontal white top back-support arms + angled rear side struts down to ground base
-            const topDepth = 1.05;
-            const topBackX = x0 + this.side * topDepth;
-
-            [-halfZ, halfZ].forEach(zPos => {
-                // Short top back arm from crossbar corner
-                const topArm = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, topDepth, 12), frameSupportMat);
-                topArm.rotation.z = Math.PI / 2;
-                topArm.position.set(x0 + this.side * (topDepth / 2), GOAL_H - 0.04, zPos);
-                this.group.add(topArm);
-
-                // Angled rear metal support strut from top-back arm down to rear ground corner
-                this._addCylinderBetween(
-                    new THREE.Vector3(topBackX, GOAL_H - 0.04, zPos),
-                    new THREE.Vector3(backX, 0.05, zPos),
-                    0.058,
-                    frameSupportMat
-                );
-            });
-
-            // Thin top-rear white bar tying top arms together
-            const topRearBar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, GOAL_W, 12), frameSupportMat);
-            topRearBar.rotation.x = Math.PI / 2;
-            topRearBar.position.set(topBackX, GOAL_H - 0.04, 0);
-            this.group.add(topRearBar);
-
-            // Sloped Back Sheet (from topRearBar down to rearGroundBar)
-            this.createLooseSheet(24, 14, (u, v) => {
-                const z = (u - 0.5) * GOAL_W;
-                const y = Math.max(0.04, v * (GOAL_H - 0.04));
-                const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
-                const slopeDepth = topDepth + (GOAL_DEPTH - topDepth) * (1 - v);
-                const x = x0 + this.side * Math.max(0.25, slopeDepth - sagBell * 0.28);
-                const sagY = Math.max(0.04, y - sagBell * 0.16);
-                return { x, y: sagY, z, pinned: (v === 0 || (v === 1 && (u === 0 || u === 1))) };
-            }, netMatBack);
-
-            // Short Roof Sheet (from crossbar to topRearBar)
-            const netMatShortRoof = new THREE.MeshBasicMaterial({
-                color: 0xffffff,
-                map: createWovenNetTexture(4, 20),
-                transparent: true, opacity: 1.0, side: THREE.DoubleSide, depthWrite: false
-            });
-            this.createLooseSheet(8, 22, (u, v) => {
-                const z = (v - 0.5) * GOAL_W;
-                const x = x0 + this.side * (u * topDepth);
-                const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
-                const y = GOAL_H - u * 0.04 - sagBell * 0.16;
-                const pinned = (u === 0) || (u === 1 && (v === 0 || v === 1));
-                return { x, y, z, pinned };
-            }, netMatShortRoof);
-
-            // Left & Right Trapezoidal Side Sheets
-            [-1, 1].forEach(zSign => {
-                this.createLooseSheet(12, 12, (u, v) => {
-                    const maxDepthAtV = topDepth + (GOAL_DEPTH - topDepth) * (1 - v);
-                    const x = x0 + this.side * (u * maxDepthAtV);
-                    const y = Math.max(0.04, v * (GOAL_H - 0.04 * u));
-                    const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
-                    const z = zSign * halfZ - zSign * sagBell * 0.18;
-                    const pinned = (u === 0 || v === 0 || (v === 1 && u === 1) || (u === 1 && v === 0));
-                    return { x, y, z, pinned };
-                }, netMatSide);
-            });
-            return;
-        }
-
-        // === STYLE 1 (LEFT IN PHOTO — DEFAULT): STANCHION BOX NET ===
-        // Deep rectangular box net suspended by two tall black vertical rear stanchion poles & tension cords
-        [-halfZ, halfZ].forEach(zPos => {
-            const poleX = backX + this.side * 0.62;
-            const poleZ = zPos * 1.05;
-            const poleH = GOAL_H + 0.52;
-            const stanchion = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.058, poleH, 12), blackPoleMat);
-            stanchion.position.set(poleX, poleH / 2, poleZ);
-            stanchion.castShadow = true;
-            this.group.add(stanchion);
-
-            // Taut tension cord connecting top of external black pole to rear upper net corner & crossbar
-            const topNetCornerX = backX - this.side * 0.22;
-            const guyPts = [
-                new THREE.Vector3(poleX, poleH - 0.08, poleZ),
-                new THREE.Vector3(topNetCornerX, GOAL_H - 0.18, zPos),
-                new THREE.Vector3(x0, GOAL_H, zPos)
-            ];
-            const guyGeo = new THREE.BufferGeometry().setFromPoints(guyPts);
-            this.group.add(new THREE.Line(guyGeo, ropeMat));
-
-            // Top side white net cord
-            const topSideCord = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, GOAL_DEPTH - 0.2, 10), postMat);
-            topSideCord.rotation.z = Math.PI / 2;
-            topSideCord.position.set(x0 + this.side * ((GOAL_DEPTH - 0.22) / 2), GOAL_H - 0.09, zPos);
-            this.group.add(topSideCord);
-        });
-
-        // Top Rear White Tension Cord
-        const rearTopCord = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, GOAL_W, 12), postMat);
-        rearTopCord.rotation.x = Math.PI / 2;
-        rearTopCord.position.set(backX - this.side * 0.22, GOAL_H - 0.18, 0);
-        this.group.add(rearTopCord);
-
-        // BACK SHEET: deep vertical catenary back net
+        // BACK SHEET: gentle curved catenary box-net back wall
         this.createLooseSheet(24, 14, (u, v) => {
             const z = (u - 0.5) * GOAL_W;
-            const y = v * GOAL_H;
+            const y = v * (GOAL_H - 0.14);
             const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
-            const topSlopeOffset = -0.22 * v;
-            const catenaryDepth = Math.max(0.4, GOAL_DEPTH + topSlopeOffset - sagBell * 0.32);
+            const topSlopeOffset = -0.16 * v;
+            const catenaryDepth = Math.max(0.4, GOAL_DEPTH + topSlopeOffset - sagBell * 0.30);
             const x = x0 + this.side * catenaryDepth;
-            const sagY = y - sagBell * 0.18;
-            return { x, y: Math.max(0.04, sagY), z, pinned: (v === 0 || (v === 1 && (u === 0 || u === 1))) };
+            const sagY = y - sagBell * 0.15;
+            return { x, y: Math.max(0.05, sagY), z, pinned: (v === 0 || (v === 1 && (u === 0 || u === 1))) };
         }, netMatBack);
 
-        // ROOF SHEET: from front crossbar (x0) outward to rear top cord
+        // ROOF SHEET: gently sagging square-grid net from crossbar to rear top cord
         this.createLooseSheet(12, 22, (u, v) => {
             const z = (v - 0.5) * GOAL_W;
-            const depth = u * (GOAL_DEPTH - 0.22);
+            const depth = u * (GOAL_DEPTH - 0.16);
             const x = x0 + this.side * depth;
             const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
-            const y = GOAL_H - u * 0.18 - sagBell * 0.42;
+            const y = GOAL_H - u * 0.14 - sagBell * 0.36;
             const pinned = (u === 0) || (u === 1 && (v === 0 || v === 1));
             return { x, y, z, pinned };
         }, netMatRoof);
 
-        // LEFT & RIGHT SIDE SHEETS: from front uprights (x0) outward to rear frame
+        // LEFT & RIGHT SIDE SHEETS: crisp square-grid side nets from front uprights to rear ground/top cords
         [-1, 1].forEach(zSign => {
             this.createLooseSheet(12, 12, (u, v) => {
-                const maxDepthAtV = GOAL_DEPTH - 0.22 * v;
+                const maxDepthAtV = GOAL_DEPTH - 0.16 * v;
                 const x = x0 + this.side * (u * maxDepthAtV);
-                const topYAtU = GOAL_H - u * 0.18;
-                const y = v * topYAtU;
+                const topYAtU = GOAL_H - u * 0.14;
+                const y = Math.max(0.05, v * topYAtU);
                 const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
-                const z = zSign * halfZ - zSign * sagBell * 0.22;
+                const z = zSign * halfZ - zSign * sagBell * 0.20;
                 const pinned = (u === 0 || v === 0 || (u === 1 && v === 1));
                 return { x, y, z, pinned };
             }, netMatSide);
@@ -3818,16 +4094,42 @@ const leftGoalNet = new BouncingGoalNet(-1);
 const rightGoalNet = new BouncingGoalNet(1);
 
 // ============================================================================
-// 5. REALISTIC MULTI-TIERED STADIUM BOWL (UNOBSTRUCTED BOTTOM CAMERA VIEW)
+// 5. STYLIZED 3D STADIUM GRANDSTANDS & ANIMATED 3D CROWD (MATCHING ILLUSTRATION)
 // ============================================================================
+const CROWD_ANIM = {
+    spectatorLayers: [],
+    flags: [],
+    scarves: [],
+    time: 0
+};
+
+function updateCrowdAnimation(dt) {
+    CROWD_ANIM.time += dt;
+    const isGoal = (typeof MATCH !== 'undefined' && (MATCH.state === 'GOAL_CELEBRATION' || MATCH.state === 'GOAL_REPLAY'));
+    const freq = isGoal ? 11.5 : 3.2;
+    const amp = isGoal ? 0.28 : 0.045;
+    CROWD_ANIM.spectatorLayers.forEach((layer, idx) => {
+        const phase = CROWD_ANIM.time * freq + idx * 1.45;
+        layer.group.position.y = Math.max(0, Math.sin(phase)) * amp;
+    });
+    CROWD_ANIM.flags.forEach((f, idx) => {
+        const wave = Math.sin(CROWD_ANIM.time * (isGoal ? 10.5 : 4.2) + idx * 0.9);
+        f.mesh.rotation.z = f.baseRotZ + wave * (isGoal ? 0.34 : 0.16);
+    });
+    CROWD_ANIM.scarves.forEach((sc, idx) => {
+        const bounce = Math.sin(CROWD_ANIM.time * (isGoal ? 11.0 : 3.6) + idx * 1.1);
+        sc.mesh.position.y = sc.baseY + Math.max(0, bounce) * (isGoal ? 0.32 : 0.08);
+    });
+}
+
 function buildStadiumBowl() {
     // 1. LED Perimeter Advertising Hoardings
     const adBrands = [
-        { bg: '#1e3a8a', fg: '#ffffff', accent: '#38bdf8', text: 'FOOTBALL STARS V2' },
-        { bg: '#064e3b', fg: '#a7f3d0', accent: '#34d399', text: 'ASTRALS PRO BOOTS' },
-        { bg: '#991b1b', fg: '#fef08a', accent: '#f87171', text: 'TURBO ENERGY DRINK' },
-        { bg: '#0f172a', fg: '#38bdf8', accent: '#facc15', text: 'EA FC & eFOOTBALL LIVE' },
-        { bg: '#4c1d95', fg: '#ffffff', accent: '#c084fc', text: 'CHAMPIONS TOUR 2026' }
+        { bg: '#1d4ed8', fg: '#facc15', accent: '#60a5fa', text: 'FOOTBALL STARS' },
+        { bg: '#065f46', fg: '#ecfdf5', accent: '#34d399', text: 'ASTRALS PRO BOOTS' },
+        { bg: '#b91c1c', fg: '#fef08a', accent: '#f87171', text: 'TURBO ENERGY' },
+        { bg: '#0f172a', fg: '#38bdf8', accent: '#facc15', text: 'CHAMPIONS ARENA' },
+        { bg: '#1e40af', fg: '#fde047', accent: '#93c5fd', text: 'WORLD TOUR 2026' }
     ];
 
     const c = document.createElement('canvas');
@@ -3841,23 +4143,21 @@ function buildStadiumBowl() {
         ctx.fillRect(i * segW, 0, 14, c.height);
         ctx.fillRect(i * segW, c.height - 10, segW, 10);
         ctx.fillStyle = b.fg;
-        ctx.font = '900 40px Inter, sans-serif';
+        ctx.font = '900 42px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(b.text, i * segW + segW / 2, c.height / 2 - 3);
+        ctx.fillText(b.text, i * segW + segW / 2, c.height / 2 - 2);
     });
     const adTex = new THREE.CanvasTexture(c);
     adTex.wrapS = THREE.RepeatWrapping;
     adTex.repeat.set(2, 1);
 
-    const adMat = new THREE.MeshStandardMaterial({ map: adTex, roughness: 0.35, metalness: 0.1 });
-    // North LED Board (Z = -30.2)
+    const adMat = new THREE.MeshStandardMaterial({ map: adTex, roughness: 0.38, metalness: 0.08 });
     const topBoard = new THREE.Mesh(new THREE.BoxGeometry(94, 1.15, 0.35), adMat);
     topBoard.position.set(0, 0.58, -30.2);
     topBoard.castShadow = true;
     scene.add(topBoard);
 
-    // West & East Perimeter LED Boards
     [-47.0, 47.0].forEach(xPos => {
         const sideBoard = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.15, 60.8), adMat);
         sideBoard.position.set(xPos, 0.58, 0);
@@ -3865,147 +4165,419 @@ function buildStadiumBowl() {
         scene.add(sideBoard);
     });
 
-    // 2. High-Resolution Realistic Stadium Crowd & Stepped Concrete Aisles Texture
-    const cc = document.createElement('canvas');
-    cc.width = 1024; cc.height = 512;
-    const cctx = cc.getContext('2d');
-    cctx.fillStyle = '#1e293b';
-    cctx.fillRect(0, 0, 1024, 512);
-
-    // Concrete horizontal terrace rows
-    for (let y = 0; y < 512; y += 14) {
-        cctx.fillStyle = (y % 28 === 0) ? '#263449' : '#1a2436';
-        cctx.fillRect(0, y, 1024, 14);
-        cctx.fillStyle = 'rgba(0,0,0,0.35)';
-        cctx.fillRect(0, y + 11, 1024, 3);
-    }
-
-    // Yellow-lit concrete vertical stairways & Vomitory exit tunnels
-    for (let x = 60; x < 1024; x += 160) {
-        cctx.fillStyle = '#475569';
-        cctx.fillRect(x, 0, 22, 512);
-        // Illuminated safety step strips
-        cctx.fillStyle = '#facc15';
-        for (let y = 8; y < 512; y += 14) {
-            cctx.fillRect(x + 3, y, 16, 2);
+    // 2. Crisp Stylized Supporter Banners (Matching Blue/Yellow & Sky-Blue/White Banners in Illustration!)
+    function createBannerTexture(bg, stripe, text, textColor) {
+        const bc = document.createElement('canvas');
+        bc.width = 512; bc.height = 160;
+        const bctx = bc.getContext('2d');
+        bctx.fillStyle = bg;
+        bctx.fillRect(0, 0, 512, 160);
+        if (stripe) {
+            bctx.fillStyle = stripe;
+            bctx.fillRect(0, 52, 512, 56);
         }
-        // Vomitory dark entrance arch in mid-tier
-        cctx.fillStyle = '#090d16';
-        cctx.fillRect(x - 10, 210, 42, 65);
-        cctx.strokeStyle = '#94a3b8';
-        cctx.lineWidth = 3;
-        cctx.strokeRect(x - 10, 210, 42, 65);
-    }
-
-    // Dense realistic spectator silhouettes (heads + shoulders)
-    const shirtPalette = ['#ef4444', '#38bdf8', '#f8fafc', '#facc15', '#1d4ed8', '#10b981', '#f97316', '#e2e8f0'];
-    const skinPalette = ['#f1c27d', '#e0ac69', '#8d5524', '#f5d0a9', '#c68642'];
-    for (let y = 12; y < 502; y += 14) {
-        for (let x = 6; x < 1018; x += 10) {
-            // Skip concrete stairways and vomitory tunnels
-            const modStair = (x - 60 + 1600) % 160;
-            if (modStair >= 0 && modStair <= 24) continue;
-            if (modStair >= 148 || modStair <= 34) {
-                if (y >= 208 && y <= 276) continue;
-            }
-            const shirt = shirtPalette[(x * 7 + y * 13) % shirtPalette.length];
-            const skin = skinPalette[(x * 3 + y * 5) % skinPalette.length];
-            // Shoulders/torso
-            cctx.fillStyle = shirt;
-            cctx.beginPath();
-            cctx.arc(x, y + 4, 4.4, Math.PI, 0);
-            cctx.fill();
-            // Head
-            cctx.fillStyle = skin;
-            cctx.beginPath();
-            cctx.arc(x, y - 1, 2.6, 0, Math.PI * 2);
-            cctx.fill();
+        // Subtle cloth wave shading
+        const g = bctx.createLinearGradient(0, 0, 512, 0);
+        g.addColorStop(0, 'rgba(0,0,0,0.12)');
+        g.addColorStop(0.25, 'rgba(255,255,255,0.08)');
+        g.addColorStop(0.5, 'rgba(0,0,0,0.08)');
+        g.addColorStop(0.75, 'rgba(255,255,255,0.08)');
+        g.addColorStop(1, 'rgba(0,0,0,0.14)');
+        bctx.fillStyle = g;
+        bctx.fillRect(0, 0, 512, 160);
+        if (text) {
+            bctx.fillStyle = textColor || '#fde047';
+            bctx.strokeStyle = '#0f172a';
+            bctx.lineWidth = 6;
+            bctx.font = '900 56px Inter, sans-serif';
+            bctx.textAlign = 'center';
+            bctx.textBaseline = 'middle';
+            bctx.strokeText(text, 256, 84);
+            bctx.fillText(text, 256, 84);
+        } else {
+            // Center gold club shield emblem on striped fan banners
+            bctx.fillStyle = '#0f172a';
+            bctx.beginPath();
+            bctx.moveTo(234, 42); bctx.lineTo(278, 42); bctx.lineTo(278, 86);
+            bctx.quadraticCurveTo(278, 114, 256, 124);
+            bctx.quadraticCurveTo(234, 114, 234, 86);
+            bctx.closePath();
+            bctx.fill();
+            bctx.fillStyle = '#facc15';
+            bctx.beginPath();
+            bctx.moveTo(240, 48); bctx.lineTo(272, 48); bctx.lineTo(272, 84);
+            bctx.quadraticCurveTo(272, 106, 256, 115);
+            bctx.quadraticCurveTo(240, 106, 240, 84);
+            bctx.closePath();
+            bctx.fill();
         }
+        const t = new THREE.CanvasTexture(bc);
+        t.anisotropy = 4;
+        return t;
     }
 
-    // Supporter Club Flags / Banners along front balustrade
-    cctx.fillStyle = '#0f172a';
-    cctx.fillRect(0, 488, 1024, 24);
-    cctx.fillStyle = '#38bdf8';
-    cctx.font = '900 16px Inter, sans-serif';
-    cctx.fillText('★ ULTRAS STADIUM • CHAMPIONS ARENA ★          ★ PASSION & GLORY ★          ★ FOOTBALL STARS ARENA ★', 40, 505);
+    const frontBannerMat = new THREE.MeshStandardMaterial({
+        map: createBannerTexture('#2563eb', null, 'FOOTBALL STARS', '#fde047'),
+        roughness: 0.6
+    });
+    const wallBannerBlueYellowMat = new THREE.MeshStandardMaterial({
+        map: createBannerTexture('#1d4ed8', '#facc15', '', ''),
+        roughness: 0.65
+    });
+    const wallBannerSkyWhiteMat = new THREE.MeshStandardMaterial({
+        map: createBannerTexture('#f8fafc', '#38bdf8', '', ''),
+        roughness: 0.65
+    });
+    const wallBannerGoldMat = new THREE.MeshStandardMaterial({
+        map: createBannerTexture('#eab308', '#1e3a8a', '', ''),
+        roughness: 0.65
+    });
 
-    const crowdTex = new THREE.CanvasTexture(cc);
-    crowdTex.wrapS = THREE.RepeatWrapping;
-    crowdTex.repeat.set(3, 1);
-    const crowdMat = new THREE.MeshStandardMaterial({ map: crowdTex, roughness: 0.85 });
-
-    const concreteMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.75 });
+    // Shared Architectural Materials Matching the Attached Stands Illustration
+    const concreteStepMat = new THREE.MeshStandardMaterial({ color: 0x8d97a5, roughness: 0.84 });
+    const concreteRiserMat = new THREE.MeshStandardMaterial({ color: 0x6c7787, roughness: 0.86 });
+    const aisleRedWallMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.56 });
+    const railSilverMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.28, metalness: 0.55 });
+    const backWallMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.82 });
+    const roofDeckMat = new THREE.MeshStandardMaterial({ color: 0x3b4452, roughness: 0.68, metalness: 0.22 });
+    const roofBeamMat = new THREE.MeshStandardMaterial({ color: 0x262f3d, roughness: 0.62, metalness: 0.30 });
     const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.45 });
-    const vipGlassMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.15, metalness: 0.8, emissive: 0x0c4a6e, emissiveIntensity: 0.45 });
-    const roofMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.5, metalness: 0.3 });
 
-    // Build Multi-Tiered European Stand (Lower Bowl + VIP Executive Box Fascia + Upper Bowl + Roof Canopy)
-    function createRealisticStand(width, zDist, rotY) {
+    // Shared Instanced 3D Spectator & Seat Geometries (Optimized Stylized Pixar Figurine Crowd!)
+    const seatGeo = new THREE.BoxGeometry(0.84, 0.64, 0.62);
+    const fanTorsoGeo = new THREE.CylinderGeometry(0.26, 0.28, 0.56, 6);
+    const fanHeadGeo = new THREE.SphereGeometry(0.25, 7, 5);
+    const fanHairGeo = new THREE.SphereGeometry(0.265, 7, 4, 0, Math.PI * 2, 0, Math.PI * 0.56);
+    const fanArmGeo = new THREE.BoxGeometry(0.13, 0.42, 0.13);
+
+    const instWhiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.54, metalness: 0.02 });
+    const seatInstMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45, metalness: 0.06 });
+
+    const fanShirtColors = [
+        0x2563eb, 0x38bdf8, 0xfacc15, 0xef4444, 0xf8fafc,
+        0x16a34a, 0xf97316, 0x1e3a8a, 0x60a5fa, 0x64748b, 0xf59e0b
+    ];
+    const fanSkinColors = [0xf4c29f, 0xebb188, 0xdca072, 0xc28050, 0x8d5528, 0x663d20];
+    const fanHairColors = [0x1c1512, 0x2b1d14, 0x4a2e1b, 0x8c4a1c, 0xd4a24c, 0x2563eb, 0xfacc15];
+    const seatBlue = new THREE.Color(0x2563eb);
+    const seatRed = new THREE.Color(0xdc2626);
+
+    // Scarf & Flag shared geometries
+    const scarfGeo = new THREE.BoxGeometry(1.24, 0.22, 0.08);
+    const scarfBlueWhiteMat = new THREE.MeshStandardMaterial({
+        map: createBannerTexture('#f8fafc', '#38bdf8', '', ''),
+        roughness: 0.62
+    });
+    const scarfYellowBlueMat = new THREE.MeshStandardMaterial({
+        map: createBannerTexture('#facc15', '#1d4ed8', '', ''),
+        roughness: 0.62
+    });
+    const flagPoleGeo = new THREE.CylinderGeometry(0.024, 0.024, 1.95, 5);
+    const flagClothGeo = new THREE.PlaneGeometry(1.22, 0.76);
+    const flagClothBlueMat = new THREE.MeshStandardMaterial({
+        map: createBannerTexture('#1d4ed8', '#facc15', '', ''),
+        side: THREE.DoubleSide, roughness: 0.58
+    });
+    const flagClothSkyMat = new THREE.MeshStandardMaterial({
+        map: createBannerTexture('#38bdf8', '#ffffff', '', ''),
+        side: THREE.DoubleSide, roughness: 0.58
+    });
+    const flagPoleMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4 });
+
+    const dummy = new THREE.Object3D();
+    const tmpCol = new THREE.Color();
+
+    // Helper: Build a Stylized Grandstand Matching the Reference Illustration
+    function createStylizedStand(width, zDist, rotY, standSeed) {
         const standGroup = new THREE.Group();
 
-        // Front Concrete Podium Wall & Safety Rail
-        const podium = new THREE.Mesh(new THREE.BoxGeometry(width, 2.2, 1.4), concreteMat);
-        podium.position.set(0, 1.1, 0);
+        // Front Concrete Balcony Wall + Blue/Yellow "FOOTBALL STARS" Front Banners + Silver Handrail
+        const podium = new THREE.Mesh(new THREE.BoxGeometry(width, 2.0, 1.1), concreteRiserMat);
+        podium.position.set(0, 1.0, 0);
         standGroup.add(podium);
 
-        // Lower Seating Bowl (Sloped Steps)
-        const lowerSteps = 8;
-        for (let i = 0; i < lowerSteps; i++) {
-            const stepH = 1.05;
-            const stepD = 1.45;
-            const stepMesh = new THREE.Mesh(new THREE.BoxGeometry(width - 1, stepH, stepD), crowdMat);
-            stepMesh.position.set(0, 2.2 + i * stepH + stepH / 2, -0.8 - i * stepD);
-            stepMesh.receiveShadow = true;
-            standGroup.add(stepMesh);
+        const bannerCount = Math.max(3, Math.floor(width / 18));
+        const bStep = (width - 4) / bannerCount;
+        for (let b = 0; b < bannerCount; b++) {
+            const bx = -width / 2 + 2 + bStep * (b + 0.5);
+            const frontBanner = new THREE.Mesh(new THREE.PlaneGeometry(bStep * 0.78, 1.42), frontBannerMat);
+            frontBanner.position.set(bx, 1.12, 0.57);
+            standGroup.add(frontBanner);
         }
 
-        // Mid-Tier VIP / Executive Glass Boxes & Press Balkony
-        const vipWall = new THREE.Mesh(new THREE.BoxGeometry(width, 2.8, 2.2), darkSteelMat);
-        vipWall.position.set(0, 11.8, -12.6);
-        standGroup.add(vipWall);
+        // Front Brushed Silver Tubular Balcony Rail & Posts
+        const frontRail = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, width - 0.8, 8), railSilverMat);
+        frontRail.rotation.z = Math.PI / 2;
+        frontRail.position.set(0, 2.55, 0.35);
+        standGroup.add(frontRail);
 
-        const vipGlass = new THREE.Mesh(new THREE.BoxGeometry(width * 0.88, 1.5, 2.3), vipGlassMat);
-        vipGlass.position.set(0, 11.9, -12.6);
-        standGroup.add(vipGlass);
-
-        // Upper Seating Bowl (Steeper Tier)
-        const upperSteps = 9;
-        for (let i = 0; i < upperSteps; i++) {
-            const stepH = 1.25;
-            const stepD = 1.35;
-            const stepMesh = new THREE.Mesh(new THREE.BoxGeometry(width - 1, stepH, stepD), crowdMat);
-            stepMesh.position.set(0, 13.4 + i * stepH + stepH / 2, -13.6 - i * stepD);
-            standGroup.add(stepMesh);
+        const railPosts = Math.floor(width / 7.5);
+        for (let rp = 0; rp <= railPosts; rp++) {
+            const rx = -width / 2 + 0.8 + (rp / railPosts) * (width - 1.6);
+            const rPost = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.62, 6), railSilverMat);
+            rPost.position.set(rx, 2.26, 0.35);
+            standGroup.add(rPost);
         }
 
-        // Back Structural Stadium Wall
-        const backWall = new THREE.Mesh(new THREE.BoxGeometry(width + 2, 26.5, 1.8), concreteMat);
-        backWall.position.set(0, 13.25, -26.2);
+        // Compute Aisle X Positions (Concrete stairs flanked by bright RED side balustrades & silver rails!)
+        const numAisles = Math.max(2, Math.floor(width / 24));
+        const aisleXs = [];
+        for (let a = 0; a < numAisles; a++) {
+            aisleXs.push(-width * 0.36 + (numAisles > 1 ? (a / (numAisles - 1)) * (width * 0.72) : 0));
+        }
+
+        const totalRows = 9;
+        const stepH = 1.42;
+        const stepD = 1.95;
+        const midWalkwayAfterRow = 4;
+
+        // Build Stepped Light-Gray Concrete Terraces
+        const rowCoords = [];
+        for (let r = 0; r < totalRows; r++) {
+            const walkwayExtraZ = (r > midWalkwayAfterRow) ? 1.65 : 0;
+            const walkwayExtraY = (r > midWalkwayAfterRow) ? 0.55 : 0;
+            const ry = 2.0 + r * stepH + walkwayExtraY;
+            const rz = -0.95 - r * stepD - walkwayExtraZ;
+            rowCoords.push({ r, y: ry, z: rz });
+
+            // Light-gray stepped concrete block
+            const terrace = new THREE.Mesh(new THREE.BoxGeometry(width - 0.6, stepH + 0.35, stepD + 0.14), concreteStepMat);
+            terrace.position.set(0, ry - stepH * 0.32, rz);
+            terrace.receiveShadow = true;
+            standGroup.add(terrace);
+
+            // Crisp darker shadow lip under each concrete riser
+            const riserLip = new THREE.Mesh(new THREE.BoxGeometry(width - 0.6, 0.16, 0.12), concreteRiserMat);
+            riserLip.position.set(0, ry + 0.32, rz + stepD * 0.52);
+            standGroup.add(riserLip);
+        }
+
+        // Mid-Tier Concrete Concourse Walkway & Silver Handrail Barrier (Matching photo!)
+        const midY = 2.0 + (midWalkwayAfterRow + 1) * stepH;
+        const midZ = -0.95 - (midWalkwayAfterRow + 1) * stepD - 0.1;
+        const midWalk = new THREE.Mesh(new THREE.BoxGeometry(width - 0.6, 0.45, 2.1), concreteRiserMat);
+        midWalk.position.set(0, midY - 0.1, midZ);
+        standGroup.add(midWalk);
+
+        const midRail = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, width - 1.2, 8), railSilverMat);
+        midRail.rotation.z = Math.PI / 2;
+        midRail.position.set(0, midY + 1.05, midZ + 0.65);
+        standGroup.add(midRail);
+
+        // Bright RED Stepped Concrete Aisle Balustrades & Silver Handrails along Stairways!
+        const topRow = rowCoords[totalRows - 1];
+        const stairLen = Math.hypot(topRow.y - 2.0, topRow.z - (-0.95));
+        const stairAng = Math.atan2(topRow.y - 2.0, -(topRow.z - (-0.95)));
+        aisleXs.forEach(ax => {
+            [-1.42, 1.42].forEach(sideOff => {
+                // Bright Red Sloped Aisle Side Wall (iconic detail from the reference stands!)
+                const redWall = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.96, stairLen), aisleRedWallMat);
+                redWall.position.set(ax + sideOff, (2.0 + topRow.y) * 0.5 + 0.55, (-0.95 + topRow.z) * 0.5);
+                redWall.rotation.x = stairAng;
+                // Note: stairs ascend toward -Z, so +X rotation tilts -Z UP; check with cylinder axis (+Y)
+                standGroup.add(redWall);
+
+                // Silver Handrail on top of each red balustrade
+                const silverRail = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, stairLen, 6), railSilverMat);
+                silverRail.position.set(ax + sideOff, (2.0 + topRow.y) * 0.5 + 1.18, (-0.95 + topRow.z) * 0.5);
+                silverRail.rotation.x = Math.PI / 2 + stairAng;
+                standGroup.add(silverRail);
+            });
+        });
+
+        // Gather Seat & 3D Stylized Spectator Positions across all rows (skipping concrete stair aisles!)
+        const seatEntries = [];
+        const fanGroups = [[], [], []]; // 3 animation phase groups for lively stadium wave!
+        const seatSpacing = 1.62;
+
+        rowCoords.forEach(({ r, y, z }) => {
+            for (let sx = -width / 2 + 1.6; sx <= width / 2 - 1.6; sx += seatSpacing) {
+                // Leave clean open concrete stairways at each aisle
+                let inAisle = false;
+                for (let a = 0; a < aisleXs.length; a++) {
+                    if (Math.abs(sx - aisleXs[a]) < 1.95) { inAisle = true; break; }
+                }
+                if (inAisle) continue;
+
+                const h = Math.abs(Math.sin((sx * 12.9898 + r * 78.233 + standSeed * 37.719)) * 43758.5453);
+                const frac = h - Math.floor(h);
+                const isRedSeat = ((r % 3 === 1) && (Math.floor(sx / 9) % 2 === 0)) || (r === 0 && Math.abs(sx) < 6);
+                seatEntries.push({ x: sx, y: y + 0.68, z: z - 0.12, isRed: isRedSeat });
+
+                // ~84% crowd occupancy so colorful blue & red empty bucket seats peek through just like the photo!
+                if (frac < 0.84) {
+                    const phaseIdx = (Math.floor(Math.abs(sx)) + r) % 3;
+                    const isCheering = frac < 0.34;
+                    const hasScarf = (frac > 0.12 && frac < 0.16 && r >= 1 && r <= 7);
+                    const hasFlag = (frac > 0.04 && frac < 0.068 && r >= 2 && r <= 7);
+                    fanGroups[phaseIdx].push({
+                        x: sx, y: y + 0.62, z: z + 0.08,
+                        hash: Math.floor(h * 10000),
+                        isCheering,
+                        hasScarf,
+                        hasFlag
+                    });
+                }
+            }
+        });
+
+        // Instanced Molded Blue & Red Stadium Seats
+        if (seatEntries.length > 0) {
+            const seatsInst = new THREE.InstancedMesh(seatGeo, seatInstMat, seatEntries.length);
+            seatEntries.forEach((s, i) => {
+                dummy.position.set(s.x, s.y, s.z);
+                dummy.rotation.set(0, 0, 0);
+                dummy.scale.set(1, 1, 1);
+                dummy.updateMatrix();
+                seatsInst.setMatrixAt(i, dummy.matrix);
+                seatsInst.setColorAt(i, s.isRed ? seatRed : seatBlue);
+            });
+            seatsInst.instanceMatrix.needsUpdate = true;
+            if (seatsInst.instanceColor) seatsInst.instanceColor.needsUpdate = true;
+            standGroup.add(seatsInst);
+        }
+
+        // Instanced Stylized 3D Spectators (3 animated wave layers for live bouncing & goal celebrations!)
+        fanGroups.forEach(groupFans => {
+            if (groupFans.length === 0) return;
+            const animLayer = new THREE.Group();
+            const n = groupFans.length;
+
+            const torsoInst = new THREE.InstancedMesh(fanTorsoGeo, instWhiteMat, n);
+            const headInst = new THREE.InstancedMesh(fanHeadGeo, instWhiteMat, n);
+            const hairInst = new THREE.InstancedMesh(fanHairGeo, instWhiteMat, n);
+            const armLInst = new THREE.InstancedMesh(fanArmGeo, instWhiteMat, n);
+            const armRInst = new THREE.InstancedMesh(fanArmGeo, instWhiteMat, n);
+
+            groupFans.forEach((f, i) => {
+                const shirtHex = fanShirtColors[f.hash % fanShirtColors.length];
+                const skinHex = fanSkinColors[(f.hash * 3) % fanSkinColors.length];
+                const hairHex = fanHairColors[(f.hash * 7) % fanHairColors.length];
+                const standBoost = f.isCheering ? 0.22 : 0.0;
+
+                // Torso
+                dummy.position.set(f.x, f.y + 0.42 + standBoost, f.z);
+                dummy.rotation.set(0, ((f.hash % 7) - 3) * 0.08, 0);
+                dummy.scale.set(1, 1, 1);
+                dummy.updateMatrix();
+                torsoInst.setMatrixAt(i, dummy.matrix);
+                torsoInst.setColorAt(i, tmpCol.setHex(shirtHex));
+
+                // Chunky Stylized Head
+                dummy.position.set(f.x, f.y + 0.90 + standBoost, f.z);
+                dummy.rotation.set(0, 0, 0);
+                dummy.scale.set(1.0, 1.06, 0.96);
+                dummy.updateMatrix();
+                headInst.setMatrixAt(i, dummy.matrix);
+                headInst.setColorAt(i, tmpCol.setHex(skinHex));
+
+                // Sculpted Hair / Cap Dome
+                dummy.position.set(f.x, f.y + 0.95 + standBoost, f.z - 0.02);
+                dummy.rotation.set(-0.22, 0, 0);
+                dummy.scale.set(1.04, 1.05, 1.02);
+                dummy.updateMatrix();
+                hairInst.setMatrixAt(i, dummy.matrix);
+                hairInst.setColorAt(i, tmpCol.setHex(hairHex));
+
+                // Cheering Raised Arms or Clapping Arms
+                const armAngleZ = (f.isCheering || f.hasScarf) ? 2.65 : 0.48;
+                const armY = f.y + ((f.isCheering || f.hasScarf) ? 0.78 : 0.48) + standBoost;
+                const armZ = f.z + ((f.isCheering || f.hasScarf) ? 0.05 : 0.16);
+
+                dummy.position.set(f.x - 0.29, armY, armZ);
+                dummy.rotation.set(0, 0, armAngleZ);
+                dummy.scale.set(1, 1, 1);
+                dummy.updateMatrix();
+                armLInst.setMatrixAt(i, dummy.matrix);
+                armLInst.setColorAt(i, tmpCol.setHex(shirtHex));
+
+                dummy.position.set(f.x + 0.29, armY, armZ);
+                dummy.rotation.set(0, 0, -armAngleZ);
+                dummy.scale.set(1, 1, 1);
+                dummy.updateMatrix();
+                armRInst.setMatrixAt(i, dummy.matrix);
+                armRInst.setColorAt(i, tmpCol.setHex(shirtHex));
+
+                // Overhead Held Supporter Scarves (matching illustration!)
+                if (f.hasScarf) {
+                    const scarfMesh = new THREE.Mesh(scarfGeo, (f.hash % 2 === 0) ? scarfBlueWhiteMat : scarfYellowBlueMat);
+                    const scY = f.y + 1.24 + standBoost;
+                    scarfMesh.position.set(f.x, scY, f.z + 0.08);
+                    standGroup.add(scarfMesh);
+                    CROWD_ANIM.scarves.push({ mesh: scarfMesh, baseY: scY });
+                }
+
+                // Waving Supporter Flags on Poles (matching illustration!)
+                if (f.hasFlag) {
+                    const flagGroup = new THREE.Group();
+                    const pole = new THREE.Mesh(flagPoleGeo, flagPoleMat);
+                    pole.position.y = 0.92;
+                    flagGroup.add(pole);
+                    const cloth = new THREE.Mesh(flagClothGeo, (f.hash % 2 === 0) ? flagClothBlueMat : flagClothSkyMat);
+                    cloth.position.set(0.58, 1.48, 0);
+                    flagGroup.add(cloth);
+                    flagGroup.position.set(f.x + 0.28, f.y + 0.55 + standBoost, f.z + 0.14);
+                    const baseRotZ = ((f.hash % 5) - 2) * 0.07;
+                    flagGroup.rotation.z = baseRotZ;
+                    standGroup.add(flagGroup);
+                    CROWD_ANIM.flags.push({ mesh: flagGroup, baseRotZ });
+                }
+            });
+
+            [torsoInst, headInst, hairInst, armLInst, armRInst].forEach(inst => {
+                inst.instanceMatrix.needsUpdate = true;
+                if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+                animLayer.add(inst);
+            });
+
+            standGroup.add(animLayer);
+            CROWD_ANIM.spectatorLayers.push({ group: animLayer });
+        });
+
+        // Upper Dark Stadium Back Concourse Wall + Large Draped Club Banners (Matching Reference Top Wall!)
+        const backWallZ = topRow.z - 2.4;
+        const wallH = topRow.y + 6.8;
+        const backWall = new THREE.Mesh(new THREE.BoxGeometry(width + 2, wallH, 1.4), backWallMat);
+        backWall.position.set(0, wallH / 2, backWallZ);
         standGroup.add(backWall);
 
-        // Overhanging Cantilever Stadium Roof Canopy & Steel Trusses
-        const roofCanopy = new THREE.Mesh(new THREE.BoxGeometry(width + 2, 0.8, 22), roofMat);
-        roofCanopy.position.set(0, 26.4, -16.0);
-        roofCanopy.rotation.x = 0.06;
+        const wallBannerMats = [wallBannerBlueYellowMat, wallBannerSkyWhiteMat, wallBannerGoldMat];
+        const numWallBanners = Math.max(3, Math.floor(width / 18));
+        for (let wb = 0; wb < numWallBanners; wb++) {
+            const wbx = -width * 0.38 + (numWallBanners > 1 ? (wb / (numWallBanners - 1)) * (width * 0.76) : 0);
+            const wbMesh = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 2.7), wallBannerMats[(wb + standSeed) % wallBannerMats.length]);
+            wbMesh.position.set(wbx, topRow.y + 3.2, backWallZ + 0.78);
+            standGroup.add(wbMesh);
+        }
+
+        // Overhanging Cantilever Stadium Roof Canopy + Visible Structural Concrete Roof Beams/Ribs!
+        const roofY = wallH + 0.3;
+        const roofDepth = Math.abs(backWallZ) + 2.5;
+        const roofCanopy = new THREE.Mesh(new THREE.BoxGeometry(width + 2.4, 0.85, roofDepth), roofDeckMat);
+        roofCanopy.position.set(0, roofY, backWallZ * 0.52);
+        roofCanopy.rotation.x = 0.05;
         standGroup.add(roofCanopy);
 
-        // White LED Floodlight Strip along front lip of roof
-        const roofLightStrip = new THREE.Mesh(
-            new THREE.BoxGeometry(width * 0.92, 0.35, 0.5),
-            new THREE.MeshBasicMaterial({ color: 0xfffbeb })
-        );
-        roofLightStrip.position.set(0, 25.8, -5.2);
-        standGroup.add(roofLightStrip);
+        const numBeams = Math.max(5, Math.floor(width / 14));
+        for (let bm = 0; bm < numBeams; bm++) {
+            const bx = -width * 0.45 + (bm / (numBeams - 1)) * (width * 0.9);
+            const beam = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.95, roofDepth * 0.96), roofBeamMat);
+            beam.position.set(bx, roofY - 0.65, backWallZ * 0.52);
+            beam.rotation.x = 0.05;
+            standGroup.add(beam);
 
-        // Support Columns & Trusses
-        const numCols = 7;
-        for (let c = 0; c < numCols; c++) {
-            const cx = -width * 0.45 + (c / (numCols - 1)) * (width * 0.9);
-            const col = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 14, 10), darkSteelMat);
-            col.position.set(cx, 19.5, -24.5);
+            const col = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, wallH * 0.55, 10), darkSteelMat);
+            col.position.set(bx, wallH * 0.72, backWallZ + 0.85);
             standGroup.add(col);
         }
+
+        // Bright Floodlight Strip under front roof fascia
+        const roofLightStrip = new THREE.Mesh(
+            new THREE.BoxGeometry(width * 0.92, 0.32, 0.48),
+            new THREE.MeshBasicMaterial({ color: 0xfffbeb })
+        );
+        roofLightStrip.position.set(0, roofY - 0.85, -1.5);
+        standGroup.add(roofLightStrip);
 
         standGroup.rotation.y = rotY;
         if (rotY === 0) standGroup.position.set(0, 0, -zDist);
@@ -4017,9 +4589,9 @@ function buildStadiumBowl() {
 
     // Build North (-Z), West (-X), and East (+X) Grandstands ONLY.
     // South (+Z) is kept completely open so the broadcast camera is NEVER obstructed!
-    createRealisticStand(106, 33.5, 0);              // North Stand
-    createRealisticStand(68, 50.5, Math.PI / 2);     // West Stand
-    createRealisticStand(68, 50.5, -Math.PI / 2);    // East Stand
+    createStylizedStand(106, 33.0, 0, 1);              // North Stand
+    createStylizedStand(68, 50.5, Math.PI / 2, 2);     // West Stand
+    createStylizedStand(68, 50.5, -Math.PI / 2, 3);    // East Stand
 
     // 3. Four Corner Stadium Floodlight Towers
     [[-50, -34], [50, -34], [-50, 31], [50, 31]].forEach(([fx, fz]) => {
@@ -4043,7 +4615,7 @@ function buildStadiumBowl() {
         scene.add(tower);
     });
 
-    // 4. Team Technical Dugouts & Pitch-Side Stewards along North Touchline
+    // 4. Team Technical Dugouts & Stylized Pitch-Side Stewards along North Touchline
     [-14, 14].forEach(dx => {
         const dugout = new THREE.Group();
         const shell = new THREE.Mesh(new THREE.BoxGeometry(7.5, 2.2, 2.0), darkSteelMat);
@@ -4056,17 +4628,16 @@ function buildStadiumBowl() {
         scene.add(dugout);
     });
 
-    // Pitch-side Stewards in Hi-Vis Vests
     const vestMat = new THREE.MeshStandardMaterial({ color: 0xa3e635, roughness: 0.5 });
     const pantsMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.8 });
     [-34, -22, 0, 22, 34].forEach(sx => {
         const st = new THREE.Group();
-        const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.75, 8), pantsMat);
-        legs.position.y = 0.38;
-        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.19, 0.65, 10), vestMat);
-        torso.position.y = 1.05;
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), new THREE.MeshStandardMaterial({ color: 0xf1c27d }));
-        head.position.y = 1.52;
+        const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.72, 8), pantsMat);
+        legs.position.y = 0.36;
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.19, 0.56, 10), vestMat);
+        torso.position.y = 0.96;
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), new THREE.MeshStandardMaterial({ color: 0xebb188, roughness: 0.48 }));
+        head.position.y = 1.44;
         st.add(legs, torso, head);
         st.position.set(sx, 0, -29.2);
         scene.add(st);
@@ -4843,6 +5414,9 @@ const MATCH = {
     mode: 'AI',
     half: 1,
     timeElapsed: 0,
+    stoppageMinutes: 0,
+    stoppageAnnounced: false,
+    halfStoppageEvents: 0,
     score: [0, 0],
     kickoffTeam: 0,
     kickoffRestriction: true,
@@ -5392,16 +5966,262 @@ function triggerTouchAction(action, isDown) {
     }
 }
 
+// ============================================================================
+// 8B. GAMEPAD / CONTROLLER SUPPORT (XBOX, PLAYSTATION & STANDARD CONTROLLERS)
+// ============================================================================
+const GAMEPAD_STATE = {
+    connected: false,
+    id: '',
+    x: 0,
+    z: 0,
+    sprint: false,
+    prevButtons: []
+};
+
+function updateControllerStatusUI() {
+    const badge = document.getElementById('controller-status-badge');
+    if (badge) {
+        if (GAMEPAD_STATE.connected) {
+            const shortName = (GAMEPAD_STATE.id || 'Controller').split('(')[0].trim().slice(0, 18) || 'Connected';
+            badge.textContent = `Connected • ${shortName}`;
+            badge.className = 'px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-black text-emerald-300 uppercase';
+        } else {
+            badge.textContent = 'No Controller';
+            badge.className = 'px-2 py-0.5 rounded-md bg-slate-800 text-[10px] font-black text-slate-400 uppercase';
+        }
+    }
+    const hudBadge = document.getElementById('hud-pad-badge');
+    if (hudBadge) {
+        hudBadge.classList.toggle('hidden', !GAMEPAD_STATE.connected);
+    }
+}
+
+window.addEventListener('gamepadconnected', e => {
+    GAMEPAD_STATE.connected = true;
+    GAMEPAD_STATE.id = (e.gamepad && e.gamepad.id) || 'Gamepad';
+    updateControllerStatusUI();
+    SFX.unlock();
+    if (MATCH.state === 'PLAYING' || MATCH.state === 'PENALTY_SHOOTOUT') {
+        showEventBanner('🎮 CONTROLLER CONNECTED!', 2.2);
+    }
+});
+
+window.addEventListener('gamepaddisconnected', () => {
+    GAMEPAD_STATE.connected = false;
+    GAMEPAD_STATE.id = '';
+    GAMEPAD_STATE.x = 0;
+    GAMEPAD_STATE.z = 0;
+    GAMEPAD_STATE.sprint = false;
+    GAMEPAD_STATE.prevButtons = [];
+    updateControllerStatusUI();
+});
+
+function getActiveGamepad() {
+    if (!navigator.getGamepads) return null;
+    const pads = navigator.getGamepads();
+    if (!pads) return null;
+    for (let i = 0; i < pads.length; i++) {
+        if (pads[i] && pads[i].connected) return pads[i];
+    }
+    return null;
+}
+
+function triggerGamepadRumble(durationMs = 120, weak = 0.35, strong = 0.6) {
+    try {
+        const gp = getActiveGamepad();
+        if (gp && gp.vibrationActuator && typeof gp.vibrationActuator.playEffect === 'function') {
+            gp.vibrationActuator.playEffect('dual-rumble', {
+                startDelay: 0,
+                duration: durationMs,
+                weakMagnitude: Math.min(1, weak),
+                strongMagnitude: Math.min(1, strong)
+            }).catch(() => {});
+        }
+    } catch (e) {}
+}
+
+function pollGamepadInput(dt) {
+    const gp = getActiveGamepad();
+    if (!gp) {
+        if (GAMEPAD_STATE.connected) {
+            GAMEPAD_STATE.connected = false;
+            GAMEPAD_STATE.id = '';
+            GAMEPAD_STATE.x = 0;
+            GAMEPAD_STATE.z = 0;
+            GAMEPAD_STATE.sprint = false;
+            GAMEPAD_STATE.prevButtons = [];
+            updateControllerStatusUI();
+        }
+        return;
+    }
+
+    if (!GAMEPAD_STATE.connected) {
+        GAMEPAD_STATE.connected = true;
+        GAMEPAD_STATE.id = gp.id || 'Gamepad';
+        updateControllerStatusUI();
+    }
+
+    const btn = (idx) => {
+        const b = gp.buttons && gp.buttons[idx];
+        return !!(b && (b.pressed || b.value > 0.32));
+    };
+    const wasDown = (idx) => !!GAMEPAD_STATE.prevButtons[idx];
+    const justPressed = (idx) => btn(idx) && !wasDown(idx);
+    const justReleased = (idx) => !btn(idx) && wasDown(idx);
+
+    // Unlock audio on any button press
+    for (let i = 0; i < Math.min(16, (gp.buttons || []).length); i++) {
+        if (justPressed(i)) { SFX.unlock(); break; }
+    }
+
+    // Left analog stick with radial deadzone + D-pad movement fallback
+    let ax = (gp.axes && gp.axes.length > 0) ? gp.axes[0] : 0;
+    let az = (gp.axes && gp.axes.length > 1) ? gp.axes[1] : 0;
+    const rawMag = Math.hypot(ax, az);
+    const deadzone = 0.16;
+    if (rawMag < deadzone) {
+        ax = 0; az = 0;
+    } else {
+        const scaled = Math.min(1, (rawMag - deadzone) / (1 - deadzone));
+        ax = (ax / rawMag) * scaled;
+        az = (az / rawMag) * scaled;
+    }
+
+    if (btn(14)) ax = -1; // D-Pad Left
+    if (btn(15)) ax = 1;  // D-Pad Right
+    if (btn(12)) az = -1; // D-Pad Up
+    if (btn(13)) az = 1;  // D-Pad Down
+
+    GAMEPAD_STATE.x = ax;
+    GAMEPAD_STATE.z = az;
+    // Sprint on RT/R2 (7) or RB/R1 (5)
+    GAMEPAD_STATE.sprint = btn(7) || btn(5);
+
+    // Start / Options (9): Pause/Resume or Start 2nd Half from Halftime
+    if (justPressed(9)) {
+        if (MATCH.state === 'HALFTIME') {
+            startSecondHalfFromHalftime();
+        } else if (MATCH.state === 'PLAYING' || MATCH.state === 'PAUSED' || MATCH.state === 'GOAL_REPLAY') {
+            togglePauseMatch();
+        }
+    }
+
+    // Goal Replay skip with A (0) or B (1)
+    if (MATCH.state === 'GOAL_REPLAY') {
+        if (REPLAY.elapsedReplayTime > 0.6 && (justPressed(0) || justPressed(1))) {
+            finishGoalReplay();
+        }
+    } else if (MATCH.state === 'HALFTIME') {
+        if (justPressed(0)) startSecondHalfFromHalftime();
+    } else if (MATCH.state === 'PENALTY_SHOOTOUT' && PENALTY_STATE.active && PENALTY_STATE.phase === 'AIM') {
+        if (PENALTY_STATE.turnTeam === 0) {
+            // Left Stick smoothly steers the penalty target reticle inside the goalmouth
+            if (Math.abs(ax) > 0.05) {
+                PENALTY_STATE.userAimZ = Math.max(-(GOAL_W / 2 - 0.35), Math.min(GOAL_W / 2 - 0.35, PENALTY_STATE.userAimZ + ax * dt * 8.5));
+            }
+            if (Math.abs(az) > 0.05) {
+                PENALTY_STATE.userAimY = Math.max(0.45, Math.min(GOAL_H - 0.25, PENALTY_STATE.userAimY - az * dt * 4.2));
+            }
+            if ((justPressed(1) || justPressed(0)) && !CHARGE.active) {
+                CHARGE.active = true;
+                CHARGE.type = 'SHOOT';
+                CHARGE.kicker = PENALTY_STATE.kicker;
+                CHARGE.holdTime = 0;
+                CHARGE.power = 0.16;
+                CHARGE.displayPower = 0.16;
+            }
+            if ((justReleased(1) || justReleased(0)) && CHARGE.active) {
+                const pwr = CHARGE.power;
+                CHARGE.displayPower = pwr;
+                CHARGE.fadeTimer = 0.85;
+                CHARGE.active = false;
+                CHARGE.kicker = null;
+                fireUserPenaltyKick(pwr);
+            }
+        } else if (PENALTY_STATE.turnTeam === 1) {
+            if (ax < -0.35) PENALTY_STATE.userGkDiveDir = -1;
+            else if (ax > 0.35) PENALTY_STATE.userGkDiveDir = 1;
+            else if (justPressed(0)) PENALTY_STATE.userGkDiveDir = 0;
+        }
+    } else if (MATCH.state === 'PLAYING') {
+        // Select / Back (8): Cycle team tactics mentality
+        if (justPressed(8)) {
+            SETTINGS.tactics[0] = (SETTINGS.tactics[0] + 1) % 3;
+            const tLabels = ['🛡️ TACTICS: DEFENSIVE BLOCK', '⚖️ TACTICS: BALANCED', '🔥 TACTICS: ALL OUT ATTACK'];
+            showEventBanner(tLabels[SETTINGS.tactics[0]], 1.8);
+            SFX.playUIClick();
+        }
+
+        const striker = getStrikingUserPlayer();
+        if (striker) {
+            const gkLocked = (striker.isGK && striker.gkHoldingBall && (striker.diveTimer > 0 || striker.gkGetUpTimer > 0));
+            if (!gkLocked) {
+                if (justPressed(1) && !CHARGE.active) { // B / Circle: Shoot (Hold for power)
+                    CHARGE.active = true;
+                    CHARGE.type = 'SHOOT';
+                    CHARGE.kicker = striker;
+                    CHARGE.holdTime = 0;
+                    CHARGE.power = 0.16;
+                } else if (justPressed(2) && !CHARGE.active) { // X / Square: Lob Cross (Hold for power)
+                    CHARGE.active = true;
+                    CHARGE.type = 'CROSS';
+                    CHARGE.kicker = striker;
+                    CHARGE.holdTime = 0;
+                    CHARGE.power = 0.18;
+                } else if (justPressed(0)) { // A / Cross: Short Pass
+                    CHARGE.active = false;
+                    executeKick(striker, 'PASS', 0.58);
+                } else if (justPressed(3)) { // Y / Triangle: Through Ball
+                    CHARGE.active = false;
+                    executeKick(striker, 'THROUGH', 0.72);
+                }
+            }
+        } else {
+            const u = controlledPlayer[0];
+            if (u) {
+                if (justPressed(4) || justPressed(3)) { // LB / L1 or Y / Triangle: Switch Defender
+                    switchControlledDefender(0);
+                } else if (justPressed(2)) { // X / Square: Slide Tackle
+                    triggerSlideTackle(u);
+                } else if (justPressed(0) || justPressed(1)) { // A / Cross or B / Circle: Standing Tackle
+                    attemptStandingTackle(u);
+                }
+            }
+        }
+
+        // Release charged Shoot (B/Circle) or Cross (X/Square)
+        if (CHARGE.active && ((CHARGE.type === 'SHOOT' && justReleased(1)) || (CHARGE.type === 'CROSS' && justReleased(2)))) {
+            const kickPlayer = getStrikingUserPlayer() || CHARGE.kicker || controlledPlayer[0];
+            if (kickPlayer) executeKick(kickPlayer, CHARGE.type, CHARGE.power);
+            CHARGE.displayPower = CHARGE.power;
+            CHARGE.fadeTimer = 0.85;
+            CHARGE.active = false;
+            CHARGE.kicker = null;
+        }
+    }
+
+    // Store previous button states for edge detection
+    const count = Math.min(18, (gp.buttons || []).length);
+    for (let i = 0; i < count; i++) {
+        GAMEPAD_STATE.prevButtons[i] = btn(i);
+    }
+}
+
 function getPlayerInputVector() {
-    let ix = TOUCH_INPUT.x;
-    let iz = TOUCH_INPUT.z;
+    let ix = TOUCH_INPUT.x + GAMEPAD_STATE.x;
+    let iz = TOUCH_INPUT.z + GAMEPAD_STATE.z;
     if (KEYS['arrowright'] || CODES['ArrowRight']) ix += 1;
     if (KEYS['arrowleft'] || CODES['ArrowLeft']) ix -= 1;
     if (KEYS['arrowdown'] || CODES['ArrowDown']) iz += 1;
     if (KEYS['arrowup'] || CODES['ArrowUp']) iz -= 1;
     const len = Math.hypot(ix, iz);
     if (len > 1) { ix /= len; iz /= len; }
-    return { x: ix, z: iz, len: Math.min(1, len), sprint: !!(KEYS['shift'] || CODES['ShiftLeft'] || CODES['ShiftRight']) };
+    return {
+        x: ix,
+        z: iz,
+        len: Math.min(1, len),
+        sprint: !!(KEYS['shift'] || CODES['ShiftLeft'] || CODES['ShiftRight'] || GAMEPAD_STATE.sprint)
+    };
 }
 
 function findBestPassTeammate(kicker, isThrough, aimAngle) {
@@ -5641,6 +6461,11 @@ function executeKick(kicker, actionType, rawPower) {
         }
     }
 
+    SFX.playKick(actionType, pwr);
+    if (kicker.teamIdx === 0 && actionType === 'SHOOT' && pwr > 0.45) {
+        triggerGamepadRumble(95, 0.25, Math.min(0.85, pwr * 0.75));
+    }
+
     // After Home GK distributes the ball, always return user control to an outfield player
     if (wasGkHandRelease && kicker.teamIdx === 0 && controlledPlayer[0] === kicker) {
         switchControlledDefender(0);
@@ -5664,6 +6489,11 @@ function awardTacklePossession(tackler, dispossessedOpponent) {
         dispossessedOpponent.vx *= 0.2;
         dispossessedOpponent.vz *= 0.2;
         MATCH.stats.tackles[tackler.teamIdx]++;
+        MATCH.halfStoppageEvents = (MATCH.halfStoppageEvents || 0) + 0.35;
+    }
+    SFX.playTackle(false, true);
+    if (tackler.teamIdx === 0 || (dispossessedOpponent && dispossessedOpponent.teamIdx === 0)) {
+        triggerGamepadRumble(110, 0.35, 0.55);
     }
     BALL.owner = tackler;
     BALL.lastTouchTeam = tackler.teamIdx;
@@ -5695,6 +6525,7 @@ function triggerSlideTackle(p) {
     p.slideCheckedSteal = false;
     p.vx = Math.cos(p.facing) * 13.5;
     p.vz = Math.sin(p.facing) * 13.5;
+    SFX.playTackle(true, false);
 
     checkSlideTackleSteal(p);
 }
@@ -5983,39 +6814,70 @@ function updateSimulation(dt) {
         }
 
         MATCH.timeElapsed += dt * (45 / (SETTINGS.halfMinutes * 60));
-        if (MATCH.half === 1 && MATCH.timeElapsed >= 45) {
-            MATCH.timeElapsed = 45;
-            MATCH.state = 'HALFTIME';
-            CHARGE.active = false;
-            CHARGE.kicker = null;
-            openHalftimeModal();
-            return;
-        } else if (MATCH.half === 2 && MATCH.timeElapsed >= 90) {
-            if (isCurrentMatchKnockout() && MATCH.score[0] === MATCH.score[1]) {
-                MATCH.half = 3;
-                MATCH.timeElapsed = 90;
-                document.getElementById('hud-half-label').textContent = 'ET 1ST HALF';
-                resetPositionsForKickoff(0);
-                showEventBanner("⏱️ 90' LEVEL — EXTRA TIME (1ST HALF) KICK OFF!", 3.2);
+
+        const regEnd = (MATCH.half === 1) ? 45 : (MATCH.half === 2 ? 90 : (MATCH.half === 3 ? 105 : 120));
+        if (MATCH.timeElapsed >= regEnd && !MATCH.stoppageAnnounced) {
+            const ev = MATCH.halfStoppageEvents || 0;
+            if (MATCH.half === 1) {
+                MATCH.stoppageMinutes = Math.max(1, Math.min(4, 1 + Math.floor(Math.random() * 2) + Math.floor(ev / 3)));
+            } else if (MATCH.half === 2) {
+                MATCH.stoppageMinutes = Math.max(2, Math.min(6, 2 + Math.floor(Math.random() * 2) + Math.floor(ev / 2.5)));
             } else {
-                MATCH.state = 'FULLTIME';
-                openFulltimeModal();
-                return;
+                MATCH.stoppageMinutes = Math.max(1, Math.min(2, 1 + Math.floor(ev / 3)));
             }
-        } else if (MATCH.half === 3 && MATCH.timeElapsed >= 105) {
-            MATCH.half = 4;
-            MATCH.timeElapsed = 105;
-            document.getElementById('hud-half-label').textContent = 'ET 2ND HALF';
-            resetPositionsForKickoff(1);
-            showEventBanner("⏱️ EXTRA TIME (2ND HALF) KICK OFF!", 2.8);
-        } else if (MATCH.half === 4 && MATCH.timeElapsed >= 120) {
-            if (MATCH.score[0] === MATCH.score[1]) {
-                startPenaltyShootout();
+            MATCH.stoppageAnnounced = true;
+            showEventBanner(`⏱️ +${MATCH.stoppageMinutes} MIN STOPPAGE TIME ADDED!`, 3.0);
+        }
+
+        const stoppageTarget = regEnd + (MATCH.stoppageMinutes || 0);
+        const shotInFlightGrace = BALL.isShot && !BALL.owner && (MATCH.timeElapsed < stoppageTarget + 1.5);
+
+        if (MATCH.stoppageAnnounced && MATCH.timeElapsed >= stoppageTarget && !shotInFlightGrace) {
+            MATCH.stoppageMinutes = 0;
+            MATCH.stoppageAnnounced = false;
+            MATCH.halfStoppageEvents = 0;
+
+            if (MATCH.half === 1) {
+                MATCH.timeElapsed = 45;
+                MATCH.state = 'HALFTIME';
+                CHARGE.active = false;
+                CHARGE.kicker = null;
+                SFX.playWhistle('HALFTIME');
+                openHalftimeModal();
                 return;
-            } else {
-                MATCH.state = 'FULLTIME';
-                openFulltimeModal();
-                return;
+            } else if (MATCH.half === 2) {
+                if (isCurrentMatchKnockout() && MATCH.score[0] === MATCH.score[1]) {
+                    MATCH.half = 3;
+                    MATCH.timeElapsed = 90;
+                    document.getElementById('hud-half-label').textContent = 'ET 1ST HALF';
+                    SFX.playWhistle('HALFTIME');
+                    resetPositionsForKickoff(0);
+                    showEventBanner("⏱️ 90' LEVEL — EXTRA TIME (1ST HALF) KICK OFF!", 3.2);
+                } else {
+                    MATCH.timeElapsed = 90;
+                    MATCH.state = 'FULLTIME';
+                    SFX.playWhistle('FULLTIME');
+                    openFulltimeModal();
+                    return;
+                }
+            } else if (MATCH.half === 3) {
+                MATCH.half = 4;
+                MATCH.timeElapsed = 105;
+                document.getElementById('hud-half-label').textContent = 'ET 2ND HALF';
+                SFX.playWhistle('HALFTIME');
+                resetPositionsForKickoff(1);
+                showEventBanner("⏱️ EXTRA TIME (2ND HALF) KICK OFF!", 2.8);
+            } else if (MATCH.half === 4) {
+                MATCH.timeElapsed = 120;
+                SFX.playWhistle('FULLTIME');
+                if (MATCH.score[0] === MATCH.score[1]) {
+                    startPenaltyShootout();
+                    return;
+                } else {
+                    MATCH.state = 'FULLTIME';
+                    openFulltimeModal();
+                    return;
+                }
             }
         }
     }
@@ -6536,6 +7398,7 @@ function updateGoalkeeperAI(gk, dt) {
                     startGkBallHold(gk, true, 0);
                     // Let the dive finish landing naturally onto the turf before standing up
                     gk.diveTimer = Math.max(0.20, Math.min(0.36, gk.diveTimer));
+                    SFX.playSave(true);
                     showEventBanner(`🧤 GREAT DIVING CATCH BY ${gk.data.name} (DIV ${gkDiv})!`, 2.2);
                     return;
                 } else {
@@ -6545,6 +7408,7 @@ function updateGoalkeeperAI(gk, dt) {
                     BALL.vy = Math.max(2.1, BALL.vy * 0.52);
                     BALL.isShot = false;
                     BALL.pickupCooldown = 0.28;
+                    SFX.playSave(false);
                     showEventBanner(`🧤 ACROBATIC DIVING SAVE BY ${gk.data.name} (DIV ${gkDiv})!`, 2.2);
                 }
             }
@@ -6574,6 +7438,7 @@ function updateGoalkeeperAI(gk, dt) {
             const gkDiv = gk.data.div || gk.data.def || 85;
             if (shotSpd < (33.0 + longShotReadiness * 4.0)) {
                 startGkBallHold(gk, false, BALL.y < 0.95 ? 0.34 : 0);
+                SFX.playSave(true);
                 showEventBanner(`🧤 CLEAN CATCH BY ${gk.data.name}!`, 2.0);
                 return;
             } else {
@@ -6582,6 +7447,7 @@ function updateGoalkeeperAI(gk, dt) {
                 BALL.vy = Math.max(2.2, BALL.vy * 0.45);
                 BALL.isShot = false;
                 BALL.pickupCooldown = 0.25;
+                SFX.playSave(false);
                 showEventBanner(`🧤 STRONG PARRY BY ${gk.data.name}!`, 2.0);
                 return;
             }
@@ -7312,6 +8178,7 @@ function updateBallPhysics(dt) {
             } else {
                 BALL.y = 0.28;
                 if (BALL.vy < -1.5) {
+                    SFX.playBounce(BALL.vy);
                     BALL.vy = -BALL.vy * 0.48;
                     if (BALL.isShot) {
                         BALL.vx *= 0.86;
@@ -7335,17 +8202,23 @@ function updateBallPhysics(dt) {
 
                     if (MATCH.state === 'PENALTY_SHOOTOUT' && !PENALTY_STATE.shotResolved) {
                         PENALTY_STATE.shotScored = true;
+                        SFX.playGoalCelebration();
+                        triggerGamepadRumble(280, 0.55, 0.85);
                     }
 
                     if (!MATCH.goalScoredLatch && MATCH.state === 'PLAYING') {
                         MATCH.goalScoredLatch = true;
                         const scoringTeam = (side === 1) ? 0 : 1;
                         MATCH.score[scoringTeam]++;
+                        MATCH.halfStoppageEvents = (MATCH.halfStoppageEvents || 0) + 1.2;
                         if (!BALL.shotOnTargetCounted) {
                             BALL.shotOnTargetCounted = true;
                             MATCH.stats.shotsOnTarget[scoringTeam]++;
                         }
-                        const goalMin = Math.max(1, Math.min(120, Math.ceil(MATCH.timeElapsed)));
+                        const regEnd = (MATCH.half === 1) ? 45 : (MATCH.half === 2 ? 90 : (MATCH.half === 3 ? 105 : 120));
+                        const goalMin = (MATCH.timeElapsed > regEnd)
+                            ? `${regEnd}+${Math.max(1, Math.ceil(MATCH.timeElapsed - regEnd))}`
+                            : Math.max(1, Math.min(120, Math.ceil(MATCH.timeElapsed)));
                         const scorerName = BALL.shooterName || (BALL.lastKicker ? BALL.lastKicker.data.name : TEAMS[selectedTeams[scoringTeam]].code);
                         MATCH.stats.goalsList.push({
                             teamIdx: scoringTeam,
@@ -7361,6 +8234,8 @@ function updateBallPhysics(dt) {
                         MATCH.state = 'GOAL_CELEBRATION';
                         // 1.75s live celebration lets the ball slam into the back net, stretch the net cords to peak tension, and settle
                         MATCH.goalTimer = 1.75;
+                        SFX.playGoalCelebration();
+                        triggerGamepadRumble(360, 0.65, 0.95);
                         showEventBanner(`⚽ GOAL! ${scorerName} (${goalMin}') — ${TEAMS[selectedTeams[scoringTeam]].name}!`, 1.75);
                     }
 
@@ -7372,6 +8247,8 @@ function updateBallPhysics(dt) {
                         const impVx = BALL.vx * 0.45;
                         const impVy = BALL.vy * 0.45;
                         const impVz = BALL.vz * 0.45;
+                        const hitSpd = Math.hypot(BALL.vx, BALL.vy, BALL.vz);
+                        if (hitSpd > 5.0) SFX.playNetHit(hitSpd);
                         activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, impVx, impVy, impVz);
                         recordReplayImpact(side, BALL.x, BALL.y, BALL.z, impVx, impVy, impVz);
                         BALL.vx *= Math.pow(0.03, sdt);
@@ -7402,6 +8279,7 @@ function updateBallPhysics(dt) {
                         BALL.vy = -Math.abs(BALL.vy) * 0.20;
                     }
                 } else if (MATCH.state === 'PLAYING') {
+                    if (BALL.isShot) SFX.playCrowdGasp();
                     handleOutOfBoundsEndline(Math.sign(BALL.x));
                     break;
                 }
@@ -7420,6 +8298,8 @@ function updateBallPhysics(dt) {
 }
 
 function handleOutOfBoundsThrowIn(zSign) {
+    MATCH.halfStoppageEvents = (MATCH.halfStoppageEvents || 0) + 0.55;
+    SFX.playWhistle('SET_PIECE');
     const restartTeam = 1 - BALL.lastTouchTeam;
     const thrower = players.find(p => p.teamIdx === restartTeam && !p.isGK) || players[0];
     thrower.x = Math.max(-38, Math.min(38, BALL.x));
@@ -7444,6 +8324,8 @@ function handleOutOfBoundsThrowIn(zSign) {
 }
 
 function handleOutOfBoundsEndline(xSign) {
+    MATCH.halfStoppageEvents = (MATCH.halfStoppageEvents || 0) + 0.7;
+    SFX.playWhistle('SET_PIECE');
     const defendingTeam = (xSign === 1) ? 1 : 0;
     if (BALL.lastTouchTeam === defendingTeam) {
         const attackingTeam = 1 - defendingTeam;
@@ -8282,10 +9164,33 @@ function renderOverheadHUDAndRadar() {
     radarCtx.lineWidth = 1;
     radarCtx.stroke();
 
-    const mins = Math.floor(MATCH.timeElapsed);
-    const secs = Math.floor((MATCH.timeElapsed - mins) * 60);
-    const formattedClock = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    document.getElementById('hud-clock').textContent = formattedClock;
+    const regEndHud = (MATCH.half === 1) ? 45 : (MATCH.half === 2 ? 90 : (MATCH.half === 3 ? 105 : 120));
+    const inStoppage = !!(MATCH.stoppageAnnounced && MATCH.timeElapsed >= regEndHud);
+    const clockBox = document.getElementById('hud-clock-box');
+    const stopTag = document.getElementById('hud-stoppage-tag');
+    if (inStoppage) {
+        const extraElapsed = Math.max(0, MATCH.timeElapsed - regEndHud);
+        const eMins = Math.floor(extraElapsed);
+        const eSecs = Math.floor((extraElapsed - eMins) * 60);
+        document.getElementById('hud-clock').textContent = `${String(regEndHud).padStart(2, '0')}:00`;
+        if (stopTag) {
+            stopTag.textContent = `+${eMins}:${String(eSecs).padStart(2, '0')} (+${MATCH.stoppageMinutes}')`;
+            stopTag.classList.remove('hidden');
+        }
+        if (clockBox) {
+            clockBox.classList.remove('bg-emerald-400');
+            clockBox.classList.add('bg-amber-400');
+        }
+    } else {
+        const mins = Math.floor(MATCH.timeElapsed);
+        const secs = Math.floor((MATCH.timeElapsed - mins) * 60);
+        document.getElementById('hud-clock').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        if (stopTag) stopTag.classList.add('hidden');
+        if (clockBox) {
+            clockBox.classList.remove('bg-amber-400');
+            clockBox.classList.add('bg-emerald-400');
+        }
+    }
 
     if (controlledPlayer[0]) {
         const p1 = controlledPlayer[0];
@@ -9564,6 +10469,9 @@ function startKickOffMatch(mode) {
     MATCH.mode = mode;
     MATCH.half = 1;
     MATCH.timeElapsed = 0;
+    MATCH.stoppageMinutes = 0;
+    MATCH.stoppageAnnounced = false;
+    MATCH.halfStoppageEvents = 0;
     MATCH.score = [0, 0];
     MATCH.statsRecordedToProfile = false;
     PENALTY_STATE.active = false;
@@ -9588,6 +10496,9 @@ function startKickOffMatch(mode) {
     resetPositionsForKickoff(0);
     setCameraMode(SETTINGS.cameraMode || 'TELEVISION');
     MATCH.state = 'PLAYING';
+    syncSoundUI();
+    updateControllerStatusUI();
+    SFX.playWhistle('KICKOFF');
     updateAuthUI();
 }
 
@@ -9695,6 +10606,9 @@ function startSecondHalfFromHalftime() {
     document.getElementById('btn-start-second-half').classList.add('hidden');
     MATCH.half = 2;
     MATCH.timeElapsed = 45;
+    MATCH.stoppageMinutes = 0;
+    MATCH.stoppageAnnounced = false;
+    MATCH.halfStoppageEvents = 0;
     MATCH.state = 'PLAYING';
     // Brief halftime breather: players catch their breath up to their fatigued cap, retaining 85% of 1st-half sprint wear
     const fatigueHalfScale = Math.sqrt(3 / Math.max(1, SETTINGS.halfMinutes || 3));
@@ -9706,6 +10620,7 @@ function startSecondHalfFromHalftime() {
     });
     document.getElementById('hud-half-label').textContent = '2ND HALF';
     resetPositionsForKickoff(1);
+    SFX.playWhistle('KICKOFF');
     showEventBanner("⏱️ SECOND HALF KICK OFF!", 2.5);
 }
 
@@ -9745,9 +10660,8 @@ function quitToMainMenu() {
 }
 
 function openSettingsModal() {
-    const gpRow = document.getElementById('setting-goalpost-row');
-    if (gpRow) gpRow.classList.toggle('hidden', MATCH.state !== 'MENU');
-    syncGoalpostSettingUI();
+    syncSoundUI();
+    updateControllerStatusUI();
     document.getElementById('settings-modal').classList.remove('hidden');
 }
 function closeSettingsModal() {
@@ -9773,7 +10687,8 @@ window.addEventListener('resize', () => {
 hudCanvas.width = window.innerWidth;
 hudCanvas.height = window.innerHeight;
 updateMenuTeamUI();
-syncGoalpostSettingUI();
+syncSoundUI();
+updateControllerStatusUI();
 spawnMatchSquads();
 resetPositionsForKickoff(0);
 document.getElementById('event-banner').classList.add('hidden');
@@ -9784,7 +10699,10 @@ function animate(now) {
     const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
     lastFrameTime = now;
 
+    pollGamepadInput(dt);
     updateSimulation(dt);
+    updateCrowdAnimation(dt);
+    SFX.updateCrowd(dt, MATCH.state === 'PLAYING' || MATCH.state === 'PENALTY_SHOOTOUT', MATCH.state === 'GOAL_CELEBRATION' || MATCH.state === 'GOAL_REPLAY');
     renderer.render(scene, camera);
     renderOverheadHUDAndRadar();
 
