@@ -866,8 +866,8 @@
                         93
                     </div>
                     <div>
-                        <div id="hud-p1-name" class="text-sm font-black text-white uppercase tracking-wide">L. MASSI</div>
-                        <div id="hud-p1-pos" class="text-[11px] font-extrabold text-emerald-400">RW • ⚡ FINESSE+</div>
+                        <div id="hud-p1-name" class="text-sm font-black text-white uppercase tracking-wide">L. MESSI</div>
+                        <div id="hud-p1-pos" class="text-[11px] font-extrabold text-emerald-400">RW • #10</div>
                     </div>
                 </div>
             </div>
@@ -895,8 +895,8 @@
         <div class="absolute bottom-4 right-5 w-72 rounded-2xl glass-panel p-3.5 border-r-4 border-r-cyan-400">
             <div class="flex items-center justify-between mb-2">
                 <div>
-                    <div id="hud-p2-name" class="text-sm font-black text-white uppercase tracking-wide">K. MBAPPO</div>
-                    <div id="hud-p2-pos" class="text-[11px] font-extrabold text-cyan-400">ST • 🚀 QUICK STEP+</div>
+                    <div id="hud-p2-name" class="text-sm font-black text-white uppercase tracking-wide">K. MBAPPE</div>
+                    <div id="hud-p2-pos" class="text-[11px] font-extrabold text-cyan-400">ST • #9</div>
                 </div>
                 <div id="hud-p2-ovr" class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-300 to-blue-500 text-slate-950 font-black text-xl flex items-center justify-center shadow">
                     94
@@ -1046,21 +1046,52 @@
                 </div>
             </div>
 
-            <!-- Two-Column Squad Layout: Starting XI vs Substitutes Bench -->
+            <!-- Two-Column Squad Layout: Interactive Pitch Formation vs Substitutes Bench -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <div class="lg:col-span-7 bg-slate-900/75 rounded-2xl border border-slate-800 p-3 flex flex-col">
-                    <div class="flex items-center justify-between mb-2 px-1">
-                        <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">⚽ ON PITCH (11)</span>
-                        <span class="text-[10px] font-bold text-slate-400">STAMINA &amp; FATIGUE CAP</span>
+                <div class="lg:col-span-7 bg-slate-900/75 rounded-2xl border border-slate-800 p-3 flex flex-col gap-2">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">⚽ FORMATION 4-3-3 (11)</span>
+                        <div class="flex items-center gap-1">
+                            <button id="tm-view-PITCH" type="button" onclick="setTeamMgmtView('PITCH')" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase">🏟️ Pitch</button>
+                            <button id="tm-view-LIST" type="button" onclick="setTeamMgmtView('LIST')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">📋 List</button>
+                        </div>
                     </div>
-                    <div id="tm-pitch-list" class="space-y-1.5 max-h-[380px] overflow-y-auto pr-1"></div>
+
+                    <!-- Interactive Tactical Pitch Board -->
+                    <div id="tm-pitch-board" class="relative w-full h-[405px] rounded-2xl overflow-hidden border-2 border-emerald-400/35 shadow-inner select-none" style="background: repeating-linear-gradient(to bottom, #15803d 0px, #15803d 40.5px, #166534 40.5px, #166534 81px);">
+                        <!-- Crisp White Pitch Markings SVG -->
+                        <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none opacity-45">
+                            <rect x="3" y="3" width="94" height="94" fill="none" stroke="#ffffff" stroke-width="0.6"/>
+                            <line x1="3" y1="50" x2="97" y2="50" stroke="#ffffff" stroke-width="0.6"/>
+                            <ellipse cx="50" cy="50" rx="13" ry="10.5" fill="none" stroke="#ffffff" stroke-width="0.6"/>
+                            <circle cx="50" cy="50" r="0.9" fill="#ffffff"/>
+                            <!-- Top Attacking Box -->
+                            <rect x="23" y="3" width="54" height="17" fill="none" stroke="#ffffff" stroke-width="0.6"/>
+                            <rect x="36" y="3" width="28" height="7" fill="none" stroke="#ffffff" stroke-width="0.6"/>
+                            <path d="M 41 20 Q 50 25 59 20" fill="none" stroke="#ffffff" stroke-width="0.6"/>
+                            <rect x="43" y="1.2" width="14" height="1.8" fill="none" stroke="#ffffff" stroke-width="0.7"/>
+                            <!-- Bottom Defending Box -->
+                            <rect x="23" y="80" width="54" height="17" fill="none" stroke="#ffffff" stroke-width="0.6"/>
+                            <rect x="36" y="90" width="28" height="7" fill="none" stroke="#ffffff" stroke-width="0.6"/>
+                            <path d="M 41 80 Q 50 75 59 80" fill="none" stroke="#ffffff" stroke-width="0.6"/>
+                            <rect x="43" y="97" width="14" height="1.8" fill="none" stroke="#ffffff" stroke-width="0.7"/>
+                        </svg>
+                        <div class="absolute top-1.5 left-3 text-[9px] font-black uppercase tracking-widest text-white/60 pointer-events-none">▲ ATTACK</div>
+                        <div id="tm-pitch-nodes" class="absolute inset-0"></div>
+                    </div>
+
+                    <!-- Selected Starter Quick Stats Bar (shown in Pitch View) -->
+                    <div id="tm-selected-strip" class="hidden px-3 py-2 rounded-xl bg-slate-950/90 border border-amber-400/40 flex flex-wrap items-center justify-between gap-2 text-[11px] font-black"></div>
+
+                    <!-- Optional Compact List View -->
+                    <div id="tm-pitch-list" class="hidden space-y-1.5 max-h-[405px] overflow-y-auto pr-1"></div>
                 </div>
                 <div class="lg:col-span-5 bg-slate-900/75 rounded-2xl border border-slate-800 p-3 flex flex-col">
                     <div class="flex items-center justify-between mb-2 px-1">
                         <span class="text-[11px] font-black uppercase tracking-wider text-amber-400">🪑 SUBSTITUTES BENCH (7)</span>
                         <span class="text-[10px] font-bold text-slate-400">100% FRESH</span>
                     </div>
-                    <div id="tm-bench-list" class="space-y-1.5 max-h-[380px] overflow-y-auto pr-1"></div>
+                    <div id="tm-bench-list" class="space-y-1.5 max-h-[435px] overflow-y-auto pr-1"></div>
                 </div>
             </div>
         </div>
@@ -2385,97 +2416,193 @@ function hostStartOnlineMatch() {
 // ============================================================================
 const RAW_90_NATIONS = [
     //Name, Code, OVR, ATT, MID, DEF, Pattern, Pri, Sec, Shorts, Socks, AwayPri, AwaySec, StarName, StarOVR, FlagSpec
-    ["ARGENTINA","ARG",91,92,88,87,"STRIPES",0x38bdf8,0xffffff,0x0f172a,0xffffff,0x1e1b4b,0x38bdf8,"L. MASSI",93,"H3:#38bdf8,#ffffff,#38bdf8|C:#facc15"],
-    ["FRANCE","FRA",92,94,89,89,"SOLID",0x1d4ed8,0xfacc15,0xffffff,0xdc2626,0xffffff,0x1d4ed8,"K. MBAPPO",94,"V3:#1d4ed8,#ffffff,#ef4444"],
-    ["SPAIN","ESP",91,90,92,88,"SOLID",0xdc2626,0xfacc15,0x1e3a8a,0xdc2626,0xfef08a,0xdc2626,"RODRO",93,"H3:#dc2626,#facc15,#dc2626"],
-    ["ENGLAND","ENG",90,91,90,86,"SOLID",0xf8fafc,0x1e3a8a,0x1e3a8a,0xf8fafc,0xdc2626,0xffffff,"J. BELLINGHOM",92,"CROSS:#ffffff,#dc2626"],
-    ["BRAZIL","BRA",91,92,87,88,"TRIM",0xfacc15,0x16a34a,0x1d4ed8,0xffffff,0x1d4ed8,0xfacc15,"VINICIUS JNR",93,"DIAMOND:#16a34a,#facc15,#1d4ed8"],
-    ["PORTUGAL","POR",89,90,89,87,"SOLID",0xb91c1c,0x15803d,0x15803d,0xb91c1c,0xf8fafc,0x1d4ed8,"C. RONALDA",91,"V2:#15803d,#b91c1c|C:#facc15"],
-    ["NETHERLANDS","NED",87,86,87,89,"SOLID",0xf97316,0x0f172a,0xf97316,0xf97316,0x1e3a8a,0xf97316,"V. VAN DYK",91,"H3:#dc2626,#ffffff,#1d4ed8"],
-    ["GERMANY","GER",89,88,91,87,"TRIM",0xf8fafc,0x0f172a,0x0f172a,0xf8fafc,0xd946ef,0x1e1b4b,"J. MUSIALO",91,"H3:#0f172a,#dc2626,#facc15"],
-    ["ITALY","ITA",87,85,87,89,"SOLID",0x2563eb,0xffffff,0xffffff,0x2563eb,0xffffff,0x2563eb,"G. DONNARUMMO",90,"V3:#16a34a,#ffffff,#dc2626"],
-    ["BELGIUM","BEL",86,88,88,82,"SOLID",0x991b1b,0xfacc15,0x0f172a,0x991b1b,0x38bdf8,0xffffff,"K. DE BRUYNO",91,"V3:#0f172a,#facc15,#dc2626"],
-    ["CROATIA","CRO",84,82,88,84,"STRIPES",0xef4444,0xffffff,0xffffff,0x1d4ed8,0x1e3a8a,0xef4444,"L. MODRAC",89,"H3:#dc2626,#ffffff,#1d4ed8|C:#ef4444"],
-    ["URUGUAY","URU",86,87,88,85,"SOLID",0x38bdf8,0x0f172a,0x0f172a,0x0f172a,0xffffff,0x38bdf8,"F. VALVERDO",90,"H3:#38bdf8,#ffffff,#38bdf8|TL:#facc15"],
-    ["COLOMBIA","COL",85,87,84,83,"TRIM",0xfacc15,0x1d4ed8,0x1d4ed8,0xdc2626,0x0f172a,0xf97316,"L. DIOZ",88,"H3:#facc15,#1d4ed8,#dc2626"],
-    ["MOROCCO","MAR",84,84,83,86,"TRIM",0xdc2626,0x15803d,0x15803d,0xdc2626,0xffffff,0xdc2626,"A. HAKIMO",88,"SOLID:#dc2626|C:#15803d"],
-    ["JAPAN","JPN",83,84,84,82,"SOLID",0x1e3a8a,0xffffff,0x1e3a8a,0x1e3a8a,0xffffff,0xdc2626,"T. KUBA",86,"SOLID:#ffffff|C:#dc2626"],
-    ["USA","USA",81,82,82,80,"SOLID",0xf8fafc,0x1e3a8a,0x1e3a8a,0xdc2626,0x1d4ed8,0xdc2626,"C. PULISAC",85,"H3:#dc2626,#ffffff,#dc2626|TL:#1e3a8a"],
-    ["SENEGAL","SEN",82,84,81,82,"TRIM",0xffffff,0x16a34a,0xffffff,0xffffff,0x16a34a,0xfacc15,"S. MANO",86,"V3:#16a34a,#facc15,#dc2626|C:#16a34a"],
-    ["SWITZERLAND","SUI",83,81,84,84,"SOLID",0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,0xdc2626,"G. XHAKO",87,"CROSS:#dc2626,#ffffff"],
-    ["DENMARK","DEN",82,82,83,82,"SOLID",0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,0xdc2626,"R. HOJLOND",84,"CROSS:#dc2626,#ffffff"],
-    ["NORWAY","NOR",87,91,86,81,"SASH",0xe11d48,0x1e3a8a,0xffffff,0x1e3a8a,0xffffff,0xe11d48,"E. HAALOND",94,"CROSS:#ef4444,#1e3a8a"],
-    ["MEXICO","MEX",81,81,81,80,"TRIM",0x15803d,0xdc2626,0xffffff,0xdc2626,0xffffff,0x15803d,"S. GIMENOZ",84,"V3:#15803d,#ffffff,#dc2626|C:#92400e"],
+    ["ARGENTINA","ARG",91,92,88,87,"STRIPES",0x38bdf8,0xffffff,0x0f172a,0xffffff,0x1e1b4b,0x38bdf8,"L. MESSI",93,"H3:#38bdf8,#ffffff,#38bdf8|C:#facc15"],
+    ["FRANCE","FRA",92,94,89,89,"SOLID",0x1d4ed8,0xfacc15,0xffffff,0xdc2626,0xffffff,0x1d4ed8,"K. MBAPPE",94,"V3:#1d4ed8,#ffffff,#ef4444"],
+    ["SPAIN","ESP",91,90,92,88,"SOLID",0xdc2626,0xfacc15,0x1e3a8a,0xdc2626,0xfef08a,0xdc2626,"RODRI",93,"H3:#dc2626,#facc15,#dc2626"],
+    ["ENGLAND","ENG",90,91,90,86,"SOLID",0xf8fafc,0x1e3a8a,0x1e3a8a,0xf8fafc,0xdc2626,0xffffff,"J. BELLINGHAM",92,"CROSS:#ffffff,#dc2626"],
+    ["BRAZIL","BRA",91,92,87,88,"TRIM",0xfacc15,0x16a34a,0x1d4ed8,0xffffff,0x1d4ed8,0xfacc15,"VINICIUS JR",93,"DIAMOND:#16a34a,#facc15,#1d4ed8"],
+    ["PORTUGAL","POR",89,90,89,87,"SOLID",0xb91c1c,0x15803d,0x15803d,0xb91c1c,0xf8fafc,0x1d4ed8,"C. RONALDO",91,"V2:#15803d,#b91c1c|C:#facc15"],
+    ["NETHERLANDS","NED",87,86,87,89,"SOLID",0xf97316,0x0f172a,0xf97316,0xf97316,0x1e3a8a,0xf97316,"V. VAN DIJK",91,"H3:#dc2626,#ffffff,#1d4ed8"],
+    ["GERMANY","GER",89,88,91,87,"TRIM",0xf8fafc,0x0f172a,0x0f172a,0xf8fafc,0xd946ef,0x1e1b4b,"J. MUSIALA",91,"H3:#0f172a,#dc2626,#facc15"],
+    ["ITALY","ITA",87,85,87,89,"SOLID",0x2563eb,0xffffff,0xffffff,0x2563eb,0xffffff,0x2563eb,"G. DONNARUMMA",90,"V3:#16a34a,#ffffff,#dc2626"],
+    ["BELGIUM","BEL",86,88,88,82,"SOLID",0x991b1b,0xfacc15,0x0f172a,0x991b1b,0x38bdf8,0xffffff,"K. DE BRUYNE",91,"V3:#0f172a,#facc15,#dc2626"],
+    ["CROATIA","CRO",84,82,88,84,"STRIPES",0xef4444,0xffffff,0xffffff,0x1d4ed8,0x1e3a8a,0xef4444,"L. MODRIC",89,"H3:#dc2626,#ffffff,#1d4ed8|C:#ef4444"],
+    ["URUGUAY","URU",86,87,88,85,"SOLID",0x38bdf8,0x0f172a,0x0f172a,0x0f172a,0xffffff,0x38bdf8,"F. VALVERDE",90,"H3:#38bdf8,#ffffff,#38bdf8|TL:#facc15"],
+    ["COLOMBIA","COL",85,87,84,83,"TRIM",0xfacc15,0x1d4ed8,0x1d4ed8,0xdc2626,0x0f172a,0xf97316,"L. DIAZ",88,"H3:#facc15,#1d4ed8,#dc2626"],
+    ["MOROCCO","MAR",84,84,83,86,"TRIM",0xdc2626,0x15803d,0x15803d,0xdc2626,0xffffff,0xdc2626,"A. HAKIMI",88,"SOLID:#dc2626|C:#15803d"],
+    ["JAPAN","JPN",83,84,84,82,"SOLID",0x1e3a8a,0xffffff,0x1e3a8a,0x1e3a8a,0xffffff,0xdc2626,"T. KUBO",86,"SOLID:#ffffff|C:#dc2626"],
+    ["USA","USA",81,82,82,80,"SOLID",0xf8fafc,0x1e3a8a,0x1e3a8a,0xdc2626,0x1d4ed8,0xdc2626,"C. PULISIC",85,"H3:#dc2626,#ffffff,#dc2626|TL:#1e3a8a"],
+    ["SENEGAL","SEN",82,84,81,82,"TRIM",0xffffff,0x16a34a,0xffffff,0xffffff,0x16a34a,0xfacc15,"S. MANE",86,"V3:#16a34a,#facc15,#dc2626|C:#16a34a"],
+    ["SWITZERLAND","SUI",83,81,84,84,"SOLID",0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,0xdc2626,"G. XHAKA",87,"CROSS:#dc2626,#ffffff"],
+    ["DENMARK","DEN",82,82,83,82,"SOLID",0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,0xdc2626,"R. HOJLUND",84,"CROSS:#dc2626,#ffffff"],
+    ["NORWAY","NOR",87,91,86,81,"SASH",0xe11d48,0x1e3a8a,0xffffff,0x1e3a8a,0xffffff,0xe11d48,"E. HAALAND",94,"CROSS:#ef4444,#1e3a8a"],
+    ["MEXICO","MEX",81,81,81,80,"TRIM",0x15803d,0xdc2626,0xffffff,0xdc2626,0xffffff,0x15803d,"S. GIMENEZ",84,"V3:#15803d,#ffffff,#dc2626|C:#92400e"],
     ["SOUTH KOREA","KOR",82,86,81,80,"SOLID",0xe11d48,0x0f172a,0x0f172a,0xe11d48,0x0f172a,0x38bdf8,"H. SON",89,"SOLID:#ffffff|C:#e11d48"],
-    ["AUSTRALIA","AUS",78,77,78,79,"TRIM",0xfacc15,0x15803d,0x15803d,0xffffff,0x0f172a,0xfacc15,"M. RYON",80,"SOLID:#1e3a8a|TL:#ef4444"],
-    ["IRAN","IRN",79,82,78,77,"SOLID",0xffffff,0x16a34a,0xffffff,0xffffff,0xdc2626,0xffffff,"M. TAREMO",84,"H3:#16a34a,#ffffff,#dc2626|C:#dc2626"],
-    ["NIGERIA","NGA",83,88,80,80,"STRIPES",0x16a34a,0xffffff,0x16a34a,0x16a34a,0xffffff,0x16a34a,"V. OSIMHON",90,"V3:#16a34a,#ffffff,#16a34a"],
-    ["EGYPT","EGY",80,85,78,78,"SOLID",0xb91c1c,0xffffff,0xffffff,0x0f172a,0xffffff,0xb91c1c,"M. SALOH",91,"H3:#dc2626,#ffffff,#0f172a|C:#facc15"],
-    ["ALGERIA","ALG",80,82,80,79,"SOLID",0xffffff,0x16a34a,0xffffff,0x16a34a,0x16a34a,0xffffff,"R. MAHROZ",85,"V2:#16a34a,#ffffff|C:#dc2626"],
-    ["IVORY COAST","CIV",82,83,82,81,"SOLID",0xf97316,0x16a34a,0xf97316,0xf97316,0xffffff,0xf97316,"S. HALLOR",84,"V3:#f97316,#ffffff,#16a34a"],
-    ["GHANA","GHA",79,81,79,78,"SOLID",0xffffff,0xfacc15,0xffffff,0xffffff,0xdc2626,0xfacc15,"M. KUDOS",86,"H3:#dc2626,#facc15,#15803d|C:#0f172a"],
-    ["CAMEROON","CMR",79,81,79,78,"SOLID",0x16a34a,0xdc2626,0xdc2626,0xfacc15,0xffffff,0x16a34a,"B. MBEUMA",85,"V3:#16a34a,#dc2626,#facc15|C:#facc15"],
-    ["TUNISIA","TUN",77,76,78,78,"SOLID",0xdc2626,0xffffff,0xdc2626,0xdc2626,0xffffff,0xdc2626,"E. SKHIRO",80,"SOLID:#dc2626|C:#ffffff"],
-    ["MALI","MLI",78,79,80,77,"TRIM",0xfacc15,0x16a34a,0x16a34a,0xdc2626,0xffffff,0x16a34a,"Y. BISSOUMO",83,"V3:#16a34a,#facc15,#dc2626"],
-    ["SOUTH AFRICA","RSA",76,77,76,75,"TRIM",0xfacc15,0x15803d,0x15803d,0xfacc15,0x15803d,0xfacc15,"P. TAOU",79,"H3:#dc2626,#15803d,#1d4ed8|C:#facc15"],
-    ["CANADA","CAN",80,83,79,79,"SOLID",0xdc2626,0xffffff,0xdc2626,0xdc2626,0xffffff,0xdc2626,"A. DAVIOS",86,"V3:#dc2626,#ffffff,#dc2626|C:#dc2626"],
-    ["ECUADOR","ECU",82,81,83,83,"TRIM",0xfacc15,0x1e3a8a,0x1e3a8a,0x1e3a8a,0x1e3a8a,0xfacc15,"M. CAICEDA",87,"H3:#facc15,#1d4ed8,#dc2626|C:#facc15"],
-    ["CHILE","CHI",79,80,79,78,"SOLID",0xdc2626,0x1d4ed8,0x1d4ed8,0xffffff,0xffffff,0xdc2626,"A. SANCHAZ",83,"H2:#ffffff,#dc2626|TL:#1d4ed8"],
-    ["PERU","PER",77,77,77,77,"SASH",0xffffff,0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,"L. ADVINCULO",79,"V3:#dc2626,#ffffff,#dc2626"],
-    ["PARAGUAY","PAR",78,80,78,78,"STRIPES",0xdc2626,0xffffff,0x1d4ed8,0x1d4ed8,0x1d4ed8,0xffffff,"M. ALMIRAN",82,"H3:#dc2626,#ffffff,#1d4ed8|C:#facc15"],
-    ["VENEZUELA","VEN",78,80,78,77,"SOLID",0x7f1d1d,0xfacc15,0x7f1d1d,0x7f1d1d,0xffffff,0x7f1d1d,"S. RONDAN",81,"H3:#facc15,#1d4ed8,#dc2626"],
+    ["AUSTRALIA","AUS",78,77,78,79,"TRIM",0xfacc15,0x15803d,0x15803d,0xffffff,0x0f172a,0xfacc15,"M. RYAN",80,"SOLID:#1e3a8a|TL:#ef4444"],
+    ["IRAN","IRN",79,82,78,77,"SOLID",0xffffff,0x16a34a,0xffffff,0xffffff,0xdc2626,0xffffff,"M. TAREMI",84,"H3:#16a34a,#ffffff,#dc2626|C:#dc2626"],
+    ["NIGERIA","NGA",83,88,80,80,"STRIPES",0x16a34a,0xffffff,0x16a34a,0x16a34a,0xffffff,0x16a34a,"V. OSIMHEN",90,"V3:#16a34a,#ffffff,#16a34a"],
+    ["EGYPT","EGY",80,85,78,78,"SOLID",0xb91c1c,0xffffff,0xffffff,0x0f172a,0xffffff,0xb91c1c,"M. SALAH",91,"H3:#dc2626,#ffffff,#0f172a|C:#facc15"],
+    ["ALGERIA","ALG",80,82,80,79,"SOLID",0xffffff,0x16a34a,0xffffff,0x16a34a,0x16a34a,0xffffff,"R. MAHREZ",85,"V2:#16a34a,#ffffff|C:#dc2626"],
+    ["IVORY COAST","CIV",82,83,82,81,"SOLID",0xf97316,0x16a34a,0xf97316,0xf97316,0xffffff,0xf97316,"S. HALLER",84,"V3:#f97316,#ffffff,#16a34a"],
+    ["GHANA","GHA",79,81,79,78,"SOLID",0xffffff,0xfacc15,0xffffff,0xffffff,0xdc2626,0xfacc15,"M. KUDUS",86,"H3:#dc2626,#facc15,#15803d|C:#0f172a"],
+    ["CAMEROON","CMR",79,81,79,78,"SOLID",0x16a34a,0xdc2626,0xdc2626,0xfacc15,0xffffff,0x16a34a,"B. MBEUMO",85,"V3:#16a34a,#dc2626,#facc15|C:#facc15"],
+    ["TUNISIA","TUN",77,76,78,78,"SOLID",0xdc2626,0xffffff,0xdc2626,0xdc2626,0xffffff,0xdc2626,"E. SKHIRI",80,"SOLID:#dc2626|C:#ffffff"],
+    ["MALI","MLI",78,79,80,77,"TRIM",0xfacc15,0x16a34a,0x16a34a,0xdc2626,0xffffff,0x16a34a,"Y. BISSOUMA",83,"V3:#16a34a,#facc15,#dc2626"],
+    ["SOUTH AFRICA","RSA",76,77,76,75,"TRIM",0xfacc15,0x15803d,0x15803d,0xfacc15,0x15803d,0xfacc15,"P. TAU",79,"H3:#dc2626,#15803d,#1d4ed8|C:#facc15"],
+    ["CANADA","CAN",80,83,79,79,"SOLID",0xdc2626,0xffffff,0xdc2626,0xdc2626,0xffffff,0xdc2626,"A. DAVIES",86,"V3:#dc2626,#ffffff,#dc2626|C:#dc2626"],
+    ["ECUADOR","ECU",82,81,83,83,"TRIM",0xfacc15,0x1e3a8a,0x1e3a8a,0x1e3a8a,0x1e3a8a,0xfacc15,"M. CAICEDO",87,"H3:#facc15,#1d4ed8,#dc2626|C:#facc15"],
+    ["CHILE","CHI",79,80,79,78,"SOLID",0xdc2626,0x1d4ed8,0x1d4ed8,0xffffff,0xffffff,0xdc2626,"A. SANCHEZ",83,"H2:#ffffff,#dc2626|TL:#1d4ed8"],
+    ["PERU","PER",77,77,77,77,"SASH",0xffffff,0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,"L. ADVINCULA",79,"V3:#dc2626,#ffffff,#dc2626"],
+    ["PARAGUAY","PAR",78,80,78,78,"STRIPES",0xdc2626,0xffffff,0x1d4ed8,0x1d4ed8,0x1d4ed8,0xffffff,"M. ALMIRON",82,"H3:#dc2626,#ffffff,#1d4ed8|C:#facc15"],
+    ["VENEZUELA","VEN",78,80,78,77,"SOLID",0x7f1d1d,0xfacc15,0x7f1d1d,0x7f1d1d,0xffffff,0x7f1d1d,"S. RONDON",81,"H3:#facc15,#1d4ed8,#dc2626"],
     ["BOLIVIA","BOL",73,74,73,72,"SOLID",0x15803d,0xffffff,0xffffff,0x15803d,0xdc2626,0xfacc15,"R. VACA",75,"H3:#dc2626,#facc15,#15803d"],
-    ["COSTA RICA","CRC",75,75,74,76,"SOLID",0xdc2626,0x1d4ed8,0x1d4ed8,0xffffff,0xffffff,0x1d4ed8,"K. NAVOS",83,"H3:#1d4ed8,#dc2626,#1d4ed8"],
-    ["JAMAICA","JAM",76,80,75,75,"SASH",0xfacc15,0x15803d,0x0f172a,0xfacc15,0x0f172a,0xfacc15,"L. BAILOY",82,"DIAMOND:#15803d,#facc15,#0f172a"],
-    ["PANAMA","PAN",75,75,75,75,"SOLID",0xdc2626,0xffffff,0xdc2626,0xdc2626,0xffffff,0x1d4ed8,"A. CARRASQUILLO",78,"H2:#ffffff,#dc2626|TL:#1d4ed8"],
-    ["HONDURAS","HON",73,74,72,72,"STRIPES",0xffffff,0x38bdf8,0xffffff,0xffffff,0x38bdf8,0xffffff,"A. LOZANA",76,"H3:#38bdf8,#ffffff,#38bdf8"],
-    ["AUSTRIA","AUT",83,82,85,82,"SOLID",0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,0x0f172a,"M. SABITZOR",86,"H3:#dc2626,#ffffff,#dc2626"],
-    ["TURKEY","TUR",83,84,85,81,"TRIM",0xffffff,0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,"H. CALHANOGLA",87,"SOLID:#dc2626|C:#ffffff"],
+    ["COSTA RICA","CRC",75,75,74,76,"SOLID",0xdc2626,0x1d4ed8,0x1d4ed8,0xffffff,0xffffff,0x1d4ed8,"K. NAVAS",83,"H3:#1d4ed8,#dc2626,#1d4ed8"],
+    ["JAMAICA","JAM",76,80,75,75,"SASH",0xfacc15,0x15803d,0x0f172a,0xfacc15,0x0f172a,0xfacc15,"L. BAILEY",82,"DIAMOND:#15803d,#facc15,#0f172a"],
+    ["PANAMA","PAN",75,75,75,75,"SOLID",0xdc2626,0xffffff,0xdc2626,0xdc2626,0xffffff,0x1d4ed8,"A. CARRASQUILLA",78,"H2:#ffffff,#dc2626|TL:#1d4ed8"],
+    ["HONDURAS","HON",73,74,72,72,"STRIPES",0xffffff,0x38bdf8,0xffffff,0xffffff,0x38bdf8,0xffffff,"A. LOZANO",76,"H3:#38bdf8,#ffffff,#38bdf8"],
+    ["AUSTRIA","AUT",83,82,85,82,"SOLID",0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,0x0f172a,"M. SABITZER",86,"H3:#dc2626,#ffffff,#dc2626"],
+    ["TURKEY","TUR",83,84,85,81,"TRIM",0xffffff,0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,"H. CALHANOGLU",87,"SOLID:#dc2626|C:#ffffff"],
     ["UKRAINE","UKR",82,83,82,81,"SOLID",0xfacc15,0x2563eb,0xfacc15,0xfacc15,0x2563eb,0xfacc15,"A. DOVBYK",85,"H2:#2563eb,#facc15"],
-    ["POLAND","POL",81,86,80,79,"SOLID",0xffffff,0xdc2626,0xdc2626,0xffffff,0xdc2626,0xffffff,"R. LEWANDOWSKO",90,"H2:#ffffff,#dc2626"],
-    ["SWEDEN","SWE",82,87,81,79,"TRIM",0xfacc15,0x1d4ed8,0x1d4ed8,0xfacc15,0x1e3a8a,0xfacc15,"A. ISOK",87,"CROSS:#1d4ed8,#facc15"],
-    ["SERBIA","SRB",82,85,82,80,"SOLID",0xb91c1c,0xffffff,0xb91c1c,0xb91c1c,0xffffff,0x1d4ed8,"D. VLAHOVAC",86,"H3:#dc2626,#1d4ed8,#ffffff"],
-    ["SCOTLAND","SCO",80,78,82,80,"SOLID",0x1e3a8a,0xffffff,0xffffff,0xdc2626,0xffffff,0x1e3a8a,"S. MCTOMINO",84,"CROSS:#1e3a8a,#ffffff"],
-    ["WALES","WAL",78,79,78,78,"SOLID",0xdc2626,0xfacc15,0xffffff,0xdc2626,0xfacc15,0x15803d,"B. JOHNSAN",81,"H2:#ffffff,#16a34a|C:#dc2626"],
-    ["CZECHIA","CZE",80,81,81,79,"SOLID",0xdc2626,0x1d4ed8,0x1d4ed8,0xdc2626,0xffffff,0xdc2626,"P. SCHACK",84,"H2:#ffffff,#dc2626|TL:#1d4ed8"],
-    ["HUNGARY","HUN",80,80,82,78,"TRIM",0xb91c1c,0x15803d,0xffffff,0x15803d,0xffffff,0xb91c1c,"D. SZOBOSZLAO",86,"H3:#dc2626,#ffffff,#15803d"],
-    ["SLOVAKIA","SVK",79,77,80,81,"SOLID",0x1d4ed8,0xffffff,0x1d4ed8,0x1d4ed8,0xffffff,0x1d4ed8,"M. SKRINIU",85,"H3:#ffffff,#1d4ed8,#dc2626|C:#dc2626"],
-    ["SLOVENIA","SVN",79,82,78,79,"SOLID",0xffffff,0x38bdf8,0xffffff,0xffffff,0x1e3a8a,0x38bdf8,"J. OBLOK",90,"H3:#ffffff,#1d4ed8,#dc2626"],
-    ["ROMANIA","ROU",78,78,78,78,"SOLID",0xfacc15,0x1d4ed8,0xfacc15,0xfacc15,0xdc2626,0xfacc15,"R. DRAGUSAN",81,"V3:#1d4ed8,#facc15,#dc2626"],
-    ["GREECE","GRE",79,80,78,79,"SOLID",0xffffff,0x1d4ed8,0xffffff,0xffffff,0x1d4ed8,0xffffff,"V. PAVLIDOS",82,"H3:#1d4ed8,#ffffff,#1d4ed8|TL:#1d4ed8"],
-    ["REPUBLIC OF IRELAND","IRL",76,77,75,77,"SOLID",0x16a34a,0xffffff,0xffffff,0x16a34a,0xffffff,0x16a34a,"E. FERGUSAN",79,"V3:#16a34a,#ffffff,#f97316"],
-    ["FINLAND","FIN",75,76,75,74,"CROSS",0xffffff,0x1d4ed8,0x1d4ed8,0xffffff,0x1d4ed8,0xffffff,"L. HRADECKO",81,"CROSS:#ffffff,#1d4ed8"],
-    ["ICELAND","ISL",75,77,75,74,"SOLID",0x1d4ed8,0xdc2626,0x1d4ed8,0x1d4ed8,0xffffff,0x1d4ed8,"A. GUDMUNDSSAN",81,"CROSS:#1d4ed8,#dc2626"],
-    ["ALBANIA","ALB",77,77,77,78,"SOLID",0xdc2626,0x0f172a,0x0f172a,0xdc2626,0xffffff,0xdc2626,"K. ASLLANO",80,"SOLID:#dc2626|C:#0f172a"],
-    ["GEORGIA","GEO",79,84,77,77,"STRIPES",0xffffff,0xdc2626,0x0f172a,0xffffff,0x0f172a,0xdc2626,"K. KVARATSKHELIO",88,"CROSS:#ffffff,#dc2626"],
-    ["NORTH MACEDONIA","MKD",74,74,76,73,"SASH",0xdc2626,0xfacc15,0xdc2626,0xdc2626,0xffffff,0xfacc15,"E. ELMOS",79,"SOLID:#dc2626|C:#facc15"],
-    ["BOSNIA","BIH",76,79,75,75,"SOLID",0x1d4ed8,0xffffff,0x1d4ed8,0x1d4ed8,0xffffff,0x1d4ed8,"E. DZEKA",82,"V2:#1d4ed8,#facc15"],
-    ["MONTENEGRO","MNE",74,75,73,75,"TRIM",0xdc2626,0xfacc15,0xdc2626,0xdc2626,0xffffff,0xdc2626,"S. SAVAC",81,"SOLID:#dc2626|C:#facc15"],
-    ["BULGARIA","BUL",73,74,73,72,"SOLID",0xffffff,0x16a34a,0x16a34a,0xdc2626,0xdc2626,0xffffff,"K. DESPODAV",77,"H3:#ffffff,#16a34a,#dc2626"],
-    ["NORTHERN IRELAND","NIR",74,73,74,75,"SOLID",0x16a34a,0xffffff,0xffffff,0x16a34a,0xffffff,0x1e3a8a,"C. BRADLOY",77,"CROSS:#ffffff,#dc2626"],
+    ["POLAND","POL",81,86,80,79,"SOLID",0xffffff,0xdc2626,0xdc2626,0xffffff,0xdc2626,0xffffff,"R. LEWANDOWSKI",90,"H2:#ffffff,#dc2626"],
+    ["SWEDEN","SWE",82,87,81,79,"TRIM",0xfacc15,0x1d4ed8,0x1d4ed8,0xfacc15,0x1e3a8a,0xfacc15,"A. ISAK",87,"CROSS:#1d4ed8,#facc15"],
+    ["SERBIA","SRB",82,85,82,80,"SOLID",0xb91c1c,0xffffff,0xb91c1c,0xb91c1c,0xffffff,0x1d4ed8,"D. VLAHOVIC",86,"H3:#dc2626,#1d4ed8,#ffffff"],
+    ["SCOTLAND","SCO",80,78,82,80,"SOLID",0x1e3a8a,0xffffff,0xffffff,0xdc2626,0xffffff,0x1e3a8a,"S. MCTOMINAY",84,"CROSS:#1e3a8a,#ffffff"],
+    ["WALES","WAL",78,79,78,78,"SOLID",0xdc2626,0xfacc15,0xffffff,0xdc2626,0xfacc15,0x15803d,"B. JOHNSON",81,"H2:#ffffff,#16a34a|C:#dc2626"],
+    ["CZECHIA","CZE",80,81,81,79,"SOLID",0xdc2626,0x1d4ed8,0x1d4ed8,0xdc2626,0xffffff,0xdc2626,"P. SCHICK",84,"H2:#ffffff,#dc2626|TL:#1d4ed8"],
+    ["HUNGARY","HUN",80,80,82,78,"TRIM",0xb91c1c,0x15803d,0xffffff,0x15803d,0xffffff,0xb91c1c,"D. SZOBOSZLAI",86,"H3:#dc2626,#ffffff,#15803d"],
+    ["SLOVAKIA","SVK",79,77,80,81,"SOLID",0x1d4ed8,0xffffff,0x1d4ed8,0x1d4ed8,0xffffff,0x1d4ed8,"M. SKRINIAR",85,"H3:#ffffff,#1d4ed8,#dc2626|C:#dc2626"],
+    ["SLOVENIA","SVN",79,82,78,79,"SOLID",0xffffff,0x38bdf8,0xffffff,0xffffff,0x1e3a8a,0x38bdf8,"J. OBLAK",90,"H3:#ffffff,#1d4ed8,#dc2626"],
+    ["ROMANIA","ROU",78,78,78,78,"SOLID",0xfacc15,0x1d4ed8,0xfacc15,0xfacc15,0xdc2626,0xfacc15,"R. DRAGUSIN",81,"V3:#1d4ed8,#facc15,#dc2626"],
+    ["GREECE","GRE",79,80,78,79,"SOLID",0xffffff,0x1d4ed8,0xffffff,0xffffff,0x1d4ed8,0xffffff,"V. PAVLIDIS",82,"H3:#1d4ed8,#ffffff,#1d4ed8|TL:#1d4ed8"],
+    ["REPUBLIC OF IRELAND","IRL",76,77,75,77,"SOLID",0x16a34a,0xffffff,0xffffff,0x16a34a,0xffffff,0x16a34a,"E. FERGUSON",79,"V3:#16a34a,#ffffff,#f97316"],
+    ["FINLAND","FIN",75,76,75,74,"CROSS",0xffffff,0x1d4ed8,0x1d4ed8,0xffffff,0x1d4ed8,0xffffff,"L. HRADECKY",81,"CROSS:#ffffff,#1d4ed8"],
+    ["ICELAND","ISL",75,77,75,74,"SOLID",0x1d4ed8,0xdc2626,0x1d4ed8,0x1d4ed8,0xffffff,0x1d4ed8,"A. GUDMUNDSSON",81,"CROSS:#1d4ed8,#dc2626"],
+    ["ALBANIA","ALB",77,77,77,78,"SOLID",0xdc2626,0x0f172a,0x0f172a,0xdc2626,0xffffff,0xdc2626,"K. ASLLANI",80,"SOLID:#dc2626|C:#0f172a"],
+    ["GEORGIA","GEO",79,84,77,77,"STRIPES",0xffffff,0xdc2626,0x0f172a,0xffffff,0x0f172a,0xdc2626,"K. KVARATSKHELIA",88,"CROSS:#ffffff,#dc2626"],
+    ["NORTH MACEDONIA","MKD",74,74,76,73,"SASH",0xdc2626,0xfacc15,0xdc2626,0xdc2626,0xffffff,0xfacc15,"E. ELMAS",79,"SOLID:#dc2626|C:#facc15"],
+    ["BOSNIA","BIH",76,79,75,75,"SOLID",0x1d4ed8,0xffffff,0x1d4ed8,0x1d4ed8,0xffffff,0x1d4ed8,"E. DZEKO",82,"V2:#1d4ed8,#facc15"],
+    ["MONTENEGRO","MNE",74,75,73,75,"TRIM",0xdc2626,0xfacc15,0xdc2626,0xdc2626,0xffffff,0xdc2626,"S. SAVIC",81,"SOLID:#dc2626|C:#facc15"],
+    ["BULGARIA","BUL",73,74,73,72,"SOLID",0xffffff,0x16a34a,0x16a34a,0xdc2626,0xdc2626,0xffffff,"K. DESPODOV",77,"H3:#ffffff,#16a34a,#dc2626"],
+    ["NORTHERN IRELAND","NIR",74,73,74,75,"SOLID",0x16a34a,0xffffff,0xffffff,0x16a34a,0xffffff,0x1e3a8a,"C. BRADLEY",77,"CROSS:#ffffff,#dc2626"],
     ["ISRAEL","ISR",75,77,76,73,"SOLID",0x38bdf8,0xffffff,0xffffff,0x38bdf8,0xffffff,0x38bdf8,"O. GLOUKH",79,"H3:#1d4ed8,#ffffff,#1d4ed8|C:#1d4ed8"],
-    ["SAUDI ARABIA","KSA",76,77,76,75,"SOLID",0x15803d,0xffffff,0x15803d,0x15803d,0xffffff,0x15803d,"S. AL-DAWSARO",80,"SOLID:#15803d|C:#ffffff"],
+    ["SAUDI ARABIA","KSA",76,77,76,75,"SOLID",0x15803d,0xffffff,0x15803d,0x15803d,0xffffff,0x15803d,"S. AL-DAWSARI",80,"SOLID:#15803d|C:#ffffff"],
     ["QATAR","QAT",75,77,75,73,"SOLID",0x7f1d1d,0xffffff,0x7f1d1d,0x7f1d1d,0xffffff,0x7f1d1d,"A. AFIF",81,"V2:#ffffff,#7f1d1d"],
-    ["IRAQ","IRQ",74,75,74,73,"SOLID",0x16a34a,0xffffff,0x16a34a,0x16a34a,0xffffff,0x16a34a,"A. HUSSEON",77,"H3:#dc2626,#ffffff,#0f172a|C:#16a34a"],
-    ["UAE","UAE",73,74,73,72,"TRIM",0xffffff,0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,"F. LIMO",76,"H3:#16a34a,#ffffff,#0f172a|TL:#dc2626"],
-    ["UZBEKISTAN","UZB",75,76,75,75,"SOLID",0x2563eb,0xffffff,0x2563eb,0x2563eb,0xffffff,0x2563eb,"E. SHOMURODAV",79,"H3:#38bdf8,#ffffff,#16a34a"],
-    ["JORDAN","JOR",74,76,73,73,"SOLID",0xdc2626,0xffffff,0xdc2626,0xdc2626,0xffffff,0xdc2626,"M. AL-TAMARO",79,"H3:#0f172a,#ffffff,#16a34a|TL:#dc2626"],
-    ["CHINA PR","CHN",71,72,70,71,"SOLID",0xdc2626,0xfacc15,0xdc2626,0xdc2626,0xffffff,0xdc2626,"WU LOI",75,"SOLID:#dc2626|TL:#facc15"],
-    ["INDIA","IND",69,70,68,69,"SOLID",0x2563eb,0xf97316,0x2563eb,0x2563eb,0xf97316,0x2563eb,"S. CHHETRO",72,"H3:#f97316,#ffffff,#16a34a|C:#1d4ed8"],
-    ["THAILAND","THA",70,71,70,69,"SOLID",0x1d4ed8,0xdc2626,0x1d4ed8,0x1d4ed8,0xdc2626,0xffffff,"C. SONGKRASAN",74,"H3:#dc2626,#1d4ed8,#dc2626"],
-    ["VIETNAM","VIE",70,70,70,70,"SOLID",0xdc2626,0xfacc15,0xdc2626,0xdc2626,0xffffff,0xdc2626,"NGUYEN QUANG",73,"SOLID:#dc2626|C:#facc15"],
-    ["INDONESIA","IDN",71,71,71,72,"SOLID",0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,0xdc2626,"J. IDZAS",75,"H2:#dc2626,#ffffff"],
-    ["MALAYSIA","MAS",69,70,69,68,"STRIPES",0xfacc15,0x0f172a,0x0f172a,0xfacc15,0x1d4ed8,0xffffff,"A. AIMON",73,"H3:#dc2626,#ffffff,#dc2626|TL:#1e3a8a"],
-    ["NEW ZEALAND","NZL",74,77,73,73,"SOLID",0xffffff,0x0f172a,0xffffff,0xffffff,0x0f172a,0xffffff,"C. WOAD",81,"SOLID:#1e3a8a|C:#dc2626"],
-    ["DR CONGO","COD",78,79,78,78,"SASH",0x38bdf8,0xdc2626,0x38bdf8,0x38bdf8,0xffffff,0x38bdf8,"C. MBEMBO",82,"SOLID:#38bdf8|C:#facc15"],
+    ["IRAQ","IRQ",74,75,74,73,"SOLID",0x16a34a,0xffffff,0x16a34a,0x16a34a,0xffffff,0x16a34a,"A. HUSSEIN",77,"H3:#dc2626,#ffffff,#0f172a|C:#16a34a"],
+    ["UAE","UAE",73,74,73,72,"TRIM",0xffffff,0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,"F. LIMA",76,"H3:#16a34a,#ffffff,#0f172a|TL:#dc2626"],
+    ["UZBEKISTAN","UZB",75,76,75,75,"SOLID",0x2563eb,0xffffff,0x2563eb,0x2563eb,0xffffff,0x2563eb,"E. SHOMURODOV",79,"H3:#38bdf8,#ffffff,#16a34a"],
+    ["JORDAN","JOR",74,76,73,73,"SOLID",0xdc2626,0xffffff,0xdc2626,0xdc2626,0xffffff,0xdc2626,"M. AL-TAAMARI",79,"H3:#0f172a,#ffffff,#16a34a|TL:#dc2626"],
+    ["CHINA PR","CHN",71,72,70,71,"SOLID",0xdc2626,0xfacc15,0xdc2626,0xdc2626,0xffffff,0xdc2626,"WU LEI",75,"SOLID:#dc2626|TL:#facc15"],
+    ["INDIA","IND",69,70,68,69,"SOLID",0x2563eb,0xf97316,0x2563eb,0x2563eb,0xf97316,0x2563eb,"S. CHHETRI",72,"H3:#f97316,#ffffff,#16a34a|C:#1d4ed8"],
+    ["THAILAND","THA",70,71,70,69,"SOLID",0x1d4ed8,0xdc2626,0x1d4ed8,0x1d4ed8,0xdc2626,0xffffff,"C. SONGKRASIN",74,"H3:#dc2626,#1d4ed8,#dc2626"],
+    ["VIETNAM","VIE",70,70,70,70,"SOLID",0xdc2626,0xfacc15,0xdc2626,0xdc2626,0xffffff,0xdc2626,"NGUYEN QUANG HAI",73,"SOLID:#dc2626|C:#facc15"],
+    ["INDONESIA","IDN",71,71,71,72,"SOLID",0xdc2626,0xffffff,0xffffff,0xdc2626,0xffffff,0xdc2626,"J. IDZES",75,"H2:#dc2626,#ffffff"],
+    ["MALAYSIA","MAS",69,70,69,68,"STRIPES",0xfacc15,0x0f172a,0x0f172a,0xfacc15,0x1d4ed8,0xffffff,"A. AIMAN",73,"H3:#dc2626,#ffffff,#dc2626|TL:#1e3a8a"],
+    ["NEW ZEALAND","NZL",74,77,73,73,"SOLID",0xffffff,0x0f172a,0xffffff,0xffffff,0x0f172a,0xffffff,"C. WOOD",81,"SOLID:#1e3a8a|C:#dc2626"],
+    ["DR CONGO","COD",78,79,78,78,"SASH",0x38bdf8,0xdc2626,0x38bdf8,0x38bdf8,0xffffff,0x38bdf8,"C. MBEMBA",82,"SOLID:#38bdf8|C:#facc15"],
     ["BURKINA FASO","BFA",77,77,76,78,"SOLID",0x16a34a,0xdc2626,0x16a34a,0x16a34a,0xffffff,0x16a34a,"E. TAPSOBA",84,"H2:#dc2626,#16a34a|C:#facc15"],
-    ["GUINEA","GUI",76,81,75,74,"V3",0xdc2626,0xfacc15,0x16a34a,0xdc2626,0xffffff,0x16a34a,"S. GUIRASSO",87,"V3:#dc2626,#facc15,#16a34a"],
-    ["CAPE VERDE","CPV",75,76,75,74,"SOLID",0x1d4ed8,0xdc2626,0x1d4ed8,0x1d4ed8,0xffffff,0x1d4ed8,"LOGAN COSTO",79,"H3:#1d4ed8,#dc2626,#1d4ed8|C:#facc15"],
-    ["GABON","GAB",75,80,74,72,"SOLID",0xfacc15,0x1d4ed8,0x1d4ed8,0xfacc15,0xffffff,0x16a34a,"P. AUBAMEYONG",84,"H3:#16a34a,#facc15,#38bdf8"],
-    ["ZAMBIA","ZAM",74,77,73,72,"SOLID",0x16a34a,0xf97316,0x16a34a,0x16a34a,0xf97316,0x0f172a,"P. DAKO",78,"SOLID:#16a34a|TL:#f97316"],
-    ["ANGOLA","ANG",75,77,74,74,"SOLID",0xdc2626,0x0f172a,0x0f172a,0xdc2626,0xffffff,0xdc2626,"GELSAN DALA",78,"H2:#dc2626,#0f172a|C:#facc15"],
+    ["GUINEA","GUI",76,81,75,74,"V3",0xdc2626,0xfacc15,0x16a34a,0xdc2626,0xffffff,0x16a34a,"S. GUIRASSY",87,"V3:#dc2626,#facc15,#16a34a"],
+    ["CAPE VERDE","CPV",75,76,75,74,"SOLID",0x1d4ed8,0xdc2626,0x1d4ed8,0x1d4ed8,0xffffff,0x1d4ed8,"LOGAN COSTA",79,"H3:#1d4ed8,#dc2626,#1d4ed8|C:#facc15"],
+    ["GABON","GAB",75,80,74,72,"SOLID",0xfacc15,0x1d4ed8,0x1d4ed8,0xfacc15,0xffffff,0x16a34a,"P. AUBAMEYANG",84,"H3:#16a34a,#facc15,#38bdf8"],
+    ["ZAMBIA","ZAM",74,77,73,72,"SOLID",0x16a34a,0xf97316,0x16a34a,0x16a34a,0xf97316,0x0f172a,"P. DAKA",78,"SOLID:#16a34a|TL:#f97316"],
+    ["ANGOLA","ANG",75,77,74,74,"SOLID",0xdc2626,0x0f172a,0x0f172a,0xdc2626,0xffffff,0xdc2626,"GELSON DALA",78,"H2:#dc2626,#0f172a|C:#facc15"],
     ["EL SALVADOR","SLV",72,72,72,72,"SOLID",0x1d4ed8,0xffffff,0x1d4ed8,0x1d4ed8,0xffffff,0x1d4ed8,"B. GIL",74,"H3:#1d4ed8,#ffffff,#1d4ed8|C:#facc15"]
 ];
+
+// Real 18-man international squads per country:
+// [0..10] Starters: GK, RB, CB, CB, LB, CM, CM, CM, RW, ST, LW
+// [11..17] Bench:   GK, CB, RB, CM, CM, RW, ST
+const REAL_SQUADS_BY_CODE = {
+    ARG: ["E. MARTINEZ","N. MOLINA","C. ROMERO","LIS. MARTINEZ","N. TAGLIAFICO","R. DE PAUL","E. FERNANDEZ","A. MAC ALLISTER","L. MESSI","LAU. MARTINEZ","J. ALVAREZ","G. RULLI","N. OTAMENDI","G. MONTIEL","L. PAREDES","G. LO CELSO","N. GONZALEZ","A. GARNACHO"],
+    FRA: ["M. MAIGNAN","J. KOUNDE","W. SALIBA","D. UPAMECANO","T. HERNANDEZ","A. TCHOUAMENI","E. CAMAVINGA","A. RABIOT","O. DEMBELE","K. MBAPPE","B. BARCOLA","B. SAMBA","I. KONATE","M. GUSTO","W. ZAIRE-EMERY","M. OLISE","R. KOLO MUANI","M. THURAM"],
+    ESP: ["U. SIMON","D. CARVAJAL","R. LE NORMAND","A. LAPORTE","M. CUCURELLA","RODRI","F. RUIZ","PEDRI","L. YAMAL","A. MORATA","N. WILLIAMS","D. RAYA","P. CUBARSI","P. PORRO","M. ZUBIMENDI","D. OLMO","F. TORRES","M. OYARZABAL"],
+    ENG: ["J. PICKFORD","K. WALKER","J. STONES","M. GUEHI","L. SHAW","D. RICE","J. BELLINGHAM","P. FODEN","B. SAKA","H. KANE","A. GORDON","D. HENDERSON","E. KONSA","T. ALEXANDER-ARNOLD","K. MAINOO","C. PALMER","J. BOWEN","O. WATKINS"],
+    BRA: ["ALISSON","DANILO","MARQUINHOS","G. MAGALHAES","G. ARANA","B. GUIMARAES","L. PAQUETA","JOELINTON","RAPHINHA","RODRYGO","VINICIUS JR","EDERSON","E. MILITAO","VANDERSON","ANDRE","GERSON","SAVINHO","ENDRICK"],
+    POR: ["D. COSTA","J. CANCELO","R. DIAS","G. INACIO","N. MENDES","VITINHA","B. FERNANDES","B. SILVA","R. LEAO","C. RONALDO","P. NETO","J. SA","A. SILVA","D. DALOT","J. NEVES","J. PALHINHA","F. CONCEICAO","D. JOTA"],
+    NED: ["B. VERBRUGGEN","D. DUMFRIES","V. VAN DIJK","S. DE VRIJ","N. AKE","F. DE JONG","T. REIJNDERS","R. GRAVENBERCH","X. SIMONS","B. BROBBEY","C. GAKPO","M. FLEKKEN","M. DE LIGT","J. FRIMPONG","T. KOOPMEINERS","J. SCHOUTEN","D. MALEN","J. ZIRKZEE"],
+    GER: ["M. TER STEGEN","J. KIMMICH","A. RUDIGER","J. TAH","M. MITTELSTADT","R. ANDRICH","P. GROSS","F. WIRTZ","J. MUSIALA","K. HAVERTZ","S. GNABRY","O. BAUMANN","N. SCHLOTTERBECK","B. HENRICHS","A. PAVLOVIC","A. STILLER","L. SANE","N. FULLKRUG"],
+    ITA: ["G. DONNARUMMA","G. DI LORENZO","A. BASTONI","R. CALAFIORI","F. DIMARCO","N. BARELLA","S. TONALI","D. FRATTESI","F. CHIESA","M. RETEGUI","M. ZACCAGNI","G. VICARIO","A. BUONGIORNO","A. CAMBIASO","S. RICCI","L. PELLEGRINI","G. RASPADORI","M. KEAN"],
+    BEL: ["K. CASTEELS","T. CASTAGNE","W. FAES","Z. DEBAST","A. THEATE","A. ONANA","Y. TIELEMANS","K. DE BRUYNE","J. DOKU","R. LUKAKU","L. TROSSARD","M. SELS","K. DE WINTER","T. MEUNIER","O. MANGALA","C. DE KETELAERE","D. LUKEBAKIO","L. OPENDA"],
+    CRO: ["D. LIVAKOVIC","J. STANISIC","J. SUTALO","J. GVARDIOL","B. SOSA","L. MODRIC","M. KOVACIC","M. PASALIC","L. SUCIC","A. KRAMARIC","I. PERISIC","I. IVUSIC","D. CALETA-CAR","J. JURANOVIC","M. BATURINA","P. SUCIC","M. PJACA","A. BUDIMIR"],
+    URU: ["S. ROCHET","N. NANDEZ","R. ARAUJO","J. GIMENEZ","M. OLIVERA","F. VALVERDE","M. UGARTE","R. BENTANCUR","F. PELLISTRI","D. NUNEZ","M. ARAUJO","S. MELE","S. BUENO","G. VARELA","N. DE LA CRUZ","G. DE ARRASCAETA","B. RODRIGUEZ","L. SUAREZ"],
+    COL: ["C. VARGAS","D. MUNOZ","D. SANCHEZ","J. LUCUMI","J. MOJICA","J. LERMA","R. RIOS","J. RODRIGUEZ","J. ARIAS","J. CORDOBA","L. DIAZ","A. MONTERO","C. CUESTA","S. ARIAS","M. URIBE","K. CASTANO","L. SINISTERRA","J. DURAN"],
+    MAR: ["Y. BOUNOU","A. HAKIMI","N. AGUERD","R. SAISS","N. MAZRAOUI","S. AMRABAT","A. OUNAHI","B. DIAZ","H. ZIYECH","Y. EN-NESYRI","A. EZZALZOULI","M. MOHAMEDI","C. RIAD","M. CHIBI","B. EL KHANNOUSS","I. SAIBARI","E. BEN SEGHIR","S. RAHIMI"],
+    JPN: ["Z. SUZUKI","Y. SUGAWARA","K. ITAKURA","T. TOMIYASU","H. ITO","W. ENDO","H. MORITA","T. MINAMINO","T. KUBO","A. UEDA","K. MITOMA","K. OSAKO","K. MACHIDA","Y. NAKAYAMA","A. TANAKA","D. KAMADA","R. DOAN","K. FURUHASHI"],
+    USA: ["M. TURNER","S. DEST","C. RICHARDS","T. REAM","A. ROBINSON","T. ADAMS","W. MCKENNIE","Y. MUSAH","T. WEAH","F. BALOGUN","C. PULISIC","E. HORVATH","M. ROBINSON","J. SCALLY","J. CARDOSO","G. REYNA","B. AARONSON","R. PEPI"],
+    SEN: ["E. MENDY","K. DIATTA","K. KOULIBALY","M. NIAKHATE","I. JAKOBS","I. GUEYE","P. M. SARR","P. GUEYE","I. SARR","N. JACKSON","S. MANE","S. DIENG","A. DIALLO","Y. SABALY","L. CAMARA","I. NDIAYE","H. DIALLO","B. DIA"],
+    SUI: ["G. KOBEL","S. WIDMER","M. AKANJI","N. ELVEDI","R. RODRIGUEZ","G. XHAKA","R. FREULER","M. AEBISCHER","D. NDOYE","B. EMBOLO","R. VARGAS","Y. MVOGO","F. SCHAR","L. STERGIOU","D. ZAKARIA","F. RIEDER","Z. AMDOUNI","N. OKAFOR"],
+    DEN: ["K. SCHMEICHEL","A. BAH","J. ANDERSEN","A. CHRISTENSEN","J. MAEHLE","P. HOJBJERG","M. HJULMAND","C. ERIKSEN","A. SKOV OLSEN","R. HOJLUND","M. DAMSGAARD","M. HERMANSEN","J. VESTERGAARD","R. KRISTENSEN","C. NORGAARD","M. JENSEN","G. ISAKSEN","J. WIND"],
+    NOR: ["O. NYLAND","J. RYERSON","K. AJER","L. OSTIGARD","D. MOLLER WOLFE","S. BERGE","M. ODEGAARD","M. THORSBY","O. BOBB","E. HAALAND","A. NUSA","E. SELVIK","A. HANCHE-OLSEN","M. PEDERSEN","P. BERG","K. THORSTVEDT","A. SORLOTH","J. STRAND LARSEN"],
+    MEX: ["L. MALAGON","J. SANCHEZ","C. MONTES","J. VASQUEZ","J. GALLARDO","E. ALVAREZ","L. CHAVEZ","O. PINEDA","U. ANTUNA","S. GIMENEZ","J. QUINONES","G. OCHOA","I. REYES","J. ARAUJO","L. ROMO","C. RODRIGUEZ","C. HUERTA","R. JIMENEZ"],
+    KOR: ["JO HYEON-WOO","SEOL YOUNG-WOO","KIM MIN-JAE","CHO YU-MIN","LEE MYUNG-JAE","HWANG IN-BEOM","PARK YONG-WOO","LEE JAE-SUNG","LEE KANG-IN","OH SE-HUN","H. SON","KIM SEUNG-GYU","JUNG SEUNG-HYUN","KIM MOON-HWAN","PAIK SEUNG-HO","HONG HYUN-SEOK","HWANG HEE-CHAN","CHO GUE-SUNG"],
+    AUS: ["M. RYAN","N. ATKINSON","H. SOUTTAR","K. ROWLES","A. BEHICH","J. IRVINE","K. BACCUS","R. MCGREE","M. BOYLE","M. DUKE","C. GOODWIN","J. GAUCI","C. BURGESS","J. BOS","A. O'NEILL","A. HRUSTIC","N. IRANKUNDA","K. YENGI"],
+    IRN: ["A. BEIRANVAND","R. REZAEIAN","H. KANAANI","S. KHALILZADEH","M. MOHAMMADI","S. EZATOLAHI","S. GHODDOS","O. EBRAHIMI","A. JAHANBAKHSH","S. AZMOUN","M. TAREMI","P. NIAZMAND","M. HOSSEINI","S. HARDANI","M. MOHEBI","M. GHAEDI","A. GHOLIZADEH","K. ANSARIFARD"],
+    NGA: ["S. NWABALI","O. AINA","W. TROOST-EKONG","C. BASSEY","B. ONYEMAECHI","W. NDIDI","F. ONYEKA","A. IWOBI","S. CHUKWUEZE","V. OSIMHEN","A. LOOKMAN","M. OKOYE","S. AJAYI","B. OSAYI-SAMUEL","R. ONYEDIKA","F. DELE-BASHIRU","M. SIMON","V. BONIFACE"],
+    EGY: ["M. EL SHENAWY","M. HANY","M. ABDELMONEM","R. RABIA","M. HAMDY","M. FATHI","E. ASHOUR","ZIZO","M. SALAH","M. MOHAMED","O. MARMOUSH","M. ABOU GABAL","A. HEGAZI","O. KAMAL","M. ELNENY","H. FATHY","TREZEGUET","O. FAISAL"],
+    ALG: ["A. MANDREA","Y. ATAL","A. MANDI","R. BENSEBAINI","R. AIT-NOURI","I. BENNACER","N. BENTALEB","H. AOUAR","R. MAHREZ","A. GOUIRI","M. AMOURA","A. OUKIDJA","M. TOUGAI","M. FARSI","R. ZERROUKI","F. CHAIBI","S. BENRAHMA","B. BOUNEDJAH"],
+    CIV: ["Y. FOFANA","W. SINGO","E. NDICKA","O. KOSSOUNOU","G. KONAN","F. KESSIE","I. SANGARE","S. FOFANA","N. PEPE","S. HALLER","S. ADINGRA","B. SANGARE","O. DIOMANDE","S. AURIER","J. M. SERI","M. DIOMANDE","O. DIAKITE","K. KONATE"],
+    GHA: ["L. ATI-ZIGI","T. LAMPTEY","M. SALISU","A. DJIKU","G. MENSAH","T. PARTEY","E. OWUSU","M. KUDUS","A. SEMENYO","I. WILLIAMS","J. AYEW","J. WOLLACOTT","D. AMARTEY","A. SEIDU","S. ABDUL SAMED","I. SULEMANA","A. FATAWU","E. NUAMAH"],
+    CMR: ["A. ONANA","J. TCHATCHOUA","C. WOOH","M. NGADEU","N. TOLO","A. ZAMBO ANGUISSA","C. BALEBA","M. HONGLA","B. MBEUMO","V. ABOUBAKAR","N. NGAMALEU","D. EPASSY","J. CASTELLETTO","E. EBOSE","O. NTCHAM","Y. NEYOU","C. BASSOGOG","F. MAGRI"],
+    TUN: ["A. DAHMEN","W. KECHRIDA","M. TALBI","Y. MERIAH","A. ABDI","E. SKHIRI","A. LAIDOUNI","H. MEJBRI","E. ACHOURI","S. JAZIRI","Y. MSAKNI","B. BEN SAID","D. BRONN","Y. VALERY","M. BEN ROMDHANE","H. RAFIA","S. LTAIEF","H. JOUINI"],
+    MLI: ["D. DIARRA","H. TRAORE","B. KOUYATE","S. NIAKATE","M. HAIDARA","Y. BISSOUMA","M. CAMARA","A. HAIDARA","D. NENE","E. B. TOURE","K. DOUMBIA","I. DIAWARA","M. FOFANA","F. SACKO","L. COULIBALY","D. SAMASSEKOU","A. TRAORE","L. SINAYOKO"],
+    RSA: ["R. WILLIAMS","K. MUDAU","S. XULU","M. MVALA","A. MODIBA","T. MOKOENA","S. SITHOLE","T. ZWANE","P. TAU","E. MAKGOPA","O. APPOLLIS","V. MOTHWA","N. SIBISI","N. MOBBIE","B. AUBAAS","P. MASWANGANYI","E. MOKWANA","L. FOSTER"],
+    CAN: ["M. CREPEAU","A. JOHNSTON","M. BOMBITO","D. CORNELIUS","A. DAVIES","S. EUSTAQUIO","I. KONE","T. BUCHANAN","J. SHAFFELBURG","J. DAVID","C. LARIN","D. ST. CLAIR","K. MILLER","R. LARYEA","J. OSORIO","M. CHOINIERE","L. MILLAR","T. OLUWASEYI"],
+    ECU: ["H. GALINDEZ","A. PRECIADO","F. TORRES","W. PACHO","P. HINCAPIE","M. CAICEDO","A. FRANCO","K. PAEZ","G. PLATA","E. VALENCIA","J. SARMIENTO","A. DOMINGUEZ","J. ORDONEZ","P. ESTUPINAN","C. GRUEZO","J. CIFUENTES","A. MENA","K. RODRIGUEZ"],
+    CHI: ["B. CORTES","M. ISLA","P. DIAZ","G. MARIPAN","G. SUAZO","E. PULGAR","R. ECHEVERRIA","D. VALDES","D. OSORIO","E. VARGAS","A. SANCHEZ","G. ARIAS","B. KUSCEVIC","F. LOYOLA","M. NUNEZ","V. DAVILA","C. PALACIOS","B. BRERETON"],
+    PER: ["P. GALLESE","L. ADVINCULA","C. ZAMBRANO","A. CALLENS","M. LOPEZ","R. TAPIA","W. CARTAGENA","S. PENA","A. POLO","G. LAPADULA","E. FLORES","C. CACEDA","M. ARAUJO","O. SONNE","P. QUISPE","J. CASTILLO","B. REYNA","P. GUERRERO"],
+    PAR: ["R. FERNANDEZ","J. CACERES","G. GOMEZ","O. ALDERETE","J. ALONSO","A. CUBAS","D. BOBADILLA","D. GOMEZ","M. ALMIRON","A. SANABRIA","J. ENCISO","C. CORONEL","F. BALBUENA","G. VELAZQUEZ","M. VILLASANTI","A. ROMERO","R. SOSA","I. PITTA"],
+    VEN: ["R. ROMO","J. ARAMBURU","N. FERRARESI","Y. OSORIO","M. NAVARRO","J. MARTINEZ","Y. HERRERA","T. SEGOVIA","E. BELLO","S. RONDON","Y. SOTELDO","J. GRATEROL","W. ANGEL","A. GONZALEZ","T. RINCON","C. CASSERES","D. MACHIS","J. CADIZ"],
+    BOL: ["G. VISCARRA","D. MEDINA","L. HAQUIN","M. SUAREZ","R. FERNANDEZ","H. CUELLAR","G. VILLAMIL","R. VACA","M. TERCEROS","C. ALGARANAZ","L. CHAVEZ","C. LAMPE","J. SAGREDO","Y. ROCHA","E. VACA","B. CESPEDES","J. CUELLAR","E. MONTEIRO"],
+    CRC: ["K. NAVAS","G. TAYLOR","J. MITCHELL","F. CALVO","J. VARGAS","O. GALO","B. AGUILERA","J. BRENES","J. CAMPBELL","M. UGALDE","A. ZAMORA","P. SEQUEIRA","J. CASCANTE","H. QUIROS","J. MADRIGAL","A. BRAN","J. ALCOCER","A. CONTRERAS"],
+    JAM: ["A. BLAKE","D. LEMBIKISA","D. LOWE","E. PINNOCK","G. LEIGH","K. PALMER","B. DE CORDOVA-REID","J. LATIBEAUDIERE","L. BAILEY","M. ANTONIO","D. GRAY","J. WAITE","M. HOLGATE","A. BELL","J. RUSSELL","I. HAYDEN","R. CEPHAS","S. NICHOLSON"],
+    PAN: ["O. MOSQUERA","M. MURILLO","J. CORDOBA","R. MILLER","E. DAVIS","A. CARRASQUILLA","C. MARTINEZ","E. BARCENAS","J. RODRIGUEZ","J. FAJARDO","I. DIAZ","L. MEJIA","F. ESCOBAR","C. BLACKMAN","A. GODOY","C. HARVEY","C. YANIS","E. GUERRERO"],
+    HON: ["E. MENJIVAR","A. NAJAR","D. MALDONADO","L. VEGA","J. ROSALES","K. ARRIAGA","D. FLORES","E. RODRIGUEZ","R. RIVAS","A. LOZANO","L. PALMA","H. FONSECA","M. SANTOS","C. MELENDEZ","J. ALVAREZ","A. LOPEZ","M. CHIRINOS","J. BENGUCHE"],
+    AUT: ["P. PENTZ","S. POSCH","P. LIENHART","K. DANSO","P. MWENE","N. SEIWALD","K. LAIMER","M. SABITZER","C. BAUMGARTNER","M. ARNAUTOVIC","R. SCHMID","A. SCHLAGER","G. TRAUNER","A. PRASS","F. GRILLITSCH","P. WIMMER","M. GREGORITSCH","J. ADAMU"],
+    TUR: ["M. GUNOK","M. MULDUR","M. DEMIRAL","A. BARDAKCI","F. KADIOGLU","H. CALHANOGLU","O. KOKCU","I. YUKSEK","A. GULER","B. ALPER YILMAZ","K. YILDIZ","U. CAKIR","S. AKAYDIN","Z. CELIK","K. AYHAN","I. KAHVECI","K. AKTURKOGLU","S. KILICSOY"],
+    UKR: ["A. TRUBIN","Y. KONOPLIA","I. ZABARNYI","M. MATVIYENKO","V. MYKOLENKO","O. ZINCHENKO","M. SHAPARENKO","G. SUDAKOV","V. TSYGANKOV","A. DOVBYK","M. MUDRYK","A. LUNIN","M. TALOVIEROV","O. TYMCHYK","V. BRAZHKO","R. MALINOVSKYI","O. ZUBKOV","R. YAREMCHUK"],
+    POL: ["L. SKORUPSKI","P. FRANKOWSKI","J. BEDNAREK","J. KIWIOR","N. ZALEWSKI","P. ZIELINSKI","S. SZYMANSKI","J. MODER","M. KAMINSKI","R. LEWANDOWSKI","K. SWIDERSKI","M. BULKA","P. DAWIDOWICZ","B. BERESZYNSKI","K. URBANSKI","T. ROMANCZUK","M. SKORAS","K. PIATEK"],
+    SWE: ["V. JOHANSSON","E. KRAFTH","V. LINDELOF","I. HIEN","G. GUDMUNDSSON","Y. AYARI","H. LARSSON","D. KULUSEVSKI","A. ELANGA","V. GYOKERES","A. ISAK","R. OLSEN","C. STARFELT","K. SEMA","J. KARLSTROM","L. BERGVALL","S. NANASI","G. NILSSON"],
+    SRB: ["P. RAJKOVIC","K. NEDELJKOVIC","N. MILENKOVIC","S. PAVLOVIC","V. BIRMANCEVIC","S. LUKIC","N. MAKSIMOVIC","L. SAMARDZIC","A. ZIVKOVIC","D. VLAHOVIC","A. MITROVIC","D. PETROVIC","S. BABIC","M. VELJKOVIC","I. ILIC","M. GRUJIC","F. KOSTIC","L. JOVIC"],
+    SCO: ["A. GUNN","A. RALSTON","G. HANLEY","S. MCKENNA","A. ROBERTSON","B. GILMOUR","S. MCTOMINAY","J. MCGINN","B. DOAK","C. ADAMS","R. CHRISTIE","C. GORDON","J. SOUTTAR","A. HICKEY","K. MCLEAN","L. FERGUSON","L. MORGAN","L. DYKES"],
+    WAL: ["D. WARD","C. ROBERTS","J. RODON","B. DAVIES","N. WILLIAMS","E. AMPADU","J. JAMES","H. WILSON","B. JOHNSON","K. MOORE","D. JAMES","K. DARLOW","C. MEPHAM","B. CABANGO","J. SHEEHAN","S. THOMAS","L. KOUMAS","M. HARRIS"],
+    CZE: ["M. KOVAR","V. COUFAL","T. HOLES","L. KREJCI","D. JURASEK","T. SOUCEK","L. PROVOD","P. SULC","V. CERNY","P. SCHICK","A. HLOZEK","J. STANEK","R. HRANAC","M. VITIK","L. CERV","A. BARAK","O. LINGR","T. CHORY"],
+    HUN: ["D. DIBUSZ","L. NEGO","W. ORBAN","M. DARDAI","M. KERKEZ","A. SCHAFER","A. NAGY","D. SZOBOSZLAI","R. SALLAI","B. VARGA","Z. NAGY","P. GULACSI","B. BALOGH","B. BOLLA","T. NIKITSCHER","D. GAZDAG","K. CSOBOTH","M. ADAM"],
+    SVK: ["M. DUBRAVKA","P. PEKARIK","M. SKRINIAR","D. VAVRO","D. HANCKO","S. LOBOTKA","O. DUDA","J. KUCKA","I. SCHRANZ","D. STRELEC","L. HARASLIN","M. RODAK","N. GYOMBER","A. OBERT","L. BENES","T. RIGO","T. SUSLOV","R. BOZENIK"],
+    SVN: ["J. OBLAK","Z. KARNICNIK","V. DRKUSIC","J. BIJOL","E. JANZA","A. GNEZDA CERIN","T. ELSNIK","P. STOJANOVIC","J. MLAKAR","B. SESKO","A. SPORAR","V. BELEC","D. BREKALO","J. BALKOVEC","J. GORENC STANKOVIC","S. LOVRIC","T. HORVAT","Z. VIPOTNIK"],
+    ROU: ["F. NITA","A. RATIU","R. DRAGUSIN","A. BURCA","N. BANCU","M. MARIN","R. MARIN","N. STANCIU","D. MAN","D. DRAGUS","V. MIHAILA","H. MOLDOVAN","A. RUS","V. MOGOS","D. OLARU","I. HAGI","F. COMAN","G. PUSCAS"],
+    GRE: ["O. VLACHODIMOS","L. ROTA","K. MAVROPANOS","K. KOULIERAKIS","K. TSIMIKAS","M. SIOPIS","D. KOURBELIS","A. BAKASETAS","G. MASOURAS","V. PAVLIDIS","C. TZOLIS","K. TZOLAKIS","P. HATZIDIAKOS","G. VAGIANNIDIS","C. ZAFEIRIS","P. MANTALOS","D. PELKAS","F. IOANNIDIS"],
+    IRL: ["C. KELLEHER","S. COLEMAN","N. COLLINS","D. O'SHEA","R. BRADY","J. CULLEN","J. KNIGHT","F. AZAZ","C. OGBENE","E. FERGUSON","S. SZMODICS","M. TRAVERS","J. O'BRIEN","M. DOHERTY","J. MOLUMBY","W. SMALLBONE","K. MCATEER","A. IDAH"],
+    FIN: ["L. HRADECKY","N. ALHO","R. IVANOV","A. HOSKONEN","J. URONEN","G. KAMARA","R. SCHULLER","F. JENSEN","O. ANTMAN","J. POHJANPALO","R. LOD","J. JORONEN","M. PELTOLA","I. NISKANEN","K. KAIRINEN","L. WALTA","B. KALLMAN","T. PUKKI"],
+    ISL: ["H. VALDIMARSSON","A. SAMPSTED","S. INGASON","D. GRETARSSON","L. TOMASSON","I. JOHANNESSON","J. GUDMUNDSSON","H. HARALDSSON","J. THORSTEINSSON","O. OSKARSSON","A. GUDMUNDSSON","E. OLAFSSON","V. PALSSON","G. THORARINSSON","A. TRAUSTASON","W. WILLUMSSON","M. ELLERTSSON","A. GUDJOHNSEN"],
+    ALB: ["T. STRAKOSHA","E. HYSAJ","B. DJIMSITI","A. ISMAJLI","M. MITAJ","K. ASLLANI","Y. RAMADANI","Q. LACI","J. ASANI","R. MANAJ","N. BAJRAMI","E. BERISHA","M. KUMBULLA","I. BALLIU","K. BARE","E. MUCI","T. SEFERI","A. BROJA"],
+    GEO: ["G. MAMARDASHVILI","O. KAKABADZE","G. KASHIA","L. DVALI","G. TSITAISHVILI","G. KOCHORASHVILI","O. KITEISHVILI","G. CHAKVETADZE","Z. DAVITASHVILI","G. MIKAUTADZE","K. KVARATSKHELIA","G. LORIA","G. GVELESIANI","G. GOCHOLEISHVILI","N. KVEKVESKIRI","A. MEKVABISHVILI","S. LOBZHANIDZE","B. ZIVZIVADZE"],
+    MKD: ["S. DIMITRIEVSKI","B. DIMOSKI","N. SERAFIMOV","V. MUSLIU","E. ALIOSKI","E. BARDHI","J. ATANASOV","E. ELMAS","D. CHURLINOV","B. MIOVSKI","A. TRAJKOVSKI","D. SHISHKOVSKI","G. ZAJKOV","S. ASHKOVSKI","I. ALIMI","T. KOSTADINOV","L. QAMILI","M. RISTOVSKI"],
+    BIH: ["N. VASILJ","J. GAZIBEGOVIC","N. KATIC","A. BARISIC","S. KOLASINAC","A. GIGOVIC","D. BURNIC","B. TAHIROVIC","E. BAJRAKTAROVIC","E. DZEKO","E. DEMIROVIC","M. ZOVKO","E. BICAKCIC","A. DEDIC","I. SUNJIC","D. HUSEINBASIC","H. HAJRADINOVIC","H. TABAKOVIC"],
+    MNE: ["D. PETKOVIC","A. MARUSIC","S. SAVIC","I. VUJACIC","R. RADUNOVIC","M. JANKOVIC","M. BAKIC","D. CAMAJ","S. JOVETIC","N. KRSTOVIC","M. OSMANAGIC","I. NIKIC","N. SIPCIC","M. VESOVIC","V. JOVOVIC","E. KUC","M. VUKOTIC","S. MUGOSA"],
+    BUL: ["D. MITOV","V. POPOV","A. PETKOV","Z. ATANASOV","F. NURNBERGER","I. GRUEV","G. KOSTADINOV","F. KRASTEV","K. DESPODOV","A. KOLEV","M. MINCHEV","I. DYULGEROV","S. PETROV","I. TURITSOV","I. CHOCHEV","V. PANAYOTOV","R. KIRILOV","G. RUSEV"],
+    NIR: ["B. PEACOCK-FARRELL","C. BRADLEY","D. BALLARD","P. MCNAIR","T. HUME","S. CHARLES","A. MCCANN","I. PRICE","P. SMYTH","D. CHARLES","C. MARSHALL","P. CHARLES","E. TOAL","C. BROWN","G. SAVILLE","J. THOMPSON","E. GALBRAITH","J. MAGENNIS"],
+    ISR: ["O. GLAZER","E. DASA","I. NACHMIAS","R. SHLOMO","D. REVIVO","M. ABU FANI","DOR PERETZ","O. GLOUKH","L. ABADA","T. BARIBO","M. SOLOMON","DAN. PERETZ","O. GANDELMAN","I. FEINGOLD","N. LAVI","M. JABER","A. KHALAILI","D. TURGEMAN"],
+    KSA: ["M. AL-OWAIS","S. ABDULHAMID","A. AL-BULAIHI","H. TAMBAKTI","Y. AL-SHAHRANI","M. KANNO","A. AL-KHAIBARI","N. AL-DAWSARI","S. AL-DAWSARI","F. AL-BURAIKAN","A. RADIF","A. AL-KASSAR","A. LAJAMI","S. AL-GHANNAM","F. AL-GHAMDI","M. AL-JUWAYR","A. GHAREEB","S. AL-SHEHRI"],
+    QAT: ["M. BARSHAM","P. MIGUEL","L. MENDES","T. SALMAN","H. AHMED","A. FATHI","J. GABER","H. AL-HAYDOS","A. AFIF","A. ALI","Y. ABDURISAG","S. AL-SHEEB","B. KHOUKHI","M. WAAD","K. BOUDIAF","A. HATEM","I. MOHAMAD","A. AL-RAWI"],
+    IRQ: ["J. HASSAN","H. ALI","R. SULAQA","Z. TAHSIN","M. DOSKI","A. AL-AMMARI","I. BAYESH","Z. IQBAL","Y. AMYN","A. HUSSEIN","A. JASIM","F. TALIB","M. NATEQ","M. HASSAN","O. RASHID","Y. MADJED","D. RESAN","M. ALI"],
+    UAE: ["K. EISA","K. AL-DHANHANI","K. AL-HASHEMI","K. KOUADIO","A. IDREES","Y. NADER","A. HAMAD","H. ABDALLA","F. LIMA","C. CANEDO","Y. AL-GHASSANI","A. KHASEIF","M. AL-ATTAS","Z. SULTAN","M. RASHID","T. AL-ZAABI","A. SALEH","B. BRUNO"],
+    UZB: ["U. YUSUPOV","K. ALIKULOV","A. KHUSANOV","R. ASHURMATOV","F. SAYFIEV","O. SHUKUROV","O. HAMROBEKOV","J. MASHARIPOV","A. FAYZULLAEV","E. SHOMURODOV","O. URUNOV","A. NEMATOV","A. ABDULLAEV","S. NASRULLAEV","J. ISKANDEROV","A. TURGUNBOEV","A. MOZGOY","B. ABDIKHOLIKOV"],
+    JOR: ["Y. ABULAIA","I. HADDAD","Y. AL-ARAB","A. NASIB","M. AL-MARDI","N. AL-RASHADAN","N. AL-RAWABDEH","M. ABU HASHEESH","M. AL-TAAMARI","Y. AL-NAIMAT","A. OLWAN","A. AL-FAKHORI","S. AL-AJALIN","E. HADDAD","I. SADEH","R. AYED","A. AL-ERSAN","A. AL-DARDOUR"],
+    CHN: ["WANG DALEI","GAO ZHUNYI","ZHU CHENJIE","JIANG GUANGTAI","LIU YANG","WANG SHANGYUAN","LI YUANYI","XIE WENNENG","WU LEI","ZHANG YUNING","WEI SHIHAO","YAN JUNLING","JIANG SHENGLONG","YANG ZEXIANG","XU HAOYANG","LIN LIANGMING","F. FERNANDINHO","BEHRAM ABDUWELI"],
+    IND: ["G. SINGH SANDHU","N. POOJARY","R. BHEKE","A. ALI","S. BOSE","A. THAPA","S. WANGJAM","B. SINGH","L. CHHANGTE","S. CHHETRI","M. SINGH","A. SINGH","S. JHINGAN","J. RANAWADE","J. SINGH","S. SAMAD","L. COLLACO","R. ALI"],
+    THA: ["P. KHAMMAI","N. MICKELSON","E. DOLAH","P. HEMVIBOON","T. BUNMATHAN","P. CHAMRATSAMEE","W. POMPHAN","C. SONGKRASIN","S. SARACHAT","S. CHAIDED","S. MUEANTA","S. TEDSUNGNOEN","S. THONGSONG","S. HAIPRAKHON","S. YOOVEN","W. KANITSRIBAMPEN","J. WONGKORN","T. DANGDA"],
+    VIE: ["NGUYEN FILIP","VU VAN THANH","BUI HOANG VIET ANH","QUE NGOC HAI","PHAN TUAN TAI","DO HUNG DUNG","NGUYEN HOANG DUC","NGUYEN QUANG HAI","PHAM TUAN HAI","NGUYEN TIEN LINH","BUI VI HAO","DANG VAN LAM","NGUYEN THANH CHUNG","HO TAN TAI","NGUYEN THAI SON","KHUAT VAN KHANG","NGUYEN VAN TOAN","DINH THANH BINH"],
+    IDN: ["M. PAES","S. WALSH","J. IDZES","M. HILGERS","C. VERDONK","T. HAYE","N. TJOE-A-ON","I. JENNER","M. FERDINAN","R. ORATMANGOEN","R. STRUICK","E. ARI","R. RIDHO","A. MANGKUALAM","R. KAMBUAYA","E. VIKRI","W. SULAEMAN","H. CARAKA"],
+    MAS: ["S. HAZMI","M. DAVIES","D. COOLS","D. TAN","L. CORBIN-ONG","E. WILKIN","S. KUTTY ABBA","N. LAINE","A. AIMAN","R. MORALES","F. HALIM","A. GHANI","S. SAAD","A. AZMI","P. JOSUE","B. GAN","A. RASHID","D. LOK"],
+    NZL: ["M. CROCOMBE","L. CACACE","N. BOXALL","T. BINDON","T. PAYNE","M. STAMENIC","M. GARBETT","J. BELL","E. JUST","C. WOOD","S. SINGH","O. SAIL","F. SURMAN","S. SUTTON","A. RUFER","C. HOWIESON","B. WAINE","K. BARBAROUSES"],
+    COD: ["L. MPASI","G. KALULU","C. MBEMBA","H. INONGA","A. MASUAKU","S. MOUTOUSSAMY","C. PICKEL","T. BONGONDA","M. ELIA","Y. WISSA","S. BANZA","D. BERTAUD","D. BATUBINSIKA","J. KAYEMBE","E. KAYEMBE","N. SADIKI","S. SILAS","F. MAYELE"],
+    BFA: ["H. KOFFI","I. KABORE","E. TAPSOBA","I. DAYO","S. YAGO","B. TOURE","G. SANGARE","C. BADOLO","B. TRAORE","D. OUATTARA","H. BANDE","K. NIKIEMA","A. NAGALO","A. OUEDRAOGO","S. BANSE","S. AZIZ KI","C. BAYALA","L. TRAORE"],
+    GUI: ["I. KONE","A. CONTE","M. DIAKHABY","J. JEANVIER","I. SYLLA","A. DIAWARA","M. CAMARA","I. MORIBA","F. KAMANO","S. GUIRASSY","M. BAYO","M. KONE","S. SOW","I. DIAKITE","A. TOURE","S. CISSE","A. BALDE","J. KANTE"],
+    CPV: ["VOZINHA","S. MOREIRA","LOGAN COSTA","ROBERTO LOPES","J. PAULO","K. PINA","J. MONTEIRO","D. DUARTE","R. MENDES","BEBE","G. RODRIGUES","B. VARELA","D. BORGES","W. TAVARES","P. ANDRADE","L. DUARTE","W. SEMEDO","J. CABRAL"],
+    GAB: ["L. MBABA","A. OYONO","B. ECUELE MANGA","A. APINDANGOYE","J. ECKOMIE","M. LEMINA","G. KANGA","D. NDONG","J. ALLEVINAH","P. AUBAMEYANG","D. BOUANGA","J. N. AMONOME","A. MOUCKETOU","J. OYONO","M. BITEGHE","E. BOCOUM","S. BABICKA","A. BOUPENDZA"],
+    ZAM: ["L. MULENGA","B. CHEPESHI","S. SUNZU","F. MUSONDA","R. KABWE","K. KANGWA","E. BANDA","L. BANDA","F. SAKALA","P. DAKA","E. CHILUFYA","T. NSONGA","G. MPHANDE","T. MWAPE","B. CHAIWA","C. CHAMA","K. MUSONDA","K. KAMPAMBA"],
+    ANG: ["NEBLU","E. AFONSO","K. GASPAR","J. BUATU","T. CARNEIRO","SHOW","FREDY","MAESTRO","Z. LUVUMBO","MABULULU","GELSON DALA","KADU","N. FORTUNA","D. CARMO","B. MUKENDI","ESTEFAN","MILSON","M. NZOLA"],
+    SLV: ["M. GONZALEZ","B. TAMACAS","R. DOMINGUEZ","J. SIBRIAN","A. LARIN","N. ORELLANA","C. MARTINEZ","L. HENRIQUEZ","J. HENRIQUEZ","B. GIL","N. BONILLA","T. ROMERO","A. CLAVEL","T. CRUZ","M. CARTAGENA","M. CEREN","E. CEREN","S. ORTIZ"]
+};
 
 const FIRST_INITIALS = ["A.","M.","L.","J.","R.","D.","C.","S.","E.","F.","N.","G.","P.","T.","K.","V."];
 const GENERIC_SURNAMES = ["SILVA","SANTOS","MARTINEZ","LOPEZ","GARCIA","RODRIGUEZ","FERNANDEZ","PEREZ","GOMEZ","DIAZ","TORRES","RAMIREZ","CRUZ","FLORES","RIVERA","MORALES","ORTIZ","CASTRO","VARGAS","RAMOS","KOWALSKI","NOVAK","MULLER","SCHMIDT","ROSSI","COSTA","DIALLO","TRAORE","KAMARA","MENSAH","KIM","PARK","TANAKA","SATO","HASSAN","ALI"];
@@ -2500,21 +2627,29 @@ function computePlayerPassingStat(pos, att, mid, def, seed, isStar = false) {
 }
 
 function generateRosterForNation(idx, code, ovr, att, mid, def, starName, starOvr) {
+    const realSquad = REAL_SQUADS_BY_CODE[code] || null;
+    const starNorm = (starName || "").toUpperCase();
     return POSITIONS_11.map((pos, i) => {
         const seed = (idx * 31 + i * 17);
-        const isStar = (i === 9); // ST or star slot
-        const isEnglandCam = (code === "ENG" && i === 8); // England attacker (RW #7) named Cam
-        const name = isEnglandCam ? "Cam" : (isStar ? starName : `${FIRST_INITIALS[seed % FIRST_INITIALS.length]} ${GENERIC_SURNAMES[(seed * 7) % GENERIC_SURNAMES.length]}`);
-        const pOvr = isEnglandCam ? Math.max(90, ovr) : (isStar ? starOvr : Math.max(65, Math.min(93, ovr + ((seed % 5) - 2))));
-        const pac = isEnglandCam ? 92 : Math.max(64, Math.min(97, (pos === "RW" || pos === "LW" || pos === "ST" ? att + 3 : mid) + ((seed % 7) - 3)));
-        const sho = isEnglandCam ? 91 : Math.max(52, Math.min(96, (pos === "ST" || pos === "RW" || pos === "LW" ? att + 2 : (pos === "CM" ? mid - 2 : 58))));
-        const pas = isEnglandCam ? 90 : computePlayerPassingStat(pos, att, mid, def, seed, isStar);
-        const df = Math.max(42, Math.min(94, (pos === "GK" || pos === "CB" || pos === "RB" || pos === "LB" ? def + 2 : (pos === "CM" ? mid - 4 : 48))));
-        const gkDiv = (pos === "GK") ? Math.max(70, Math.min(95, def + 3 + ((seed % 5) - 2))) : 50;
+        const realName = (realSquad && realSquad[i]) ? realSquad[i] : null;
+        const name = realName || ((i === 9) ? starName : `${FIRST_INITIALS[seed % FIRST_INITIALS.length]} ${GENERIC_SURNAMES[(seed * 7) % GENERIC_SURNAMES.length]}`);
+        const isStar = realName ? (realName.toUpperCase() === starNorm) : (i === 9);
+        const pOvr = isStar ? starOvr : Math.max(65, Math.min(93, ovr + ((seed % 5) - 2)));
+        const pac = Math.max(64, Math.min(97, (pos === "RW" || pos === "LW" || pos === "ST" ? att + 3 : mid) + ((seed % 7) - 3) + (isStar ? 2 : 0)));
+        const sho = Math.max(52, Math.min(96, (pos === "ST" || pos === "RW" || pos === "LW" ? att + 2 : (pos === "CM" ? mid - 2 : 58)) + (isStar ? 3 : 0)));
+        const pas = Math.min(96, computePlayerPassingStat(pos, att, mid, def, seed, isStar) + (isStar ? 3 : 0));
+        const df = Math.max(42, Math.min(94, (pos === "GK" || pos === "CB" || pos === "RB" || pos === "LB" ? def + 2 : (pos === "CM" ? mid - 4 : 48)) + (isStar && (pos === "GK" || pos === "CB" || pos === "RB" || pos === "LB") ? 3 : 0)));
+        const gkDiv = (pos === "GK") ? Math.max(70, Math.min(96, (isStar ? Math.max(starOvr, def + 4) : def + 3) + ((seed % 5) - 2))) : 50;
+        // Authentic jersey number for iconic stars (e.g. Messi #10 at RW)
+        let num = NUMBERS_11[i];
+        if (code === "ARG" && i === 8) num = 10;
+        else if (code === "ARG" && i === 7) num = 20;
+        else if (code === "POR" && i === 9) num = 7;
+        else if (code === "POR" && i === 8) num = 17;
         return {
             name,
             pos,
-            num: NUMBERS_11[i],
+            num,
             pac,
             sho,
             pas,
@@ -2530,9 +2665,12 @@ function generateRosterForNation(idx, code, ovr, att, mid, def, starName, starOv
 }
 
 function generateBenchForNation(idx, code, ovr, att, mid, def) {
+    const realSquad = REAL_SQUADS_BY_CODE[code] || null;
     return BENCH_POSITIONS_7.map((pos, i) => {
         const seed = (idx * 43 + (i + 13) * 23);
-        const name = `${FIRST_INITIALS[(seed + 5) % FIRST_INITIALS.length]} ${GENERIC_SURNAMES[(seed * 11 + 3) % GENERIC_SURNAMES.length]}`;
+        const name = (realSquad && realSquad[11 + i])
+            ? realSquad[11 + i]
+            : `${FIRST_INITIALS[(seed + 5) % FIRST_INITIALS.length]} ${GENERIC_SURNAMES[(seed * 11 + 3) % GENERIC_SURNAMES.length]}`;
         const pOvr = Math.max(63, Math.min(90, ovr - 2 + ((seed % 5) - 2)));
         const pac = Math.max(64, Math.min(95, (pos === "RW" || pos === "ST" ? att + 2 : mid) + ((seed % 7) - 3)));
         const sho = Math.max(50, Math.min(92, (pos === "ST" || pos === "RW" ? att : (pos === "CM" ? mid - 3 : 56))));
@@ -4131,10 +4269,10 @@ class BouncingGoalNet {
     }
 
     applyBallImpact(wx, wy, wz, vx, vy, vz) {
-        const radius = 3.0;
+        const radius = 3.25;
         const speed = Math.hypot(vx, vy, vz);
-        if (speed < 0.85) return;
-        const liftY = Math.min(0.75, speed * 0.055);
+        if (speed < 0.75) return;
+        const liftY = Math.min(1.15, speed * 0.08);
         this.sheets.forEach(s => {
             const arr = s.posAttr.array;
             for (let i = 0; i < s.count; i++) {
@@ -4145,21 +4283,21 @@ class BouncingGoalNet {
                 const dz = arr[ix + 2] - wz;
                 const dist = Math.hypot(dx, dy, dz);
                 if (dist < radius) {
-                    const falloff = Math.pow(1 - dist / radius, 1.45);
-                    // Calmer taut net billow that absorbs ball momentum cleanly without excessive springy rebound
-                    const tensionPull = Math.min(0.28, speed * 0.009) * falloff;
-                    s.velX[i] += vx * falloff * 0.36;
-                    s.velY[i] += (vy + liftY) * falloff * 0.28 - dy * tensionPull * 4.5;
-                    s.velZ[i] += vz * falloff * 0.34 - dz * tensionPull * 4.5;
+                    const falloff = Math.pow(1 - dist / radius, 1.40);
+                    // Balanced taut net billow: lively ripple & catch without excessive rubbery bouncing
+                    const tensionPull = Math.min(0.36, speed * 0.0115) * falloff;
+                    s.velX[i] += vx * falloff * 0.53;
+                    s.velY[i] += (vy + liftY) * falloff * 0.41 - dy * tensionPull * 6.2;
+                    s.velZ[i] += vz * falloff * 0.50 - dz * tensionPull * 6.2;
                 }
             }
         });
     }
 
     update(dt) {
-        // Balanced spring tension + stronger damping catches the ball smoothly and settles with less bounce
-        const kSpring = 10.5;
-        const damping = Math.pow(0.055, dt);
+        // Balanced spring stiffness & damping for natural mid-range net bounce and clean settle
+        const kSpring = 12.2;
+        const damping = Math.pow(0.105, dt);
 
         this.sheets.forEach(s => {
             const arr = s.posAttr.array;
@@ -4184,10 +4322,10 @@ class BouncingGoalNet {
                     if (this.side === 1 && arr[ix] < this.goalLineX + 0.05) arr[ix] = this.goalLineX + 0.05;
                     if (this.side === -1 && arr[ix] > this.goalLineX - 0.05) arr[ix] = this.goalLineX - 0.05;
 
-                    // Controlled realistic net pocket stretch up to 0.88m without rubbery over-bounce
+                    // Natural taut pocket stretch up to 1.22m (between old 1.55m and calm 0.88m)
                     const stretch = Math.hypot(arr[ix] - s.restX[i], arr[ix + 1] - s.restY[i], arr[ix + 2] - s.restZ[i]);
-                    if (stretch > 0.88) {
-                        const ratio = 0.88 / stretch;
+                    if (stretch > 1.22) {
+                        const ratio = 1.22 / stretch;
                         arr[ix] = s.restX[i] + (arr[ix] - s.restX[i]) * ratio;
                         arr[ix + 1] = s.restY[i] + (arr[ix + 1] - s.restY[i]) * ratio;
                         arr[ix + 2] = s.restZ[i] + (arr[ix + 2] - s.restZ[i]) * ratio;
@@ -7020,7 +7158,7 @@ function updateGoalReplay(dt) {
     const depthIntoGoal = Math.abs(BALL.x) - hw;
     if (depthIntoGoal > 2.35 && Math.abs(BALL.z) < GOAL_W / 2) {
         const activeNet = (REPLAY.goalSide === 1) ? rightGoalNet : leftGoalNet;
-        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.14, BALL.vy * 0.14, BALL.vz * 0.14);
+        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.18, BALL.vy * 0.18, BALL.vz * 0.18);
     }
 
     // Smoothly interpolate all 22 Players & their biomechanical animations
@@ -7675,6 +7813,210 @@ function startGkBallHold(gk, caughtDuringDive, scoopDur = 0) {
     }
 }
 
+// Compute exact 3D world-space hitbox of the goalkeeper matching syncPlayer3D's standing or diving posture
+function getGoalkeeperHitbox(gk) {
+    if (gk.diveTimer > 0) {
+        const dur = gk.diveDuration || 0.72;
+        const progress = Math.max(0, Math.min(1, 1 - (gk.diveTimer / dur)));
+        const highDiveFactor = Math.min(1, Math.max(0.08, ((gk.diveTargetY || 1.1) - 0.30) / (GOAL_H - 0.30)));
+        const dirZ = gk.diveDirZ || 1;
+
+        let heightY, yMin, yMax, leadReach, trailReach;
+        if (progress < 0.16) {
+            const u = progress / 0.16;
+            const s = u * u * (3 - 2 * u);
+            heightY = -0.14 * Math.sin(u * Math.PI) + 0.24 * s;
+            const centerY = (1.02 * (1 - s)) + (heightY + 0.42) * s;
+            yMin = Math.max(0.04, centerY - (0.95 * (1 - s) + 0.46 * s));
+            yMax = centerY + (1.02 * (1 - s) + 0.48 * s);
+            leadReach = 0.62 + 0.58 * s;
+            trailReach = 0.52;
+        } else if (progress < 0.68) {
+            const u = (progress - 0.16) / 0.52;
+            const arc = Math.sin(u * Math.PI);
+            heightY = 0.25 + arc * (0.20 + highDiveFactor * 0.92);
+            const centerY = heightY + 0.34;
+            yMin = Math.max(0.04, centerY - 0.44);
+            yMax = centerY + 0.48;
+            leadReach = 1.24 + 0.42 * Math.min(1, u * 2.6);
+            trailReach = 0.56;
+        } else {
+            const u = (progress - 0.68) / 0.32;
+            const s = u * u * (3 - 2 * u);
+            heightY = 0.25 + (1 - s) * 0.08;
+            const centerY = heightY + 0.30;
+            yMin = 0.04;
+            yMax = centerY + 0.44;
+            leadReach = 1.48 - 0.22 * s;
+            trailReach = 0.54;
+        }
+
+        const zTrail = gk.z - dirZ * trailReach;
+        const zLead = gk.z + dirZ * leadReach;
+        return {
+            x: gk.x,
+            yMin,
+            yMax,
+            zMin: Math.min(zTrail, zLead),
+            zMax: Math.max(zTrail, zLead),
+            centerY: (yMin + yMax) * 0.5,
+            centerZ: (zTrail + zLead) * 0.5,
+            isDiving: true
+        };
+    }
+
+    if (gk.gkGetUpTimer > 0) {
+        return {
+            x: gk.x,
+            yMin: 0.04,
+            yMax: 1.32,
+            zMin: gk.z - 0.62,
+            zMax: gk.z + 0.62,
+            centerY: 0.68,
+            centerZ: gk.z,
+            isDiving: false
+        };
+    }
+
+    // Upright / athletic set stance (feet to raised gloved hands)
+    return {
+        x: gk.x,
+        yMin: 0.04,
+        yMax: 2.18,
+        zMin: gk.z - 0.66,
+        zMax: gk.z + 0.66,
+        centerY: 1.12,
+        centerZ: gk.z,
+        isDiving: false
+    };
+}
+
+// Physical swept-segment goalkeeper save collision: a ball passing through a standing or diving GK is ALWAYS saved!
+function checkPhysicalGoalkeeperSave(prevX, prevY, prevZ) {
+    if (BALL.owner || BALL.pickupCooldown > 0) return false;
+    if (MATCH.state !== 'PLAYING' && MATCH.state !== 'PENALTY_SHOOTOUT') return false;
+
+    const ballR = 0.26;
+    const dxSeg = BALL.x - prevX;
+    const segLen = Math.hypot(dxSeg, BALL.y - prevY, BALL.z - prevZ);
+
+    for (let i = 0; i < players.length; i++) {
+        const gk = players[i];
+        if (!gk.isGK || gk.gkHoldingBall) continue;
+        if (gk === BALL.lastKicker && BALL.kickIgnoreTimer > 0) continue;
+
+        const sideSign = (gk.teamIdx === 0) ? 1 : -1;
+        const movingTowardGk = (gk.teamIdx === 0 && BALL.vx < -0.6) || (gk.teamIdx === 1 && BALL.vx > 0.6);
+        // Only save balls moving toward this keeper's goal or right at his body
+        if (!movingTowardGk && Math.abs(BALL.x - gk.x) > 0.72) continue;
+
+        const minX = Math.min(prevX, BALL.x) - 0.48;
+        const maxX = Math.max(prevX, BALL.x) + 0.48;
+        if (gk.x < minX || gk.x > maxX) continue;
+
+        const t = (Math.abs(dxSeg) > 0.0005)
+            ? Math.max(0, Math.min(1, (gk.x - prevX) / dxSeg))
+            : 0.5;
+        const hitX = prevX + dxSeg * t;
+        const hitY = prevY + (BALL.y - prevY) * t;
+        const hitZ = prevZ + (BALL.z - prevZ) * t;
+
+        if (Math.abs(hitX - gk.x) > 0.60) continue;
+
+        const hb = getGoalkeeperHitbox(gk);
+        const insideZ = (hitZ >= hb.zMin - ballR && hitZ <= hb.zMax + ballR);
+        const insideY = (hitY >= hb.yMin - ballR && hitY <= hb.yMax + ballR);
+        if (!insideZ || !insideY) continue;
+
+        // Physical contact confirmed! Snap ball to contact plane so it never visually tunnels behind the keeper
+        BALL.x = gk.x + sideSign * 0.34;
+        BALL.y = Math.max(0.28, hitY);
+        BALL.z = hitZ;
+
+        const shotSpd = Math.hypot(BALL.vx, BALL.vz);
+        const gkDiv = gk.data.div || gk.data.def || 85;
+        const halfSpanZ = Math.max(0.35, (hb.zMax - hb.zMin) * 0.5);
+        const halfSpanY = Math.max(0.35, (hb.yMax - hb.yMin) * 0.5);
+        const edgeZ = Math.abs(hitZ - hb.centerZ) / (halfSpanZ + ballR);
+        const edgeY = Math.abs(hitY - hb.centerY) / (halfSpanY + ballR);
+        const edgeFactor = Math.max(edgeZ, edgeY);
+
+        if (MATCH.state === 'PENALTY_SHOOTOUT') {
+            if (!PENALTY_STATE.shotScored && !PENALTY_STATE.shotResolved) {
+                if (shotSpd < 29.0 && edgeFactor < 0.72) {
+                    BALL.owner = gk;
+                    BALL.isShot = false;
+                    BALL.vx = 0; BALL.vy = 0; BALL.vz = 0;
+                    gk.gkHoldingBall = true;
+                    gk.caughtDuringDive = gk.diveTimer > 0;
+                    gk.gkCatchBlend = gk.diveTimer > 0 ? 0.15 : 1.0;
+                    SFX.playSave(true);
+                    showEventBanner(`🧤 PENALTY CAUGHT BY ${gk.data.name}!`, 2.0);
+                } else {
+                    BALL.vx = -Math.abs(BALL.vx) * 0.35 - 5.5;
+                    BALL.vz = (gk.diveDirZ || (hitZ >= gk.z ? 1 : -1)) * 9.5;
+                    BALL.vy = 3.2;
+                    BALL.isShot = false;
+                    SFX.playSave(false);
+                    showEventBanner(`🧤 PENALTY SAVED BY ${gk.data.name}!`, 2.0);
+                }
+                PENALTY_STATE.shotResolved = true;
+                PENALTY_STATE.shotScored = false;
+            }
+            return true;
+        }
+
+        const goalX = -sideSign * (PITCH_W / 2 - 1.1);
+        const originDist = BALL.shotOriginDist || Math.hypot((BALL.shotOriginX || BALL.x) - goalX, (BALL.shotOriginZ || BALL.z));
+        const longReady = Math.max(0, Math.min(1, (originDist - 20.0) / 22.0));
+
+        if (BALL.isShot) {
+            MATCH.stats.saves[gk.teamIdx]++;
+        }
+
+        // Catch cleanly if centered on body/gloves at controllable pace; parry/deflect wide on rockets or fingertip touches
+        const canCatch = (shotSpd < (30.5 + longReady * 4.5)) && (edgeFactor < 0.70) &&
+            (Math.random() < (0.56 + longReady * 0.28 + (gkDiv - 80) * 0.015));
+
+        if (canCatch) {
+            startGkBallHold(gk, gk.diveTimer > 0, (gk.diveTimer <= 0 && hitY < 0.95) ? 0.34 : 0);
+            if (gk.diveTimer > 0) {
+                gk.diveTimer = Math.max(0.20, Math.min(0.36, gk.diveTimer));
+            }
+            SFX.playSave(true);
+            if (BALL.isShot || shotSpd > 14) {
+                showEventBanner(
+                    hb.isDiving ? `🧤 GREAT DIVING CATCH BY ${gk.data.name}!` : `🧤 CLEAN CATCH BY ${gk.data.name}!`,
+                    2.0
+                );
+            }
+        } else {
+            const deflectDirZ = (gk.diveTimer > 0 && gk.diveDirZ)
+                ? gk.diveDirZ
+                : (Math.abs(hitZ - gk.z) > 0.12 ? Math.sign(hitZ - gk.z) : (Math.random() > 0.5 ? 1 : -1));
+            BALL.vx = sideSign * Math.max(6.2, Math.abs(BALL.vx) * 0.36 + 3.5);
+            BALL.vz = deflectDirZ * (7.5 + edgeFactor * 4.8 + Math.random() * 2.2);
+            BALL.vy = Math.max(2.0, BALL.vy * 0.48 + (hitY > hb.centerY + 0.18 ? 2.4 : 0.6));
+            BALL.isShot = false;
+            BALL.isCross = false;
+            BALL.crossTeamIdx = -1;
+            BALL.passTarget = null;
+            BALL.passAssistTimer = 0;
+            BALL.lastTouchTeam = gk.teamIdx;
+            BALL.lastKicker = gk;
+            BALL.kickIgnoreTimer = 0.26;
+            BALL.pickupCooldown = 0.26;
+            SFX.playSave(false);
+            showEventBanner(
+                hb.isDiving ? `🧤 ACROBATIC DIVING SAVE BY ${gk.data.name}!` : `🧤 STRONG PARRY BY ${gk.data.name}!`,
+                2.0
+            );
+        }
+        return true;
+    }
+    return false;
+}
+
 function updateGoalkeeperAI(gk, dt) {
     const sideSign = (gk.teamIdx === 0) ? 1 : -1;
     const goalX = -sideSign * (PITCH_W / 2 - 1.1);
@@ -7752,6 +8094,7 @@ function updateGoalkeeperAI(gk, dt) {
     }
 
     // 1. Active Natural Parabolic Dive State (Explosive Push-Off -> Airborne Extension -> Turf Landing Skid)
+    // Actual ball-vs-body save collisions are resolved physically in checkPhysicalGoalkeeperSave() inside updateBallPhysics!
     if (gk.diveTimer > 0) {
         const prevDive = gk.diveTimer;
         gk.diveTimer = Math.max(0, gk.diveTimer - dt);
@@ -7771,37 +8114,6 @@ function updateGoalkeeperAI(gk, dt) {
         gk.vx = (goalX - gk.x) * 3.8 * Math.max(0.15, velEnv);
         gk.vz = gk.diveDirZ * diveSpeed * velEnv;
 
-        // Dynamic hand-save check when the ball reaches the goalkeeper's plane
-        if (BALL.isShot && !BALL.owner && gk.canSaveCurrentShot) {
-            const dx = Math.abs(BALL.x - gk.x);
-            const dz = Math.abs(BALL.z - gk.z);
-            const diveOriginDist = BALL.shotOriginDist || Math.hypot((BALL.shotOriginX || BALL.x) - goalX, (BALL.shotOriginZ || BALL.z));
-            const diveLongReady = Math.max(0, Math.min(1, (diveOriginDist - 20.0) / 22.0));
-            if (dx < (1.55 + diveLongReady * 0.35) && dz < gk.saveReachZ && BALL.y <= GOAL_H + 0.25) {
-                MATCH.stats.saves[gk.teamIdx]++;
-                const shotSpd = Math.hypot(BALL.vx, BALL.vz);
-                const gkDiv = gk.data.div || gk.data.def || 85;
-                // High-DIV keepers catch moderate/long-range shots cleanly in hands, land & stand up; close rockets are parried wide
-                if (shotSpd < (30.5 + diveLongReady * 4.5) && Math.random() < (0.48 + diveLongReady * 0.32 + (gkDiv - 80) * 0.016)) {
-                    startGkBallHold(gk, true, 0);
-                    // Let the dive finish landing naturally onto the turf before standing up
-                    gk.diveTimer = Math.max(0.20, Math.min(0.36, gk.diveTimer));
-                    SFX.playSave(true);
-                    showEventBanner(`🧤 GREAT DIVING CATCH BY ${gk.data.name} (DIV ${gkDiv})!`, 2.2);
-                    return;
-                } else {
-                    // Dramatic two-handed diving parry away from the goalmouth
-                    BALL.vx = -BALL.vx * 0.36 + sideSign * 5.2;
-                    BALL.vz = (gk.diveDirZ || (Math.random() > 0.5 ? 1 : -1)) * (8.5 + Math.random() * 4.5);
-                    BALL.vy = Math.max(2.1, BALL.vy * 0.52);
-                    BALL.isShot = false;
-                    BALL.pickupCooldown = 0.28;
-                    SFX.playSave(false);
-                    showEventBanner(`🧤 ACROBATIC DIVING SAVE BY ${gk.data.name} (DIV ${gkDiv})!`, 2.2);
-                }
-            }
-        }
-
         // Smoothly transition into stand-up recovery once the dive finishes on the grass
         if (prevDive > 0 && gk.diveTimer === 0) {
             gk.gkGetUpDuration = 0.68;
@@ -7810,37 +8122,11 @@ function updateGoalkeeperAI(gk, dt) {
         return;
     }
 
-    // 2. Standing / Crouching Two-Handed Catch for shots coming right at the goalkeeper's body
+    // 2. Shot tracking context
     const movingTowardGoal = (gk.teamIdx === 0 && BALL.vx < -3.2) || (gk.teamIdx === 1 && BALL.vx > 3.2);
     const distToGoalX = Math.abs(BALL.x - goalX);
     const shotOriginDistNow = BALL.shotOriginDist || Math.hypot((BALL.shotOriginX || BALL.x) - goalX, (BALL.shotOriginZ || BALL.z));
     const longShotReadiness = BALL.isShot ? Math.max(0, Math.min(1, (shotOriginDistNow - 20.0) / 22.0)) : 0;
-
-    if (BALL.isShot && !BALL.owner && movingTowardGoal && distToGoalX < (2.15 + longShotReadiness * 0.45)) {
-        const dzDirect = Math.abs(BALL.z - gk.z);
-        const catchReachZ = 1.05 + longShotReadiness * 0.42;
-        const catchReachY = 2.35 + longShotReadiness * 0.50;
-        if (dzDirect < catchReachZ && BALL.y <= catchReachY && (gk.canSaveCurrentShot !== false || longShotReadiness > 0.45)) {
-            MATCH.stats.saves[gk.teamIdx]++;
-            const shotSpd = Math.hypot(BALL.vx, BALL.vz);
-            const gkDiv = gk.data.div || gk.data.def || 85;
-            if (shotSpd < (33.0 + longShotReadiness * 4.0)) {
-                startGkBallHold(gk, false, BALL.y < 0.95 ? 0.34 : 0);
-                SFX.playSave(true);
-                showEventBanner(`🧤 CLEAN CATCH BY ${gk.data.name}!`, 2.0);
-                return;
-            } else {
-                BALL.vx = -BALL.vx * 0.32 + sideSign * 4.5;
-                BALL.vz = (BALL.z >= gk.z ? 1 : -1) * 7.5;
-                BALL.vy = Math.max(2.2, BALL.vy * 0.45);
-                BALL.isShot = false;
-                BALL.pickupCooldown = 0.25;
-                SFX.playSave(false);
-                showEventBanner(`🧤 STRONG PARRY BY ${gk.data.name}!`, 2.0);
-                return;
-            }
-        }
-    }
 
     // 3. Goalkeeper Smother / Catch when an opponent dribbles right in front of him
     if (BALL.owner && BALL.owner.teamIdx !== gk.teamIdx && !MATCH.kickoffRestriction && !MATCH.setPieceRestriction) {
@@ -7910,15 +8196,15 @@ function updateGoalkeeperAI(gk, dt) {
     gk.vz = Math.max(-9.4, Math.min(9.4, (targetZ - gk.z) * shuffleGain));
     gk.facing = baseFacing;
 
-    // 6. STRICT SHOT-TO-GOALPOST DIVE TRIGGER (Shuffles first on long shots, dives at optimal timeToLine!)
+    // 6. PHYSICAL SHOT-TO-GOALPOST DIVE COMMITMENT
+    // Keepers either physically reach the ball's 3D path OR genuinely miss higher/lower/wider than the ball like real football!
     if (BALL.isShot && !BALL.owner && movingTowardGoal && distToGoalX < 23.0 && distToGoalX > 0.6 && !gk.diveCommitted) {
-        // Drag-aware time-to-line so GK never dives prematurely on slowing long-range shots
         const kDrag = 0.0175;
         const absVx = Math.max(3.2, Math.abs(BALL.vx));
         const timeToLine = (Math.exp(kDrag * distToGoalX) - 1) / (kDrag * absVx);
 
-        // Wait & keep shuffling on feet if ball is still > 0.72s away (unless very close to goal)
-        if (timeToLine > 0.72 && distToGoalX > 13.5) {
+        // Wait & keep shuffling on feet if ball is still > 0.68s away (unless close to goal)
+        if (timeToLine > 0.68 && distToGoalX > 13.5) {
             return;
         }
 
@@ -7928,46 +8214,66 @@ function updateGoalkeeperAI(gk, dt) {
         const isHeadingNearPosts = Math.abs(predictedZ) <= (GOAL_W / 2 + 1.15) && predictedY <= (GOAL_H + 0.85);
         if (isHeadingNearPosts) {
             const zDelta = predictedZ - gk.z;
+            const absZ = Math.abs(zDelta);
 
-            // Compare Goalkeeper's DIVING attribute vs Attacker's SHOOT attribute:
+            // If shot is heading straight at the keeper's standing chest/legs, stay on feet and physically block/catch it!
+            if (absZ < 0.70 && predictedY < 2.15) {
+                return;
+            }
+
             const gkDiving = gk.data.div || gk.data.def || 85;
             const attackerShoot = BALL.shooterSho || 82;
             const attrDiff = gkDiving - attackerShoot;
 
             const shotSpeed = Math.hypot(BALL.vx, BALL.vz);
-            const shotOriginDist = shotOriginDistNow;
             const cornerPlacement = Math.min(1.1, Math.abs(predictedZ) / (GOAL_W / 2));
-            const topCornerPlacement = Math.max(0, (predictedY - 1.4) / (GOAL_H - 1.4));
+            const topCornerPlacement = Math.max(0, (predictedY - 1.45) / (GOAL_H - 1.45));
 
-            let saveChance = 0.65
-                + attrDiff * 0.016
+            let reachChance = 0.62
+                + attrDiff * 0.015
                 + longShotReadiness * 0.34
-                - cornerPlacement * (0.30 - longShotReadiness * 0.14)
-                - topCornerPlacement * (0.16 - longShotReadiness * 0.06)
-                - Math.max(0, (shotSpeed - 29) * 0.016)
-                - (shotOriginDist < 14.0 ? (14.0 - shotOriginDist) * 0.020 : 0);
-            saveChance = Math.max(0.18, Math.min(0.88 + longShotReadiness * 0.10, saveChance));
+                - cornerPlacement * (0.32 - longShotReadiness * 0.14)
+                - topCornerPlacement * (0.18 - longShotReadiness * 0.06)
+                - Math.max(0, (shotSpeed - 28.5) * 0.016)
+                - (shotOriginDistNow < 14.0 ? (14.0 - shotOriginDistNow) * 0.020 : 0);
+            reachChance = Math.max(0.16, Math.min(0.88 + longShotReadiness * 0.10, reachChance));
 
-            // If the shot is heading right at the keeper's set position, stay on feet & step cleanly into the catch!
-            const standZoneZ = 0.82 + longShotReadiness * 0.45;
-            const standZoneY = 2.25 + longShotReadiness * 0.45;
-            if (Math.abs(zDelta) < standZoneZ && predictedY < standZoneY) {
-                gk.canSaveCurrentShot = (Math.random() < Math.min(0.985, saveChance + 0.18));
-                return;
-            }
-
+            const willReachShot = (Math.random() < reachChance);
             gk.diveCommitted = true;
-            gk.canSaveCurrentShot = (Math.random() < saveChance);
-            gk.diveDuration = 0.72 + Math.min(0.14, Math.abs(zDelta) * 0.025);
+            gk.diveDuration = 0.72 + Math.min(0.14, absZ * 0.025);
             gk.diveTimer = gk.diveDuration;
             gk.diveDirZ = Math.sign(zDelta) || (Math.random() > 0.5 ? 1 : -1);
-            gk.diveTargetY = Math.min(GOAL_H - 0.15, Math.max(0.35, predictedY));
-            // Exact local-space dive side so BOTH Home and Away keepers always dive head-and-hands toward the ball!
             gk.gkDiveSide = (Math.cos(gk.facing) * gk.diveDirZ >= 0) ? 1 : -1;
 
-            const divFactor = 0.85 + (gkDiving - 75) * 0.012;
-            gk.diveLateralSpeed = Math.min(12.2, Math.max(6.4, (Math.abs(zDelta) / Math.max(0.28, timeToLine)) * 1.15)) * divFactor;
-            gk.saveReachZ = gk.canSaveCurrentShot ? ((2.42 + longShotReadiness * 0.72) * divFactor) : 0.62;
+            const divFactor = 0.86 + (gkDiving - 75) * 0.012;
+            // Effective lateral travel during dive until ball arrives (~0.88 * diveSpeed * t)
+            const idealReachCenterZ = Math.max(0, absZ - 0.95);
+
+            if (willReachShot) {
+                // Full athletic dive aimed cleanly to intercept the ball's height & lateral lane
+                gk.diveTargetY = Math.min(GOAL_H - 0.12, Math.max(0.32, predictedY));
+                gk.diveLateralSpeed = Math.min(12.4, Math.max(5.5, (idealReachCenterZ / Math.max(0.24, timeToLine * 0.88)) * 1.06)) * divFactor;
+            } else {
+                // Shot beats the keeper realistically: ball goes HIGHER than his dive, LOWER than his dive, or NEXT TO his fingertips!
+                if (predictedY >= 1.55) {
+                    // Ball flies ABOVE his outstretched gloves into the upper corner
+                    gk.diveTargetY = Math.max(0.32, predictedY - 1.18);
+                    gk.diveLateralSpeed = Math.min(9.5, Math.max(4.8, (idealReachCenterZ / Math.max(0.26, timeToLine)) * 0.88));
+                } else if (absZ >= 1.85) {
+                    // Ball rockets PAST / NEXT TO his outstretched fingertips into the side netting
+                    gk.diveTargetY = Math.min(GOAL_H - 0.20, Math.max(0.38, predictedY));
+                    const shortDist = Math.max(0.2, absZ - 2.35);
+                    gk.diveLateralSpeed = Math.min(7.8, Math.max(2.6, shortDist / Math.max(0.28, timeToLine * 0.92)));
+                } else if (predictedY <= 0.85) {
+                    // Ball skims LOW underneath a diving keeper
+                    gk.diveTargetY = Math.min(GOAL_H - 0.25, predictedY + 1.25);
+                    gk.diveLateralSpeed = Math.min(8.4, Math.max(4.2, (idealReachCenterZ / Math.max(0.28, timeToLine)) * 0.85));
+                } else {
+                    // Mid-height corner shot beating his lateral stretch
+                    gk.diveTargetY = Math.max(0.32, predictedY - 0.95);
+                    gk.diveLateralSpeed = Math.min(7.2, Math.max(3.0, Math.max(0.2, absZ - 2.2) / Math.max(0.28, timeToLine)));
+                }
+            }
         }
     }
 }
@@ -8586,9 +8892,17 @@ function updateBallPhysics(dt) {
         const sdt = dt / subSteps;
 
         for (let step = 0; step < subSteps; step++) {
+            const prevX = BALL.x;
+            const prevY = BALL.y;
+            const prevZ = BALL.z;
             BALL.x += BALL.vx * sdt;
             BALL.z += BALL.vz * sdt;
             BALL.y += BALL.vy * sdt;
+
+            // Physical 3D Goalkeeper Body & Diving Reach Collision (ball can NEVER pass through a standing or diving GK!)
+            if (checkPhysicalGoalkeeperSave(prevX, prevY, prevZ)) {
+                break;
+            }
 
             if (BALL.y > 0.28) {
                 BALL.vy -= 19.5 * sdt;
@@ -8676,8 +8990,8 @@ function updateBallPhysics(dt) {
                     if (depthIntoGoal > netSlowDepth) {
                         const hitSpd = Math.hypot(BALL.vx, BALL.vy, BALL.vz);
                         if (hitSpd > 5.0) SFX.playNetHit(hitSpd);
-                        if (hitSpd > 2.2) {
-                            const impScale = Math.min(0.24, sdt * 22);
+                        if (hitSpd > 2.0) {
+                            const impScale = Math.min(0.32, sdt * 28);
                             const impVx = BALL.vx * impScale;
                             const impVy = BALL.vy * impScale;
                             const impVz = BALL.vz * impScale;
@@ -8690,26 +9004,26 @@ function updateBallPhysics(dt) {
 
                     const maxNetDepthX = side * (hw + Math.max(0.38, netBackDepth - 0.22));
                     if ((side === 1 && BALL.x > maxNetDepthX) || (side === -1 && BALL.x < maxNetDepthX)) {
-                        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.68, BALL.vy * 0.68, BALL.vz * 0.68);
-                        recordReplayImpact(side, BALL.x, BALL.y, BALL.z, BALL.vx * 0.68, BALL.vy * 0.68, BALL.vz * 0.68);
+                        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.92, BALL.vy * 0.92, BALL.vz * 0.92);
+                        recordReplayImpact(side, BALL.x, BALL.y, BALL.z, BALL.vx * 0.92, BALL.vy * 0.92, BALL.vz * 0.92);
                         BALL.x = maxNetDepthX;
-                        BALL.vx = -BALL.vx * 0.08;
-                        BALL.vz *= 0.30;
+                        BALL.vx = -BALL.vx * 0.12;
+                        BALL.vz *= 0.33;
                     }
 
                     const netZLimit = GOAL_W / 2 - 0.28;
                     if (Math.abs(BALL.z) > netZLimit) {
-                        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.65, BALL.vy * 0.65, BALL.vz * 0.65);
-                        recordReplayImpact(side, BALL.x, BALL.y, BALL.z, BALL.vx * 0.65, BALL.vy * 0.65, BALL.vz * 0.65);
+                        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.82, BALL.vy * 0.82, BALL.vz * 0.82);
+                        recordReplayImpact(side, BALL.x, BALL.y, BALL.z, BALL.vx * 0.82, BALL.vy * 0.82, BALL.vz * 0.82);
                         BALL.z = Math.sign(BALL.z) * netZLimit;
-                        BALL.vz = -BALL.vz * 0.12;
+                        BALL.vz = -BALL.vz * 0.16;
                     }
 
                     if (BALL.y > GOAL_H - 0.26) {
-                        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.65, BALL.vy * 0.65, BALL.vz * 0.65);
-                        recordReplayImpact(side, BALL.x, BALL.y, BALL.z, BALL.vx * 0.65, BALL.vy * 0.65, BALL.vz * 0.65);
+                        activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.82, BALL.vy * 0.82, BALL.vz * 0.82);
+                        recordReplayImpact(side, BALL.x, BALL.y, BALL.z, BALL.vx * 0.82, BALL.vy * 0.82, BALL.vz * 0.82);
                         BALL.y = GOAL_H - 0.26;
-                        BALL.vy = -Math.abs(BALL.vy) * 0.12;
+                        BALL.vy = -Math.abs(BALL.vy) * 0.16;
                     }
                 } else if (MATCH.state === 'PLAYING') {
                     if (BALL.isShot) SFX.playCrowdGasp();
@@ -10059,24 +10373,7 @@ function updatePenaltyShootout(dt) {
                 gk.z += (targetGkZ - gk.z) * Math.min(1, dt * 7.8);
             }
 
-            // Check GK Save collision near goal line (catch cleanly in hands on moderate pace or parry rockets!)
-            const distBallToGk = Math.hypot(BALL.x - gk.x, BALL.z - gk.z);
-            if (!PENALTY_STATE.shotScored && !BALL.owner && BALL.x > 40.3 && BALL.x < 42.1 && distBallToGk < 1.55 && BALL.y < 2.55) {
-                const shotSpd = Math.hypot(BALL.vx, BALL.vz);
-                if (shotSpd < 29.0) {
-                    BALL.owner = gk;
-                    BALL.isShot = false;
-                    BALL.vx = 0; BALL.vy = 0; BALL.vz = 0;
-                    gk.gkHoldingBall = true;
-                    gk.caughtDuringDive = (gk.diveTimer > 0);
-                    gk.gkCatchBlend = (gk.diveTimer > 0) ? 0.12 : 1.0;
-                    if (gk.diveTimer > 0.34) gk.diveTimer = 0.34;
-                } else {
-                    BALL.vx = -Math.abs(BALL.vx) * 0.42;
-                    BALL.vz += (PENALTY_STATE.activeGkDiveDir || (Math.random() > 0.5 ? 1 : -1)) * 6.5;
-                    BALL.vy = 2.4;
-                }
-            }
+            // Physical 3D dive & save collision is handled continuously in updateBallPhysics -> checkPhysicalGoalkeeperSave
         }
 
         players.forEach(p => {
@@ -11009,8 +11306,29 @@ function startKickOffMatch(mode) {
 const TEAM_MGMT_STATE = {
     selectedPitchIdx: null,
     openedFrom: 'PAUSE',
-    prevMatchState: 'PLAYING'
+    prevMatchState: 'PLAYING',
+    viewMode: 'PITCH' // 'PITCH' | 'LIST'
 };
+
+const TM_PITCH_COORDS_433 = [
+    { x: 50, y: 89 }, // 0: GK
+    { x: 85, y: 69 }, // 1: RB
+    { x: 62, y: 73 }, // 2: CB
+    { x: 38, y: 73 }, // 3: CB
+    { x: 15, y: 69 }, // 4: LB
+    { x: 76, y: 44 }, // 5: CM (Right)
+    { x: 50, y: 50 }, // 6: CM (Center)
+    { x: 24, y: 44 }, // 7: CM (Left)
+    { x: 82, y: 20 }, // 8: RW
+    { x: 50, y: 12 }, // 9: ST
+    { x: 18, y: 20 }  // 10: LW
+];
+
+function setTeamMgmtView(mode) {
+    TEAM_MGMT_STATE.viewMode = (mode === 'LIST') ? 'LIST' : 'PITCH';
+    SFX.playUIClick();
+    renderTeamManagementModal();
+}
 
 function updateSubsBadgesUI() {
     const used = (MATCH.subsUsed && MATCH.subsUsed[0]) ? MATCH.subsUsed[0] : 0;
@@ -11181,6 +11499,28 @@ function getPosBadgeClass(pos) {
     return 'bg-rose-400/20 text-rose-300 border-rose-400/40';
 }
 
+function hexNumToCss(num) {
+    return '#' + (num & 0xffffff).toString(16).padStart(6, '0');
+}
+
+function getContrastTextHex(num) {
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b > 155) ? '#0f172a' : '#ffffff';
+}
+
+function getShortDisplaySurname(fullName) {
+    if (!fullName) return 'PLAYER';
+    const parts = fullName.trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].slice(0, 12);
+    // Keep compound surnames like "DE PAUL", "VAN DIJK", "MAC ALLISTER", "AL-DAWSARI"
+    if (parts[0].endsWith('.')) {
+        return parts.slice(1).join(' ').slice(0, 13);
+    }
+    return fullName.slice(0, 13);
+}
+
 function renderTeamManagementModal() {
     const t0 = TEAMS[selectedTeams[0]];
     const flagEl = document.getElementById('tm-team-flag');
@@ -11198,28 +11538,115 @@ function renderTeamManagementModal() {
             : 'btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700';
     });
 
+    const isPitchView = (TEAM_MGMT_STATE.viewMode !== 'LIST');
+    const pitchBoardEl = document.getElementById('tm-pitch-board');
+    const pitchListEl = document.getElementById('tm-pitch-list');
+    const selStripEl = document.getElementById('tm-selected-strip');
+    const btnPitch = document.getElementById('tm-view-PITCH');
+    const btnList = document.getElementById('tm-view-LIST');
+    if (pitchBoardEl) pitchBoardEl.classList.toggle('hidden', !isPitchView);
+    if (pitchListEl) pitchListEl.classList.toggle('hidden', isPitchView);
+    if (btnPitch) {
+        btnPitch.className = isPitchView
+            ? 'px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase'
+            : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700';
+    }
+    if (btnList) {
+        btnList.className = !isPitchView
+            ? 'px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase'
+            : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700';
+    }
+
     const homePitch = players.filter(p => p.teamIdx === 0).sort((a, b) => a.idx - b.idx);
     const bench = benchSquads[0] || [];
     const selIdx = TEAM_MGMT_STATE.selectedPitchIdx;
     const subsLeft = MAX_SUBS_PER_MATCH - (MATCH.subsUsed[0] || 0);
+    const selP = (selIdx !== null) ? homePitch.find(p => p.idx === selIdx) : null;
 
     const hintEl = document.getElementById('tm-status-hint');
     if (hintEl) {
-        if (selIdx !== null) {
-            const selP = homePitch.find(p => p.idx === selIdx);
-            hintEl.innerHTML = selP
-                ? `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click a fresh bench player to sub (${subsLeft} left) or another starter to swap.`
-                : 'Click a starter on the pitch, then click a bench player to make a substitution.';
+        if (selP) {
+            hintEl.innerHTML = `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click a bench player to sub (${subsLeft} left) or another starter on the pitch to swap.`;
         } else {
             hintEl.textContent = subsLeft > 0
-                ? 'Click a starter on the pitch, then click a bench player to make a substitution — or click another starter to swap positions.'
-                : 'All 5 substitutions used — click any two starters on the pitch to swap their positions.';
+                ? 'Click any player on the pitch, then click a bench substitute to sub them on — or click another starter to swap positions.'
+                : 'All 5 substitutions used — click any two players on the pitch to swap their positions.';
         }
     }
 
-    const pitchList = document.getElementById('tm-pitch-list');
-    if (pitchList) {
-        pitchList.innerHTML = homePitch.map(p => {
+    // Selected starter stat strip beneath the interactive pitch
+    if (selStripEl) {
+        if (isPitchView && selP) {
+            const stam = Math.round(selP.stamina);
+            const maxStam = Math.round(selP.maxStamina !== undefined ? selP.maxStamina : 100);
+            const stamColor = stam > 50 ? '#34d399' : (stam > 28 ? '#fbbf24' : '#f43f5e');
+            selStripEl.classList.remove('hidden');
+            selStripEl.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <span class="px-1.5 py-0.5 rounded border text-[10px] ${getPosBadgeClass(POSITIONS_11[selP.idx])}">${POSITIONS_11[selP.idx]}</span>
+                    <span class="text-amber-300">#${selP.data.num} ${selP.data.name}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-white text-[10px]">OVR ${selP.data.ovr}</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-[10px] text-slate-300">
+                    <span>PAC <b class="text-white">${selP.data.pac}</b></span>
+                    <span>SHO <b class="text-white">${selP.data.sho}</b></span>
+                    <span>PAS <b class="text-emerald-300">${selP.data.pas || 75}</b></span>
+                    <span>DEF <b class="text-white">${selP.data.def}</b></span>
+                    <span style="color:${stamColor}">⚡ ${stam}% <span class="text-slate-500">(MAX ${maxStam}%)</span></span>
+                </div>`;
+        } else {
+            selStripEl.classList.add('hidden');
+        }
+    }
+
+    // Render 11 Interactive Positioned Player Tokens on the Football Pitch
+    const pitchNodesEl = document.getElementById('tm-pitch-nodes');
+    if (pitchNodesEl) {
+        const useAway = (selectedKitMode[0] === 'AWAY');
+        const kitPriNum = useAway ? t0.awayPrimary : t0.primary;
+        const kitSecNum = useAway ? t0.awaySecondary : t0.secondary;
+        const kitPriCss = hexNumToCss(kitPriNum);
+        const kitSecCss = hexNumToCss(kitSecNum);
+        const kitTxtCss = getContrastTextHex(kitPriNum);
+
+        pitchNodesEl.innerHTML = homePitch.map(p => {
+            const coord = TM_PITCH_COORDS_433[p.idx] || { x: 50, y: 50 };
+            const isSel = (p.idx === selIdx);
+            const slotPos = POSITIONS_11[p.idx] || p.data.pos;
+            const stam = Math.round(p.stamina);
+            const maxStam = Math.round(p.maxStamina !== undefined ? p.maxStamina : 100);
+            const capLost = Math.max(0, Math.min(74, 100 - maxStam));
+            const stamColor = stam > 50 ? '#34d399' : (stam > 28 ? '#fbbf24' : '#f43f5e');
+
+            const circleBg = p.isGK ? '#f59e0b' : kitPriCss;
+            const circleBorder = isSel ? '#fde047' : (p.isGK ? '#fef08a' : kitSecCss);
+            const circleTxt = p.isGK ? '#0f172a' : kitTxtCss;
+            const shortName = getShortDisplaySurname(p.data.name);
+
+            return `
+            <button type="button" onclick="handleTeamMgmtPitchClick(${p.idx})"
+                style="left:${coord.x}%;top:${coord.y}%;"
+                class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group transition-transform ${isSel ? 'scale-110 z-20' : 'hover:scale-105 z-10'}">
+                <div class="relative flex items-center justify-center w-9 h-9 rounded-full font-black text-xs shadow-lg border-2 ${isSel ? 'ring-4 ring-amber-400/75' : ''}"
+                    style="background:${circleBg};border-color:${circleBorder};color:${circleTxt};">
+                    <span>${p.data.num}</span>
+                    <span class="absolute -top-1.5 -right-2 px-1 py-[1px] rounded bg-slate-950/95 border border-amber-400/70 text-[8px] font-black text-amber-300 leading-none">${p.data.ovr}</span>
+                </div>
+                <div class="mt-0.5 px-1.5 py-0.5 rounded-md bg-slate-950/90 border ${isSel ? 'border-amber-400' : 'border-white/15'} shadow text-center min-w-[66px] max-w-[88px]">
+                    <div class="text-[9px] font-black text-white leading-tight truncate">
+                        <span class="text-emerald-300 mr-0.5">${slotPos}</span>${shortName}
+                    </div>
+                    <div class="relative w-full h-1 rounded-full bg-slate-800 overflow-hidden mt-0.5">
+                        <div class="h-full" style="width:${stam}%;background:${stamColor}"></div>
+                        <div class="absolute top-0 right-0 h-full bg-rose-950/95 border-l border-rose-400/80" style="width:${capLost}%"></div>
+                    </div>
+                </div>
+            </button>`;
+        }).join('');
+    }
+
+    if (pitchListEl) {
+        pitchListEl.innerHTML = homePitch.map(p => {
             const isSel = (p.idx === selIdx);
             const slotPos = POSITIONS_11[p.idx] || p.data.pos;
             const stam = Math.round(p.stamina);
