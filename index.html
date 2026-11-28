@@ -359,10 +359,12 @@
                 <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-2">
                     <span class="font-black uppercase tracking-wider text-emerald-400">⏱️ Half Time Duration</span>
                     <select id="prematch-duration" onchange="syncHalfDurationSetting(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 font-black text-white text-sm focus:outline-none focus:border-emerald-400">
+                        <option value="0.75">45 Secs Half</option>
                         <option value="1">1 Min Half</option>
                         <option value="2">2 Mins Half</option>
                         <option value="3" selected>3 Mins Half</option>
                         <option value="5">5 Mins Half</option>
+                        <option value="10">10 Mins Half</option>
                     </select>
                 </div>
 
@@ -386,11 +388,30 @@
                 </div>
 
                 <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-2">
+                    <span class="font-black uppercase tracking-wider text-emerald-400">🌦️ Weather Conditions</span>
+                    <select id="prematch-weather" onchange="setWeatherMode(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 font-black text-white text-sm focus:outline-none focus:border-emerald-400">
+                        <option value="CLEAR" selected>☀️ Clear Skies</option>
+                        <option value="RAIN">🌧️ Rain</option>
+                        <option value="SNOW">❄️ Snow</option>
+                    </select>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-2">
                     <span class="font-black uppercase tracking-wider text-emerald-400">🎥 Broadcast Camera</span>
                     <select id="prematch-camera" onchange="setCameraMode(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 font-black text-white text-sm focus:outline-none focus:border-emerald-400">
                         <option value="TELEVISION" selected>📺 Television</option>
                         <option value="SIDELINE">🏟️ Sideline (Zoomed Out)</option>
                         <option value="TOP_DOWN">🛰️ Top Down (Sensible)</option>
+                        <option value="ISO_CORNER">📐 Iso Corner</option>
+                    </select>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-2">
+                    <span class="font-black uppercase tracking-wider text-emerald-400">📐 Radar &amp; Scoreboard Scale</span>
+                    <select id="prematch-hud-scale" onchange="setHudScale(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 font-black text-white text-sm focus:outline-none focus:border-emerald-400">
+                        <option value="COMPACT">Compact</option>
+                        <option value="STANDARD" selected>Standard</option>
+                        <option value="LARGE">Large</option>
                     </select>
                 </div>
 
@@ -555,10 +576,12 @@
                 <div class="flex items-center justify-between">
                     <span class="font-bold text-slate-300">Match Half Length</span>
                     <select id="setting-duration" onchange="syncHalfDurationSetting(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 font-black text-white">
+                        <option value="0.75">45 Secs</option>
                         <option value="1">1 Min</option>
                         <option value="2">2 Mins</option>
                         <option value="3" selected>3 Mins</option>
                         <option value="5">5 Mins</option>
+                        <option value="10">10 Mins</option>
                     </select>
                 </div>
                 <div class="flex items-center justify-between">
@@ -575,7 +598,8 @@
                     <select id="setting-camera" onchange="setCameraMode(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 font-black text-white">
                         <option value="TELEVISION" selected>📺 Television</option>
                         <option value="SIDELINE">🏟️ Sideline</option>
-                        <option value="TOP_DOWN">🛰️ Top Down</option>
+                        <option value="TOP_DOWN">🛰️ Top Down (Sensible)</option>
+                        <option value="ISO_CORNER">📐 Iso Corner</option>
                     </select>
                 </div>
                 <div class="flex items-center justify-between">
@@ -584,6 +608,22 @@
                         <option value="DAY" selected>☀️ Daylight Broadcast</option>
                         <option value="DUSK">🌇 Golden Sunset</option>
                         <option value="NIGHT">🌙 Night Floodlights</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-300">Weather</span>
+                    <select id="setting-weather" onchange="setWeatherMode(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 font-black text-white">
+                        <option value="CLEAR" selected>☀️ Clear</option>
+                        <option value="RAIN">🌧️ Rain</option>
+                        <option value="SNOW">❄️ Snow</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-300">Radar &amp; Scoreboard Scale</span>
+                    <select id="setting-hud-scale" onchange="setHudScale(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 font-black text-white">
+                        <option value="COMPACT">Compact</option>
+                        <option value="STANDARD" selected>Standard</option>
+                        <option value="LARGE">Large</option>
                     </select>
                 </div>
                 <div class="flex items-center justify-between gap-3">
@@ -811,7 +851,7 @@
     <!-- IN-MATCH HUD OVERLAY -->
     <div id="match-hud" class="hidden fixed inset-0 pointer-events-none z-20">
         <!-- TOP-LEFT BROADCAST SCOREBUG (ENLARGED WITH TEAM-COLORED SCORES) -->
-        <div class="absolute top-4 left-5 w-[294px] flex flex-col shadow-2xl rounded-2xl overflow-hidden border border-white/20 shrink-0">
+        <div id="hud-scorebug-wrap" class="absolute top-4 left-5 w-[294px] flex flex-col shadow-2xl rounded-2xl overflow-hidden border border-white/20 shrink-0 origin-top-left">
             <div class="bg-slate-950/95 px-3.5 py-1.5 text-[11px] font-black tracking-widest uppercase text-emerald-400 flex justify-between items-center">
                 <span id="hud-mode-label" class="truncate">COMPETITIVE</span>
                 <span id="hud-half-label" class="text-slate-300 shrink-0">1ST HALF</span>
@@ -888,7 +928,9 @@
             <div id="event-banner" class="hidden px-5 py-2 rounded-2xl bg-slate-950/90 border border-emerald-400/50 text-sm font-black uppercase tracking-widest text-emerald-300 shadow-2xl">
                 ⚽ KICK OFF — PASS THE BALL TO START!
             </div>
-            <canvas id="radar-canvas" width="272" height="142" class="radar-box rounded-xl"></canvas>
+            <div id="hud-radar-wrap" class="origin-bottom">
+                <canvas id="radar-canvas" width="272" height="142" class="radar-box rounded-xl"></canvas>
+            </div>
         </div>
 
         <!-- BOTTOM-RIGHT AWAY SELECTED PLAYER CARD -->
@@ -969,21 +1011,42 @@
             <div id="stats-comparison-rows" class="space-y-2.5 bg-slate-900/90 p-4 rounded-2xl border border-slate-800 text-xs">
             </div>
 
-            <!-- In-Game Camera Angle Selector (Sideline / Top Down / Television) -->
-            <div class="bg-slate-900/95 p-3 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-                <div class="flex items-center gap-2">
-                    <span class="text-xs font-black uppercase tracking-wider text-emerald-400">🎥 CAMERA VIEW</span>
+            <!-- In-Game Camera Angle Selector (Sideline / Top Down / Television / Iso Corner) -->
+            <div class="bg-slate-900/95 p-3 rounded-2xl border border-slate-800 space-y-2.5">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
+                    <span class="text-xs font-black uppercase tracking-wider text-emerald-400">🎥 CAMERA</span>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full sm:w-auto">
+                        <button id="pause-cam-SIDELINE" onclick="setCameraMode('SIDELINE')" class="btn-arcade px-2.5 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">
+                            🏟️ Sideline
+                        </button>
+                        <button id="pause-cam-TOP_DOWN" onclick="setCameraMode('TOP_DOWN')" class="btn-arcade px-2.5 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">
+                            🛰️ Top Down
+                        </button>
+                        <button id="pause-cam-TELEVISION" onclick="setCameraMode('TELEVISION')" class="btn-arcade px-2.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-black uppercase text-[10px] border border-emerald-400">
+                            📺 TV
+                        </button>
+                        <button id="pause-cam-ISO_CORNER" onclick="setCameraMode('ISO_CORNER')" class="btn-arcade px-2.5 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">
+                            📐 Iso Corner
+                        </button>
+                    </div>
                 </div>
-                <div class="grid grid-cols-3 gap-2 w-full sm:w-auto">
-                    <button id="pause-cam-SIDELINE" onclick="setCameraMode('SIDELINE')" class="btn-arcade px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-black uppercase text-[11px] border border-slate-700">
-                        🏟️ Sideline
-                    </button>
-                    <button id="pause-cam-TOP_DOWN" onclick="setCameraMode('TOP_DOWN')" class="btn-arcade px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-black uppercase text-[11px] border border-slate-700">
-                        🛰️ Top Down
-                    </button>
-                    <button id="pause-cam-TELEVISION" onclick="setCameraMode('TELEVISION')" class="btn-arcade px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black uppercase text-[11px] border border-emerald-400">
-                        📺 Television
-                    </button>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-800/80">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-cyan-400">🌦️ WEATHER</span>
+                        <div class="grid grid-cols-3 gap-1">
+                            <button id="pause-weather-CLEAR" onclick="setWeatherMode('CLEAR')" class="btn-arcade px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black uppercase text-[10px] border border-emerald-400">Clear</button>
+                            <button id="pause-weather-RAIN" onclick="setWeatherMode('RAIN')" class="btn-arcade px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">Rain</button>
+                            <button id="pause-weather-SNOW" onclick="setWeatherMode('SNOW')" class="btn-arcade px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">Snow</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-black uppercase tracking-wider text-amber-400">📐 HUD SCALE</span>
+                        <div class="grid grid-cols-3 gap-1">
+                            <button id="pause-hud-COMPACT" onclick="setHudScale('COMPACT')" class="btn-arcade px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">Cmp</button>
+                            <button id="pause-hud-STANDARD" onclick="setHudScale('STANDARD')" class="btn-arcade px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black uppercase text-[10px] border border-emerald-400">Std</button>
+                            <button id="pause-hud-LARGE" onclick="setHudScale('LARGE')" class="btn-arcade px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">Lrg</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1088,7 +1151,7 @@
                 </div>
                 <div class="lg:col-span-5 bg-slate-900/75 rounded-2xl border border-slate-800 p-3 flex flex-col">
                     <div class="flex items-center justify-between mb-2 px-1">
-                        <span class="text-[11px] font-black uppercase tracking-wider text-amber-400">🪑 SUBSTITUTES BENCH (7)</span>
+                        <span class="text-[11px] font-black uppercase tracking-wider text-amber-400">🪑 SUBSTITUTES BENCH (9)</span>
                         <span class="text-[10px] font-bold text-slate-400">100% FRESH</span>
                     </div>
                     <div id="tm-bench-list" class="space-y-1.5 max-h-[435px] overflow-y-auto pr-1"></div>
@@ -2508,100 +2571,100 @@ const RAW_90_NATIONS = [
     ["EL SALVADOR","SLV",72,72,72,72,"SOLID",0x1d4ed8,0xffffff,0x1d4ed8,0x1d4ed8,0xffffff,0x1d4ed8,"B. GIL",74,"H3:#1d4ed8,#ffffff,#1d4ed8|C:#facc15"]
 ];
 
-// Real 18-man international squads per country:
+// Real 20-man international squads per country:
 // [0..10] Starters: GK, RB, CB, CB, LB, CM, CM, CM, RW, ST, LW
-// [11..17] Bench:   GK, CB, RB, CM, CM, RW, ST
+// [11..19] Bench:   GK, CB, RB, CM, CM, RW, ST, LB, LW
 const REAL_SQUADS_BY_CODE = {
-    ARG: ["E. MARTINEZ","N. MOLINA","C. ROMERO","LIS. MARTINEZ","N. TAGLIAFICO","R. DE PAUL","E. FERNANDEZ","A. MAC ALLISTER","L. MESSI","LAU. MARTINEZ","J. ALVAREZ","G. RULLI","N. OTAMENDI","G. MONTIEL","L. PAREDES","G. LO CELSO","N. GONZALEZ","A. GARNACHO"],
-    FRA: ["M. MAIGNAN","J. KOUNDE","W. SALIBA","D. UPAMECANO","T. HERNANDEZ","A. TCHOUAMENI","E. CAMAVINGA","A. RABIOT","O. DEMBELE","K. MBAPPE","B. BARCOLA","B. SAMBA","I. KONATE","M. GUSTO","W. ZAIRE-EMERY","M. OLISE","R. KOLO MUANI","M. THURAM"],
-    ESP: ["U. SIMON","D. CARVAJAL","R. LE NORMAND","A. LAPORTE","M. CUCURELLA","RODRI","F. RUIZ","PEDRI","L. YAMAL","A. MORATA","N. WILLIAMS","D. RAYA","P. CUBARSI","P. PORRO","M. ZUBIMENDI","D. OLMO","F. TORRES","M. OYARZABAL"],
-    ENG: ["J. PICKFORD","K. WALKER","J. STONES","M. GUEHI","L. SHAW","D. RICE","J. BELLINGHAM","P. FODEN","B. SAKA","H. KANE","A. GORDON","D. HENDERSON","E. KONSA","T. ALEXANDER-ARNOLD","K. MAINOO","C. PALMER","J. BOWEN","O. WATKINS"],
-    BRA: ["ALISSON","DANILO","MARQUINHOS","G. MAGALHAES","G. ARANA","B. GUIMARAES","L. PAQUETA","JOELINTON","RAPHINHA","RODRYGO","VINICIUS JR","EDERSON","E. MILITAO","VANDERSON","ANDRE","GERSON","SAVINHO","ENDRICK"],
-    POR: ["D. COSTA","J. CANCELO","R. DIAS","G. INACIO","N. MENDES","VITINHA","B. FERNANDES","B. SILVA","R. LEAO","C. RONALDO","P. NETO","J. SA","A. SILVA","D. DALOT","J. NEVES","J. PALHINHA","F. CONCEICAO","D. JOTA"],
-    NED: ["B. VERBRUGGEN","D. DUMFRIES","V. VAN DIJK","S. DE VRIJ","N. AKE","F. DE JONG","T. REIJNDERS","R. GRAVENBERCH","X. SIMONS","B. BROBBEY","C. GAKPO","M. FLEKKEN","M. DE LIGT","J. FRIMPONG","T. KOOPMEINERS","J. SCHOUTEN","D. MALEN","J. ZIRKZEE"],
-    GER: ["M. TER STEGEN","J. KIMMICH","A. RUDIGER","J. TAH","M. MITTELSTADT","R. ANDRICH","P. GROSS","F. WIRTZ","J. MUSIALA","K. HAVERTZ","S. GNABRY","O. BAUMANN","N. SCHLOTTERBECK","B. HENRICHS","A. PAVLOVIC","A. STILLER","L. SANE","N. FULLKRUG"],
-    ITA: ["G. DONNARUMMA","G. DI LORENZO","A. BASTONI","R. CALAFIORI","F. DIMARCO","N. BARELLA","S. TONALI","D. FRATTESI","F. CHIESA","M. RETEGUI","M. ZACCAGNI","G. VICARIO","A. BUONGIORNO","A. CAMBIASO","S. RICCI","L. PELLEGRINI","G. RASPADORI","M. KEAN"],
-    BEL: ["K. CASTEELS","T. CASTAGNE","W. FAES","Z. DEBAST","A. THEATE","A. ONANA","Y. TIELEMANS","K. DE BRUYNE","J. DOKU","R. LUKAKU","L. TROSSARD","M. SELS","K. DE WINTER","T. MEUNIER","O. MANGALA","C. DE KETELAERE","D. LUKEBAKIO","L. OPENDA"],
-    CRO: ["D. LIVAKOVIC","J. STANISIC","J. SUTALO","J. GVARDIOL","B. SOSA","L. MODRIC","M. KOVACIC","M. PASALIC","L. SUCIC","A. KRAMARIC","I. PERISIC","I. IVUSIC","D. CALETA-CAR","J. JURANOVIC","M. BATURINA","P. SUCIC","M. PJACA","A. BUDIMIR"],
-    URU: ["S. ROCHET","N. NANDEZ","R. ARAUJO","J. GIMENEZ","M. OLIVERA","F. VALVERDE","M. UGARTE","R. BENTANCUR","F. PELLISTRI","D. NUNEZ","M. ARAUJO","S. MELE","S. BUENO","G. VARELA","N. DE LA CRUZ","G. DE ARRASCAETA","B. RODRIGUEZ","L. SUAREZ"],
-    COL: ["C. VARGAS","D. MUNOZ","D. SANCHEZ","J. LUCUMI","J. MOJICA","J. LERMA","R. RIOS","J. RODRIGUEZ","J. ARIAS","J. CORDOBA","L. DIAZ","A. MONTERO","C. CUESTA","S. ARIAS","M. URIBE","K. CASTANO","L. SINISTERRA","J. DURAN"],
-    MAR: ["Y. BOUNOU","A. HAKIMI","N. AGUERD","R. SAISS","N. MAZRAOUI","S. AMRABAT","A. OUNAHI","B. DIAZ","H. ZIYECH","Y. EN-NESYRI","A. EZZALZOULI","M. MOHAMEDI","C. RIAD","M. CHIBI","B. EL KHANNOUSS","I. SAIBARI","E. BEN SEGHIR","S. RAHIMI"],
-    JPN: ["Z. SUZUKI","Y. SUGAWARA","K. ITAKURA","T. TOMIYASU","H. ITO","W. ENDO","H. MORITA","T. MINAMINO","T. KUBO","A. UEDA","K. MITOMA","K. OSAKO","K. MACHIDA","Y. NAKAYAMA","A. TANAKA","D. KAMADA","R. DOAN","K. FURUHASHI"],
-    USA: ["M. TURNER","S. DEST","C. RICHARDS","T. REAM","A. ROBINSON","T. ADAMS","W. MCKENNIE","Y. MUSAH","T. WEAH","F. BALOGUN","C. PULISIC","E. HORVATH","M. ROBINSON","J. SCALLY","J. CARDOSO","G. REYNA","B. AARONSON","R. PEPI"],
-    SEN: ["E. MENDY","K. DIATTA","K. KOULIBALY","M. NIAKHATE","I. JAKOBS","I. GUEYE","P. M. SARR","P. GUEYE","I. SARR","N. JACKSON","S. MANE","S. DIENG","A. DIALLO","Y. SABALY","L. CAMARA","I. NDIAYE","H. DIALLO","B. DIA"],
-    SUI: ["G. KOBEL","S. WIDMER","M. AKANJI","N. ELVEDI","R. RODRIGUEZ","G. XHAKA","R. FREULER","M. AEBISCHER","D. NDOYE","B. EMBOLO","R. VARGAS","Y. MVOGO","F. SCHAR","L. STERGIOU","D. ZAKARIA","F. RIEDER","Z. AMDOUNI","N. OKAFOR"],
-    DEN: ["K. SCHMEICHEL","A. BAH","J. ANDERSEN","A. CHRISTENSEN","J. MAEHLE","P. HOJBJERG","M. HJULMAND","C. ERIKSEN","A. SKOV OLSEN","R. HOJLUND","M. DAMSGAARD","M. HERMANSEN","J. VESTERGAARD","R. KRISTENSEN","C. NORGAARD","M. JENSEN","G. ISAKSEN","J. WIND"],
-    NOR: ["O. NYLAND","J. RYERSON","K. AJER","L. OSTIGARD","D. MOLLER WOLFE","S. BERGE","M. ODEGAARD","M. THORSBY","O. BOBB","E. HAALAND","A. NUSA","E. SELVIK","A. HANCHE-OLSEN","M. PEDERSEN","P. BERG","K. THORSTVEDT","A. SORLOTH","J. STRAND LARSEN"],
-    MEX: ["L. MALAGON","J. SANCHEZ","C. MONTES","J. VASQUEZ","J. GALLARDO","E. ALVAREZ","L. CHAVEZ","O. PINEDA","U. ANTUNA","S. GIMENEZ","J. QUINONES","G. OCHOA","I. REYES","J. ARAUJO","L. ROMO","C. RODRIGUEZ","C. HUERTA","R. JIMENEZ"],
-    KOR: ["JO HYEON-WOO","SEOL YOUNG-WOO","KIM MIN-JAE","CHO YU-MIN","LEE MYUNG-JAE","HWANG IN-BEOM","PARK YONG-WOO","LEE JAE-SUNG","LEE KANG-IN","OH SE-HUN","H. SON","KIM SEUNG-GYU","JUNG SEUNG-HYUN","KIM MOON-HWAN","PAIK SEUNG-HO","HONG HYUN-SEOK","HWANG HEE-CHAN","CHO GUE-SUNG"],
-    AUS: ["M. RYAN","N. ATKINSON","H. SOUTTAR","K. ROWLES","A. BEHICH","J. IRVINE","K. BACCUS","R. MCGREE","M. BOYLE","M. DUKE","C. GOODWIN","J. GAUCI","C. BURGESS","J. BOS","A. O'NEILL","A. HRUSTIC","N. IRANKUNDA","K. YENGI"],
-    IRN: ["A. BEIRANVAND","R. REZAEIAN","H. KANAANI","S. KHALILZADEH","M. MOHAMMADI","S. EZATOLAHI","S. GHODDOS","O. EBRAHIMI","A. JAHANBAKHSH","S. AZMOUN","M. TAREMI","P. NIAZMAND","M. HOSSEINI","S. HARDANI","M. MOHEBI","M. GHAEDI","A. GHOLIZADEH","K. ANSARIFARD"],
-    NGA: ["S. NWABALI","O. AINA","W. TROOST-EKONG","C. BASSEY","B. ONYEMAECHI","W. NDIDI","F. ONYEKA","A. IWOBI","S. CHUKWUEZE","V. OSIMHEN","A. LOOKMAN","M. OKOYE","S. AJAYI","B. OSAYI-SAMUEL","R. ONYEDIKA","F. DELE-BASHIRU","M. SIMON","V. BONIFACE"],
-    EGY: ["M. EL SHENAWY","M. HANY","M. ABDELMONEM","R. RABIA","M. HAMDY","M. FATHI","E. ASHOUR","ZIZO","M. SALAH","M. MOHAMED","O. MARMOUSH","M. ABOU GABAL","A. HEGAZI","O. KAMAL","M. ELNENY","H. FATHY","TREZEGUET","O. FAISAL"],
-    ALG: ["A. MANDREA","Y. ATAL","A. MANDI","R. BENSEBAINI","R. AIT-NOURI","I. BENNACER","N. BENTALEB","H. AOUAR","R. MAHREZ","A. GOUIRI","M. AMOURA","A. OUKIDJA","M. TOUGAI","M. FARSI","R. ZERROUKI","F. CHAIBI","S. BENRAHMA","B. BOUNEDJAH"],
-    CIV: ["Y. FOFANA","W. SINGO","E. NDICKA","O. KOSSOUNOU","G. KONAN","F. KESSIE","I. SANGARE","S. FOFANA","N. PEPE","S. HALLER","S. ADINGRA","B. SANGARE","O. DIOMANDE","S. AURIER","J. M. SERI","M. DIOMANDE","O. DIAKITE","K. KONATE"],
-    GHA: ["L. ATI-ZIGI","T. LAMPTEY","M. SALISU","A. DJIKU","G. MENSAH","T. PARTEY","E. OWUSU","M. KUDUS","A. SEMENYO","I. WILLIAMS","J. AYEW","J. WOLLACOTT","D. AMARTEY","A. SEIDU","S. ABDUL SAMED","I. SULEMANA","A. FATAWU","E. NUAMAH"],
-    CMR: ["A. ONANA","J. TCHATCHOUA","C. WOOH","M. NGADEU","N. TOLO","A. ZAMBO ANGUISSA","C. BALEBA","M. HONGLA","B. MBEUMO","V. ABOUBAKAR","N. NGAMALEU","D. EPASSY","J. CASTELLETTO","E. EBOSE","O. NTCHAM","Y. NEYOU","C. BASSOGOG","F. MAGRI"],
-    TUN: ["A. DAHMEN","W. KECHRIDA","M. TALBI","Y. MERIAH","A. ABDI","E. SKHIRI","A. LAIDOUNI","H. MEJBRI","E. ACHOURI","S. JAZIRI","Y. MSAKNI","B. BEN SAID","D. BRONN","Y. VALERY","M. BEN ROMDHANE","H. RAFIA","S. LTAIEF","H. JOUINI"],
-    MLI: ["D. DIARRA","H. TRAORE","B. KOUYATE","S. NIAKATE","M. HAIDARA","Y. BISSOUMA","M. CAMARA","A. HAIDARA","D. NENE","E. B. TOURE","K. DOUMBIA","I. DIAWARA","M. FOFANA","F. SACKO","L. COULIBALY","D. SAMASSEKOU","A. TRAORE","L. SINAYOKO"],
-    RSA: ["R. WILLIAMS","K. MUDAU","S. XULU","M. MVALA","A. MODIBA","T. MOKOENA","S. SITHOLE","T. ZWANE","P. TAU","E. MAKGOPA","O. APPOLLIS","V. MOTHWA","N. SIBISI","N. MOBBIE","B. AUBAAS","P. MASWANGANYI","E. MOKWANA","L. FOSTER"],
-    CAN: ["M. CREPEAU","A. JOHNSTON","M. BOMBITO","D. CORNELIUS","A. DAVIES","S. EUSTAQUIO","I. KONE","T. BUCHANAN","J. SHAFFELBURG","J. DAVID","C. LARIN","D. ST. CLAIR","K. MILLER","R. LARYEA","J. OSORIO","M. CHOINIERE","L. MILLAR","T. OLUWASEYI"],
-    ECU: ["H. GALINDEZ","A. PRECIADO","F. TORRES","W. PACHO","P. HINCAPIE","M. CAICEDO","A. FRANCO","K. PAEZ","G. PLATA","E. VALENCIA","J. SARMIENTO","A. DOMINGUEZ","J. ORDONEZ","P. ESTUPINAN","C. GRUEZO","J. CIFUENTES","A. MENA","K. RODRIGUEZ"],
-    CHI: ["B. CORTES","M. ISLA","P. DIAZ","G. MARIPAN","G. SUAZO","E. PULGAR","R. ECHEVERRIA","D. VALDES","D. OSORIO","E. VARGAS","A. SANCHEZ","G. ARIAS","B. KUSCEVIC","F. LOYOLA","M. NUNEZ","V. DAVILA","C. PALACIOS","B. BRERETON"],
-    PER: ["P. GALLESE","L. ADVINCULA","C. ZAMBRANO","A. CALLENS","M. LOPEZ","R. TAPIA","W. CARTAGENA","S. PENA","A. POLO","G. LAPADULA","E. FLORES","C. CACEDA","M. ARAUJO","O. SONNE","P. QUISPE","J. CASTILLO","B. REYNA","P. GUERRERO"],
-    PAR: ["R. FERNANDEZ","J. CACERES","G. GOMEZ","O. ALDERETE","J. ALONSO","A. CUBAS","D. BOBADILLA","D. GOMEZ","M. ALMIRON","A. SANABRIA","J. ENCISO","C. CORONEL","F. BALBUENA","G. VELAZQUEZ","M. VILLASANTI","A. ROMERO","R. SOSA","I. PITTA"],
-    VEN: ["R. ROMO","J. ARAMBURU","N. FERRARESI","Y. OSORIO","M. NAVARRO","J. MARTINEZ","Y. HERRERA","T. SEGOVIA","E. BELLO","S. RONDON","Y. SOTELDO","J. GRATEROL","W. ANGEL","A. GONZALEZ","T. RINCON","C. CASSERES","D. MACHIS","J. CADIZ"],
-    BOL: ["G. VISCARRA","D. MEDINA","L. HAQUIN","M. SUAREZ","R. FERNANDEZ","H. CUELLAR","G. VILLAMIL","R. VACA","M. TERCEROS","C. ALGARANAZ","L. CHAVEZ","C. LAMPE","J. SAGREDO","Y. ROCHA","E. VACA","B. CESPEDES","J. CUELLAR","E. MONTEIRO"],
-    CRC: ["K. NAVAS","G. TAYLOR","J. MITCHELL","F. CALVO","J. VARGAS","O. GALO","B. AGUILERA","J. BRENES","J. CAMPBELL","M. UGALDE","A. ZAMORA","P. SEQUEIRA","J. CASCANTE","H. QUIROS","J. MADRIGAL","A. BRAN","J. ALCOCER","A. CONTRERAS"],
-    JAM: ["A. BLAKE","D. LEMBIKISA","D. LOWE","E. PINNOCK","G. LEIGH","K. PALMER","B. DE CORDOVA-REID","J. LATIBEAUDIERE","L. BAILEY","M. ANTONIO","D. GRAY","J. WAITE","M. HOLGATE","A. BELL","J. RUSSELL","I. HAYDEN","R. CEPHAS","S. NICHOLSON"],
-    PAN: ["O. MOSQUERA","M. MURILLO","J. CORDOBA","R. MILLER","E. DAVIS","A. CARRASQUILLA","C. MARTINEZ","E. BARCENAS","J. RODRIGUEZ","J. FAJARDO","I. DIAZ","L. MEJIA","F. ESCOBAR","C. BLACKMAN","A. GODOY","C. HARVEY","C. YANIS","E. GUERRERO"],
-    HON: ["E. MENJIVAR","A. NAJAR","D. MALDONADO","L. VEGA","J. ROSALES","K. ARRIAGA","D. FLORES","E. RODRIGUEZ","R. RIVAS","A. LOZANO","L. PALMA","H. FONSECA","M. SANTOS","C. MELENDEZ","J. ALVAREZ","A. LOPEZ","M. CHIRINOS","J. BENGUCHE"],
-    AUT: ["P. PENTZ","S. POSCH","P. LIENHART","K. DANSO","P. MWENE","N. SEIWALD","K. LAIMER","M. SABITZER","C. BAUMGARTNER","M. ARNAUTOVIC","R. SCHMID","A. SCHLAGER","G. TRAUNER","A. PRASS","F. GRILLITSCH","P. WIMMER","M. GREGORITSCH","J. ADAMU"],
-    TUR: ["M. GUNOK","M. MULDUR","M. DEMIRAL","A. BARDAKCI","F. KADIOGLU","H. CALHANOGLU","O. KOKCU","I. YUKSEK","A. GULER","B. ALPER YILMAZ","K. YILDIZ","U. CAKIR","S. AKAYDIN","Z. CELIK","K. AYHAN","I. KAHVECI","K. AKTURKOGLU","S. KILICSOY"],
-    UKR: ["A. TRUBIN","Y. KONOPLIA","I. ZABARNYI","M. MATVIYENKO","V. MYKOLENKO","O. ZINCHENKO","M. SHAPARENKO","G. SUDAKOV","V. TSYGANKOV","A. DOVBYK","M. MUDRYK","A. LUNIN","M. TALOVIEROV","O. TYMCHYK","V. BRAZHKO","R. MALINOVSKYI","O. ZUBKOV","R. YAREMCHUK"],
-    POL: ["L. SKORUPSKI","P. FRANKOWSKI","J. BEDNAREK","J. KIWIOR","N. ZALEWSKI","P. ZIELINSKI","S. SZYMANSKI","J. MODER","M. KAMINSKI","R. LEWANDOWSKI","K. SWIDERSKI","M. BULKA","P. DAWIDOWICZ","B. BERESZYNSKI","K. URBANSKI","T. ROMANCZUK","M. SKORAS","K. PIATEK"],
-    SWE: ["V. JOHANSSON","E. KRAFTH","V. LINDELOF","I. HIEN","G. GUDMUNDSSON","Y. AYARI","H. LARSSON","D. KULUSEVSKI","A. ELANGA","V. GYOKERES","A. ISAK","R. OLSEN","C. STARFELT","K. SEMA","J. KARLSTROM","L. BERGVALL","S. NANASI","G. NILSSON"],
-    SRB: ["P. RAJKOVIC","K. NEDELJKOVIC","N. MILENKOVIC","S. PAVLOVIC","V. BIRMANCEVIC","S. LUKIC","N. MAKSIMOVIC","L. SAMARDZIC","A. ZIVKOVIC","D. VLAHOVIC","A. MITROVIC","D. PETROVIC","S. BABIC","M. VELJKOVIC","I. ILIC","M. GRUJIC","F. KOSTIC","L. JOVIC"],
-    SCO: ["A. GUNN","A. RALSTON","G. HANLEY","S. MCKENNA","A. ROBERTSON","B. GILMOUR","S. MCTOMINAY","J. MCGINN","B. DOAK","C. ADAMS","R. CHRISTIE","C. GORDON","J. SOUTTAR","A. HICKEY","K. MCLEAN","L. FERGUSON","L. MORGAN","L. DYKES"],
-    WAL: ["D. WARD","C. ROBERTS","J. RODON","B. DAVIES","N. WILLIAMS","E. AMPADU","J. JAMES","H. WILSON","B. JOHNSON","K. MOORE","D. JAMES","K. DARLOW","C. MEPHAM","B. CABANGO","J. SHEEHAN","S. THOMAS","L. KOUMAS","M. HARRIS"],
-    CZE: ["M. KOVAR","V. COUFAL","T. HOLES","L. KREJCI","D. JURASEK","T. SOUCEK","L. PROVOD","P. SULC","V. CERNY","P. SCHICK","A. HLOZEK","J. STANEK","R. HRANAC","M. VITIK","L. CERV","A. BARAK","O. LINGR","T. CHORY"],
-    HUN: ["D. DIBUSZ","L. NEGO","W. ORBAN","M. DARDAI","M. KERKEZ","A. SCHAFER","A. NAGY","D. SZOBOSZLAI","R. SALLAI","B. VARGA","Z. NAGY","P. GULACSI","B. BALOGH","B. BOLLA","T. NIKITSCHER","D. GAZDAG","K. CSOBOTH","M. ADAM"],
-    SVK: ["M. DUBRAVKA","P. PEKARIK","M. SKRINIAR","D. VAVRO","D. HANCKO","S. LOBOTKA","O. DUDA","J. KUCKA","I. SCHRANZ","D. STRELEC","L. HARASLIN","M. RODAK","N. GYOMBER","A. OBERT","L. BENES","T. RIGO","T. SUSLOV","R. BOZENIK"],
-    SVN: ["J. OBLAK","Z. KARNICNIK","V. DRKUSIC","J. BIJOL","E. JANZA","A. GNEZDA CERIN","T. ELSNIK","P. STOJANOVIC","J. MLAKAR","B. SESKO","A. SPORAR","V. BELEC","D. BREKALO","J. BALKOVEC","J. GORENC STANKOVIC","S. LOVRIC","T. HORVAT","Z. VIPOTNIK"],
-    ROU: ["F. NITA","A. RATIU","R. DRAGUSIN","A. BURCA","N. BANCU","M. MARIN","R. MARIN","N. STANCIU","D. MAN","D. DRAGUS","V. MIHAILA","H. MOLDOVAN","A. RUS","V. MOGOS","D. OLARU","I. HAGI","F. COMAN","G. PUSCAS"],
-    GRE: ["O. VLACHODIMOS","L. ROTA","K. MAVROPANOS","K. KOULIERAKIS","K. TSIMIKAS","M. SIOPIS","D. KOURBELIS","A. BAKASETAS","G. MASOURAS","V. PAVLIDIS","C. TZOLIS","K. TZOLAKIS","P. HATZIDIAKOS","G. VAGIANNIDIS","C. ZAFEIRIS","P. MANTALOS","D. PELKAS","F. IOANNIDIS"],
-    IRL: ["C. KELLEHER","S. COLEMAN","N. COLLINS","D. O'SHEA","R. BRADY","J. CULLEN","J. KNIGHT","F. AZAZ","C. OGBENE","E. FERGUSON","S. SZMODICS","M. TRAVERS","J. O'BRIEN","M. DOHERTY","J. MOLUMBY","W. SMALLBONE","K. MCATEER","A. IDAH"],
-    FIN: ["L. HRADECKY","N. ALHO","R. IVANOV","A. HOSKONEN","J. URONEN","G. KAMARA","R. SCHULLER","F. JENSEN","O. ANTMAN","J. POHJANPALO","R. LOD","J. JORONEN","M. PELTOLA","I. NISKANEN","K. KAIRINEN","L. WALTA","B. KALLMAN","T. PUKKI"],
-    ISL: ["H. VALDIMARSSON","A. SAMPSTED","S. INGASON","D. GRETARSSON","L. TOMASSON","I. JOHANNESSON","J. GUDMUNDSSON","H. HARALDSSON","J. THORSTEINSSON","O. OSKARSSON","A. GUDMUNDSSON","E. OLAFSSON","V. PALSSON","G. THORARINSSON","A. TRAUSTASON","W. WILLUMSSON","M. ELLERTSSON","A. GUDJOHNSEN"],
-    ALB: ["T. STRAKOSHA","E. HYSAJ","B. DJIMSITI","A. ISMAJLI","M. MITAJ","K. ASLLANI","Y. RAMADANI","Q. LACI","J. ASANI","R. MANAJ","N. BAJRAMI","E. BERISHA","M. KUMBULLA","I. BALLIU","K. BARE","E. MUCI","T. SEFERI","A. BROJA"],
-    GEO: ["G. MAMARDASHVILI","O. KAKABADZE","G. KASHIA","L. DVALI","G. TSITAISHVILI","G. KOCHORASHVILI","O. KITEISHVILI","G. CHAKVETADZE","Z. DAVITASHVILI","G. MIKAUTADZE","K. KVARATSKHELIA","G. LORIA","G. GVELESIANI","G. GOCHOLEISHVILI","N. KVEKVESKIRI","A. MEKVABISHVILI","S. LOBZHANIDZE","B. ZIVZIVADZE"],
-    MKD: ["S. DIMITRIEVSKI","B. DIMOSKI","N. SERAFIMOV","V. MUSLIU","E. ALIOSKI","E. BARDHI","J. ATANASOV","E. ELMAS","D. CHURLINOV","B. MIOVSKI","A. TRAJKOVSKI","D. SHISHKOVSKI","G. ZAJKOV","S. ASHKOVSKI","I. ALIMI","T. KOSTADINOV","L. QAMILI","M. RISTOVSKI"],
-    BIH: ["N. VASILJ","J. GAZIBEGOVIC","N. KATIC","A. BARISIC","S. KOLASINAC","A. GIGOVIC","D. BURNIC","B. TAHIROVIC","E. BAJRAKTAROVIC","E. DZEKO","E. DEMIROVIC","M. ZOVKO","E. BICAKCIC","A. DEDIC","I. SUNJIC","D. HUSEINBASIC","H. HAJRADINOVIC","H. TABAKOVIC"],
-    MNE: ["D. PETKOVIC","A. MARUSIC","S. SAVIC","I. VUJACIC","R. RADUNOVIC","M. JANKOVIC","M. BAKIC","D. CAMAJ","S. JOVETIC","N. KRSTOVIC","M. OSMANAGIC","I. NIKIC","N. SIPCIC","M. VESOVIC","V. JOVOVIC","E. KUC","M. VUKOTIC","S. MUGOSA"],
-    BUL: ["D. MITOV","V. POPOV","A. PETKOV","Z. ATANASOV","F. NURNBERGER","I. GRUEV","G. KOSTADINOV","F. KRASTEV","K. DESPODOV","A. KOLEV","M. MINCHEV","I. DYULGEROV","S. PETROV","I. TURITSOV","I. CHOCHEV","V. PANAYOTOV","R. KIRILOV","G. RUSEV"],
-    NIR: ["B. PEACOCK-FARRELL","C. BRADLEY","D. BALLARD","P. MCNAIR","T. HUME","S. CHARLES","A. MCCANN","I. PRICE","P. SMYTH","D. CHARLES","C. MARSHALL","P. CHARLES","E. TOAL","C. BROWN","G. SAVILLE","J. THOMPSON","E. GALBRAITH","J. MAGENNIS"],
-    ISR: ["O. GLAZER","E. DASA","I. NACHMIAS","R. SHLOMO","D. REVIVO","M. ABU FANI","DOR PERETZ","O. GLOUKH","L. ABADA","T. BARIBO","M. SOLOMON","DAN. PERETZ","O. GANDELMAN","I. FEINGOLD","N. LAVI","M. JABER","A. KHALAILI","D. TURGEMAN"],
-    KSA: ["M. AL-OWAIS","S. ABDULHAMID","A. AL-BULAIHI","H. TAMBAKTI","Y. AL-SHAHRANI","M. KANNO","A. AL-KHAIBARI","N. AL-DAWSARI","S. AL-DAWSARI","F. AL-BURAIKAN","A. RADIF","A. AL-KASSAR","A. LAJAMI","S. AL-GHANNAM","F. AL-GHAMDI","M. AL-JUWAYR","A. GHAREEB","S. AL-SHEHRI"],
-    QAT: ["M. BARSHAM","P. MIGUEL","L. MENDES","T. SALMAN","H. AHMED","A. FATHI","J. GABER","H. AL-HAYDOS","A. AFIF","A. ALI","Y. ABDURISAG","S. AL-SHEEB","B. KHOUKHI","M. WAAD","K. BOUDIAF","A. HATEM","I. MOHAMAD","A. AL-RAWI"],
-    IRQ: ["J. HASSAN","H. ALI","R. SULAQA","Z. TAHSIN","M. DOSKI","A. AL-AMMARI","I. BAYESH","Z. IQBAL","Y. AMYN","A. HUSSEIN","A. JASIM","F. TALIB","M. NATEQ","M. HASSAN","O. RASHID","Y. MADJED","D. RESAN","M. ALI"],
-    UAE: ["K. EISA","K. AL-DHANHANI","K. AL-HASHEMI","K. KOUADIO","A. IDREES","Y. NADER","A. HAMAD","H. ABDALLA","F. LIMA","C. CANEDO","Y. AL-GHASSANI","A. KHASEIF","M. AL-ATTAS","Z. SULTAN","M. RASHID","T. AL-ZAABI","A. SALEH","B. BRUNO"],
-    UZB: ["U. YUSUPOV","K. ALIKULOV","A. KHUSANOV","R. ASHURMATOV","F. SAYFIEV","O. SHUKUROV","O. HAMROBEKOV","J. MASHARIPOV","A. FAYZULLAEV","E. SHOMURODOV","O. URUNOV","A. NEMATOV","A. ABDULLAEV","S. NASRULLAEV","J. ISKANDEROV","A. TURGUNBOEV","A. MOZGOY","B. ABDIKHOLIKOV"],
-    JOR: ["Y. ABULAIA","I. HADDAD","Y. AL-ARAB","A. NASIB","M. AL-MARDI","N. AL-RASHADAN","N. AL-RAWABDEH","M. ABU HASHEESH","M. AL-TAAMARI","Y. AL-NAIMAT","A. OLWAN","A. AL-FAKHORI","S. AL-AJALIN","E. HADDAD","I. SADEH","R. AYED","A. AL-ERSAN","A. AL-DARDOUR"],
-    CHN: ["WANG DALEI","GAO ZHUNYI","ZHU CHENJIE","JIANG GUANGTAI","LIU YANG","WANG SHANGYUAN","LI YUANYI","XIE WENNENG","WU LEI","ZHANG YUNING","WEI SHIHAO","YAN JUNLING","JIANG SHENGLONG","YANG ZEXIANG","XU HAOYANG","LIN LIANGMING","F. FERNANDINHO","BEHRAM ABDUWELI"],
-    IND: ["G. SINGH SANDHU","N. POOJARY","R. BHEKE","A. ALI","S. BOSE","A. THAPA","S. WANGJAM","B. SINGH","L. CHHANGTE","S. CHHETRI","M. SINGH","A. SINGH","S. JHINGAN","J. RANAWADE","J. SINGH","S. SAMAD","L. COLLACO","R. ALI"],
-    THA: ["P. KHAMMAI","N. MICKELSON","E. DOLAH","P. HEMVIBOON","T. BUNMATHAN","P. CHAMRATSAMEE","W. POMPHAN","C. SONGKRASIN","S. SARACHAT","S. CHAIDED","S. MUEANTA","S. TEDSUNGNOEN","S. THONGSONG","S. HAIPRAKHON","S. YOOVEN","W. KANITSRIBAMPEN","J. WONGKORN","T. DANGDA"],
-    VIE: ["NGUYEN FILIP","VU VAN THANH","BUI HOANG VIET ANH","QUE NGOC HAI","PHAN TUAN TAI","DO HUNG DUNG","NGUYEN HOANG DUC","NGUYEN QUANG HAI","PHAM TUAN HAI","NGUYEN TIEN LINH","BUI VI HAO","DANG VAN LAM","NGUYEN THANH CHUNG","HO TAN TAI","NGUYEN THAI SON","KHUAT VAN KHANG","NGUYEN VAN TOAN","DINH THANH BINH"],
-    IDN: ["M. PAES","S. WALSH","J. IDZES","M. HILGERS","C. VERDONK","T. HAYE","N. TJOE-A-ON","I. JENNER","M. FERDINAN","R. ORATMANGOEN","R. STRUICK","E. ARI","R. RIDHO","A. MANGKUALAM","R. KAMBUAYA","E. VIKRI","W. SULAEMAN","H. CARAKA"],
-    MAS: ["S. HAZMI","M. DAVIES","D. COOLS","D. TAN","L. CORBIN-ONG","E. WILKIN","S. KUTTY ABBA","N. LAINE","A. AIMAN","R. MORALES","F. HALIM","A. GHANI","S. SAAD","A. AZMI","P. JOSUE","B. GAN","A. RASHID","D. LOK"],
-    NZL: ["M. CROCOMBE","L. CACACE","N. BOXALL","T. BINDON","T. PAYNE","M. STAMENIC","M. GARBETT","J. BELL","E. JUST","C. WOOD","S. SINGH","O. SAIL","F. SURMAN","S. SUTTON","A. RUFER","C. HOWIESON","B. WAINE","K. BARBAROUSES"],
-    COD: ["L. MPASI","G. KALULU","C. MBEMBA","H. INONGA","A. MASUAKU","S. MOUTOUSSAMY","C. PICKEL","T. BONGONDA","M. ELIA","Y. WISSA","S. BANZA","D. BERTAUD","D. BATUBINSIKA","J. KAYEMBE","E. KAYEMBE","N. SADIKI","S. SILAS","F. MAYELE"],
-    BFA: ["H. KOFFI","I. KABORE","E. TAPSOBA","I. DAYO","S. YAGO","B. TOURE","G. SANGARE","C. BADOLO","B. TRAORE","D. OUATTARA","H. BANDE","K. NIKIEMA","A. NAGALO","A. OUEDRAOGO","S. BANSE","S. AZIZ KI","C. BAYALA","L. TRAORE"],
-    GUI: ["I. KONE","A. CONTE","M. DIAKHABY","J. JEANVIER","I. SYLLA","A. DIAWARA","M. CAMARA","I. MORIBA","F. KAMANO","S. GUIRASSY","M. BAYO","M. KONE","S. SOW","I. DIAKITE","A. TOURE","S. CISSE","A. BALDE","J. KANTE"],
-    CPV: ["VOZINHA","S. MOREIRA","LOGAN COSTA","ROBERTO LOPES","J. PAULO","K. PINA","J. MONTEIRO","D. DUARTE","R. MENDES","BEBE","G. RODRIGUES","B. VARELA","D. BORGES","W. TAVARES","P. ANDRADE","L. DUARTE","W. SEMEDO","J. CABRAL"],
-    GAB: ["L. MBABA","A. OYONO","B. ECUELE MANGA","A. APINDANGOYE","J. ECKOMIE","M. LEMINA","G. KANGA","D. NDONG","J. ALLEVINAH","P. AUBAMEYANG","D. BOUANGA","J. N. AMONOME","A. MOUCKETOU","J. OYONO","M. BITEGHE","E. BOCOUM","S. BABICKA","A. BOUPENDZA"],
-    ZAM: ["L. MULENGA","B. CHEPESHI","S. SUNZU","F. MUSONDA","R. KABWE","K. KANGWA","E. BANDA","L. BANDA","F. SAKALA","P. DAKA","E. CHILUFYA","T. NSONGA","G. MPHANDE","T. MWAPE","B. CHAIWA","C. CHAMA","K. MUSONDA","K. KAMPAMBA"],
-    ANG: ["NEBLU","E. AFONSO","K. GASPAR","J. BUATU","T. CARNEIRO","SHOW","FREDY","MAESTRO","Z. LUVUMBO","MABULULU","GELSON DALA","KADU","N. FORTUNA","D. CARMO","B. MUKENDI","ESTEFAN","MILSON","M. NZOLA"],
-    SLV: ["M. GONZALEZ","B. TAMACAS","R. DOMINGUEZ","J. SIBRIAN","A. LARIN","N. ORELLANA","C. MARTINEZ","L. HENRIQUEZ","J. HENRIQUEZ","B. GIL","N. BONILLA","T. ROMERO","A. CLAVEL","T. CRUZ","M. CARTAGENA","M. CEREN","E. CEREN","S. ORTIZ"]
+    ARG: ["E. MARTINEZ","N. MOLINA","C. ROMERO","LIS. MARTINEZ","N. TAGLIAFICO","R. DE PAUL","E. FERNANDEZ","A. MAC ALLISTER","L. MESSI","LAU. MARTINEZ","J. ALVAREZ","G. RULLI","N. OTAMENDI","G. MONTIEL","L. PAREDES","G. LO CELSO","N. GONZALEZ","A. GARNACHO","M. ACUNA","P. DYBALA"],
+    FRA: ["M. MAIGNAN","J. KOUNDE","W. SALIBA","D. UPAMECANO","T. HERNANDEZ","A. TCHOUAMENI","E. CAMAVINGA","A. RABIOT","O. DEMBELE","K. MBAPPE","B. BARCOLA","B. SAMBA","I. KONATE","M. GUSTO","W. ZAIRE-EMERY","M. OLISE","R. KOLO MUANI","M. THURAM","L. DIGNE","K. COMAN"],
+    ESP: ["U. SIMON","D. CARVAJAL","R. LE NORMAND","A. LAPORTE","M. CUCURELLA","RODRI","F. RUIZ","PEDRI","L. YAMAL","A. MORATA","N. WILLIAMS","D. RAYA","P. CUBARSI","P. PORRO","M. ZUBIMENDI","D. OLMO","F. TORRES","M. OYARZABAL","A. GRIMALDO","A. BAENA"],
+    ENG: ["J. PICKFORD","K. WALKER","J. STONES","M. GUEHI","L. SHAW","D. RICE","J. BELLINGHAM","P. FODEN","B. SAKA","H. KANE","A. GORDON","D. HENDERSON","E. KONSA","T. ALEXANDER-ARNOLD","K. MAINOO","C. PALMER","J. BOWEN","O. WATKINS","L. HALL","J. GREALISH"],
+    BRA: ["ALISSON","DANILO","MARQUINHOS","G. MAGALHAES","G. ARANA","B. GUIMARAES","L. PAQUETA","JOELINTON","RAPHINHA","RODRYGO","VINICIUS JR","EDERSON","E. MILITAO","VANDERSON","ANDRE","GERSON","SAVINHO","ENDRICK","A. ABNER","G. MARTINELLI"],
+    POR: ["D. COSTA","J. CANCELO","R. DIAS","G. INACIO","N. MENDES","VITINHA","B. FERNANDES","B. SILVA","R. LEAO","C. RONALDO","P. NETO","J. SA","A. SILVA","D. DALOT","J. NEVES","J. PALHINHA","F. CONCEICAO","D. JOTA","N. TAVARES","J. FELIX"],
+    NED: ["B. VERBRUGGEN","D. DUMFRIES","V. VAN DIJK","S. DE VRIJ","N. AKE","F. DE JONG","T. REIJNDERS","R. GRAVENBERCH","X. SIMONS","B. BROBBEY","C. GAKPO","M. FLEKKEN","M. DE LIGT","J. FRIMPONG","T. KOOPMEINERS","J. SCHOUTEN","D. MALEN","J. ZIRKZEE","M. VAN DE VEN","N. LANG"],
+    GER: ["M. TER STEGEN","J. KIMMICH","A. RUDIGER","J. TAH","M. MITTELSTADT","R. ANDRICH","P. GROSS","F. WIRTZ","J. MUSIALA","K. HAVERTZ","S. GNABRY","O. BAUMANN","N. SCHLOTTERBECK","B. HENRICHS","A. PAVLOVIC","A. STILLER","L. SANE","N. FULLKRUG","D. RAUM","K. ADEYEMI"],
+    ITA: ["G. DONNARUMMA","G. DI LORENZO","A. BASTONI","R. CALAFIORI","F. DIMARCO","N. BARELLA","S. TONALI","D. FRATTESI","F. CHIESA","M. RETEGUI","M. ZACCAGNI","G. VICARIO","A. BUONGIORNO","A. CAMBIASO","S. RICCI","L. PELLEGRINI","G. RASPADORI","M. KEAN","D. UDOGIE","D. MALDINI"],
+    BEL: ["K. CASTEELS","T. CASTAGNE","W. FAES","Z. DEBAST","A. THEATE","A. ONANA","Y. TIELEMANS","K. DE BRUYNE","J. DOKU","R. LUKAKU","L. TROSSARD","M. SELS","K. DE WINTER","T. MEUNIER","O. MANGALA","C. DE KETELAERE","D. LUKEBAKIO","L. OPENDA","M. DE CUYPER","J. BAKAYOKO"],
+    CRO: ["D. LIVAKOVIC","J. STANISIC","J. SUTALO","J. GVARDIOL","B. SOSA","L. MODRIC","M. KOVACIC","M. PASALIC","L. SUCIC","A. KRAMARIC","I. PERISIC","I. IVUSIC","D. CALETA-CAR","J. JURANOVIC","M. BATURINA","P. SUCIC","M. PJACA","A. BUDIMIR","M. PONGRAČIC","L. IVANUSEC"],
+    URU: ["S. ROCHET","N. NANDEZ","R. ARAUJO","J. GIMENEZ","M. OLIVERA","F. VALVERDE","M. UGARTE","R. BENTANCUR","F. PELLISTRI","D. NUNEZ","M. ARAUJO","S. MELE","S. BUENO","G. VARELA","N. DE LA CRUZ","G. DE ARRASCAETA","B. RODRIGUEZ","L. SUAREZ","M. VINA","R. AGUIRRE"],
+    COL: ["C. VARGAS","D. MUNOZ","D. SANCHEZ","J. LUCUMI","J. MOJICA","J. LERMA","R. RIOS","J. RODRIGUEZ","J. ARIAS","J. CORDOBA","L. DIAZ","A. MONTERO","C. CUESTA","S. ARIAS","M. URIBE","K. CASTANO","L. SINISTERRA","J. DURAN","C. BORJA","Y. ASPRILLA"],
+    MAR: ["Y. BOUNOU","A. HAKIMI","N. AGUERD","R. SAISS","N. MAZRAOUI","S. AMRABAT","A. OUNAHI","B. DIAZ","H. ZIYECH","Y. EN-NESYRI","A. EZZALZOULI","M. MOHAMEDI","C. RIAD","M. CHIBI","B. EL KHANNOUSS","I. SAIBARI","E. BEN SEGHIR","S. RAHIMI","Y. ATTIYAT ALLAH","A. ADLI"],
+    JPN: ["Z. SUZUKI","Y. SUGAWARA","K. ITAKURA","T. TOMIYASU","H. ITO","W. ENDO","H. MORITA","T. MINAMINO","T. KUBO","A. UEDA","K. MITOMA","K. OSAKO","K. MACHIDA","Y. NAKAYAMA","A. TANAKA","D. KAMADA","R. DOAN","K. FURUHASHI","Y. NAGATOMO","K. NAKAMURA"],
+    USA: ["M. TURNER","S. DEST","C. RICHARDS","T. REAM","A. ROBINSON","T. ADAMS","W. MCKENNIE","Y. MUSAH","T. WEAH","F. BALOGUN","C. PULISIC","E. HORVATH","M. ROBINSON","J. SCALLY","J. CARDOSO","G. REYNA","B. AARONSON","R. PEPI","K. LUND","H. WRIGHT"],
+    SEN: ["E. MENDY","K. DIATTA","K. KOULIBALY","M. NIAKHATE","I. JAKOBS","I. GUEYE","P. M. SARR","P. GUEYE","I. SARR","N. JACKSON","S. MANE","S. DIENG","A. DIALLO","Y. SABALY","L. CAMARA","I. NDIAYE","H. DIALLO","B. DIA","E. H. M. DIOUF","C. SABALY"],
+    SUI: ["G. KOBEL","S. WIDMER","M. AKANJI","N. ELVEDI","R. RODRIGUEZ","G. XHAKA","R. FREULER","M. AEBISCHER","D. NDOYE","B. EMBOLO","R. VARGAS","Y. MVOGO","F. SCHAR","L. STERGIOU","D. ZAKARIA","F. RIEDER","Z. AMDOUNI","N. OKAFOR","U. GARCIA","J. MONTEIRO"],
+    DEN: ["K. SCHMEICHEL","A. BAH","J. ANDERSEN","A. CHRISTENSEN","J. MAEHLE","P. HOJBJERG","M. HJULMAND","C. ERIKSEN","A. SKOV OLSEN","R. HOJLUND","M. DAMSGAARD","M. HERMANSEN","J. VESTERGAARD","R. KRISTENSEN","C. NORGAARD","M. JENSEN","G. ISAKSEN","J. WIND","V. KRISTIANSEN","P. DORGU"],
+    NOR: ["O. NYLAND","J. RYERSON","K. AJER","L. OSTIGARD","D. MOLLER WOLFE","S. BERGE","M. ODEGAARD","M. THORSBY","O. BOBB","E. HAALAND","A. NUSA","E. SELVIK","A. HANCHE-OLSEN","M. PEDERSEN","P. BERG","K. THORSTVEDT","A. SORLOTH","J. STRAND LARSEN","F. BJORKAN","A. SCHJELDERUP"],
+    MEX: ["L. MALAGON","J. SANCHEZ","C. MONTES","J. VASQUEZ","J. GALLARDO","E. ALVAREZ","L. CHAVEZ","O. PINEDA","U. ANTUNA","S. GIMENEZ","J. QUINONES","G. OCHOA","I. REYES","J. ARAUJO","L. ROMO","C. RODRIGUEZ","C. HUERTA","R. JIMENEZ","G. ARTEAGA","A. VEGA"],
+    KOR: ["JO HYEON-WOO","SEOL YOUNG-WOO","KIM MIN-JAE","CHO YU-MIN","LEE MYUNG-JAE","HWANG IN-BEOM","PARK YONG-WOO","LEE JAE-SUNG","LEE KANG-IN","OH SE-HUN","H. SON","KIM SEUNG-GYU","JUNG SEUNG-HYUN","KIM MOON-HWAN","PAIK SEUNG-HO","HONG HYUN-SEOK","HWANG HEE-CHAN","CHO GUE-SUNG","LEE TAE-SEOK","BAE JUN-HO"],
+    AUS: ["M. RYAN","N. ATKINSON","H. SOUTTAR","K. ROWLES","A. BEHICH","J. IRVINE","K. BACCUS","R. MCGREE","M. BOYLE","M. DUKE","C. GOODWIN","J. GAUCI","C. BURGESS","J. BOS","A. O'NEILL","A. HRUSTIC","N. IRANKUNDA","K. YENGI","L. MILLER","M. TILIO"],
+    IRN: ["A. BEIRANVAND","R. REZAEIAN","H. KANAANI","S. KHALILZADEH","M. MOHAMMADI","S. EZATOLAHI","S. GHODDOS","O. EBRAHIMI","A. JAHANBAKHSH","S. AZMOUN","M. TAREMI","P. NIAZMAND","M. HOSSEINI","S. HARDANI","M. MOHEBI","M. GHAEDI","A. GHOLIZADEH","K. ANSARIFARD","E. HAJSAFI","M. TORABI"],
+    NGA: ["S. NWABALI","O. AINA","W. TROOST-EKONG","C. BASSEY","B. ONYEMAECHI","W. NDIDI","F. ONYEKA","A. IWOBI","S. CHUKWUEZE","V. OSIMHEN","A. LOOKMAN","M. OKOYE","S. AJAYI","B. OSAYI-SAMUEL","R. ONYEDIKA","F. DELE-BASHIRU","M. SIMON","V. BONIFACE","Z. SANUSI","K. IHEANACHO"],
+    EGY: ["M. EL SHENAWY","M. HANY","M. ABDELMONEM","R. RABIA","M. HAMDY","M. FATHI","E. ASHOUR","ZIZO","M. SALAH","M. MOHAMED","O. MARMOUSH","M. ABOU GABAL","A. HEGAZI","O. KAMAL","M. ELNENY","H. FATHY","TREZEGUET","O. FAISAL","A. FATOUH","I. ADEL"],
+    ALG: ["A. MANDREA","Y. ATAL","A. MANDI","R. BENSEBAINI","R. AIT-NOURI","I. BENNACER","N. BENTALEB","H. AOUAR","R. MAHREZ","A. GOUIRI","M. AMOURA","A. OUKIDJA","M. TOUGAI","M. FARSI","R. ZERROUKI","F. CHAIBI","S. BENRAHMA","B. BOUNEDJAH","J. HADJAM","Y. BENZIA"],
+    CIV: ["Y. FOFANA","W. SINGO","E. NDICKA","O. KOSSOUNOU","G. KONAN","F. KESSIE","I. SANGARE","S. FOFANA","N. PEPE","S. HALLER","S. ADINGRA","B. SANGARE","O. DIOMANDE","S. AURIER","J. M. SERI","M. DIOMANDE","O. DIAKITE","K. KONATE","C. OPERI","J. BOGA"],
+    GHA: ["L. ATI-ZIGI","T. LAMPTEY","M. SALISU","A. DJIKU","G. MENSAH","T. PARTEY","E. OWUSU","M. KUDUS","A. SEMENYO","I. WILLIAMS","J. AYEW","J. WOLLACOTT","D. AMARTEY","A. SEIDU","S. ABDUL SAMED","I. SULEMANA","A. FATAWU","E. NUAMAH","E. MENSAH","O. BUKARI"],
+    CMR: ["A. ONANA","J. TCHATCHOUA","C. WOOH","M. NGADEU","N. TOLO","A. ZAMBO ANGUISSA","C. BALEBA","M. HONGLA","B. MBEUMO","V. ABOUBAKAR","N. NGAMALEU","D. EPASSY","J. CASTELLETTO","E. EBOSE","O. NTCHAM","Y. NEYOU","C. BASSOGOG","F. MAGRI","D. YONGWA","G. K. NKOUDOU"],
+    TUN: ["A. DAHMEN","W. KECHRIDA","M. TALBI","Y. MERIAH","A. ABDI","E. SKHIRI","A. LAIDOUNI","H. MEJBRI","E. ACHOURI","S. JAZIRI","Y. MSAKNI","B. BEN SAID","D. BRONN","Y. VALERY","M. BEN ROMDHANE","H. RAFIA","S. LTAIEF","H. JOUINI","A. MAALOUL","N. SLITI"],
+    MLI: ["D. DIARRA","H. TRAORE","B. KOUYATE","S. NIAKATE","M. HAIDARA","Y. BISSOUMA","M. CAMARA","A. HAIDARA","D. NENE","E. B. TOURE","K. DOUMBIA","I. DIAWARA","M. FOFANA","F. SACKO","L. COULIBALY","D. SAMASSEKOU","A. TRAORE","L. SINAYOKO","A. DANTE","M. DOUMBIA"],
+    RSA: ["R. WILLIAMS","K. MUDAU","S. XULU","M. MVALA","A. MODIBA","T. MOKOENA","S. SITHOLE","T. ZWANE","P. TAU","E. MAKGOPA","O. APPOLLIS","V. MOTHWA","N. SIBISI","N. MOBBIE","B. AUBAAS","P. MASWANGANYI","E. MOKWANA","L. FOSTER","F. BASADIEN","T. MORENA"],
+    CAN: ["M. CREPEAU","A. JOHNSTON","M. BOMBITO","D. CORNELIUS","A. DAVIES","S. EUSTAQUIO","I. KONE","T. BUCHANAN","J. SHAFFELBURG","J. DAVID","C. LARIN","D. ST. CLAIR","K. MILLER","R. LARYEA","J. OSORIO","M. CHOINIERE","L. MILLAR","T. OLUWASEYI","S. ADEKUGBE","A. AHMED"],
+    ECU: ["H. GALINDEZ","A. PRECIADO","F. TORRES","W. PACHO","P. HINCAPIE","M. CAICEDO","A. FRANCO","K. PAEZ","G. PLATA","E. VALENCIA","J. SARMIENTO","A. DOMINGUEZ","J. ORDONEZ","P. ESTUPINAN","C. GRUEZO","J. CIFUENTES","A. MENA","K. RODRIGUEZ","J. CHAVEZ","J. YEBOAH"],
+    CHI: ["B. CORTES","M. ISLA","P. DIAZ","G. MARIPAN","G. SUAZO","E. PULGAR","R. ECHEVERRIA","D. VALDES","D. OSORIO","E. VARGAS","A. SANCHEZ","G. ARIAS","B. KUSCEVIC","F. LOYOLA","M. NUNEZ","V. DAVILA","C. PALACIOS","B. BRERETON","T. GALDAMES","L. CEPEDA"],
+    PER: ["P. GALLESE","L. ADVINCULA","C. ZAMBRANO","A. CALLENS","M. LOPEZ","R. TAPIA","W. CARTAGENA","S. PENA","A. POLO","G. LAPADULA","E. FLORES","C. CACEDA","M. ARAUJO","O. SONNE","P. QUISPE","J. CASTILLO","B. REYNA","P. GUERRERO","M. TRAUCO","J. GRIMALDO"],
+    PAR: ["R. FERNANDEZ","J. CACERES","G. GOMEZ","O. ALDERETE","J. ALONSO","A. CUBAS","D. BOBADILLA","D. GOMEZ","M. ALMIRON","A. SANABRIA","J. ENCISO","C. CORONEL","F. BALBUENA","G. VELAZQUEZ","M. VILLASANTI","A. ROMERO","R. SOSA","I. PITTA","A. SANDOVAL","M. ROJAS"],
+    VEN: ["R. ROMO","J. ARAMBURU","N. FERRARESI","Y. OSORIO","M. NAVARRO","J. MARTINEZ","Y. HERRERA","T. SEGOVIA","E. BELLO","S. RONDON","Y. SOTELDO","J. GRATEROL","W. ANGEL","A. GONZALEZ","T. RINCON","C. CASSERES","D. MACHIS","J. CADIZ","R. HERNANDEZ","J. SAVARINO"],
+    BOL: ["G. VISCARRA","D. MEDINA","L. HAQUIN","M. SUAREZ","R. FERNANDEZ","H. CUELLAR","G. VILLAMIL","R. VACA","M. TERCEROS","C. ALGARANAZ","L. CHAVEZ","C. LAMPE","J. SAGREDO","Y. ROCHA","E. VACA","B. CESPEDES","J. CUELLAR","E. MONTEIRO","L. PAZ","R. RAMALLO"],
+    CRC: ["K. NAVAS","G. TAYLOR","J. MITCHELL","F. CALVO","J. VARGAS","O. GALO","B. AGUILERA","J. BRENES","J. CAMPBELL","M. UGALDE","A. ZAMORA","P. SEQUEIRA","J. CASCANTE","H. QUIROS","J. MADRIGAL","A. BRAN","J. ALCOCER","A. CONTRERAS","A. LASSITER","W. MADRIGAL"],
+    JAM: ["A. BLAKE","D. LEMBIKISA","D. LOWE","E. PINNOCK","G. LEIGH","K. PALMER","B. DE CORDOVA-REID","J. LATIBEAUDIERE","L. BAILEY","M. ANTONIO","D. GRAY","J. WAITE","M. HOLGATE","A. BELL","J. RUSSELL","I. HAYDEN","R. CEPHAS","S. NICHOLSON","D. BERNARD","K. DIXON"],
+    PAN: ["O. MOSQUERA","M. MURILLO","J. CORDOBA","R. MILLER","E. DAVIS","A. CARRASQUILLA","C. MARTINEZ","E. BARCENAS","J. RODRIGUEZ","J. FAJARDO","I. DIAZ","L. MEJIA","F. ESCOBAR","C. BLACKMAN","A. GODOY","C. HARVEY","C. YANIS","E. GUERRERO","O. VALENCIA","J. WELCH"],
+    HON: ["E. MENJIVAR","A. NAJAR","D. MALDONADO","L. VEGA","J. ROSALES","K. ARRIAGA","D. FLORES","E. RODRIGUEZ","R. RIVAS","A. LOZANO","L. PALMA","H. FONSECA","M. SANTOS","C. MELENDEZ","J. ALVAREZ","A. LOPEZ","M. CHIRINOS","J. BENGUCHE","J. DECASTRO","A. ELIS"],
+    AUT: ["P. PENTZ","S. POSCH","P. LIENHART","K. DANSO","P. MWENE","N. SEIWALD","K. LAIMER","M. SABITZER","C. BAUMGARTNER","M. ARNAUTOVIC","R. SCHMID","A. SCHLAGER","G. TRAUNER","A. PRASS","F. GRILLITSCH","P. WIMMER","M. GREGORITSCH","J. ADAMU","M. WOBER","M. SEIDL"],
+    TUR: ["M. GUNOK","M. MULDUR","M. DEMIRAL","A. BARDAKCI","F. KADIOGLU","H. CALHANOGLU","O. KOKCU","I. YUKSEK","A. GULER","B. ALPER YILMAZ","K. YILDIZ","U. CAKIR","S. AKAYDIN","Z. CELIK","K. AYHAN","I. KAHVECI","K. AKTURKOGLU","S. KILICSOY","E. ELMALI","Y. AKGUN"],
+    UKR: ["A. TRUBIN","Y. KONOPLIA","I. ZABARNYI","M. MATVIYENKO","V. MYKOLENKO","O. ZINCHENKO","M. SHAPARENKO","G. SUDAKOV","V. TSYGANKOV","A. DOVBYK","M. MUDRYK","A. LUNIN","M. TALOVIEROV","O. TYMCHYK","V. BRAZHKO","R. MALINOVSKYI","O. ZUBKOV","R. YAREMCHUK","B. MYKHAILICHENKO","O. HUTSULIAK"],
+    POL: ["L. SKORUPSKI","P. FRANKOWSKI","J. BEDNAREK","J. KIWIOR","N. ZALEWSKI","P. ZIELINSKI","S. SZYMANSKI","J. MODER","M. KAMINSKI","R. LEWANDOWSKI","K. SWIDERSKI","M. BULKA","P. DAWIDOWICZ","B. BERESZYNSKI","K. URBANSKI","T. ROMANCZUK","M. SKORAS","K. PIATEK","T. PUCHACZ","A. BUKSA"],
+    SWE: ["V. JOHANSSON","E. KRAFTH","V. LINDELOF","I. HIEN","G. GUDMUNDSSON","Y. AYARI","H. LARSSON","D. KULUSEVSKI","A. ELANGA","V. GYOKERES","A. ISAK","R. OLSEN","C. STARFELT","K. SEMA","J. KARLSTROM","L. BERGVALL","S. NANASI","G. NILSSON","L. AUGUSTINSSON","N. ELIASSON"],
+    SRB: ["P. RAJKOVIC","K. NEDELJKOVIC","N. MILENKOVIC","S. PAVLOVIC","V. BIRMANCEVIC","S. LUKIC","N. MAKSIMOVIC","L. SAMARDZIC","A. ZIVKOVIC","D. VLAHOVIC","A. MITROVIC","D. PETROVIC","S. BABIC","M. VELJKOVIC","I. ILIC","M. GRUJIC","F. KOSTIC","L. JOVIC","A. TERZIC","P. RATKOV"],
+    SCO: ["A. GUNN","A. RALSTON","G. HANLEY","S. MCKENNA","A. ROBERTSON","B. GILMOUR","S. MCTOMINAY","J. MCGINN","B. DOAK","C. ADAMS","R. CHRISTIE","C. GORDON","J. SOUTTAR","A. HICKEY","K. MCLEAN","L. FERGUSON","L. MORGAN","L. DYKES","K. TIERNEY","T. CONWAY"],
+    WAL: ["D. WARD","C. ROBERTS","J. RODON","B. DAVIES","N. WILLIAMS","E. AMPADU","J. JAMES","H. WILSON","B. JOHNSON","K. MOORE","D. JAMES","K. DARLOW","C. MEPHAM","B. CABANGO","J. SHEEHAN","S. THOMAS","L. KOUMAS","M. HARRIS","J. DASILVA","L. CULLEN"],
+    CZE: ["M. KOVAR","V. COUFAL","T. HOLES","L. KREJCI","D. JURASEK","T. SOUCEK","L. PROVOD","P. SULC","V. CERNY","P. SCHICK","A. HLOZEK","J. STANEK","R. HRANAC","M. VITIK","L. CERV","A. BARAK","O. LINGR","T. CHORY","J. BORIL","V. KUSEJ"],
+    HUN: ["D. DIBUSZ","L. NEGO","W. ORBAN","M. DARDAI","M. KERKEZ","A. SCHAFER","A. NAGY","D. SZOBOSZLAI","R. SALLAI","B. VARGA","Z. NAGY","P. GULACSI","B. BALOGH","B. BOLLA","T. NIKITSCHER","D. GAZDAG","K. CSOBOTH","M. ADAM","A. FIOLA","A. SZABO"],
+    SVK: ["M. DUBRAVKA","P. PEKARIK","M. SKRINIAR","D. VAVRO","D. HANCKO","S. LOBOTKA","O. DUDA","J. KUCKA","I. SCHRANZ","D. STRELEC","L. HARASLIN","M. RODAK","N. GYOMBER","A. OBERT","L. BENES","T. RIGO","T. SUSLOV","R. BOZENIK","V. DE MARCO","D. DURIS"],
+    SVN: ["J. OBLAK","Z. KARNICNIK","V. DRKUSIC","J. BIJOL","E. JANZA","A. GNEZDA CERIN","T. ELSNIK","P. STOJANOVIC","J. MLAKAR","B. SESKO","A. SPORAR","V. BELEC","D. BREKALO","J. BALKOVEC","J. GORENC STANKOVIC","S. LOVRIC","T. HORVAT","Z. VIPOTNIK","M. BLAZIC","Z. CELAR"],
+    ROU: ["F. NITA","A. RATIU","R. DRAGUSIN","A. BURCA","N. BANCU","M. MARIN","R. MARIN","N. STANCIU","D. MAN","D. DRAGUS","V. MIHAILA","H. MOLDOVAN","A. RUS","V. MOGOS","D. OLARU","I. HAGI","F. COMAN","G. PUSCAS","A. CHIPCIU","A. MITRITA"],
+    GRE: ["O. VLACHODIMOS","L. ROTA","K. MAVROPANOS","K. KOULIERAKIS","K. TSIMIKAS","M. SIOPIS","D. KOURBELIS","A. BAKASETAS","G. MASOURAS","V. PAVLIDIS","C. TZOLIS","K. TZOLAKIS","P. HATZIDIAKOS","G. VAGIANNIDIS","C. ZAFEIRIS","P. MANTALOS","D. PELKAS","F. IOANNIDIS","D. GIANNOULIS","T. DOUVIKAS"],
+    IRL: ["C. KELLEHER","S. COLEMAN","N. COLLINS","D. O'SHEA","R. BRADY","J. CULLEN","J. KNIGHT","F. AZAZ","C. OGBENE","E. FERGUSON","S. SZMODICS","M. TRAVERS","J. O'BRIEN","M. DOHERTY","J. MOLUMBY","W. SMALLBONE","K. MCATEER","A. IDAH","C. O'DOWDA","M. JOHNSTON"],
+    FIN: ["L. HRADECKY","N. ALHO","R. IVANOV","A. HOSKONEN","J. URONEN","G. KAMARA","R. SCHULLER","F. JENSEN","O. ANTMAN","J. POHJANPALO","R. LOD","J. JORONEN","M. PELTOLA","I. NISKANEN","K. KAIRINEN","L. WALTA","B. KALLMAN","T. PUKKI","T. OLLILA","D. HAKANSS"],
+    ISL: ["H. VALDIMARSSON","A. SAMPSTED","S. INGASON","D. GRETARSSON","L. TOMASSON","I. JOHANNESSON","J. GUDMUNDSSON","H. HARALDSSON","J. THORSTEINSSON","O. OSKARSSON","A. GUDMUNDSSON","E. OLAFSSON","V. PALSSON","G. THORARINSSON","A. TRAUSTASON","W. WILLUMSSON","M. ELLERTSSON","A. GUDJOHNSEN","K. FINNSSON","A. SIGURDSSON"],
+    ALB: ["T. STRAKOSHA","E. HYSAJ","B. DJIMSITI","A. ISMAJLI","M. MITAJ","K. ASLLANI","Y. RAMADANI","Q. LACI","J. ASANI","R. MANAJ","N. BAJRAMI","E. BERISHA","M. KUMBULLA","I. BALLIU","K. BARE","E. MUCI","T. SEFERI","A. BROJA","N. ALIJI","A. HOXHA"],
+    GEO: ["G. MAMARDASHVILI","O. KAKABADZE","G. KASHIA","L. DVALI","G. TSITAISHVILI","G. KOCHORASHVILI","O. KITEISHVILI","G. CHAKVETADZE","Z. DAVITASHVILI","G. MIKAUTADZE","K. KVARATSKHELIA","G. LORIA","G. GVELESIANI","G. GOCHOLEISHVILI","N. KVEKVESKIRI","A. MEKVABISHVILI","S. LOBZHANIDZE","B. ZIVZIVADZE","L. LOCHOSHVILI","L. SHENGELIA"],
+    MKD: ["S. DIMITRIEVSKI","B. DIMOSKI","N. SERAFIMOV","V. MUSLIU","E. ALIOSKI","E. BARDHI","J. ATANASOV","E. ELMAS","D. CHURLINOV","B. MIOVSKI","A. TRAJKOVSKI","D. SHISHKOVSKI","G. ZAJKOV","S. ASHKOVSKI","I. ALIMI","T. KOSTADINOV","L. QAMILI","M. RISTOVSKI","B. ILIEVSKI","D. BABUNSKI"],
+    BIH: ["N. VASILJ","J. GAZIBEGOVIC","N. KATIC","A. BARISIC","S. KOLASINAC","A. GIGOVIC","D. BURNIC","B. TAHIROVIC","E. BAJRAKTAROVIC","E. DZEKO","E. DEMIROVIC","M. ZOVKO","E. BICAKCIC","A. DEDIC","I. SUNJIC","D. HUSEINBASIC","H. HAJRADINOVIC","H. TABAKOVIC","N. MUJAKIC","L. KULENOVIC"],
+    MNE: ["D. PETKOVIC","A. MARUSIC","S. SAVIC","I. VUJACIC","R. RADUNOVIC","M. JANKOVIC","M. BAKIC","D. CAMAJ","S. JOVETIC","N. KRSTOVIC","M. OSMANAGIC","I. NIKIC","N. SIPCIC","M. VESOVIC","V. JOVOVIC","E. KUC","M. VUKOTIC","S. MUGOSA","A. VUKCEVIC","V. ADZIC"],
+    BUL: ["D. MITOV","V. POPOV","A. PETKOV","Z. ATANASOV","F. NURNBERGER","I. GRUEV","G. KOSTADINOV","F. KRASTEV","K. DESPODOV","A. KOLEV","M. MINCHEV","I. DYULGEROV","S. PETROV","I. TURITSOV","I. CHOCHEV","V. PANAYOTOV","R. KIRILOV","G. RUSEV","H. PETROV","S. IVANOV"],
+    NIR: ["B. PEACOCK-FARRELL","C. BRADLEY","D. BALLARD","P. MCNAIR","T. HUME","S. CHARLES","A. MCCANN","I. PRICE","P. SMYTH","D. CHARLES","C. MARSHALL","P. CHARLES","E. TOAL","C. BROWN","G. SAVILLE","J. THOMPSON","E. GALBRAITH","J. MAGENNIS","B. SPENCER","J. REID"],
+    ISR: ["O. GLAZER","E. DASA","I. NACHMIAS","R. SHLOMO","D. REVIVO","M. ABU FANI","DOR PERETZ","O. GLOUKH","L. ABADA","T. BARIBO","M. SOLOMON","DAN. PERETZ","O. GANDELMAN","I. FEINGOLD","N. LAVI","M. JABER","A. KHALAILI","D. TURGEMAN","D. GROPPER","S. YEHEZKEL"],
+    KSA: ["M. AL-OWAIS","S. ABDULHAMID","A. AL-BULAIHI","H. TAMBAKTI","Y. AL-SHAHRANI","M. KANNO","A. AL-KHAIBARI","N. AL-DAWSARI","S. AL-DAWSARI","F. AL-BURAIKAN","A. RADIF","A. AL-KASSAR","A. LAJAMI","S. AL-GHANNAM","F. AL-GHAMDI","M. AL-JUWAYR","A. GHAREEB","S. AL-SHEHRI","H. KADESH","A. AL-HAMDAN"],
+    QAT: ["M. BARSHAM","P. MIGUEL","L. MENDES","T. SALMAN","H. AHMED","A. FATHI","J. GABER","H. AL-HAYDOS","A. AFIF","A. ALI","Y. ABDURISAG","S. AL-SHEEB","B. KHOUKHI","M. WAAD","K. BOUDIAF","A. HATEM","I. MOHAMAD","A. AL-RAWI","A. HASSAN","A. AL-GANEHI"],
+    IRQ: ["J. HASSAN","H. ALI","R. SULAQA","Z. TAHSIN","M. DOSKI","A. AL-AMMARI","I. BAYESH","Z. IQBAL","Y. AMYN","A. HUSSEIN","A. JASIM","F. TALIB","M. NATEQ","M. HASSAN","O. RASHID","Y. MADJED","D. RESAN","M. ALI","A. YAHYA","M. AL-HAMADI"],
+    UAE: ["K. EISA","K. AL-DHANHANI","K. AL-HASHEMI","K. KOUADIO","A. IDREES","Y. NADER","A. HAMAD","H. ABDALLA","F. LIMA","C. CANEDO","Y. AL-GHASSANI","A. KHASEIF","M. AL-ATTAS","Z. SULTAN","M. RASHID","T. AL-ZAABI","A. SALEH","B. BRUNO","M. MELONI","S. ADIL"],
+    UZB: ["U. YUSUPOV","K. ALIKULOV","A. KHUSANOV","R. ASHURMATOV","F. SAYFIEV","O. SHUKUROV","O. HAMROBEKOV","J. MASHARIPOV","A. FAYZULLAEV","E. SHOMURODOV","O. URUNOV","A. NEMATOV","A. ABDULLAEV","S. NASRULLAEV","J. ISKANDEROV","A. TURGUNBOEV","A. MOZGOY","B. ABDIKHOLIKOV","K. ALIJONOV","I. SERGEEV"],
+    JOR: ["Y. ABULAIA","I. HADDAD","Y. AL-ARAB","A. NASIB","M. AL-MARDI","N. AL-RASHADAN","N. AL-RAWABDEH","M. ABU HASHEESH","M. AL-TAAMARI","Y. AL-NAIMAT","A. OLWAN","A. AL-FAKHORI","S. AL-AJALIN","E. HADDAD","I. SADEH","R. AYED","A. AL-ERSAN","A. AL-DARDOUR","A. AL-ROUSAN","M. SHARARA"],
+    CHN: ["WANG DALEI","GAO ZHUNYI","ZHU CHENJIE","JIANG GUANGTAI","LIU YANG","WANG SHANGYUAN","LI YUANYI","XIE WENNENG","WU LEI","ZHANG YUNING","WEI SHIHAO","YAN JUNLING","JIANG SHENGLONG","YANG ZEXIANG","XU HAOYANG","LIN LIANGMING","F. FERNANDINHO","BEHRAM ABDUWELI","LI LEI","ALAN"],
+    IND: ["G. SINGH SANDHU","N. POOJARY","R. BHEKE","A. ALI","S. BOSE","A. THAPA","S. WANGJAM","B. SINGH","L. CHHANGTE","S. CHHETRI","M. SINGH","A. SINGH","S. JHINGAN","J. RANAWADE","J. SINGH","S. SAMAD","L. COLLACO","R. ALI","A. MISHRA","V. SINGH"],
+    THA: ["P. KHAMMAI","N. MICKELSON","E. DOLAH","P. HEMVIBOON","T. BUNMATHAN","P. CHAMRATSAMEE","W. POMPHAN","C. SONGKRASIN","S. SARACHAT","S. CHAIDED","S. MUEANTA","S. TEDSUNGNOEN","S. THONGSONG","S. HAIPRAKHON","S. YOOVEN","W. KANITSRIBAMPEN","J. WONGKORN","T. DANGDA","N. BUREERAT","E. PANYA"],
+    VIE: ["NGUYEN FILIP","VU VAN THANH","BUI HOANG VIET ANH","QUE NGOC HAI","PHAN TUAN TAI","DO HUNG DUNG","NGUYEN HOANG DUC","NGUYEN QUANG HAI","PHAM TUAN HAI","NGUYEN TIEN LINH","BUI VI HAO","DANG VAN LAM","NGUYEN THANH CHUNG","HO TAN TAI","NGUYEN THAI SON","KHUAT VAN KHANG","NGUYEN VAN TOAN","DINH THANH BINH","NGUYEN PHONG HONG DUY","NGUYEN DINH BAC"],
+    IDN: ["M. PAES","S. WALSH","J. IDZES","M. HILGERS","C. VERDONK","T. HAYE","N. TJOE-A-ON","I. JENNER","M. FERDINAN","R. ORATMANGOEN","R. STRUICK","E. ARI","R. RIDHO","A. MANGKUALAM","R. KAMBUAYA","E. VIKRI","W. SULAEMAN","H. CARAKA","P. ARHAN","M. DENDY"],
+    MAS: ["S. HAZMI","M. DAVIES","D. COOLS","D. TAN","L. CORBIN-ONG","E. WILKIN","S. KUTTY ABBA","N. LAINE","A. AIMAN","R. MORALES","F. HALIM","A. GHANI","S. SAAD","A. AZMI","P. JOSUE","B. GAN","A. RASHID","D. LOK","D. TING","S. RASID"],
+    NZL: ["M. CROCOMBE","L. CACACE","N. BOXALL","T. BINDON","T. PAYNE","M. STAMENIC","M. GARBETT","J. BELL","E. JUST","C. WOOD","S. SINGH","O. SAIL","F. SURMAN","S. SUTTON","A. RUFER","C. HOWIESON","B. WAINE","K. BARBAROUSES","S. ROUX","B. OLD"],
+    COD: ["L. MPASI","G. KALULU","C. MBEMBA","H. INONGA","A. MASUAKU","S. MOUTOUSSAMY","C. PICKEL","T. BONGONDA","M. ELIA","Y. WISSA","S. BANZA","D. BERTAUD","D. BATUBINSIKA","J. KAYEMBE","E. KAYEMBE","N. SADIKI","S. SILAS","F. MAYELE","A. TUANZEBE","C. BAKAMBU"],
+    BFA: ["H. KOFFI","I. KABORE","E. TAPSOBA","I. DAYO","S. YAGO","B. TOURE","G. SANGARE","C. BADOLO","B. TRAORE","D. OUATTARA","H. BANDE","K. NIKIEMA","A. NAGALO","A. OUEDRAOGO","S. BANSE","S. AZIZ KI","C. BAYALA","L. TRAORE","M. YAGO","M. KONATE"],
+    GUI: ["I. KONE","A. CONTE","M. DIAKHABY","J. JEANVIER","I. SYLLA","A. DIAWARA","M. CAMARA","I. MORIBA","F. KAMANO","S. GUIRASSY","M. BAYO","M. KONE","S. SOW","I. DIAKITE","A. TOURE","S. CISSE","A. BALDE","J. KANTE","S. SYLLA","M. GUILAVOGUI"],
+    CPV: ["VOZINHA","S. MOREIRA","LOGAN COSTA","ROBERTO LOPES","J. PAULO","K. PINA","J. MONTEIRO","D. DUARTE","R. MENDES","BEBE","G. RODRIGUES","B. VARELA","D. BORGES","W. TAVARES","P. ANDRADE","L. DUARTE","W. SEMEDO","J. CABRAL","S. FORTES","T. CORREIA"],
+    GAB: ["L. MBABA","A. OYONO","B. ECUELE MANGA","A. APINDANGOYE","J. ECKOMIE","M. LEMINA","G. KANGA","D. NDONG","J. ALLEVINAH","P. AUBAMEYANG","D. BOUANGA","J. N. AMONOME","A. MOUCKETOU","J. OYONO","M. BITEGHE","E. BOCOUM","S. BABICKA","A. BOUPENDZA","J. OBIANG","R. EFFAGHE"],
+    ZAM: ["L. MULENGA","B. CHEPESHI","S. SUNZU","F. MUSONDA","R. KABWE","K. KANGWA","E. BANDA","L. BANDA","F. SAKALA","P. DAKA","E. CHILUFYA","T. NSONGA","G. MPHANDE","T. MWAPE","B. CHAIWA","C. CHAMA","K. MUSONDA","K. KAMPAMBA","M. CHONGO","J. SABOBO"],
+    ANG: ["NEBLU","E. AFONSO","K. GASPAR","J. BUATU","T. CARNEIRO","SHOW","FREDY","MAESTRO","Z. LUVUMBO","MABULULU","GELSON DALA","KADU","N. FORTUNA","D. CARMO","B. MUKENDI","ESTEFAN","MILSON","M. NZOLA","J. MATA","CHICO BANZA"],
+    SLV: ["M. GONZALEZ","B. TAMACAS","R. DOMINGUEZ","J. SIBRIAN","A. LARIN","N. ORELLANA","C. MARTINEZ","L. HENRIQUEZ","J. HENRIQUEZ","B. GIL","N. BONILLA","T. ROMERO","A. CLAVEL","T. CRUZ","M. CARTAGENA","M. CEREN","E. CEREN","S. ORTIZ","D. FLORES","M. TEJADA"]
 };
 
 const FIRST_INITIALS = ["A.","M.","L.","J.","R.","D.","C.","S.","E.","F.","N.","G.","P.","T.","K.","V."];
@@ -2611,8 +2674,8 @@ const HAIR_TONES = [0x1c1512, 0x2b1d14, 0x3d281a, 0x5c3a21, 0x8c4a1c, 0xd4a24c];
 const HAIR_STYLES = ["FRINGE", "QUIFF", "FADE", "FRINGE", "QUIFF", "AFRO", "BUN", "DREADS"];
 const POSITIONS_11 = ["GK","RB","CB","CB","LB","CM","CM","CM","RW","ST","LW"];
 const NUMBERS_11 = [1, 2, 4, 5, 3, 6, 8, 10, 7, 9, 11];
-const BENCH_POSITIONS_7 = ["GK","CB","RB","CM","CM","RW","ST"];
-const BENCH_NUMBERS_7 = [12, 13, 14, 15, 16, 17, 18];
+const BENCH_POSITIONS_9 = ["GK","CB","RB","CM","CM","RW","ST","LB","LW"];
+const BENCH_NUMBERS_9 = [12, 13, 14, 15, 16, 17, 18, 19, 20];
 
 function computePlayerPassingStat(pos, att, mid, def, seed, isStar = false) {
     let basePas;
@@ -2666,21 +2729,21 @@ function generateRosterForNation(idx, code, ovr, att, mid, def, starName, starOv
 
 function generateBenchForNation(idx, code, ovr, att, mid, def) {
     const realSquad = REAL_SQUADS_BY_CODE[code] || null;
-    return BENCH_POSITIONS_7.map((pos, i) => {
+    return BENCH_POSITIONS_9.map((pos, i) => {
         const seed = (idx * 43 + (i + 13) * 23);
         const name = (realSquad && realSquad[11 + i])
             ? realSquad[11 + i]
             : `${FIRST_INITIALS[(seed + 5) % FIRST_INITIALS.length]} ${GENERIC_SURNAMES[(seed * 11 + 3) % GENERIC_SURNAMES.length]}`;
         const pOvr = Math.max(63, Math.min(90, ovr - 2 + ((seed % 5) - 2)));
-        const pac = Math.max(64, Math.min(95, (pos === "RW" || pos === "ST" ? att + 2 : mid) + ((seed % 7) - 3)));
-        const sho = Math.max(50, Math.min(92, (pos === "ST" || pos === "RW" ? att : (pos === "CM" ? mid - 3 : 56))));
+        const pac = Math.max(64, Math.min(95, (pos === "RW" || pos === "LW" || pos === "ST" ? att + 2 : mid) + ((seed % 7) - 3)));
+        const sho = Math.max(50, Math.min(92, (pos === "ST" || pos === "RW" || pos === "LW" ? att : (pos === "CM" ? mid - 3 : 56))));
         const pas = computePlayerPassingStat(pos, att - 1, mid - 1, def - 1, seed, false);
-        const df = Math.max(42, Math.min(91, (pos === "GK" || pos === "CB" || pos === "RB" ? def : (pos === "CM" ? mid - 5 : 46))));
+        const df = Math.max(42, Math.min(91, (pos === "GK" || pos === "CB" || pos === "RB" || pos === "LB" ? def : (pos === "CM" ? mid - 5 : 46))));
         const gkDiv = (pos === "GK") ? Math.max(68, Math.min(92, def + 1 + ((seed % 5) - 2))) : 50;
         return {
             name,
             pos,
-            num: BENCH_NUMBERS_7[i],
+            num: BENCH_NUMBERS_9[i],
             pac,
             sho,
             pas,
@@ -2695,7 +2758,7 @@ function generateBenchForNation(idx, code, ovr, att, mid, def) {
     });
 }
 
-// Sort all 90 nations strictly in alphabetical order (A-Z) and build full 11-player rosters + 7-player benches
+// Sort all 90 nations strictly in alphabetical order (A-Z) and build full 11-player rosters + 9-player benches
 const SORTED_RAW_90_NATIONS = [...RAW_90_NATIONS].sort((a, b) => a[0].localeCompare(b[0]));
 
 const TEAMS = SORTED_RAW_90_NATIONS.map((row, idx) => {
@@ -3305,7 +3368,9 @@ const SETTINGS = {
     halfMinutes: 3,
     pitchStyle: 'CLASSIC_STRIPES',
     daytime: 'DAY',
+    weather: 'CLEAR', // CLEAR, RAIN, SNOW
     cameraMode: 'TELEVISION',
+    hudScale: 'STANDARD', // COMPACT, STANDARD, LARGE
     touchEnabled: ('ontouchstart' in window) || navigator.maxTouchPoints > 0,
     soundEnabled: true,
     soundVolume: 0.75,
@@ -3728,11 +3793,45 @@ function syncSoundUI() {
 }
 
 function syncHalfDurationSetting(val) {
-    SETTINGS.halfMinutes = parseInt(val) || 3;
+    const parsed = parseFloat(val);
+    SETTINGS.halfMinutes = (Number.isFinite(parsed) && parsed > 0) ? parsed : 3;
     const s1 = document.getElementById('setting-duration');
     if (s1 && s1.value !== String(SETTINGS.halfMinutes)) s1.value = String(SETTINGS.halfMinutes);
     const s2 = document.getElementById('prematch-duration');
     if (s2 && s2.value !== String(SETTINGS.halfMinutes)) s2.value = String(SETTINGS.halfMinutes);
+}
+
+function setHudScale(scale) {
+    const valid = ['COMPACT', 'STANDARD', 'LARGE'];
+    SETTINGS.hudScale = valid.includes(scale) ? scale : 'STANDARD';
+
+    const s1 = document.getElementById('setting-hud-scale');
+    if (s1 && s1.value !== SETTINGS.hudScale) s1.value = SETTINGS.hudScale;
+    const s2 = document.getElementById('prematch-hud-scale');
+    if (s2 && s2.value !== SETTINGS.hudScale) s2.value = SETTINGS.hudScale;
+
+    valid.forEach(sc => {
+        const btn = document.getElementById(`pause-hud-${sc}`);
+        if (!btn) return;
+        if (sc === SETTINGS.hudScale) {
+            btn.className = 'btn-arcade px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black uppercase text-[10px] border border-emerald-400';
+        } else {
+            btn.className = 'btn-arcade px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700';
+        }
+    });
+
+    const scoreScaleMap = { COMPACT: 0.78, STANDARD: 1.0, LARGE: 1.22 };
+    const radarScaleMap = { COMPACT: 0.78, STANDARD: 1.0, LARGE: 1.26 };
+    const sbWrap = document.getElementById('hud-scorebug-wrap');
+    const rdWrap = document.getElementById('hud-radar-wrap');
+    if (sbWrap) {
+        sbWrap.style.transformOrigin = 'top left';
+        sbWrap.style.transform = `scale(${scoreScaleMap[SETTINGS.hudScale]})`;
+    }
+    if (rdWrap) {
+        rdWrap.style.transformOrigin = 'bottom center';
+        rdWrap.style.transform = `scale(${radarScaleMap[SETTINGS.hudScale]})`;
+    }
 }
 
 const threeCanvas = document.getElementById('three-canvas');
@@ -3773,6 +3872,169 @@ sunLight.shadow.camera.top = 42;
 sunLight.shadow.camera.bottom = -42;
 scene.add(sunLight);
 
+// 3D Weather Particle System (Clear / Rain / Snow)
+const WEATHER_SYS = (() => {
+    const RAIN_COUNT = 920;
+    const SNOW_COUNT = 1100;
+    const VOL_X = 114;
+    const VOL_Y = 42;
+    const VOL_Z = 84;
+
+    // Rain Streaks (LineSegments)
+    const rainPos = new Float32Array(RAIN_COUNT * 6);
+    const rainSpeed = new Float32Array(RAIN_COUNT);
+    for (let i = 0; i < RAIN_COUNT; i++) {
+        const x = (Math.random() - 0.5) * VOL_X;
+        const y = Math.random() * VOL_Y;
+        const z = (Math.random() - 0.5) * VOL_Z;
+        rainSpeed[i] = 31 + Math.random() * 11;
+        const o = i * 6;
+        rainPos[o] = x;
+        rainPos[o + 1] = y;
+        rainPos[o + 2] = z;
+        rainPos[o + 3] = x + 0.24;
+        rainPos[o + 4] = y - 1.55;
+        rainPos[o + 5] = z + 0.11;
+    }
+    const rainGeo = new THREE.BufferGeometry();
+    rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+    const rainMat = new THREE.LineBasicMaterial({
+        color: 0xdbeafe,
+        transparent: true,
+        opacity: 0.46,
+        depthWrite: false
+    });
+    const rainLines = new THREE.LineSegments(rainGeo, rainMat);
+    rainLines.visible = false;
+    rainLines.frustumCulled = false;
+    scene.add(rainLines);
+
+    // Snow Flakes (Soft circular canvas sprite Points)
+    const snowTexCanvas = document.createElement('canvas');
+    snowTexCanvas.width = 32;
+    snowTexCanvas.height = 32;
+    const sCtx = snowTexCanvas.getContext('2d');
+    const grad = sCtx.createRadialGradient(16, 16, 1, 16, 16, 15);
+    grad.addColorStop(0, 'rgba(255,255,255,1.0)');
+    grad.addColorStop(0.55, 'rgba(241,245,249,0.88)');
+    grad.addColorStop(1, 'rgba(255,255,255,0.0)');
+    sCtx.fillStyle = grad;
+    sCtx.fillRect(0, 0, 32, 32);
+    const snowTex = new THREE.CanvasTexture(snowTexCanvas);
+
+    const snowPos = new Float32Array(SNOW_COUNT * 3);
+    const snowSpeed = new Float32Array(SNOW_COUNT);
+    const snowPhase = new Float32Array(SNOW_COUNT);
+    for (let i = 0; i < SNOW_COUNT; i++) {
+        snowPos[i * 3] = (Math.random() - 0.5) * VOL_X;
+        snowPos[i * 3 + 1] = Math.random() * VOL_Y;
+        snowPos[i * 3 + 2] = (Math.random() - 0.5) * VOL_Z;
+        snowSpeed[i] = 3.8 + Math.random() * 2.8;
+        snowPhase[i] = Math.random() * Math.PI * 2;
+    }
+    const snowGeo = new THREE.BufferGeometry();
+    snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+    const snowMat = new THREE.PointsMaterial({
+        color: 0xffffff,
+        map: snowTex,
+        size: 0.62,
+        transparent: true,
+        opacity: 0.90,
+        depthWrite: false
+    });
+    const snowPoints = new THREE.Points(snowGeo, snowMat);
+    snowPoints.visible = false;
+    snowPoints.frustumCulled = false;
+    scene.add(snowPoints);
+
+    let elapsed = 0;
+
+    return {
+        rainLines,
+        snowPoints,
+        update(dt) {
+            const mode = SETTINGS.weather || 'CLEAR';
+            if (mode === 'RAIN') {
+                rainLines.visible = true;
+                snowPoints.visible = false;
+                const pos = rainGeo.attributes.position.array;
+                for (let i = 0; i < RAIN_COUNT; i++) {
+                    const o = i * 6;
+                    const vy = rainSpeed[i];
+                    let x = pos[o] + 5.2 * dt;
+                    let y = pos[o + 1] - vy * dt;
+                    let z = pos[o + 2] + 2.4 * dt;
+                    if (y < 0.2) {
+                        x = (Math.random() - 0.5) * VOL_X;
+                        y = VOL_Y - Math.random() * 4;
+                        z = (Math.random() - 0.5) * VOL_Z;
+                    }
+                    if (x > VOL_X / 2) x -= VOL_X;
+                    if (z > VOL_Z / 2) z -= VOL_Z;
+                    pos[o] = x;
+                    pos[o + 1] = y;
+                    pos[o + 2] = z;
+                    pos[o + 3] = x + 0.24;
+                    pos[o + 4] = y - 1.55;
+                    pos[o + 5] = z + 0.11;
+                }
+                rainGeo.attributes.position.needsUpdate = true;
+            } else if (mode === 'SNOW') {
+                rainLines.visible = false;
+                snowPoints.visible = true;
+                elapsed += dt;
+                const pos = snowGeo.attributes.position.array;
+                for (let i = 0; i < SNOW_COUNT; i++) {
+                    const o = i * 3;
+                    const ph = snowPhase[i];
+                    let x = pos[o] + Math.sin(elapsed * 1.4 + ph) * 1.65 * dt;
+                    let y = pos[o + 1] - snowSpeed[i] * dt;
+                    let z = pos[o + 2] + Math.cos(elapsed * 1.1 + ph * 1.3) * 1.25 * dt;
+                    if (y < 0.15) {
+                        x = (Math.random() - 0.5) * VOL_X;
+                        y = VOL_Y - Math.random() * 3;
+                        z = (Math.random() - 0.5) * VOL_Z;
+                    }
+                    if (x > VOL_X / 2) x -= VOL_X;
+                    else if (x < -VOL_X / 2) x += VOL_X;
+                    if (z > VOL_Z / 2) z -= VOL_Z;
+                    else if (z < -VOL_Z / 2) z += VOL_Z;
+                    pos[o] = x;
+                    pos[o + 1] = y;
+                    pos[o + 2] = z;
+                }
+                snowGeo.attributes.position.needsUpdate = true;
+            } else {
+                rainLines.visible = false;
+                snowPoints.visible = false;
+            }
+        }
+    };
+})();
+
+function setWeatherMode(mode) {
+    const valid = ['CLEAR', 'RAIN', 'SNOW'];
+    SETTINGS.weather = valid.includes(mode) ? mode : 'CLEAR';
+    const w1 = document.getElementById('setting-weather');
+    if (w1 && w1.value !== SETTINGS.weather) w1.value = SETTINGS.weather;
+    const w2 = document.getElementById('prematch-weather');
+    if (w2 && w2.value !== SETTINGS.weather) w2.value = SETTINGS.weather;
+
+    valid.forEach(wm => {
+        const btn = document.getElementById(`pause-weather-${wm}`);
+        if (!btn) return;
+        if (wm === SETTINGS.weather) {
+            btn.className = 'btn-arcade px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black uppercase text-[10px] border border-emerald-400';
+        } else {
+            btn.className = 'btn-arcade px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700';
+        }
+    });
+
+    WEATHER_SYS.rainLines.visible = (SETTINGS.weather === 'RAIN');
+    WEATHER_SYS.snowPoints.visible = (SETTINGS.weather === 'SNOW');
+    updateLightingTime(SETTINGS.daytime);
+}
+
 function updateLightingTime(mode) {
     SETTINGS.daytime = mode || 'DAY';
     const d1 = document.getElementById('setting-daytime');
@@ -3780,24 +4042,34 @@ function updateLightingTime(mode) {
     const d2 = document.getElementById('prematch-daytime');
     if (d2 && d2.value !== SETTINGS.daytime) d2.value = SETTINGS.daytime;
 
+    const weather = SETTINGS.weather || 'CLEAR';
     if (mode === 'DAY') {
-        scene.background.setHex(0x1e293b);
-        ambientLight.intensity = 0.56;
-        hemiLight.intensity = 0.44;
-        sunLight.color.setHex(0xfffbeb);
-        sunLight.intensity = 1.02;
+        scene.background.setHex(weather === 'RAIN' ? 0x334155 : (weather === 'SNOW' ? 0x64748b : 0x1e293b));
+        ambientLight.intensity = weather === 'RAIN' ? 0.62 : (weather === 'SNOW' ? 0.68 : 0.56);
+        hemiLight.intensity = weather === 'SNOW' ? 0.52 : 0.44;
+        sunLight.color.setHex(weather === 'RAIN' ? 0xcbd5e1 : (weather === 'SNOW' ? 0xe0f2fe : 0xfffbeb));
+        sunLight.intensity = weather === 'RAIN' ? 0.72 : (weather === 'SNOW' ? 0.86 : 1.02);
+        scene.fog = (weather === 'RAIN')
+            ? new THREE.FogExp2(0x475569, 0.0038)
+            : (weather === 'SNOW' ? new THREE.FogExp2(0x94a3b8, 0.0040) : null);
     } else if (mode === 'DUSK') {
-        scene.background.setHex(0x311b3f);
-        ambientLight.intensity = 0.46;
+        scene.background.setHex(weather === 'RAIN' ? 0x262138 : (weather === 'SNOW' ? 0x453b57 : 0x311b3f));
+        ambientLight.intensity = weather === 'SNOW' ? 0.54 : 0.46;
         hemiLight.intensity = 0.36;
-        sunLight.color.setHex(0xfb923c);
-        sunLight.intensity = 1.10;
+        sunLight.color.setHex(weather === 'RAIN' ? 0xd8b4fe : 0xfb923c);
+        sunLight.intensity = weather === 'RAIN' ? 0.80 : 1.10;
+        scene.fog = (weather === 'RAIN')
+            ? new THREE.FogExp2(0x2a233d, 0.0042)
+            : (weather === 'SNOW' ? new THREE.FogExp2(0x524666, 0.0042) : null);
     } else {
-        scene.background.setHex(0x090d16);
-        ambientLight.intensity = 0.52;
+        scene.background.setHex(weather === 'SNOW' ? 0x131c2e : 0x090d16);
+        ambientLight.intensity = weather === 'SNOW' ? 0.58 : 0.52;
         hemiLight.intensity = 0.34;
         sunLight.color.setHex(0xe0f2fe);
-        sunLight.intensity = 0.94;
+        sunLight.intensity = weather === 'RAIN' ? 0.82 : 0.94;
+        scene.fog = (weather === 'RAIN')
+            ? new THREE.FogExp2(0x0b1220, 0.0044)
+            : (weather === 'SNOW' ? new THREE.FogExp2(0x182438, 0.0044) : null);
     }
 }
 
@@ -5678,6 +5950,7 @@ const MATCH = {
     kickoffTeam: 0,
     kickoffRestriction: true,
     setPieceRestriction: null, // null | { type: 'THROW_IN'|'CORNER'|'GOAL_KICK', teamIdx, taker, timer }
+    outOfBoundsPending: null, // null | { type: 'THROW_IN'|'ENDLINE', sign, exitX, exitZ, lastTouchTeam, timer }
     goalScoredLatch: false,
     goalTimer: 0,
     stats: {
@@ -5900,6 +6173,7 @@ function resetPositionsForKickoff(kickingTeamIdx) {
     MATCH.kickoffTeam = kickingTeamIdx;
     MATCH.kickoffRestriction = true;
     MATCH.setPieceRestriction = null;
+    MATCH.outOfBoundsPending = null;
     MATCH.goalScoredLatch = false;
 
     REPLAY.buffer.length = 0;
@@ -6201,7 +6475,7 @@ window.addEventListener('keydown', e => {
         return;
     }
 
-    if (MATCH.state !== 'PLAYING') return;
+    if (MATCH.state !== 'PLAYING' || MATCH.outOfBoundsPending) return;
 
     if (k === '1' || code === 'Digit1') { SETTINGS.tactics[0] = 0; showEventBanner("🛡️ TACTICS: DEFENSIVE BLOCK", 1.8); }
     if (k === '2' || code === 'Digit2') { SETTINGS.tactics[0] = 1; showEventBanner("⚖️ TACTICS: BALANCED", 1.8); }
@@ -6556,7 +6830,7 @@ function pollGamepadInput(dt) {
             else if (ax > 0.35) PENALTY_STATE.userGkDiveDir = 1;
             else if (justPressed(0)) PENALTY_STATE.userGkDiveDir = 0;
         }
-    } else if (MATCH.state === 'PLAYING') {
+    } else if (MATCH.state === 'PLAYING' && !MATCH.outOfBoundsPending) {
         // Select / Back (8): Cycle team tactics mentality
         if (justPressed(8)) {
             SETTINGS.tactics[0] = (SETTINGS.tactics[0] + 1) % 3;
@@ -6623,18 +6897,31 @@ function pollGamepadInput(dt) {
 }
 
 function getPlayerInputVector() {
-    let ix = TOUCH_INPUT.x + GAMEPAD_STATE.x;
-    let iz = TOUCH_INPUT.z + GAMEPAD_STATE.z;
-    if (KEYS['arrowright'] || CODES['ArrowRight']) ix += 1;
-    if (KEYS['arrowleft'] || CODES['ArrowLeft']) ix -= 1;
-    if (KEYS['arrowdown'] || CODES['ArrowDown']) iz += 1;
-    if (KEYS['arrowup'] || CODES['ArrowUp']) iz -= 1;
-    const len = Math.hypot(ix, iz);
-    if (len > 1) { ix /= len; iz /= len; }
+    let sx = TOUCH_INPUT.x + GAMEPAD_STATE.x;
+    let sy = TOUCH_INPUT.z + GAMEPAD_STATE.z;
+    if (KEYS['arrowright'] || CODES['ArrowRight']) sx += 1;
+    if (KEYS['arrowleft'] || CODES['ArrowLeft']) sx -= 1;
+    if (KEYS['arrowdown'] || CODES['ArrowDown']) sy += 1;
+    if (KEYS['arrowup'] || CODES['ArrowUp']) sy -= 1;
+    const rawLen = Math.hypot(sx, sy);
+    if (rawLen > 1) { sx /= rawLen; sy /= rawLen; }
+
+    let wx = sx;
+    let wz = sy;
+    if (SETTINGS.cameraMode === 'TOP_DOWN') {
+        // Sensible Soccer vertical orientation: Screen Up (-sy) attacks +X (top goal), Screen Right (+sx) moves +Z
+        wx = -sy;
+        wz = sx;
+    } else if (SETTINGS.cameraMode === 'ISO_CORNER') {
+        // Isometric corner basis aligned with camera XZ forward (+0.5767, -0.8170) & right (+0.8170, +0.5767)
+        wx = sx * 0.8170 - sy * 0.5767;
+        wz = sx * 0.5767 + sy * 0.8170;
+    }
+
     return {
-        x: ix,
-        z: iz,
-        len: Math.min(1, len),
+        x: wx,
+        z: wz,
+        len: Math.min(1, rawLen),
         sprint: !!(KEYS['shift'] || CODES['ShiftLeft'] || CODES['ShiftRight'] || GAMEPAD_STATE.sprint)
     };
 }
@@ -7282,6 +7569,44 @@ function updateSimulation(dt) {
 
     if (MATCH.state !== 'PLAYING') return;
 
+    // Dead-ball out-of-bounds trajectory window: let the ball visibly roll/fly past the line before set-piece setup
+    if (MATCH.outOfBoundsPending) {
+        MATCH.outOfBoundsPending.timer -= dt;
+        players.forEach(p => {
+            if (p.diveTimer > 0) {
+                const prevDive = p.diveTimer;
+                p.diveTimer = Math.max(0, p.diveTimer - dt);
+                const progress = 1 - (p.diveTimer / (p.diveDuration || 0.72));
+                const skidFactor = progress < 0.65 ? 1.0 : Math.max(0, 1 - (progress - 0.65) / 0.35);
+                p.z += (p.diveDirZ || 0) * 4.8 * skidFactor * dt;
+                if (prevDive > 0 && p.diveTimer === 0 && p.isGK) {
+                    p.gkGetUpDuration = 0.72;
+                    p.gkGetUpTimer = p.gkGetUpDuration;
+                }
+            } else if (p.gkGetUpTimer > 0) {
+                p.gkGetUpTimer = Math.max(0, p.gkGetUpTimer - dt);
+                p.vx = 0; p.vz = 0;
+            } else {
+                p.vx *= Math.pow(0.16, dt);
+                p.vz *= Math.pow(0.16, dt);
+                p.x = Math.max(-PITCH_W / 2 - 1, Math.min(PITCH_W / 2 + 1, p.x + p.vx * dt));
+                p.z = Math.max(-PITCH_H / 2 - 1, Math.min(PITCH_H / 2 + 1, p.z + p.vz * dt));
+                p.facing = Math.atan2(BALL.z - p.z, BALL.x - p.x);
+            }
+            if (p.isGK) clampGoalkeeperToBox(p);
+            syncPlayer3D(p, dt);
+        });
+        updateBallPhysics(dt);
+        leftGoalNet.update(dt);
+        rightGoalNet.update(dt);
+        applyGameplayCamera(dt, false);
+
+        if (MATCH.outOfBoundsPending && MATCH.outOfBoundsPending.timer <= 0) {
+            finalizeOutOfBoundsPending();
+        }
+        return;
+    }
+
     // Decrement ball kick & pass-assist timers
     if (BALL.kickIgnoreTimer > 0) BALL.kickIgnoreTimer = Math.max(0, BALL.kickIgnoreTimer - dt);
     if (BALL.pickupCooldown > 0) BALL.pickupCooldown = Math.max(0, BALL.pickupCooldown - dt);
@@ -7391,7 +7716,7 @@ function updateSimulation(dt) {
     const inp = getPlayerInputVector();
     computeTeamTacticsContext();
 
-    const fatigueHalfScale = Math.sqrt(3 / Math.max(1, SETTINGS.halfMinutes || 3));
+    const fatigueHalfScale = Math.sqrt(3 / Math.max(0.75, SETTINGS.halfMinutes || 3));
     const calcMaxStam = (load) => {
         const eff = (load || 0) * fatigueHalfScale;
         return Math.max(26, 100 - eff * 1.65 - Math.pow(eff / 16, 1.35) * 4.5);
@@ -7668,10 +7993,15 @@ function applyGameplayCamera(dt, snapImmediate) {
         desiredY = 21.5;
         desiredZ = BALL.z * 0.32 + 41.5;
     } else if (mode === 'TOP_DOWN') {
-        // Sensible Soccer style high overhead scrolling view (strictly 2D panning, zero camera rotation)
-        desiredX = Math.max(-26, Math.min(26, BALL.x * 0.65));
-        desiredY = 62.0;
-        desiredZ = Math.max(-10, Math.min(10, BALL.z * 0.45)) + 16.0;
+        // Sensible Soccer vertical scrolling overhead camera: Home goal (-42) at BOTTOM, Away goal (+42) at TOP
+        desiredX = Math.max(-28, Math.min(28, BALL.x * 0.72)) - 11.0;
+        desiredY = 58.0;
+        desiredZ = Math.max(-10, Math.min(10, BALL.z * 0.45));
+    } else if (mode === 'ISO_CORNER') {
+        // Isometric elevated corner stadium view looking diagonally across the pitch
+        desiredX = BALL.x * 0.54 - 24.0;
+        desiredY = 30.5;
+        desiredZ = BALL.z * 0.44 + 34.0;
     } else {
         // TELEVISION: Classic elevated broadcast gantry view
         desiredX = BALL.x * 0.62;
@@ -7689,9 +8019,12 @@ function applyGameplayCamera(dt, snapImmediate) {
     }
 
     if (mode === 'TOP_DOWN') {
-        // Lock lookAt strictly relative to current camera.position so the camera NEVER rotates or twists
+        // Vertical Sensible Soccer axis: +X is screen UP (Away goal top, Home goal bottom), +Z is screen RIGHT
+        camera.up.set(1, 0, 0);
+        camera.lookAt(camera.position.x + 11.0, 0, camera.position.z);
+    } else if (mode === 'ISO_CORNER') {
         camera.up.set(0, 1, 0);
-        camera.lookAt(camera.position.x, 0, camera.position.z - 16.0);
+        camera.lookAt(camera.position.x + 24.0, 0, camera.position.z - 34.0);
     } else if (mode === 'SIDELINE') {
         camera.up.set(0, 1, 0);
         camera.lookAt(camera.position.x * 0.92, 0.8, camera.position.z - 43.5);
@@ -7708,13 +8041,13 @@ function setCameraMode(mode) {
     const pmSel = document.getElementById('prematch-camera');
     if (pmSel && pmSel.value !== mode) pmSel.value = mode;
 
-    ['SIDELINE', 'TOP_DOWN', 'TELEVISION'].forEach(m => {
+    ['SIDELINE', 'TOP_DOWN', 'TELEVISION', 'ISO_CORNER'].forEach(m => {
         const btn = document.getElementById(`pause-cam-${m}`);
         if (!btn) return;
         if (m === mode) {
-            btn.className = 'btn-arcade px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black uppercase text-[11px] border border-emerald-400';
+            btn.className = 'btn-arcade px-2.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-black uppercase text-[10px] border border-emerald-400';
         } else {
-            btn.className = 'btn-arcade px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-black uppercase text-[11px] border border-slate-700';
+            btn.className = 'btn-arcade px-2.5 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700';
         }
     });
 
@@ -8852,7 +9185,7 @@ function updateBallPhysics(dt) {
         }
 
         // Check if the ball carrier dribbled the ball out of bounds (or directly into the goal)
-        if (!isGkHandHold && MATCH.state === 'PLAYING' && !MATCH.kickoffRestriction && !MATCH.setPieceRestriction) {
+        if (!isGkHandHold && MATCH.state === 'PLAYING' && !MATCH.kickoffRestriction && !MATCH.setPieceRestriction && !MATCH.outOfBoundsPending) {
             const hw = PITCH_W / 2;
             const hh = PITCH_H / 2;
             const inGoalMouthZ = Math.abs(BALL.z) < (GOAL_W / 2 - 0.15);
@@ -8864,25 +9197,29 @@ function updateBallPhysics(dt) {
                 BALL.owner = null;
                 BALL.vx = Math.sign(BALL.x) * 14.0;
             } else if (Math.abs(BALL.z) > hh || Math.abs(o.z) > hh) {
-                // Player carried the ball out over the sideline -> Throw-In to the other team!
+                // Player carried the ball out over the sideline -> show ball rolling out before Throw-In!
                 const zSign = Math.sign(BALL.z || o.z) || 1;
                 BALL.lastTouchTeam = o.teamIdx;
-                o.z = zSign * (hh - 2.2);
-                o.vx = 0; o.vz = 0;
+                BALL.vx = o.vx * 0.85;
+                BALL.vz = (Math.abs(o.vz) > 2.2) ? o.vz : (zSign * 4.6);
+                o.z = zSign * (hh - 1.2);
+                o.vx *= 0.3; o.vz = 0;
                 CHARGE.active = false;
                 CHARGE.displayPower = 0;
                 BALL.owner = null;
-                handleOutOfBoundsThrowIn(zSign);
+                triggerOutOfBoundsDelay('THROW_IN', zSign);
             } else if (Math.abs(BALL.x) >= hw || Math.abs(o.x) >= hw) {
-                // Player carried the ball out over the endline -> Goal Kick or Corner to the other team!
+                // Player carried the ball out over the endline -> show ball rolling out before Goal Kick or Corner!
                 const xSign = Math.sign(BALL.x || o.x) || 1;
                 BALL.lastTouchTeam = o.teamIdx;
-                o.x = xSign * (hw - 2.5);
-                o.vx = 0; o.vz = 0;
+                BALL.vx = (Math.abs(o.vx) > 2.2) ? o.vx : (xSign * 4.6);
+                BALL.vz = o.vz * 0.85;
+                o.x = xSign * (hw - 1.4);
+                o.vx = 0; o.vz *= 0.3;
                 CHARGE.active = false;
                 CHARGE.displayPower = 0;
                 BALL.owner = null;
-                handleOutOfBoundsEndline(xSign);
+                triggerOutOfBoundsDelay('ENDLINE', xSign);
             }
         }
     }
@@ -8900,7 +9237,7 @@ function updateBallPhysics(dt) {
             BALL.y += BALL.vy * sdt;
 
             // Physical 3D Goalkeeper Body & Diving Reach Collision (ball can NEVER pass through a standing or diving GK!)
-            if (checkPhysicalGoalkeeperSave(prevX, prevY, prevZ)) {
+            if (!MATCH.outOfBoundsPending && checkPhysicalGoalkeeperSave(prevX, prevY, prevZ)) {
                 break;
             }
 
@@ -8930,7 +9267,9 @@ function updateBallPhysics(dt) {
                 } else {
                     BALL.vy = 0;
                 }
-                const groundRollRetention = (!BALL.isShot && BALL.passAssistTimer > 0) ? 0.56 : 0.30;
+                const weatherRollMod = (SETTINGS.weather === 'RAIN') ? 0.07 : ((SETTINGS.weather === 'SNOW') ? -0.06 : 0);
+                const baseRetention = (!BALL.isShot && BALL.passAssistTimer > 0) ? 0.56 : 0.30;
+                const groundRollRetention = Math.max(0.18, Math.min(0.70, baseRetention + weatherRollMod));
                 BALL.vx *= Math.pow(groundRollRetention, sdt);
                 BALL.vz *= Math.pow(groundRollRetention, sdt);
             }
@@ -8939,7 +9278,23 @@ function updateBallPhysics(dt) {
             const hh = PITCH_H / 2;
             const inGoalMouthZ = Math.abs(BALL.z) < (GOAL_W / 2);
 
-            if (Math.abs(BALL.x) >= hw) {
+            if (MATCH.outOfBoundsPending) {
+                // During out-of-bounds trajectory playback, keep ball inside stadium perimeter ad-boards with realistic bounce
+                const outerX = hw + 7.2;
+                const outerZ = hh + 6.2;
+                if (Math.abs(BALL.x) > outerX) {
+                    BALL.x = Math.sign(BALL.x) * outerX;
+                    BALL.vx = -BALL.vx * 0.42;
+                    BALL.vz *= 0.72;
+                    if (Math.abs(BALL.vx) > 2.2) SFX.playBounce(-Math.abs(BALL.vx) * 0.45);
+                }
+                if (Math.abs(BALL.z) > outerZ) {
+                    BALL.z = Math.sign(BALL.z) * outerZ;
+                    BALL.vz = -BALL.vz * 0.42;
+                    BALL.vx *= 0.72;
+                    if (Math.abs(BALL.vz) > 2.2) SFX.playBounce(-Math.abs(BALL.vz) * 0.45);
+                }
+            } else if (Math.abs(BALL.x) >= hw) {
                 if (inGoalMouthZ && BALL.y <= GOAL_H) {
                     const side = Math.sign(BALL.x);
                     const activeNet = (side === 1) ? rightGoalNet : leftGoalNet;
@@ -9027,12 +9382,10 @@ function updateBallPhysics(dt) {
                     }
                 } else if (MATCH.state === 'PLAYING') {
                     if (BALL.isShot) SFX.playCrowdGasp();
-                    handleOutOfBoundsEndline(Math.sign(BALL.x));
-                    break;
+                    triggerOutOfBoundsDelay('ENDLINE', Math.sign(BALL.x));
                 }
             } else if (Math.abs(BALL.z) > hh && MATCH.state === 'PLAYING') {
-                handleOutOfBoundsThrowIn(Math.sign(BALL.z));
-                break;
+                triggerOutOfBoundsDelay('THROW_IN', Math.sign(BALL.z));
             }
         }
     }
@@ -9044,9 +9397,62 @@ function updateBallPhysics(dt) {
     }
 }
 
-function handleOutOfBoundsThrowIn(zSign) {
-    MATCH.halfStoppageEvents = (MATCH.halfStoppageEvents || 0) + 0.55;
+function triggerOutOfBoundsDelay(type, sign) {
+    if (MATCH.outOfBoundsPending) return;
+    const s = sign || 1;
+    const lastTouch = (BALL.lastTouchTeam === 0 || BALL.lastTouchTeam === 1) ? BALL.lastTouchTeam : 0;
+    const wasShot = !!BALL.isShot;
+    MATCH.outOfBoundsPending = {
+        type,
+        sign: s,
+        exitX: BALL.x,
+        exitZ: BALL.z,
+        lastTouchTeam: lastTouch,
+        timer: 1.05
+    };
+    BALL.isShot = false;
+    BALL.isCross = false;
+    BALL.crossTeamIdx = -1;
+    BALL.passTarget = null;
+    BALL.passAssistTimer = 0;
+    CHARGE.active = false;
+    CHARGE.kicker = null;
+    CHARGE.displayPower = 0;
     SFX.playWhistle('SET_PIECE');
+
+    if (type === 'THROW_IN') {
+        const restartTeam = 1 - lastTouch;
+        showEventBanner(`🚩 OUT OF PLAY — THROW-IN (${TEAMS[selectedTeams[restartTeam]].code})`, 1.15);
+    } else {
+        const defendingTeam = (s === 1) ? 1 : 0;
+        if (lastTouch === defendingTeam) {
+            const attackingTeam = 1 - defendingTeam;
+            showEventBanner(`🚩 OUT OF PLAY — CORNER KICK (${TEAMS[selectedTeams[attackingTeam]].code})`, 1.15);
+        } else {
+            const tag = wasShot ? 'WIDE / OVER' : 'OUT OF PLAY';
+            showEventBanner(`🥅 ${tag} — GOAL KICK (${TEAMS[selectedTeams[defendingTeam]].code})`, 1.15);
+        }
+    }
+}
+
+function finalizeOutOfBoundsPending() {
+    const pending = MATCH.outOfBoundsPending;
+    if (!pending) return;
+    MATCH.outOfBoundsPending = null;
+    BALL.x = pending.exitX;
+    BALL.z = pending.exitZ;
+    BALL.y = 0.28;
+    BALL.lastTouchTeam = pending.lastTouchTeam;
+    if (pending.type === 'THROW_IN') {
+        handleOutOfBoundsThrowIn(pending.sign, true);
+    } else {
+        handleOutOfBoundsEndline(pending.sign, true);
+    }
+}
+
+function handleOutOfBoundsThrowIn(zSign, skipWhistle = false) {
+    MATCH.halfStoppageEvents = (MATCH.halfStoppageEvents || 0) + 0.55;
+    if (!skipWhistle) SFX.playWhistle('SET_PIECE');
     const restartTeam = 1 - BALL.lastTouchTeam;
     const thrower = players.find(p => p.teamIdx === restartTeam && !p.isGK) || players[0];
     thrower.x = Math.max(-38, Math.min(38, BALL.x));
@@ -9070,9 +9476,9 @@ function handleOutOfBoundsThrowIn(zSign) {
     showEventBanner(`🚩 THROW-IN (${TEAMS[selectedTeams[restartTeam]].code}) — PRESS PASS (S) TO THROW IN!`, 2.8);
 }
 
-function handleOutOfBoundsEndline(xSign) {
+function handleOutOfBoundsEndline(xSign, skipWhistle = false) {
     MATCH.halfStoppageEvents = (MATCH.halfStoppageEvents || 0) + 0.7;
-    SFX.playWhistle('SET_PIECE');
+    if (!skipWhistle) SFX.playWhistle('SET_PIECE');
     const defendingTeam = (xSign === 1) ? 1 : 0;
     if (BALL.lastTouchTeam === defendingTeam) {
         const attackingTeam = 1 - defendingTeam;
@@ -11106,13 +11512,17 @@ function backToMainMenuFromTeamSelect() {
 
 function syncPreMatchSettingsControls() {
     const durEl = document.getElementById('prematch-duration');
-    if (durEl) durEl.value = String(SETTINGS.halfDurationMinutes || 3);
+    if (durEl) durEl.value = String(SETTINGS.halfMinutes || 3);
     const pitchEl = document.getElementById('prematch-pitch');
     if (pitchEl) pitchEl.value = SETTINGS.pitchStyle || 'CLASSIC_STRIPES';
     const dayEl = document.getElementById('prematch-daytime');
     if (dayEl) dayEl.value = SETTINGS.daytime || 'DAY';
+    const weatherEl = document.getElementById('prematch-weather');
+    if (weatherEl) weatherEl.value = SETTINGS.weather || 'CLEAR';
     const camEl = document.getElementById('prematch-camera');
     if (camEl) camEl.value = SETTINGS.cameraMode || 'TELEVISION';
+    const hudScaleEl = document.getElementById('prematch-hud-scale');
+    if (hudScaleEl) hudScaleEl.value = SETTINGS.hudScale || 'STANDARD';
     const tacEl = document.getElementById('prematch-tactics');
     if (tacEl) tacEl.value = String(SETTINGS.tactics ? SETTINGS.tactics[0] : 1);
 
@@ -11835,7 +12245,7 @@ function startSecondHalfFromHalftime() {
     MATCH.halfStoppageEvents = 0;
     MATCH.state = 'PLAYING';
     // Brief halftime breather: players catch their breath up to their fatigued cap, retaining 85% of 1st-half sprint wear
-    const fatigueHalfScale = Math.sqrt(3 / Math.max(1, SETTINGS.halfMinutes || 3));
+    const fatigueHalfScale = Math.sqrt(3 / Math.max(0.75, SETTINGS.halfMinutes || 3));
     players.forEach(p => {
         p.sprintLoad = (p.sprintLoad || 0) * 0.85;
         const eff = p.sprintLoad * fatigueHalfScale;
@@ -11914,6 +12324,8 @@ hudCanvas.width = window.innerWidth;
 hudCanvas.height = window.innerHeight;
 updateMenuTeamUI();
 syncSoundUI();
+setHudScale(SETTINGS.hudScale);
+setWeatherMode(SETTINGS.weather);
 updateControllerStatusUI();
 spawnMatchSquads();
 resetPositionsForKickoff(0);
@@ -11928,6 +12340,7 @@ function animate(now) {
     pollGamepadInput(dt);
     updateSimulation(dt);
     updateCrowdAnimation(dt);
+    WEATHER_SYS.update(dt);
     SFX.updateCrowd(dt, MATCH.state === 'PLAYING' || MATCH.state === 'PENALTY_SHOOTOUT', MATCH.state === 'GOAL_CELEBRATION' || MATCH.state === 'GOAL_REPLAY');
     renderer.render(scene, camera);
     renderOverheadHUDAndRadar();
