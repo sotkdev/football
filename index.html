@@ -899,8 +899,9 @@
                     </div>
                 </div>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-2">
+            <div class="relative w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-2">
                 <div id="hud-p1-stam" class="h-full bg-emerald-400 transition-all duration-150" style="width:100%"></div>
+                <div id="hud-p1-stam-cap" class="absolute top-0 right-0 h-full bg-rose-950/90 border-l border-rose-400/80 transition-all duration-200" style="width:0%"></div>
             </div>
             <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] font-black">
                 <div class="bg-slate-900/90 py-1 rounded-lg"><span class="text-slate-400">PAC</span> <span id="hud-p1-pac" class="text-white">88</span></div>
@@ -928,8 +929,9 @@
                     94
                 </div>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-2">
+            <div class="relative w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-2">
                 <div id="hud-p2-stam" class="h-full bg-cyan-400 transition-all duration-150" style="width:100%"></div>
+                <div id="hud-p2-stam-cap" class="absolute top-0 right-0 h-full bg-rose-950/90 border-l border-rose-400/80 transition-all duration-200" style="width:0%"></div>
             </div>
             <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] font-black">
                 <div class="bg-slate-900/90 py-1 rounded-lg"><span class="text-slate-400">PAC</span> <span id="hud-p2-pac" class="text-white">97</span></div>
@@ -2444,9 +2446,9 @@ const RAW_90_NATIONS = [
 
 const FIRST_INITIALS = ["A.","M.","L.","J.","R.","D.","C.","S.","E.","F.","N.","G.","P.","T.","K.","V."];
 const GENERIC_SURNAMES = ["SILVA","SANTOS","MARTINEZ","LOPEZ","GARCIA","RODRIGUEZ","FERNANDEZ","PEREZ","GOMEZ","DIAZ","TORRES","RAMIREZ","CRUZ","FLORES","RIVERA","MORALES","ORTIZ","CASTRO","VARGAS","RAMOS","KOWALSKI","NOVAK","MULLER","SCHMIDT","ROSSI","COSTA","DIALLO","TRAORE","KAMARA","MENSAH","KIM","PARK","TANAKA","SATO","HASSAN","ALI"];
-const SKIN_TONES = [0xf5d0a9, 0xf1c27d, 0xe0ac69, 0xc68642, 0x8d5524, 0x6b4423];
-const HAIR_TONES = [0x0f172a, 0x1e293b, 0x334155, 0x475569, 0x9a3412, 0xfbbf24];
-const HAIR_STYLES = ["FADE", "QUIFF", "AFRO", "BUN", "DREADS"];
+const SKIN_TONES = [0xf4c29f, 0xebb188, 0xdca072, 0xc28050, 0x8d5528, 0x663d20];
+const HAIR_TONES = [0x1c1512, 0x2b1d14, 0x3d281a, 0x5c3a21, 0x8c4a1c, 0xd4a24c];
+const HAIR_STYLES = ["FRINGE", "QUIFF", "FADE", "FRINGE", "QUIFF", "AFRO", "BUN", "DREADS"];
 const POSITIONS_11 = ["GK","RB","CB","CB","LB","CM","CM","CM","RW","ST","LW"];
 const NUMBERS_11 = [1, 2, 4, 5, 3, 6, 8, 10, 7, 9, 11];
 
@@ -2473,7 +2475,7 @@ function generateRosterForNation(idx, code, ovr, att, mid, def, starName, starOv
             skin: SKIN_TONES[seed % SKIN_TONES.length],
             hair: HAIR_TONES[(seed * 3) % HAIR_TONES.length],
             hairStyle: HAIR_STYLES[(seed * 5) % HAIR_STYLES.length],
-            beard: (seed % 3 === 0)
+            beard: (seed % 5 === 0)
         };
     });
 }
@@ -3163,10 +3165,13 @@ const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerH
 camera.position.set(0, 34, 48);
 camera.lookAt(0, 0, -2);
 
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.74);
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.56);
 scene.add(ambientLight);
 
-const sunLight = new THREE.DirectionalLight(0xfffbeb, 0.98);
+const hemiLight = new THREE.HemisphereLight(0xf0f9ff, 0x2d6a2e, 0.44);
+scene.add(hemiLight);
+
+const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.02);
 sunLight.position.set(32, 64, 38);
 sunLight.castShadow = true;
 sunLight.shadow.mapSize.width = 2048;
@@ -3188,19 +3193,22 @@ function updateLightingTime(mode) {
 
     if (mode === 'DAY') {
         scene.background.setHex(0x1e293b);
-        ambientLight.intensity = 0.74;
+        ambientLight.intensity = 0.56;
+        hemiLight.intensity = 0.44;
         sunLight.color.setHex(0xfffbeb);
-        sunLight.intensity = 0.98;
+        sunLight.intensity = 1.02;
     } else if (mode === 'DUSK') {
         scene.background.setHex(0x311b3f);
-        ambientLight.intensity = 0.60;
+        ambientLight.intensity = 0.46;
+        hemiLight.intensity = 0.36;
         sunLight.color.setHex(0xfb923c);
-        sunLight.intensity = 1.08;
+        sunLight.intensity = 1.10;
     } else {
         scene.background.setHex(0x090d16);
-        ambientLight.intensity = 0.66;
+        ambientLight.intensity = 0.52;
+        hemiLight.intensity = 0.34;
         sunLight.color.setHex(0xe0f2fe);
-        sunLight.intensity = 0.90;
+        sunLight.intensity = 0.94;
     }
 }
 
@@ -4067,7 +4075,7 @@ function buildStadiumBowl() {
 buildStadiumBowl();
 
 // ============================================================================
-// 6. REALISTIC HUMAN PLAYER ANATOMY & BIOMECHANICAL MOVEMENT
+// 6. STYLIZED 3D FIGURINE PLAYER MODEL & BIOMECHANICAL MOVEMENT
 // ============================================================================
 function createJerseyTexture(primaryHex, secondaryHex, number, surname, pattern = 'SOLID') {
     const c = document.createElement('canvas');
@@ -4075,120 +4083,306 @@ function createJerseyTexture(primaryHex, secondaryHex, number, surname, pattern 
     const ctx = c.getContext('2d');
     const pri = toHexStr(primaryHex);
     const sec = toHexStr(secondaryHex);
-    const numColor = hexColorDistance(primaryHex, 0xffffff) < 90 ? '#0f172a' : '#ffffff';
+    const isLightPri = hexColorDistance(primaryHex, 0xffffff) < 120;
+    const numColor = isLightPri ? '#111827' : '#ffffff';
+    const numOutline = isLightPri ? '#ffffff' : '#0f172a';
 
     ctx.fillStyle = pri;
     ctx.fillRect(0, 0, 512, 512);
 
-    // Optional Vertical Stripes on Front & Back
+    // Team Kit Pattern (Crisp Vertical Stripes, Diagonal Sash, or Clean Solid)
     if (pattern === 'STRIPES') {
         ctx.fillStyle = sec;
-        for (let x = 24; x < 512; x += 64) {
-            ctx.fillRect(x, 0, 28, 512);
+        const stripeCount = 12;
+        const step = 512 / stripeCount;
+        for (let i = 0; i < stripeCount; i++) {
+            ctx.fillRect(i * step + step * 0.24, 0, step * 0.48, 512);
         }
+    } else if (pattern === 'SASH') {
+        ctx.save();
+        ctx.fillStyle = sec;
+        ctx.beginPath();
+        ctx.moveTo(58, 0); ctx.lineTo(104, 0);
+        ctx.lineTo(208, 512); ctx.lineTo(162, 512);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(312, 0); ctx.lineTo(358, 0);
+        ctx.lineTo(462, 512); ctx.lineTo(416, 512);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+    } else {
+        // Subtle sporty side seams on solid jerseys
+        ctx.fillStyle = sec;
+        ctx.globalAlpha = 0.22;
+        ctx.fillRect(0, 0, 12, 512);
+        ctx.fillRect(250, 0, 12, 512);
+        ctx.fillRect(500, 0, 12, 512);
+        ctx.globalAlpha = 1.0;
     }
 
-    // Athletic Side Panels & Collar Trim
+    // Crisp Collar Rim Band & Aspect-Corrected Front V-Neck Trim (front center X=128)
     ctx.fillStyle = sec;
-    ctx.fillRect(0, 0, 26, 512);
-    ctx.fillRect(243, 0, 26, 512);
-    ctx.fillRect(486, 0, 26, 512);
-    ctx.fillRect(0, 0, 512, 26);
+    ctx.fillRect(0, 0, 512, 24);
+    ctx.save();
+    ctx.translate(128, 18);
+    ctx.scale(0.55, 1.0);
+    ctx.beginPath();
+    ctx.moveTo(-48, 0);
+    ctx.lineTo(0, 74);
+    ctx.lineTo(48, 0);
+    ctx.lineTo(32, 0);
+    ctx.lineTo(0, 50);
+    ctx.lineTo(-32, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
 
-    // Subtle fabric shading gradient
+    // Soft satin fabric shading & shirt hem stitch
     const grad = ctx.createLinearGradient(0, 0, 0, 512);
-    grad.addColorStop(0, 'rgba(255,255,255,0.08)');
-    grad.addColorStop(1, 'rgba(0,0,0,0.22)');
+    grad.addColorStop(0, 'rgba(255,255,255,0.10)');
+    grad.addColorStop(0.55, 'rgba(255,255,255,0.0)');
+    grad.addColorStop(0.88, 'rgba(0,0,0,0.07)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.20)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 512, 512);
 
-    // Front Chest Crest & Front Squad Number (centered at X=128)
-    ctx.fillStyle = '#facc15';
+    ctx.fillStyle = 'rgba(0,0,0,0.16)';
+    ctx.fillRect(0, 492, 512, 6);
+
+    // Aspect-Corrected Front Left-Chest Team Crest Shield (X=156 is player's left chest)
+    ctx.save();
+    ctx.translate(156, 148);
+    ctx.scale(0.42, 1.0);
+    ctx.fillStyle = '#0f172a';
     ctx.beginPath();
-    ctx.arc(165, 115, 16, 0, Math.PI * 2);
+    ctx.moveTo(-26, -32); ctx.lineTo(26, -32); ctx.lineTo(26, 8);
+    ctx.quadraticCurveTo(26, 32, 0, 40);
+    ctx.quadraticCurveTo(-26, 32, -26, 8);
+    ctx.closePath();
     ctx.fill();
 
-    ctx.fillStyle = numColor;
-    ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 6;
-    ctx.font = '900 96px Inter, sans-serif';
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath();
+    ctx.moveTo(-20, -26); ctx.lineTo(20, -26); ctx.lineTo(20, 6);
+    ctx.quadraticCurveTo(20, 25, 0, 32);
+    ctx.quadraticCurveTo(-20, 25, -20, 6);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = sec;
+    ctx.fillRect(-15, -10, 30, 12);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(0, 8, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Aspect-Corrected Back Surname & Tall Athletic Squad Number (centered at X=384, back face -X)
+    ctx.save();
+    ctx.translate(384, 0);
+    ctx.scale(0.44, 1.0);
     ctx.textAlign = 'center';
-    ctx.strokeText(String(number), 128, 250);
-    ctx.fillText(String(number), 128, 250);
+    ctx.lineJoin = 'round';
+    ctx.fillStyle = numColor;
+    ctx.strokeStyle = numOutline;
 
-    // Back Surname & Large Squad Number (centered at X=384)
-    ctx.font = '900 42px Inter, sans-serif';
-    const cleanSurname = (surname || 'STAR').slice(0, 11);
-    ctx.strokeText(cleanSurname, 384, 125);
-    ctx.fillText(cleanSurname, 384, 125);
+    ctx.lineWidth = 8;
+    ctx.font = '900 46px Inter, sans-serif';
+    const cleanSurname = (surname || 'STAR').toUpperCase().slice(0, 11);
+    ctx.strokeText(cleanSurname, 0, 124);
+    ctx.fillText(cleanSurname, 0, 124);
 
-    ctx.font = '900 150px Inter, sans-serif';
-    ctx.strokeText(String(number), 384, 290);
-    ctx.fillText(String(number), 384, 290);
+    ctx.lineWidth = 14;
+    ctx.font = '900 235px Inter, sans-serif';
+    ctx.strokeText(String(number), 0, 355);
+    ctx.fillText(String(number), 0, 355);
+    ctx.restore();
 
-    return new THREE.CanvasTexture(c);
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    return tex;
 }
 
 function createHumanFaceTexture(skinHex, hairHex, hasBeard) {
     const c = document.createElement('canvas');
-    c.width = 256; c.height = 256;
+    c.width = 512; c.height = 512;
     const ctx = c.getContext('2d');
     const skin = toHexStr(skinHex);
     const hair = toHexStr(hairHex);
 
+    // Base warm smooth vinyl skin
     ctx.fillStyle = skin;
-    ctx.fillRect(0, 0, 256, 256);
+    ctx.fillRect(0, 0, 512, 512);
 
-    // Subtle cheek & jawline shading
-    const grad = ctx.createRadialGradient(128, 120, 20, 128, 130, 120);
-    grad.addColorStop(0, 'rgba(255,255,255,0.06)');
-    grad.addColorStop(1, 'rgba(0,0,0,0.16)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 256, 256);
+    // Subtle soft sculptural shading around forehead & jawline
+    const topGlow = ctx.createRadialGradient(256, 232, 30, 256, 266, 235);
+    topGlow.addColorStop(0, 'rgba(255,255,255,0.10)');
+    topGlow.addColorStop(0.65, 'rgba(255,255,255,0.0)');
+    topGlow.addColorStop(1, 'rgba(95,38,18,0.16)');
+    ctx.fillStyle = topGlow;
+    ctx.fillRect(0, 0, 512, 512);
 
-    // Optional trimmed athletic beard/stubble
-    if (hasBeard) {
-        ctx.fillStyle = hair;
-        ctx.globalAlpha = 0.55;
+    // Warm Rosy Stylized Cheeks (soft Pixar blush below the eyes!)
+    [206, 306].forEach(cx => {
+        const blush = ctx.createRadialGradient(cx, 304, 4, cx, 304, 34);
+        blush.addColorStop(0, 'rgba(232, 98, 78, 0.32)');
+        blush.addColorStop(0.6, 'rgba(232, 98, 78, 0.13)');
+        blush.addColorStop(1, 'rgba(232, 98, 78, 0)');
+        ctx.fillStyle = blush;
         ctx.beginPath();
-        ctx.arc(128, 148, 38, 0.08 * Math.PI, 0.92 * Math.PI);
+        ctx.arc(cx, 304, 34, 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalAlpha = 1.0;
+    });
+
+    // Optional clean stylized stubble / trimmed beard
+    if (hasBeard) {
+        ctx.save();
+        ctx.fillStyle = hair;
+        ctx.globalAlpha = 0.28;
+        ctx.beginPath();
+        ctx.ellipse(256, 346, 46, 26, 0, 0.05 * Math.PI, 0.95 * Math.PI);
+        ctx.fill();
+        ctx.restore();
     }
 
-    // Natural Human Eyebrows
-    ctx.fillStyle = hair;
-    ctx.fillRect(94, 94, 24, 5);
-    ctx.fillRect(138, 94, 24, 5);
+    // Helper: Draw expressive stylized Pixar/figurine eyes (large glossy dark iris + crisp catchlights)
+    function drawStylizedEye(ex, ey, isRightEye) {
+        // Soft warm upper-eyelid crease shadow
+        ctx.strokeStyle = 'rgba(75, 32, 16, 0.28)';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.arc(ex, ey - 3, 22, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
 
-    // Natural Almond Human Eyes
-    ctx.fillStyle = '#ffffff';
+        // Crisp white rounded-almond sclera
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.ellipse(ex, ey, 20, 17.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle cool shadow at top of sclera under eyelid
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(ex, ey, 20, 17.5, 0, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.fillStyle = 'rgba(30, 41, 59, 0.14)';
+        ctx.fillRect(ex - 22, ey - 19, 44, 7);
+
+        // Large rich dark-espresso iris (centered slightly inward for focused gaze)
+        const ix = ex + (isRightEye ? -1.5 : 1.5);
+        const iy = ey + 0.5;
+        ctx.fillStyle = '#24140d';
+        ctx.beginPath();
+        ctx.ellipse(ix, iy, 13.8, 14.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Warm amber-brown lower iris rim glow
+        ctx.fillStyle = '#5c3317';
+        ctx.beginPath();
+        ctx.ellipse(ix, iy + 3.5, 9.6, 8.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Deep black pupil
+        ctx.fillStyle = '#09090b';
+        ctx.beginPath();
+        ctx.ellipse(ix, iy, 7.6, 8.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp primary white specular catchlight (top-left of iris)
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(ix - 4.8, iy - 4.8, 4.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tiny secondary catchlight glint
+        ctx.beginPath();
+        ctx.arc(ix + 4.2, iy + 4.4, 1.9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Bold dark upper lash rim
+        ctx.strokeStyle = '#18100c';
+        ctx.lineWidth = 4.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.ellipse(ex, ey - 0.5, 20.5, 17.5, 0, Math.PI * 1.06, Math.PI * 1.94);
+        ctx.stroke();
+    }
+
+    drawStylizedEye(223, 266, false);
+    drawStylizedEye(289, 266, true);
+
+    // Bold Thick Angled Determined Eyebrows (cleanly below forehead hairline!)
+    ctx.fillStyle = '#1a110c';
     ctx.beginPath();
-    ctx.ellipse(106, 108, 10, 5.5, 0, 0, Math.PI * 2);
-    ctx.ellipse(150, 108, 10, 5.5, 0, 0, Math.PI * 2);
+    ctx.moveTo(196, 232);
+    ctx.quadraticCurveTo(222, 223, 245, 237);
+    ctx.quadraticCurveTo(247, 244, 240, 246);
+    ctx.quadraticCurveTo(220, 236, 197, 242);
+    ctx.quadraticCurveTo(192, 238, 196, 232);
+    ctx.closePath();
     ctx.fill();
 
-    // Dark Brown/Slate Iris & Pupil
-    ctx.fillStyle = '#1e293b';
     ctx.beginPath();
-    ctx.arc(107, 108, 4.8, 0, Math.PI * 2);
-    ctx.arc(149, 108, 4.8, 0, Math.PI * 2);
+    ctx.moveTo(316, 232);
+    ctx.quadraticCurveTo(290, 223, 267, 237);
+    ctx.quadraticCurveTo(265, 244, 272, 246);
+    ctx.quadraticCurveTo(292, 236, 315, 242);
+    ctx.quadraticCurveTo(320, 238, 316, 232);
+    ctx.closePath();
     ctx.fill();
 
-    ctx.fillStyle = '#ffffff';
+    // Subtle soft shadow underneath stylized button nose
+    ctx.fillStyle = 'rgba(115, 50, 25, 0.24)';
     ctx.beginPath();
-    ctx.arc(108.5, 106.5, 1.5, 0, Math.PI * 2);
-    ctx.arc(150.5, 106.5, 1.5, 0, Math.PI * 2);
+    ctx.ellipse(256, 304, 9, 4.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Nose shadow & lips
-    ctx.fillStyle = 'rgba(0,0,0,0.18)';
-    ctx.fillRect(125, 110, 6, 18);
-    ctx.fillStyle = '#9a3412';
-    ctx.fillRect(116, 142, 24, 4);
+    // Clean Confident Determined Mouth Line
+    ctx.strokeStyle = 'rgba(122, 52, 32, 0.84)';
+    ctx.lineWidth = 4.4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(239, 329);
+    ctx.quadraticCurveTo(256, 333, 273, 327);
+    ctx.stroke();
 
+    // Subtle lower lip shadow accent
+    ctx.strokeStyle = 'rgba(110, 45, 25, 0.22)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(248, 338);
+    ctx.quadraticCurveTo(256, 340, 264, 338);
+    ctx.stroke();
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    return tex;
+}
+
+function createSleeveBadgeTexture() {
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 64;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(0, 0, 64, 64);
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 5;
+    ctx.strokeRect(3, 3, 58, 58);
+    // Gold trophy emblem inside sleeve patch
+    ctx.fillStyle = '#eab308';
+    ctx.beginPath();
+    ctx.arc(32, 24, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(28, 33, 8, 12);
+    ctx.fillRect(20, 44, 24, 7);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(14, 53, 36, 4);
     return new THREE.CanvasTexture(c);
 }
+const SHARED_SLEEVE_BADGE_TEX = createSleeveBadgeTexture();
 
 function createHumanPlayerMesh(teamIdx, team, pData, isGK) {
     const root = new THREE.Group();
@@ -4201,207 +4395,416 @@ function createHumanPlayerMesh(teamIdx, team, pData, isGK) {
     const shortsColor = isGK ? 0x0f172a : effKit.shorts;
     const socksColor = isGK ? 0xf59e0b : effKit.socks;
 
-    const skinMat = new THREE.MeshStandardMaterial({ color: pData.skin || 0xf1c27d, roughness: 0.55 });
-    const shortsMat = new THREE.MeshStandardMaterial({ color: shortsColor, roughness: 0.7 });
-    const sockMat = new THREE.MeshStandardMaterial({ color: socksColor, roughness: 0.65 });
-    const tapeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
-    const bootMat = new THREE.MeshStandardMaterial({ color: (pData.ovr >= 90 ? 0x38bdf8 : 0x111827), roughness: 0.3, metalness: 0.2 });
+    // Stylized satin-matte vinyl/Pixar material palette
+    const skinMat = new THREE.MeshStandardMaterial({ color: pData.skin || 0xebb188, roughness: 0.44, metalness: 0.02 });
+    const shortsMat = new THREE.MeshStandardMaterial({ color: shortsColor, roughness: 0.58, metalness: 0.02 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: kitSecondary, roughness: 0.50, metalness: 0.04 });
+    const priMat = new THREE.MeshStandardMaterial({ color: kitPrimary, roughness: 0.52, metalness: 0.02 });
+    const sockMat = new THREE.MeshStandardMaterial({ color: socksColor, roughness: 0.56, metalness: 0.02 });
+    const sockCuffColor = (hexColorDistance(socksColor, kitPrimary) > 70) ? kitPrimary : kitSecondary;
+    const sockCuffMat = new THREE.MeshStandardMaterial({ color: sockCuffColor, roughness: 0.54 });
+    const wristBandMat = new THREE.MeshStandardMaterial({
+        color: isGK ? 0xf8fafc : ((pData.num % 2 === 0) ? kitPrimary : kitSecondary),
+        roughness: 0.50
+    });
+    const goldCrestMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35, metalness: 0.25 });
+    const badgeMat = new THREE.MeshStandardMaterial({ map: SHARED_SLEEVE_BADGE_TEX, roughness: 0.48 });
+
+    // Rich team-harmonized cleat colorway with contrasting swoosh/lace accents
+    const bootBaseColor = (pData.ovr >= 91) ? 0x1d4ed8 : ((pData.num % 3 === 0) ? 0x1e293b : 0x1e3a5f);
+    const bootMat = new THREE.MeshStandardMaterial({ color: bootBaseColor, roughness: 0.32, metalness: 0.14 });
+    const bootAccentColor = (hexColorDistance(bootBaseColor, kitPrimary) > 100) ? kitPrimary : 0xfacc15;
+    const bootAccentMat = new THREE.MeshStandardMaterial({ color: bootAccentColor, roughness: 0.36, metalness: 0.10 });
+    const soleMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.55, metalness: 0.20 });
+    const laceMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
 
     const lastName = (pData.name.split(' ').pop() || pData.name);
     const jerseyTex = createJerseyTexture(kitPrimary, kitSecondary, pData.num, lastName, isGK ? 'SOLID' : team.pattern);
-    const jerseyMat = new THREE.MeshStandardMaterial({ map: jerseyTex, roughness: 0.62 });
+    const jerseyMat = new THREE.MeshStandardMaterial({ map: jerseyTex, roughness: 0.54, metalness: 0.02 });
 
-    // 1. Pelvis / Shorts Hip Base
-    const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.23, 0.28, 16), shortsMat);
-    pelvis.position.y = 0.92;
+    // 1. Stylized Compact Pelvis / Shorts Waist
+    const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.24, 0.22, 18), shortsMat);
+    pelvis.scale.set(0.86, 1.0, 1.08);
+    pelvis.position.y = 0.80;
     pelvis.castShadow = true;
     bodyGroup.add(pelvis);
 
-    // 2. Articulated Upper Spine Group (Allows thoracic counter-rotation & sprint lean)
+    // 2. Articulated Upper Spine Group (Compact Stylized Torso)
+    const spineBaseY = 0.88;
     const spineGroup = new THREE.Group();
-    spineGroup.position.set(0, 1.04, 0);
+    spineGroup.position.set(0, spineBaseY, 0);
     bodyGroup.add(spineGroup);
 
-    // V-Tapered Athletic Human Torso
-    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.235, 0.68, 18), jerseyMat);
-    torso.scale.set(0.78, 1.0, 1.12); // Realistic chest depth vs shoulder breadth
-    torso.rotation.y = -Math.PI / 2;
-    torso.position.y = 0.34;
+    // Rounded Chunky Athletic Jersey Torso (rotation.y = 0 aligns front X=128 to +X & back X=384 to -X!)
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.258, 0.238, 0.50, 22), jerseyMat);
+    torso.scale.set(0.84, 1.0, 1.08);
+    torso.position.y = 0.25;
     torso.castShadow = true;
     spineGroup.add(torso);
 
-    // Sculpted Neck
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.11, 0.16, 12), skinMat);
-    neck.position.y = 0.72;
+    // Softly rounded upper chest/shoulder yoke dome
+    const chestCap = new THREE.Mesh(new THREE.SphereGeometry(0.255, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), priMat);
+    chestCap.scale.set(0.84, 0.36, 1.08);
+    chestCap.position.y = 0.49;
+    spineGroup.add(chestCap);
+
+    // Sculpted 3D Collar Ring in secondary kit color
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.125, 0.024, 10, 20), trimMat);
+    collar.rotation.x = Math.PI / 2;
+    collar.position.set(0.01, 0.535, 0);
+    spineGroup.add(collar);
+
+    // Short Smooth Stylized Neck
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.108, 0.15, 14), skinMat);
+    neck.position.y = 0.57;
     spineGroup.add(neck);
 
-    // 3. Proportional Sculpted Human Head (Jawline, Nose, Ears & Authentic Hairstyles)
+    // 3. Iconic Stylized Figurine Head (Athletic Pixar Ratio, Bold Exposed Eyes/Brows & Sculpted Hair!)
     const headGroup = new THREE.Group();
-    headGroup.position.set(0, 0.92, 0);
+    headGroup.position.set(0, 0.80, 0);
     spineGroup.add(headGroup);
 
-    const faceTex = createHumanFaceTexture(pData.skin || 0xf1c27d, pData.hair || 0x1e293b, !!pData.beard);
-    const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.195, 20, 20), new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.52 }));
-    cranium.scale.set(0.96, 1.10, 0.92);
-    cranium.rotation.y = -Math.PI / 2;
+    const faceTex = createHumanFaceTexture(pData.skin || 0xebb188, pData.hair || 0x2b1d14, !!pData.beard);
+    // SphereGeometry u=0.5 faces +X cleanly with rotation.y = 0!
+    const cranium = new THREE.Mesh(
+        new THREE.SphereGeometry(0.252, 28, 24),
+        new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.50, metalness: 0.01 })
+    );
+    cranium.scale.set(0.98, 1.08, 0.90);
     cranium.castShadow = true;
     headGroup.add(cranium);
 
-    // Sculpted Jawline / Chin
-    const chin = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 14), skinMat);
-    chin.scale.set(0.95, 0.75, 0.82);
-    chin.position.set(0.03, -0.09, 0);
-    headGroup.add(chin);
-
-    // 3D Nose Bridge
-    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.08, 8), skinMat);
-    nose.rotation.z = -Math.PI / 2;
-    nose.position.set(0.19, -0.01, 0);
+    // Cute Rounded Stylized Button Nose aligned cleanly below eye line
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 12), skinMat);
+    nose.scale.set(1.15, 0.84, 0.90);
+    nose.position.set(0.244, -0.044, 0);
     headGroup.add(nose);
 
-    // Left & Right Human Ears
-    [-0.175, 0.175].forEach(ez => {
-        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 8), skinMat);
-        ear.scale.set(0.6, 1.2, 0.5);
-        ear.position.set(0, -0.01, ez);
+    // Prominent Cute Rounded Stylized Ears
+    [-0.222, 0.222].forEach(ez => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.056, 12, 12), skinMat);
+        ear.scale.set(0.55, 1.14, 0.62);
+        ear.position.set(-0.018, -0.025, ez);
         headGroup.add(ear);
     });
 
-    // Authentic Hairstyles (FADE, QUIFF, AFRO, BUN, DREADS)
-    const hairMat = new THREE.MeshStandardMaterial({ color: pData.hair || 0x1e293b, roughness: 0.78 });
-    const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.202, 16, 16, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
-    hairCap.scale.set(0.97, 1.08, 0.94);
-    hairCap.rotation.z = 0.16;
-    hairCap.position.y = 0.02;
-    headGroup.add(hairCap);
+    // Sculpted Lush Stylized Hair (Soft Matte-Satin Vinyl Volume Matching the Illustration!)
+    const hairMat = new THREE.MeshStandardMaterial({
+        color: pData.hair || 0x2b1d14,
+        roughness: 0.60,
+        metalness: 0.02
+    });
 
-    const style = pData.hairStyle || 'FADE';
-    if (style === 'QUIFF') {
-        const quiff = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), hairMat);
-        quiff.scale.set(1.3, 0.65, 1.1);
-        quiff.position.set(0.08, 0.18, 0);
-        headGroup.add(quiff);
+    const style = pData.hairStyle || 'FRINGE';
+
+    // Raised Forehead Hairline Crown (cleanly exposes forehead, bold eyebrows, and eyes!)
+    const hairCrown = new THREE.Mesh(
+        new THREE.SphereGeometry(0.262, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.48),
+        hairMat
+    );
+    hairCrown.scale.set(1.01, 1.07, 0.93);
+    hairCrown.rotation.z = 0.40; // Cleanly lifts front hairline above eyebrows while hugging back of head
+    hairCrown.position.set(-0.022, 0.042, 0);
+    hairCrown.castShadow = true;
+    headGroup.add(hairCrown);
+
+    // Back nape hair cushion so the back of the head looks full & sculpted from behind
+    const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.214, 16, 14), hairMat);
+    hairBack.scale.set(0.84, 0.95, 0.94);
+    hairBack.position.set(-0.088, -0.025, 0);
+    headGroup.add(hairBack);
+
+    // Smoothly connected tapered sideburns flowing down in front of both ears
+    [-0.210, 0.210].forEach(sz => {
+        const sideburn = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.015, 0.115, 8), hairMat);
+        sideburn.scale.set(1.15, 1.0, 0.72);
+        sideburn.position.set(0.018, 0.052, sz);
+        sideburn.rotation.z = -0.14;
+        headGroup.add(sideburn);
+    });
+
+    if (style === 'FRINGE') {
+        // Layered Sweeping Forehead Bangs framing the upper forehead (Argentina Player Style in Illustration!)
+        const bangConfigs = [
+            { x: 0.175, y: 0.168, z: -0.125, sx: 0.72, sy: 0.56, sz: 0.68, rz: -0.35, ry: 0.34 },
+            { x: 0.205, y: 0.162, z: -0.058, sx: 0.80, sy: 0.60, sz: 0.74, rz: -0.40, ry: 0.14 },
+            { x: 0.215, y: 0.165, z:  0.015, sx: 0.84, sy: 0.62, sz: 0.76, rz: -0.44, ry: -0.05 },
+            { x: 0.200, y: 0.162, z:  0.085, sx: 0.78, sy: 0.58, sz: 0.72, rz: -0.38, ry: -0.22 },
+            { x: 0.165, y: 0.170, z:  0.140, sx: 0.66, sy: 0.52, sz: 0.62, rz: -0.30, ry: -0.38 }
+        ];
+        bangConfigs.forEach(b => {
+            const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.082, 12, 10), hairMat);
+            tuft.scale.set(b.sx, b.sy, b.sz);
+            tuft.position.set(b.x, b.y, b.z);
+            tuft.rotation.set(0, b.ry, b.rz);
+            headGroup.add(tuft);
+        });
+        const crownWave = new THREE.Mesh(new THREE.SphereGeometry(0.185, 14, 12), hairMat);
+        crownWave.scale.set(1.12, 0.56, 0.96);
+        crownWave.position.set(0.01, 0.242, 0);
+        headGroup.add(crownWave);
+    } else if (style === 'QUIFF') {
+        // Sleek High-Fade Pompadour Quiff (Yellow/Blue Player Style in Illustration!)
+        const quiffMain = new THREE.Mesh(new THREE.SphereGeometry(0.142, 16, 14), hairMat);
+        quiffMain.scale.set(1.22, 0.68, 0.96);
+        quiffMain.position.set(0.095, 0.242, 0.008);
+        quiffMain.rotation.z = 0.24;
+        quiffMain.castShadow = true;
+        headGroup.add(quiffMain);
+
+        const quiffCrest = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 10), hairMat);
+        quiffCrest.scale.set(1.12, 0.62, 0.82);
+        quiffCrest.position.set(0.178, 0.218, -0.015);
+        quiffCrest.rotation.z = 0.38;
+        headGroup.add(quiffCrest);
+
+        const topPad = new THREE.Mesh(new THREE.SphereGeometry(0.178, 14, 12), hairMat);
+        topPad.scale.set(1.06, 0.52, 0.90);
+        topPad.position.set(-0.02, 0.236, 0);
+        headGroup.add(topPad);
+    } else if (style === 'FADE') {
+        // Clean Sculpted Short Athletic Crop
+        const cropTop = new THREE.Mesh(new THREE.SphereGeometry(0.195, 16, 12), hairMat);
+        cropTop.scale.set(1.06, 0.54, 0.92);
+        cropTop.position.set(0.02, 0.228, 0);
+        headGroup.add(cropTop);
+
+        [-0.068, 0.0, 0.068].forEach(fz => {
+            const frontTuft = new THREE.Mesh(new THREE.SphereGeometry(0.070, 10, 10), hairMat);
+            frontTuft.scale.set(0.84, 0.50, 0.92);
+            frontTuft.position.set(0.175, 0.185, fz);
+            headGroup.add(frontTuft);
+        });
     } else if (style === 'AFRO') {
-        const afro = new THREE.Mesh(new THREE.SphereGeometry(0.235, 16, 16), hairMat);
-        afro.position.set(-0.02, 0.08, 0);
-        headGroup.add(afro);
+        // Lush Sculpted Stylized Vinyl Afro
+        const afroMain = new THREE.Mesh(new THREE.SphereGeometry(0.30, 18, 16), hairMat);
+        afroMain.scale.set(1.00, 0.96, 1.00);
+        afroMain.position.set(-0.04, 0.12, 0);
+        afroMain.castShadow = true;
+        headGroup.add(afroMain);
+        [[-0.12, 0.22, -0.15], [-0.12, 0.22, 0.15], [0.06, 0.25, -0.12], [0.06, 0.25, 0.12]].forEach(([px, py, pz]) => {
+            const puff = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 10), hairMat);
+            puff.position.set(px, py, pz);
+            headGroup.add(puff);
+        });
     } else if (style === 'BUN') {
-        // Blonde Man-Bun (e.g. Haaland)
-        const bun = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 12), hairMat);
-        bun.position.set(-0.19, 0.10, 0);
+        // Swept-back Hair + Headband + Chunky Stylized Top/Back Bun
+        const topSweep = new THREE.Mesh(new THREE.SphereGeometry(0.195, 14, 12), hairMat);
+        topSweep.scale.set(1.10, 0.55, 0.94);
+        topSweep.position.set(-0.02, 0.225, 0);
+        headGroup.add(topSweep);
+
+        const bun = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), hairMat);
+        bun.position.set(-0.235, 0.14, 0);
+        bun.castShadow = true;
         headGroup.add(bun);
-        const headband = new THREE.Mesh(new THREE.TorusGeometry(0.192, 0.015, 8, 20), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
+
+        const headband = new THREE.Mesh(
+            new THREE.TorusGeometry(0.246, 0.017, 8, 24),
+            new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 })
+        );
         headband.rotation.x = Math.PI / 2;
-        headband.rotation.y = 0.25;
-        headband.position.y = 0.06;
+        headband.rotation.y = 0.28;
+        headband.position.y = 0.11;
         headGroup.add(headband);
     } else if (style === 'DREADS') {
+        // Sculpted Thick Stylized Dreadlock Capsules
+        const topBase = new THREE.Mesh(new THREE.SphereGeometry(0.205, 14, 12), hairMat);
+        topBase.scale.set(1.04, 0.58, 0.96);
+        topBase.position.set(0.0, 0.225, 0);
+        headGroup.add(topBase);
         for (let d = -3; d <= 3; d++) {
-            const lock = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.022, 0.22, 7), hairMat);
-            lock.position.set(-0.14, -0.02, d * 0.045);
-            lock.rotation.z = 0.35;
+            const lock = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.026, 0.26, 8), hairMat);
+            lock.position.set(-0.18, 0.02, d * 0.056);
+            lock.rotation.z = 0.42;
             headGroup.add(lock);
         }
     }
 
-    // 4. Two-Segment Articulated Human Arms (Deltoid Shoulder + Upper Arm + Elbow + Forearm + Wrist Tape + Hand)
+    // 4. Chunky Stylized Articulated Arms (Shoulder + Cuff Sleeve + Badge + Toy Elbow + Forearm + Wristband + Fist/Glove)
     function makeHumanArm(zOffset) {
         const shoulder = new THREE.Group();
-        shoulder.position.set(0, 0.62, zOffset);
+        shoulder.position.set(0, 0.42, zOffset);
 
-        const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.105, 12, 12), jerseyMat);
+        const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.112, 14, 12), priMat);
+        deltoid.castShadow = true;
         shoulder.add(deltoid);
 
-        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.082, 0.26, 12), jerseyMat);
-        sleeve.position.y = -0.13;
+        // Sporty shoulder piping stripe on top of shoulder/sleeve
+        const shoulderStripe = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.18, 0.055), trimMat);
+        shoulderStripe.position.set(0, -0.05, Math.sign(zOffset) * 0.065);
+        shoulder.add(shoulderStripe);
+
+        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.102, 0.092, 0.20, 14), priMat);
+        sleeve.position.y = -0.10;
         sleeve.castShadow = true;
         shoulder.add(sleeve);
 
+        // Colored sleeve cuff trim band
+        const sleeveCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.093, 0.032, 14), trimMat);
+        sleeveCuff.position.y = -0.195;
+        shoulder.add(sleeveCuff);
+
+        // Signature white/gold tournament sleeve patch on the outer sleeve (just like the illustration!)
+        const patch = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.064, 0.012), badgeMat);
+        patch.position.set(0.015, -0.11, Math.sign(zOffset) * 0.095);
+        shoulder.add(patch);
+
         const elbow = new THREE.Group();
-        elbow.position.set(0, -0.26, 0);
+        elbow.position.set(0, -0.22, 0);
         shoulder.add(elbow);
 
-        const elbowJoint = new THREE.Mesh(new THREE.SphereGeometry(0.072, 10, 10), skinMat);
+        // Distinct stylized rounded toy elbow joint
+        const elbowJoint = new THREE.Mesh(new THREE.SphereGeometry(0.072, 12, 12), skinMat);
         elbow.add(elbowJoint);
 
-        const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.056, 0.28, 12), skinMat);
-        forearm.position.y = -0.14;
+        const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.058, 0.22, 14), skinMat);
+        forearm.position.y = -0.11;
+        forearm.castShadow = true;
         elbow.add(forearm);
 
-        const wristTape = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 10), tapeMat);
-        wristTape.position.y = -0.26;
-        elbow.add(wristTape);
+        // Athletic Colored Wristband (matching illustration's sporty wristbands!)
+        const wristBand = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.064, 0.055, 12), wristBandMat);
+        wristBand.position.y = -0.195;
+        elbow.add(wristBand);
 
+        // Chunky Stylized Sculpted Fist (or Padded Goalkeeper Glove!)
         const hand = new THREE.Mesh(
-            new THREE.SphereGeometry(isGK ? 0.072 : 0.062, 10, 10),
-            isGK ? new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.42 }) : skinMat
+            new THREE.SphereGeometry(isGK ? 0.092 : 0.074, 12, 12),
+            isGK ? new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.38 }) : skinMat
         );
-        hand.scale.set(isGK ? 1.25 : 1.1, isGK ? 1.35 : 1.25, isGK ? 0.88 : 0.75);
-        hand.position.y = -0.32;
+        hand.scale.set(isGK ? 1.15 : 1.05, isGK ? 1.25 : 1.08, isGK ? 0.85 : 0.92);
+        hand.position.y = -0.255;
         elbow.add(hand);
+
+        // Subtle sculpted thumb nub on the fist/glove
+        const thumb = new THREE.Mesh(
+            new THREE.SphereGeometry(isGK ? 0.036 : 0.028, 8, 8),
+            isGK ? new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.42 }) : skinMat
+        );
+        thumb.position.set(0.048, -0.235, -Math.sign(zOffset) * 0.032);
+        elbow.add(thumb);
 
         spineGroup.add(shoulder);
         return { shoulder, elbow, hand };
     }
-    const leftArm = makeHumanArm(-0.34);
-    const rightArm = makeHumanArm(0.34);
+    const leftArm = makeHumanArm(-0.305);
+    const rightArm = makeHumanArm(0.305);
 
-    // 5. Three-Segment Articulated Human Legs (Hip + Thigh + Knee + Calf/Sock + Flexing Ankle + Studded Cleat)
-    function makeHumanLeg(zOffset) {
+    // 5. Chunky Stylized Articulated Legs (Shorts w/ Stripes & Crest + Thigh + Toy Knee + High Ribbed Sock + Studded Cleat!)
+    function makeHumanLeg(zOffset, isRightLeg) {
         const hip = new THREE.Group();
-        hip.position.set(0, 0.84, zOffset);
+        hip.position.set(0, 0.72, zOffset);
 
-        const shortLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.115, 0.22, 14), shortsMat);
-        shortLeg.position.y = -0.10;
+        // Chunky Shorts Leg
+        const shortLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.146, 0.134, 0.21, 16), shortsMat);
+        shortLeg.position.y = -0.07;
+        shortLeg.castShadow = true;
         hip.add(shortLeg);
 
-        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.112, 0.092, 0.24, 14), skinMat);
-        thigh.position.y = -0.28;
+        // Vertical outer side stripes on shorts (matching illustration!)
+        const sideStripe = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.19, 0.016), trimMat);
+        sideStripe.position.set(0, -0.07, Math.sign(zOffset) * 0.136);
+        hip.add(sideStripe);
+
+        // Small gold crest badge on front of right shorts thigh (just like BOTH players in the illustration!)
+        if (isRightLeg) {
+            const shortsCrest = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.048, 0.042), goldCrestMat);
+            shortsCrest.position.set(0.136, -0.11, 0.02);
+            hip.add(shortsCrest);
+        }
+
+        // Smooth Chunky Upper Thigh
+        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.116, 0.098, 0.18, 14), skinMat);
+        thigh.position.y = -0.22;
         thigh.castShadow = true;
         hip.add(thigh);
 
         const knee = new THREE.Group();
-        knee.position.set(0, -0.40, 0);
+        knee.position.set(0, -0.30, 0);
         hip.add(knee);
 
-        const kneecap = new THREE.Mesh(new THREE.SphereGeometry(0.088, 12, 12), skinMat);
+        // Prominent Rounded Stylized Toy Kneecap (signature detail in the illustration!)
+        const kneecap = new THREE.Mesh(new THREE.SphereGeometry(0.094, 14, 14), skinMat);
+        kneecap.scale.set(1.06, 0.96, 0.96);
+        kneecap.position.set(0.012, 0, 0);
         knee.add(kneecap);
 
-        // High Football Sock with Top Turnover Stripe
-        const sockTop = new THREE.Mesh(new THREE.CylinderGeometry(0.092, 0.088, 0.07, 12), new THREE.MeshStandardMaterial({ color: kitPrimary }));
-        sockTop.position.y = -0.06;
-        knee.add(sockTop);
+        // High Ribbed Football Sock Turnover Cuff Band
+        const sockCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.104, 0.098, 0.075, 16), sockCuffMat);
+        sockCuff.position.y = -0.075;
+        knee.add(sockCuff);
 
-        const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.090, 0.068, 0.36, 14), sockMat);
-        calf.position.y = -0.22;
+        // Subtle secondary stripe accent below cuff
+        const sockRing = new THREE.Mesh(new THREE.CylinderGeometry(0.099, 0.096, 0.022, 16), trimMat);
+        sockRing.position.y = -0.118;
+        knee.add(sockRing);
+
+        // Chunky High Football Sock Calf
+        const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.094, 0.076, 0.22, 16), sockMat);
+        calf.position.y = -0.205;
         calf.castShadow = true;
         knee.add(calf);
 
-        const ankleTape = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.072, 0.06, 10), tapeMat);
-        ankleTape.position.y = -0.38;
-        knee.add(ankleTape);
-
         const ankle = new THREE.Group();
-        ankle.position.set(0, -0.41, 0);
+        ankle.position.set(0, -0.30, 0);
         knee.add(ankle);
 
-        const boot = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.095, 0.125), bootMat);
-        boot.position.set(0.055, -0.02, 0);
-        boot.castShadow = true;
-        ankle.add(boot);
+        // Detailed Stylized Soccer Boot / Cleat (Upper + Rounded Toe Box + Laces + Side Accent + Soleplate + Studs!)
+        const bootBody = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.098, 0.142), bootMat);
+        bootBody.position.set(0.055, -0.048, 0);
+        bootBody.castShadow = true;
+        ankle.add(bootBody);
 
-        const bootToe = new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 10), bootMat);
-        bootToe.scale.set(1.3, 0.75, 1.0);
-        bootToe.position.set(0.18, -0.025, 0);
+        const bootHeel = new THREE.Mesh(new THREE.SphereGeometry(0.074, 12, 10), bootMat);
+        bootHeel.scale.set(0.95, 0.76, 0.96);
+        bootHeel.position.set(-0.055, -0.045, 0);
+        ankle.add(bootHeel);
+
+        const bootToe = new THREE.Mesh(new THREE.SphereGeometry(0.072, 12, 12), bootMat);
+        bootToe.scale.set(1.38, 0.72, 0.98);
+        bootToe.position.set(0.185, -0.056, 0);
+        bootToe.castShadow = true;
         ankle.add(bootToe);
+
+        // Crisp painted lace tongue strip on top of cleat
+        const laces = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.024, 0.052), laceMat);
+        laces.position.set(0.095, -0.004, 0);
+        laces.rotation.z = -0.22;
+        ankle.add(laces);
+
+        // Contrasting sporty side stripe/swoosh on both sides of cleat
+        [-0.073, 0.073].forEach(sz => {
+            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.030, 0.012), bootAccentMat);
+            stripe.position.set(0.07, -0.054, sz);
+            stripe.rotation.z = -0.08;
+            ankle.add(stripe);
+        });
+
+        // Outsole plate
+        const sole = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.022, 0.138), soleMat);
+        sole.position.set(0.072, -0.098, 0);
+        ankle.add(sole);
+
+        // Visible Little Cleat Studs underneath heel & forefoot (signature detail in the illustration!)
+        const studCoords = [
+            [-0.03, -0.045], [-0.03, 0.045],
+            [0.09, -0.048], [0.09, 0.048],
+            [0.19, -0.038], [0.19, 0.038]
+        ];
+        studCoords.forEach(([sx, sz]) => {
+            const stud = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.014, 0.022, 6), soleMat);
+            stud.position.set(sx, -0.114, sz);
+            ankle.add(stud);
+        });
 
         bodyGroup.add(hip);
         return { hip, knee, ankle };
     }
-    const leftLeg = makeHumanLeg(-0.135);
-    const rightLeg = makeHumanLeg(0.135);
+    const leftLeg = makeHumanLeg(-0.138, false);
+    const rightLeg = makeHumanLeg(0.138, true);
 
-    return { root, bodyGroup, spineGroup, headGroup, leftArm, rightArm, leftLeg, rightLeg };
+    return { root, bodyGroup, spineGroup, headGroup, leftArm, rightArm, leftLeg, rightLeg, spineBaseY };
 }
 
 // ============================================================================
@@ -4427,6 +4830,7 @@ const BALL = {
     shotOnTargetCounted: false,
     shotOriginX: 0,
     shotOriginZ: 0,
+    shotOriginDist: 0,
     shotPower: 0.5,
     shooterSho: 80,
     shooterName: ''
@@ -4515,6 +4919,8 @@ function spawnMatchSquads() {
                 homeX,
                 homeZ,
                 stamina: 100,
+                maxStamina: 100,
+                sprintLoad: 0,
                 slideTimer: 0,
                 kickAnimTimer: 0,
                 stumbleTimer: 0,
@@ -5166,19 +5572,33 @@ function executeKick(kicker, actionType, rawPower) {
         players.forEach(p => { if (p.isGK) p.diveCommitted = false; });
 
         const attackGoalX = (kicker.teamIdx === 0) ? (PITCH_W / 2) : -(PITCH_W / 2);
-        // Assisted Goal Target Aiming: arrow up/down steers toward left/right inside post (±4.25m)
-        let aimZ = (kicker.teamIdx === 0) ? (inp.z * 4.25) : (kicker.z * 0.25);
+        const shotDist = Math.hypot(attackGoalX - kicker.x, -kicker.z);
+        BALL.shotOriginDist = shotDist;
+
+        // Distance & skill factors: crisp inside box (<=16m), rapidly harder from midfield (35-55m+)
+        const longFactor = Math.max(0, (shotDist - 16.0) / 26.0); // 0 at <=16m, 1.0 at 42m midfield
+        const shoSkill = Math.max(0, Math.min(1, ((kicker.data.sho || 78) - 55) / 40));
+        const staminaNorm = Math.max(0.15, Math.min(1, (kicker.stamina || 100) / 100));
+        const fatiguePenalty = (1 - staminaNorm) * 0.28;
+
+        // Assisted Goal Target Aiming weakens with distance so midfield shots cannot auto-lock to the inside post
+        const cornerAssistScale = Math.max(0.42, 1.0 - longFactor * 0.45);
+        let aimZ = (kicker.teamIdx === 0) ? (inp.z * 4.25 * cornerAssistScale) : (kicker.z * 0.25);
         if (kicker.teamIdx === 0 && Math.abs(inp.z) < 0.08) {
-            aimZ = (kicker.z >= 0 ? 1 : -1) * 2.4;
-        }
-        const isOvercharged = pwr > 0.85;
-        if (isOvercharged) {
-            aimZ += (Math.random() - 0.5) * 4.2;
+            aimZ = (kicker.z >= 0 ? 1 : -1) * (2.4 * cornerAssistScale);
         }
 
-        if (!isOvercharged && Math.abs(aimZ) <= GOAL_W / 2) {
-            BALL.shotOnTargetCounted = true;
-            MATCH.stats.shotsOnTarget[kicker.teamIdx]++;
+        // Realistic lateral accuracy spread growing sharply with shot distance & fatigue
+        const distSpreadZ = (longFactor * longFactor * (9.2 - shoSkill * 2.4) + longFactor * (3.4 - shoSkill * 0.9)) * (1 + fatiguePenalty);
+        const closeSpreadZ = (1 - shoSkill) * 0.45 + fatiguePenalty * 0.85;
+        if (distSpreadZ + closeSpreadZ > 0.01) {
+            const rSpread = ((Math.random() * 2 - 1) * 0.55) + ((Math.random() + Math.random() - 1) * 0.45);
+            aimZ += rSpread * (distSpreadZ + closeSpreadZ);
+        }
+
+        const isOvercharged = pwr > 0.85;
+        if (isOvercharged) {
+            aimZ += (Math.random() - 0.5) * (4.2 + longFactor * 4.5);
         }
 
         const dx = attackGoalX - kicker.x;
@@ -5186,7 +5606,14 @@ function executeKick(kicker, actionType, rawPower) {
         const shotAngle = Math.atan2(dz, dx);
         kicker.facing = shotAngle;
 
-        const shotSpeed = 25.5 + pwr * 18.5 + (kicker.data.sho - 75) * 0.16;
+        // Initial shot speed (air drag in updateBallPhysics produces realistic velocity drop-off over distance)
+        let shotSpeed = 24.8 + pwr * 18.2 + (kicker.data.sho - 75) * 0.16;
+        shotSpeed *= (0.87 + 0.13 * staminaNorm);
+        // Slight extra contact inconsistency on desperate long-range blasts
+        if (longFactor > 0.4) {
+            shotSpeed *= (1.0 - Math.min(0.14, (longFactor - 0.4) * 0.09) - Math.random() * 0.06 * longFactor);
+        }
+
         BALL.x = kicker.x + Math.cos(shotAngle) * 1.08;
         BALL.z = kicker.z + Math.sin(shotAngle) * 1.08;
         BALL.y = 0.32;
@@ -5198,7 +5625,19 @@ function executeKick(kicker, actionType, rawPower) {
         } else if (!isOvercharged) {
             BALL.vy = 3.1 + (pwr - 0.30) * 7.6;
         } else {
-            BALL.vy = 9.5 + (pwr - 0.85) * 14.0;
+            BALL.vy = 9.6 + (pwr - 0.85) * 15.0;
+        }
+
+        // Long-range vertical control spread (harder to keep long blasts under the crossbar or off the turf)
+        if (longFactor > 0.12) {
+            const vySpread = (Math.random() - 0.40) * longFactor * (3.8 - shoSkill * 1.1) * (1 + fatiguePenalty);
+            const highPowerLift = Math.max(0, pwr - 0.62) * longFactor * 4.2;
+            BALL.vy = Math.max(0.8, BALL.vy + vySpread + highPowerLift);
+        }
+
+        if (!isOvercharged && Math.abs(aimZ) <= GOAL_W / 2) {
+            BALL.shotOnTargetCounted = true;
+            MATCH.stats.shotsOnTarget[kicker.teamIdx]++;
         }
     }
 
@@ -5602,14 +6041,32 @@ function updateSimulation(dt) {
     const inp = getPlayerInputVector();
     computeTeamTacticsContext();
 
+    const fatigueHalfScale = Math.sqrt(3 / Math.max(1, SETTINGS.halfMinutes || 3));
+    const calcMaxStam = (load) => {
+        const eff = (load || 0) * fatigueHalfScale;
+        return Math.max(26, 100 - eff * 1.65 - Math.pow(eff / 16, 1.35) * 4.5);
+    };
+    const calcRecFactor = (load) => {
+        const eff = (load || 0) * fatigueHalfScale;
+        return Math.max(0.22, 1.0 / (1.0 + eff * 0.055));
+    };
+
     players.forEach(p => {
         const isUser0 = (p === controlledPlayer[0]);
         const isSprinting = isUser0 && inp.sprint && inp.len > 0.1;
+        const canSprintPlay = !MATCH.kickoffRestriction && !MATCH.setPieceRestriction;
 
-        if (isSprinting && !MATCH.kickoffRestriction) {
-            p.stamina = Math.max(15, p.stamina - dt * 9.5);
+        if (isSprinting && canSprintPlay) {
+            const wasAboveFloor = p.stamina > 8;
+            p.stamina = Math.max(6, p.stamina - dt * 11.2);
+            p.sprintLoad = (p.sprintLoad || 0) + dt * (wasAboveFloor ? 1.0 : 0.45);
+            p.maxStamina = calcMaxStam(p.sprintLoad);
+            if (p.stamina > p.maxStamina) p.stamina = p.maxStamina;
         } else {
-            p.stamina = Math.min(100, p.stamina + dt * 14.5);
+            p.maxStamina = calcMaxStam(p.sprintLoad || 0);
+            const recFactor = calcRecFactor(p.sprintLoad || 0);
+            const moveRestMult = (isUser0 && inp.len > 0.1) ? 0.85 : 1.12;
+            p.stamina = Math.min(p.maxStamina, p.stamina + dt * 13.5 * recFactor * moveRestMult);
         }
 
         if (MATCH.kickoffRestriction) {
@@ -5736,7 +6193,9 @@ function updateSimulation(dt) {
                 updateGoalkeeperAI(p, dt);
             }
         } else if (isUser0) {
-            const topSpeed = baseSpeed * (isSprinting ? 1.28 : 1.0);
+            const sprintEnergy = Math.max(0, Math.min(1, (p.stamina - 6) / 28));
+            const sprintMult = isSprinting ? (1.0 + 0.30 * sprintEnergy) : 1.0;
+            const topSpeed = baseSpeed * sprintMult;
             if (inp.len > 0.06) {
                 p.vx = inp.x * topSpeed;
                 p.vz = inp.z * topSpeed;
@@ -6066,12 +6525,14 @@ function updateGoalkeeperAI(gk, dt) {
         if (BALL.isShot && !BALL.owner && gk.canSaveCurrentShot) {
             const dx = Math.abs(BALL.x - gk.x);
             const dz = Math.abs(BALL.z - gk.z);
-            if (dx < 1.55 && dz < gk.saveReachZ && BALL.y <= GOAL_H + 0.25) {
+            const diveOriginDist = BALL.shotOriginDist || Math.hypot((BALL.shotOriginX || BALL.x) - goalX, (BALL.shotOriginZ || BALL.z));
+            const diveLongReady = Math.max(0, Math.min(1, (diveOriginDist - 20.0) / 22.0));
+            if (dx < (1.55 + diveLongReady * 0.35) && dz < gk.saveReachZ && BALL.y <= GOAL_H + 0.25) {
                 MATCH.stats.saves[gk.teamIdx]++;
                 const shotSpd = Math.hypot(BALL.vx, BALL.vz);
                 const gkDiv = gk.data.div || gk.data.def || 85;
-                // High-DIV keepers catch moderate shots cleanly in hands, land & stand up; rockets are parried wide
-                if (shotSpd < 30.5 && Math.random() < (0.48 + (gkDiv - 80) * 0.016)) {
+                // High-DIV keepers catch moderate/long-range shots cleanly in hands, land & stand up; close rockets are parried wide
+                if (shotSpd < (30.5 + diveLongReady * 4.5) && Math.random() < (0.48 + diveLongReady * 0.32 + (gkDiv - 80) * 0.016)) {
                     startGkBallHold(gk, true, 0);
                     // Let the dive finish landing naturally onto the turf before standing up
                     gk.diveTimer = Math.max(0.20, Math.min(0.36, gk.diveTimer));
@@ -6098,15 +6559,20 @@ function updateGoalkeeperAI(gk, dt) {
     }
 
     // 2. Standing / Crouching Two-Handed Catch for shots coming right at the goalkeeper's body
-    const movingTowardGoal = (gk.teamIdx === 0 && BALL.vx < -7.5) || (gk.teamIdx === 1 && BALL.vx > 7.5);
+    const movingTowardGoal = (gk.teamIdx === 0 && BALL.vx < -3.2) || (gk.teamIdx === 1 && BALL.vx > 3.2);
     const distToGoalX = Math.abs(BALL.x - goalX);
-    if (BALL.isShot && !BALL.owner && movingTowardGoal && distToGoalX < 2.15) {
+    const shotOriginDistNow = BALL.shotOriginDist || Math.hypot((BALL.shotOriginX || BALL.x) - goalX, (BALL.shotOriginZ || BALL.z));
+    const longShotReadiness = BALL.isShot ? Math.max(0, Math.min(1, (shotOriginDistNow - 20.0) / 22.0)) : 0;
+
+    if (BALL.isShot && !BALL.owner && movingTowardGoal && distToGoalX < (2.15 + longShotReadiness * 0.45)) {
         const dzDirect = Math.abs(BALL.z - gk.z);
-        if (dzDirect < 1.05 && BALL.y <= 2.35 && gk.canSaveCurrentShot !== false) {
+        const catchReachZ = 1.05 + longShotReadiness * 0.42;
+        const catchReachY = 2.35 + longShotReadiness * 0.50;
+        if (dzDirect < catchReachZ && BALL.y <= catchReachY && (gk.canSaveCurrentShot !== false || longShotReadiness > 0.45)) {
             MATCH.stats.saves[gk.teamIdx]++;
             const shotSpd = Math.hypot(BALL.vx, BALL.vz);
             const gkDiv = gk.data.div || gk.data.def || 85;
-            if (shotSpd < 33.0) {
+            if (shotSpd < (33.0 + longShotReadiness * 4.0)) {
                 startGkBallHold(gk, false, BALL.y < 0.95 ? 0.34 : 0);
                 showEventBanner(`🧤 CLEAN CATCH BY ${gk.data.name}!`, 2.0);
                 return;
@@ -6177,21 +6643,32 @@ function updateGoalkeeperAI(gk, dt) {
         return;
     }
 
-    // 5. Standard Goal-Line Positioning (Tracks shot line or narrows angle smoothly)
+    // 5. Standard Goal-Line Positioning (Early long-range shot tracking & smooth footwork)
     let targetZ = Math.max(-GOAL_W * 0.38, Math.min(GOAL_W * 0.38, BALL.z * 0.50));
-    if (BALL.isShot && !BALL.owner && movingTowardGoal && distToGoalX < 20.0) {
-        const tEst = distToGoalX / Math.max(8, Math.abs(BALL.vx));
-        const predZ = BALL.z + BALL.vz * tEst;
-        targetZ = Math.max(-GOAL_W * 0.45, Math.min(GOAL_W * 0.45, predZ));
+    if (BALL.isShot && !BALL.owner && movingTowardGoal && distToGoalX < 62.0) {
+        // Exact horizontal line-of-travel intercept (preserved under symmetric air drag!)
+        const predZ = BALL.z + (BALL.vz / BALL.vx) * (goalX - BALL.x);
+        targetZ = Math.max(-GOAL_W * 0.48, Math.min(GOAL_W * 0.48, predZ));
     }
-    gk.vx = (goalX - gk.x) * 4.5;
-    gk.vz = (targetZ - gk.z) * 5.6;
+    const retreatGain = 4.5 + longShotReadiness * 2.5;
+    const shuffleGain = 5.6 + longShotReadiness * 3.4;
+    gk.vx = (goalX - gk.x) * retreatGain;
+    gk.vz = Math.max(-9.4, Math.min(9.4, (targetZ - gk.z) * shuffleGain));
     gk.facing = baseFacing;
 
-    // 6. STRICT SHOT-TO-GOALPOST DIVE TRIGGER (Only dives when shot goes left/right of keeper or high!)
-    if (BALL.isShot && !BALL.owner && movingTowardGoal && distToGoalX < 19.5 && distToGoalX > 0.6 && !gk.diveCommitted) {
-        const timeToLine = distToGoalX / Math.abs(BALL.vx);
-        const predictedZ = BALL.z + BALL.vz * timeToLine;
+    // 6. STRICT SHOT-TO-GOALPOST DIVE TRIGGER (Shuffles first on long shots, dives at optimal timeToLine!)
+    if (BALL.isShot && !BALL.owner && movingTowardGoal && distToGoalX < 23.0 && distToGoalX > 0.6 && !gk.diveCommitted) {
+        // Drag-aware time-to-line so GK never dives prematurely on slowing long-range shots
+        const kDrag = 0.0175;
+        const absVx = Math.max(3.2, Math.abs(BALL.vx));
+        const timeToLine = (Math.exp(kDrag * distToGoalX) - 1) / (kDrag * absVx);
+
+        // Wait & keep shuffling on feet if ball is still > 0.72s away (unless very close to goal)
+        if (timeToLine > 0.72 && distToGoalX > 13.5) {
+            return;
+        }
+
+        const predictedZ = BALL.z + (BALL.vz / BALL.vx) * (goalX - BALL.x);
         const predictedY = Math.max(0.28, BALL.y + BALL.vy * timeToLine - 0.5 * 19.5 * timeToLine * timeToLine);
 
         const isHeadingNearPosts = Math.abs(predictedZ) <= (GOAL_W / 2 + 1.15) && predictedY <= (GOAL_H + 0.85);
@@ -6204,21 +6681,24 @@ function updateGoalkeeperAI(gk, dt) {
             const attrDiff = gkDiving - attackerShoot;
 
             const shotSpeed = Math.hypot(BALL.vx, BALL.vz);
-            const shotOriginDist = Math.hypot((BALL.shotOriginX || BALL.x) - goalX, (BALL.shotOriginZ || BALL.z));
+            const shotOriginDist = shotOriginDistNow;
             const cornerPlacement = Math.min(1.1, Math.abs(predictedZ) / (GOAL_W / 2));
             const topCornerPlacement = Math.max(0, (predictedY - 1.4) / (GOAL_H - 1.4));
 
             let saveChance = 0.65
                 + attrDiff * 0.016
-                - cornerPlacement * 0.30
-                - topCornerPlacement * 0.16
+                + longShotReadiness * 0.34
+                - cornerPlacement * (0.30 - longShotReadiness * 0.14)
+                - topCornerPlacement * (0.16 - longShotReadiness * 0.06)
                 - Math.max(0, (shotSpeed - 29) * 0.016)
                 - (shotOriginDist < 14.0 ? (14.0 - shotOriginDist) * 0.020 : 0);
-            saveChance = Math.max(0.18, Math.min(0.88, saveChance));
+            saveChance = Math.max(0.18, Math.min(0.88 + longShotReadiness * 0.10, saveChance));
 
-            // If the shot is heading straight at the keeper's chest/legs, stay on feet & step cleanly into the catch!
-            if (Math.abs(zDelta) < 0.82 && predictedY < 2.25) {
-                gk.canSaveCurrentShot = (Math.random() < Math.min(0.94, saveChance + 0.18));
+            // If the shot is heading right at the keeper's set position, stay on feet & step cleanly into the catch!
+            const standZoneZ = 0.82 + longShotReadiness * 0.45;
+            const standZoneY = 2.25 + longShotReadiness * 0.45;
+            if (Math.abs(zDelta) < standZoneZ && predictedY < standZoneY) {
+                gk.canSaveCurrentShot = (Math.random() < Math.min(0.985, saveChance + 0.18));
                 return;
             }
 
@@ -6232,8 +6712,8 @@ function updateGoalkeeperAI(gk, dt) {
             gk.gkDiveSide = (Math.cos(gk.facing) * gk.diveDirZ >= 0) ? 1 : -1;
 
             const divFactor = 0.85 + (gkDiving - 75) * 0.012;
-            gk.diveLateralSpeed = Math.min(11.6, Math.max(6.2, (Math.abs(zDelta) / Math.max(0.30, timeToLine)) * 1.15)) * divFactor;
-            gk.saveReachZ = gk.canSaveCurrentShot ? (2.42 * divFactor) : 0.62;
+            gk.diveLateralSpeed = Math.min(12.2, Math.max(6.4, (Math.abs(zDelta) / Math.max(0.28, timeToLine)) * 1.15)) * divFactor;
+            gk.saveReachZ = gk.canSaveCurrentShot ? ((2.42 + longShotReadiness * 0.72) * divFactor) : 0.62;
         }
     }
 }
@@ -6821,10 +7301,22 @@ function updateBallPhysics(dt) {
 
             if (BALL.y > 0.28) {
                 BALL.vy -= 19.5 * sdt;
+                // Realistic quadratic aerodynamic drag: crisp inside the box, realistic power drop-off from midfield!
+                const hSpd = Math.hypot(BALL.vx, BALL.vz);
+                if (hSpd > 0.1) {
+                    const dragK = BALL.isShot ? 0.0175 : 0.0055;
+                    const airFactor = Math.max(0.5, 1.0 - dragK * hSpd * sdt);
+                    BALL.vx *= airFactor;
+                    BALL.vz *= airFactor;
+                }
             } else {
                 BALL.y = 0.28;
                 if (BALL.vy < -1.5) {
-                    BALL.vy = -BALL.vy * 0.50;
+                    BALL.vy = -BALL.vy * 0.48;
+                    if (BALL.isShot) {
+                        BALL.vx *= 0.86;
+                        BALL.vz *= 0.86;
+                    }
                 } else {
                     BALL.vy = 0;
                 }
@@ -6996,13 +7488,14 @@ function handleOutOfBoundsEndline(xSign) {
 // ============================================================================
 function syncPlayer3D(p, dt) {
     const { root, bodyGroup, spineGroup, headGroup, leftArm, rightArm, leftLeg, rightLeg } = p.mesh;
+    const spineBaseY = p.mesh.spineBaseY || 0.88;
     root.position.set(p.x, 0, p.z);
     root.rotation.y = -p.facing;
 
     // Clean baseline resets so dive/slide/stand-up offsets never bleed into other states
     bodyGroup.position.z = 0;
     spineGroup.rotation.set(0, 0, 0);
-    spineGroup.position.y = 1.04;
+    spineGroup.position.y = spineBaseY;
     leftArm.shoulder.rotation.y = 0;
     rightArm.shoulder.rotation.y = 0;
 
@@ -7275,15 +7768,15 @@ function syncPlayer3D(p, dt) {
             // Keep both gloved hands securely cradling the ball even while stepping forward in the box!
             applyGkBallHoldArms(1.0);
         } else {
-            // Bent-Elbow Counter-Swinging Runner Arms
-            const armSwing = Math.sin(phaseL) * 0.68 * strideRatio;
+            // Energetic Bent-Elbow Counter-Swinging Runner Arms (matching stylized sprint pose!)
+            const armSwing = Math.sin(phaseL) * 0.72 * strideRatio;
             leftArm.shoulder.rotation.z = -armSwing;
             leftArm.shoulder.rotation.x = -0.10;
-            leftArm.elbow.rotation.z = 0.88 + Math.max(0, -armSwing) * 0.35;
+            leftArm.elbow.rotation.z = 1.12 + Math.max(0, -armSwing) * 0.35;
 
             rightArm.shoulder.rotation.z = armSwing;
             rightArm.shoulder.rotation.x = 0.10;
-            rightArm.elbow.rotation.z = 0.88 + Math.max(0, armSwing) * 0.35;
+            rightArm.elbow.rotation.z = 1.12 + Math.max(0, armSwing) * 0.35;
         }
     } else {
         // Natural Athletic Idle Breathing, GK Ready Stance & Standing Ball-Holding / Scooping
@@ -7292,11 +7785,11 @@ function syncPlayer3D(p, dt) {
 
         if (isGkHolding) {
             // Goalkeeper standing upright (or finishing low scoop) holding the ball securely in both hands
-            bodyGroup.position.y = -0.22 * scoopArc;
+            bodyGroup.position.y = -0.20 * scoopArc;
             bodyGroup.rotation.z = -0.04 - 0.38 * scoopArc;
             spineGroup.rotation.y = 0;
             spineGroup.rotation.x = 0;
-            spineGroup.position.y = 1.04 + breath * 0.35;
+            spineGroup.position.y = spineBaseY + breath * 0.35;
 
             leftLeg.hip.rotation.z = 0.08 + 0.52 * scoopArc;
             leftLeg.knee.rotation.z = -0.14 - 0.88 * scoopArc;
@@ -7309,11 +7802,11 @@ function syncPlayer3D(p, dt) {
             applyGkBallHoldArms(1.0);
         } else if (p.isGK) {
             // Athletic Goalkeeper Ready Stance on the goal line (knees slightly flexed, gloved hands up & alert)
-            bodyGroup.position.y = -0.07 + breath * 0.3;
+            bodyGroup.position.y = -0.06 + breath * 0.3;
             bodyGroup.rotation.z = -0.14;
             spineGroup.rotation.y = 0;
             spineGroup.rotation.x = 0;
-            spineGroup.position.y = 1.04 + breath * 0.35;
+            spineGroup.position.y = spineBaseY + breath * 0.35;
 
             leftLeg.hip.rotation.z = 0.24;
             leftLeg.knee.rotation.z = -0.42;
@@ -7335,7 +7828,7 @@ function syncPlayer3D(p, dt) {
             bodyGroup.rotation.z = -0.02;
             spineGroup.rotation.y = 0;
             spineGroup.rotation.x = 0;
-            spineGroup.position.y = 1.04 + breath * 0.4;
+            spineGroup.position.y = spineBaseY + breath * 0.4;
 
             leftLeg.hip.rotation.z = 0.05;
             leftLeg.knee.rotation.z = -0.10;
@@ -7347,11 +7840,11 @@ function syncPlayer3D(p, dt) {
 
             leftArm.shoulder.rotation.z = -0.05;
             leftArm.shoulder.rotation.x = -0.08;
-            leftArm.elbow.rotation.z = 0.32;
+            leftArm.elbow.rotation.z = 0.36;
 
             rightArm.shoulder.rotation.z = 0.05;
             rightArm.shoulder.rotation.x = 0.08;
-            rightArm.elbow.rotation.z = 0.32;
+            rightArm.elbow.rotation.z = 0.36;
         }
     }
 }
@@ -7391,7 +7884,15 @@ function renderOverheadHUDAndRadar() {
         const by = sc.y - 19;
         hudCtx.fillStyle = 'rgba(15, 23, 42, 0.85)';
         hudCtx.fillRect(bx - 1, by - 1, barW + 2, barH + 2);
-        const stamPct = Math.max(0, u.stamina / 100);
+        const maxStamPct = Math.max(0, Math.min(1, (u.maxStamina !== undefined ? u.maxStamina : 100) / 100));
+        if (maxStamPct < 0.995) {
+            const capX = bx + barW * maxStamPct;
+            hudCtx.fillStyle = 'rgba(136, 19, 55, 0.78)';
+            hudCtx.fillRect(capX, by, barW - barW * maxStamPct, barH);
+            hudCtx.fillStyle = 'rgba(251, 113, 133, 0.95)';
+            hudCtx.fillRect(capX - 0.5, by, 1.2, barH);
+        }
+        const stamPct = Math.max(0, Math.min(maxStamPct, u.stamina / 100));
         hudCtx.fillStyle = stamPct > 0.45 ? '#34d399' : (stamPct > 0.25 ? '#fbbf24' : '#f43f5e');
         hudCtx.fillRect(bx, by, barW * stamPct, barH);
 
@@ -7794,7 +8295,14 @@ function renderOverheadHUDAndRadar() {
         document.getElementById('hud-p1-pac').textContent = p1.data.pac;
         document.getElementById('hud-p1-sho').textContent = p1.data.sho;
         document.getElementById('hud-p1-def').textContent = p1.data.def;
-        document.getElementById('hud-p1-stam').style.width = `${Math.round(p1.stamina)}%`;
+        const p1StamEl = document.getElementById('hud-p1-stam');
+        p1StamEl.style.width = `${Math.round(p1.stamina)}%`;
+        p1StamEl.style.backgroundColor = p1.stamina > 45 ? '#34d399' : (p1.stamina > 25 ? '#fbbf24' : '#f43f5e');
+        const p1CapEl = document.getElementById('hud-p1-stam-cap');
+        if (p1CapEl) {
+            const p1Lost = Math.max(0, Math.min(74, 100 - (p1.maxStamina !== undefined ? p1.maxStamina : 100)));
+            p1CapEl.style.width = `${p1Lost.toFixed(1)}%`;
+        }
     }
     if (controlledPlayer[1]) {
         const p2 = controlledPlayer[1];
@@ -7805,6 +8313,11 @@ function renderOverheadHUDAndRadar() {
         document.getElementById('hud-p2-sho').textContent = p2.data.sho;
         document.getElementById('hud-p2-def').textContent = p2.data.def;
         document.getElementById('hud-p2-stam').style.width = `${Math.round(p2.stamina)}%`;
+        const p2CapEl = document.getElementById('hud-p2-stam-cap');
+        if (p2CapEl) {
+            const p2Lost = Math.max(0, Math.min(74, 100 - (p2.maxStamina !== undefined ? p2.maxStamina : 100)));
+            p2CapEl.style.width = `${p2Lost.toFixed(1)}%`;
+        }
     }
 }
 
@@ -9183,6 +9696,14 @@ function startSecondHalfFromHalftime() {
     MATCH.half = 2;
     MATCH.timeElapsed = 45;
     MATCH.state = 'PLAYING';
+    // Brief halftime breather: players catch their breath up to their fatigued cap, retaining 85% of 1st-half sprint wear
+    const fatigueHalfScale = Math.sqrt(3 / Math.max(1, SETTINGS.halfMinutes || 3));
+    players.forEach(p => {
+        p.sprintLoad = (p.sprintLoad || 0) * 0.85;
+        const eff = p.sprintLoad * fatigueHalfScale;
+        p.maxStamina = Math.max(26, 100 - eff * 1.65 - Math.pow(eff / 16, 1.35) * 4.5);
+        p.stamina = Math.min(p.maxStamina, Math.max(p.stamina, p.maxStamina));
+    });
     document.getElementById('hud-half-label').textContent = '2ND HALF';
     resetPositionsForKickoff(1);
     showEventBanner("⏱️ SECOND HALF KICK OFF!", 2.5);
