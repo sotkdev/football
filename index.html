@@ -3159,14 +3159,119 @@ function renderFlagSVG(team, w = 48, h = 32) {
     return `<svg width="${w}" height="${h}" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="overflow:hidden" class="block w-full h-full object-cover">${body}</svg>`;
 }
 
-// Detect color clashes between Home and Away primary kit colors
+// Detect perceptual color clashes between Home and Away kits (primary, pattern blend & shorts)
+let kitOverride = [null, null];
+
 function hexColorDistance(c1, c2) {
     const r1 = (c1 >> 16) & 255, g1 = (c1 >> 8) & 255, b1 = c1 & 255;
     const r2 = (c2 >> 16) & 255, g2 = (c2 >> 8) & 255, b2 = c2 & 255;
     return Math.hypot(r1 - r2, g1 - g2, b1 - b2);
 }
 
+function perceptualColorDist(c1, c2) {
+    const r1 = (c1 >> 16) & 255, g1 = (c1 >> 8) & 255, b1 = c1 & 255;
+    const r2 = (c2 >> 16) & 255, g2 = (c2 >> 8) & 255, b2 = c2 & 255;
+    const rMean = (r1 + r2) * 0.5;
+    const dr = r1 - r2, dg = g1 - g2, db = b1 - b2;
+    return Math.sqrt((((512 + rMean) * dr * dr) >> 8) + 4 * dg * dg + (((767 - rMean) * db * db) >> 8));
+}
+
+function blendHexColor(c1, c2, ratio2) {
+    const r1 = (c1 >> 16) & 255, g1 = (c1 >> 8) & 255, b1 = c1 & 255;
+    const r2 = (c2 >> 16) & 255, g2 = (c2 >> 8) & 255, b2 = c2 & 255;
+    const r = Math.round(r1 * (1 - ratio2) + r2 * ratio2);
+    const g = Math.round(g1 * (1 - ratio2) + g2 * ratio2);
+    const b = Math.round(b1 * (1 - ratio2) + b2 * ratio2);
+    return (r << 16) | (g << 8) | b;
+}
+
+function getTeamKitOption(team, mode) {
+    const useAway = (mode === 'AWAY');
+    return {
+        primary: useAway ? team.awayPrimary : team.primary,
+        secondary: useAway ? team.awaySecondary : team.secondary,
+        shorts: useAway ? team.awayShorts : team.shorts,
+        socks: useAway ? team.awaySocks : (team.socks || 0xffffff),
+        isAwayKit: useAway
+    };
+}
+
+function computeKitPairContrast(t0, k0, t1, k1) {
+    const secWeight = (pat) => (pat === 'STRIPES' || pat === 'SASH') ? 0.34 : (pat === 'TRIM' ? 0.14 : 0.08);
+    const eff0 = blendHexColor(k0.primary, k0.secondary, secWeight(t0.pattern));
+    const eff1 = blendHexColor(k1.primary, k1.secondary, secWeight(t1.pattern));
+    const priDist = perceptualColorDist(k0.primary, k1.primary);
+    const effDist = perceptualColorDist(eff0, eff1);
+    const shortsDist = perceptualColorDist(k0.shorts, k1.shorts);
+    // Heavily penalize near-identical primary jersey colors (e.g. White/Blue Greece vs White/Red Turkey)
+    const jerseyScore = Math.min(priDist, effDist) * 0.72 + Math.max(priDist, effDist) * 0.28;
+    return jerseyScore * 0.88 + shortsDist * 0.12;
+}
+
+function resolveDistinctMatchKits(keepHomeChoice = false) {
+    kitOverride = [null, null];
+    const t0 = TEAMS[selectedTeams[0]];
+    const t1 = TEAMS[selectedTeams[1]];
+    if (!t0 || !t1) return;
+
+    const CLASH_THRESHOLD = 215;
+    const homePref = keepHomeChoice ? (selectedKitMode[0] || 'HOME') : 'HOME';
+    const altHome = (homePref === 'HOME') ? 'AWAY' : 'HOME';
+
+    // Priority: keep Home preferred vs Away HOME -> keep Home preferred vs Away AWAY -> switch Home -> switch both
+    const candidates = [
+        [homePref, 'HOME'],
+        [homePref, 'AWAY'],
+        [altHome, 'HOME'],
+        [altHome, 'AWAY']
+    ];
+
+    let chosen = null;
+    let bestPair = candidates[0];
+    let bestScore = -1;
+
+    for (const [m0, m1] of candidates) {
+        const k0 = getTeamKitOption(t0, m0);
+        const k1 = getTeamKitOption(t1, m1);
+        const score = computeKitPairContrast(t0, k0, t1, k1);
+        if (score > bestScore) {
+            bestScore = score;
+            bestPair = [m0, m1];
+        }
+        if (!chosen && score >= CLASH_THRESHOLD) {
+            chosen = [m0, m1];
+        }
+    }
+
+    const finalPair = chosen || bestPair;
+    selectedKitMode[0] = finalPair[0];
+    selectedKitMode[1] = finalPair[1];
+
+    // If even the best Home/Away combination still clashes visually, synthesize a guaranteed high-contrast 3rd kit for Away
+    const k0Final = getTeamKitOption(t0, selectedKitMode[0]);
+    const k1Final = getTeamKitOption(t1, selectedKitMode[1]);
+    if (computeKitPairContrast(t0, k0Final, t1, k1Final) < 185) {
+        const thirdOptions = [
+            { primary: 0x111827, secondary: 0xfacc15, shorts: 0x111827, socks: 0xfacc15, isAwayKit: true },
+            { primary: 0xf8fafc, secondary: 0x0f172a, shorts: 0x0f172a, socks: 0xf8fafc, isAwayKit: true },
+            { primary: 0xdc2626, secondary: 0xffffff, shorts: 0x111827, socks: 0xdc2626, isAwayKit: true },
+            { primary: 0xfacc15, secondary: 0x0f172a, shorts: 0x0f172a, socks: 0xfacc15, isAwayKit: true }
+        ];
+        let bestThird = thirdOptions[0];
+        let bestThirdScore = -1;
+        thirdOptions.forEach(opt => {
+            const sc = computeKitPairContrast(t0, k0Final, t1, opt);
+            if (sc > bestThirdScore) {
+                bestThirdScore = sc;
+                bestThird = opt;
+            }
+        });
+        kitOverride[1] = bestThird;
+    }
+}
+
 function toggleTeamKitChoice(slot) {
+    kitOverride[slot] = null;
     selectedKitMode[slot] = (selectedKitMode[slot] === 'HOME') ? 'AWAY' : 'HOME';
     updateMenuTeamUI();
     if (MATCH.state === 'MENU') {
@@ -3175,15 +3280,9 @@ function toggleTeamKitChoice(slot) {
 }
 
 function getEffectiveKitColors(slot) {
+    if (kitOverride[slot]) return kitOverride[slot];
     const team = TEAMS[selectedTeams[slot]];
-    const useAway = (selectedKitMode[slot] === 'AWAY');
-    return {
-        primary: useAway ? team.awayPrimary : team.primary,
-        secondary: useAway ? team.awaySecondary : team.secondary,
-        shorts: useAway ? team.awayShorts : team.shorts,
-        socks: useAway ? team.awaySocks : (team.socks || 0xffffff),
-        isAwayKit: useAway
-    };
+    return getTeamKitOption(team, selectedKitMode[slot] || 'HOME');
 }
 
 function toHexStr(num) {
@@ -3285,17 +3384,8 @@ function cycleTeam(slot, dir) {
         selectedTeams[1] = (selectedTeams[0] + 1) % TEAMS.length;
     }
 
-    // Auto-switch Away squad to AWAY kit if primary colors clash with Home squad
-    const k0 = getEffectiveKitColors(0);
-    const t1 = TEAMS[selectedTeams[1]];
-    if (slot === 1) {
-        selectedKitMode[1] = (hexColorDistance(k0.primary, t1.primary) < 105) ? 'AWAY' : 'HOME';
-    } else if (slot === 0) {
-        const k1Current = getEffectiveKitColors(1);
-        if (hexColorDistance(k0.primary, k1Current.primary) < 105) {
-            selectedKitMode[1] = (selectedKitMode[1] === 'HOME') ? 'AWAY' : 'HOME';
-        }
-    }
+    // Automatically select high-contrast kits so Home and Away are always easy to distinguish
+    resolveDistinctMatchKits(true);
     updateMenuTeamUI();
     if (MATCH.state === 'MENU') {
         spawnMatchSquads();
@@ -5930,12 +6020,169 @@ const BALL = {
     shotOriginDist: 0,
     shotPower: 0.5,
     shooterSho: 80,
-    shooterName: ''
+    shooterName: '',
+    offsideSnapshot: null // null | { teamIdx, offsidePlayers: Set, offsideLineX, kicker }
 };
 
 let tackleFeedbackRings = [];
 const MAX_SUBS_PER_MATCH = 5;
 let benchSquads = [[], []];
+
+// 3D Broadcast VAR Offside Line Overlay on Pitch
+const offsideLineMesh = (() => {
+    const geo = new THREE.PlaneGeometry(0.26, PITCH_H);
+    const mat = new THREE.MeshBasicMaterial({
+        color: 0xf43f5e,
+        transparent: true,
+        opacity: 0.85,
+        depthWrite: false,
+        side: THREE.DoubleSide
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.position.set(0, 0.05, 0);
+    mesh.visible = false;
+    scene.add(mesh);
+    return mesh;
+})();
+let offsideLineTimer = 0;
+
+function showOffsideLineVisual(lineX) {
+    offsideLineMesh.position.x = Math.max(-PITCH_W / 2 + 0.4, Math.min(PITCH_W / 2 - 0.4, lineX));
+    offsideLineMesh.material.opacity = 0.88;
+    offsideLineMesh.visible = true;
+    offsideLineTimer = 2.0;
+}
+
+function updateOffsideLineVisual(dt) {
+    if (offsideLineTimer > 0) {
+        offsideLineTimer = Math.max(0, offsideLineTimer - dt);
+        if (offsideLineTimer <= 0) {
+            offsideLineMesh.visible = false;
+        } else if (offsideLineTimer < 0.6) {
+            offsideLineMesh.material.opacity = 0.88 * (offsideLineTimer / 0.6);
+        }
+    }
+}
+
+// FIFA Law 11 Offside Snapshot: evaluated at the exact moment a teammate plays/passes/crosses/shoots the ball
+function captureOffsideSnapshot(kicker, isExemptSetPiece = false) {
+    if (!kicker || isExemptSetPiece) {
+        BALL.offsideSnapshot = null;
+        return;
+    }
+    const attackSign = (kicker.teamIdx === 0) ? 1 : -1;
+    const oppMetrics = [];
+    players.forEach(p => {
+        if (p.teamIdx !== kicker.teamIdx) {
+            oppMetrics.push(p.x * attackSign);
+        }
+    });
+    oppMetrics.sort((a, b) => b - a);
+    // Second-last opponent (typically deepest outfield defender while GK is last opponent)
+    const secondLastOppMetric = (oppMetrics.length >= 2) ? oppMetrics[1] : (oppMetrics[0] || 0);
+    // Cannot be offside in own half (>= 0), behind/level with the ball, or behind/level with 2nd-last opponent
+    const ballMetric = BALL.x * attackSign;
+    const offsideLineMetric = Math.max(0, ballMetric, secondLastOppMetric);
+
+    const offsidePlayers = new Set();
+    players.forEach(tm => {
+        if (tm.teamIdx !== kicker.teamIdx || tm === kicker || tm.isGK) return;
+        if ((tm.x * attackSign) > offsideLineMetric + 0.45) {
+            offsidePlayers.add(tm);
+        }
+    });
+
+    if (offsidePlayers.size > 0) {
+        BALL.offsideSnapshot = {
+            teamIdx: kicker.teamIdx,
+            offsidePlayers,
+            offsideLineX: offsideLineMetric * attackSign,
+            kicker
+        };
+    } else {
+        BALL.offsideSnapshot = null;
+    }
+}
+
+function checkAndTriggerOffsideForPlayer(p) {
+    if (!p || !BALL.offsideSnapshot) return false;
+    if (MATCH.state !== 'PLAYING' || MATCH.outOfBoundsPending || MATCH.setPieceRestriction) return false;
+
+    const snap = BALL.offsideSnapshot;
+    if (p.teamIdx === snap.teamIdx) {
+        if (snap.offsidePlayers.has(p)) {
+            triggerOffsideFreeKick(p, snap.offsideLineX);
+            return true;
+        }
+        // An onside teammate gained possession — clear the prior offside snapshot
+        BALL.offsideSnapshot = null;
+        return false;
+    } else {
+        // An opponent cleanly won/played the ball — offside resets
+        BALL.offsideSnapshot = null;
+        return false;
+    }
+}
+
+function triggerOffsideFreeKick(offsidePlayer, offsideLineX) {
+    BALL.offsideSnapshot = null;
+    BALL.isShot = false;
+    BALL.isCross = false;
+    BALL.crossTeamIdx = -1;
+    BALL.passTarget = null;
+    BALL.passAssistTimer = 0;
+    CHARGE.active = false;
+    CHARGE.kicker = null;
+    CHARGE.displayPower = 0;
+
+    MATCH.stats.offsides[offsidePlayer.teamIdx] = (MATCH.stats.offsides[offsidePlayer.teamIdx] || 0) + 1;
+    MATCH.halfStoppageEvents = (MATCH.halfStoppageEvents || 0) + 0.65;
+    SFX.playWhistle('SET_PIECE');
+    showOffsideLineVisual(offsideLineX);
+
+    const defendingTeam = 1 - offsidePlayer.teamIdx;
+    const fkX = Math.max(-PITCH_W / 2 + 4.5, Math.min(PITCH_W / 2 - 4.5, offsidePlayer.x));
+    const fkZ = Math.max(-PITCH_H / 2 + 2.2, Math.min(PITCH_H / 2 - 2.2, offsidePlayer.z));
+
+    // Select closest defending outfield player to take the indirect free kick
+    let taker = null;
+    let bestDist = 999;
+    players.forEach(pl => {
+        if (pl.teamIdx !== defendingTeam || pl.isGK) return;
+        const d = Math.hypot(pl.x - fkX, pl.z - fkZ);
+        if (d < bestDist) {
+            bestDist = d;
+            taker = pl;
+        }
+    });
+    if (!taker) taker = players.find(pl => pl.teamIdx === defendingTeam) || players[0];
+
+    taker.x = fkX;
+    taker.z = fkZ;
+    taker.vx = 0;
+    taker.vz = 0;
+    taker.facing = (defendingTeam === 0) ? 0 : Math.PI;
+
+    // Push the offside attacker safely back from the free-kick spot
+    const defAttackSign = (defendingTeam === 0) ? 1 : -1;
+    offsidePlayer.x = Math.max(-PITCH_W / 2 + 2, Math.min(PITCH_W / 2 - 2, fkX + defAttackSign * 8.5));
+    offsidePlayer.vx = 0;
+    offsidePlayer.vz = 0;
+
+    BALL.owner = taker;
+    BALL.x = fkX;
+    BALL.y = 0.28;
+    BALL.z = fkZ;
+    BALL.vx = 0;
+    BALL.vy = 0;
+    BALL.vz = 0;
+    BALL.lastTouchTeam = defendingTeam;
+
+    MATCH.setPieceRestriction = { type: 'FREE_KICK', teamIdx: defendingTeam, taker, timer: 1.0 };
+    if (defendingTeam === 0) controlledPlayer[0] = taker;
+    showEventBanner(`🚩 OFFSIDE! (${offsidePlayer.data.name}) — FREE KICK TO ${TEAMS[selectedTeams[defendingTeam]].code}`, 2.8);
+}
 
 const MATCH = {
     state: 'MENU', // MENU, PLAYING, PAUSED, GOAL_CELEBRATION, FULLTIME
@@ -5949,7 +6196,7 @@ const MATCH = {
     subsUsed: [0, 0],
     kickoffTeam: 0,
     kickoffRestriction: true,
-    setPieceRestriction: null, // null | { type: 'THROW_IN'|'CORNER'|'GOAL_KICK', teamIdx, taker, timer }
+    setPieceRestriction: null, // null | { type: 'THROW_IN'|'CORNER'|'GOAL_KICK'|'FREE_KICK', teamIdx, taker, timer }
     outOfBoundsPending: null, // null | { type: 'THROW_IN'|'ENDLINE', sign, exitX, exitZ, lastTouchTeam, timer }
     goalScoredLatch: false,
     goalTimer: 0,
@@ -5961,6 +6208,7 @@ const MATCH = {
         passes: [0, 0],
         tackles: [0, 0],
         corners: [0, 0],
+        offsides: [0, 0],
         goalsList: [] // { teamIdx, playerName, minute }
     }
 };
@@ -5974,6 +6222,7 @@ function resetMatchStats() {
         passes: [0, 0],
         tackles: [0, 0],
         corners: [0, 0],
+        offsides: [0, 0],
         goalsList: []
     };
 }
@@ -6191,6 +6440,9 @@ function resetPositionsForKickoff(kickingTeamIdx) {
     BALL.passAssistTimer = 0;
     BALL.isShot = false;
     BALL.shotOnTargetCounted = false;
+    BALL.offsideSnapshot = null;
+    offsideLineTimer = 0;
+    offsideLineMesh.visible = false;
 
     CHARGE.active = false;
     CHARGE.power = 0;
@@ -6294,6 +6546,8 @@ function getStrikingUserPlayer() {
 // Execute an attacking header on goal OR a defensive clearing header away from danger
 function executeHeaderStrike(p) {
     if (!p || p.isGK || BALL.owner) return false;
+    if (checkAndTriggerOffsideForPlayer(p)) return false;
+    captureOffsideSnapshot(p, false);
     const attackSign = (p.teamIdx === 0) ? 1 : -1;
     const attackGoalX = attackSign * (PITCH_W / 2);
     // Attacking header if player's team crossed the ball OR player is in the attacking half near opponent goal
@@ -6970,6 +7224,7 @@ function executeKick(kicker, actionType, rawPower) {
     // Allow kicking if kicker owns the ball OR is within 2.1m of a loose ball
     if (BALL.owner !== kicker) {
         if (!BALL.owner && Math.hypot(BALL.x - kicker.x, BALL.z - kicker.z) <= 2.15) {
+            if (checkAndTriggerOffsideForPlayer(kicker)) return;
             BALL.owner = kicker;
         } else {
             return;
@@ -6978,11 +7233,19 @@ function executeKick(kicker, actionType, rawPower) {
 
     const pwr = Math.max(0.14, Math.min(1.0, rawPower));
 
+    // FIFA Law 11 Offside exemptions: no offside directly from Kickoff, Throw-In, Corner Kick, or Goal Kick
+    const wasKickoff = !!MATCH.kickoffRestriction;
+    const prevSetPieceType = MATCH.setPieceRestriction ? MATCH.setPieceRestriction.type : null;
+    const wasThrowIn = (prevSetPieceType === 'THROW_IN');
+    const isOffsideExempt = wasKickoff || wasThrowIn || prevSetPieceType === 'CORNER' || prevSetPieceType === 'GOAL_KICK';
+
+    // Snapshot offside positions at the exact moment the ball is played
+    captureOffsideSnapshot(kicker, isOffsideExempt);
+
     // Release kick-off or out-of-bounds set-piece restriction as soon as the ball is passed/kicked in!
     if (MATCH.kickoffRestriction) {
         MATCH.kickoffRestriction = false;
     }
-    const wasThrowIn = MATCH.setPieceRestriction && MATCH.setPieceRestriction.type === 'THROW_IN';
     if (MATCH.setPieceRestriction) {
         MATCH.setPieceRestriction = null;
     }
@@ -7950,6 +8213,10 @@ function updateSimulation(dt) {
                 const pickupRadius = (p === BALL.passTarget) ? 1.52 : 1.12;
                 const dBall = Math.hypot(BALL.x - p.x, BALL.z - p.z);
                 if (dBall < pickupRadius) {
+                    if (checkAndTriggerOffsideForPlayer(p)) {
+                        syncPlayer3D(p, dt);
+                        return;
+                    }
                     BALL.owner = p;
                     BALL.isShot = false;
                     BALL.isCross = false;
@@ -8133,6 +8400,7 @@ function startGkBallHold(gk, caughtDuringDive, scoopDur = 0) {
     BALL.isShot = false;
     BALL.passTarget = null;
     BALL.passAssistTimer = 0;
+    BALL.offsideSnapshot = null;
     BALL.lastTouchTeam = gk.teamIdx;
     BALL.vx = 0; BALL.vz = 0; BALL.vy = 0;
     gk.gkHoldingBall = true;
@@ -8526,18 +8794,20 @@ function updateGoalkeeperAI(gk, dt) {
     const retreatGain = 4.5 + longShotReadiness * 2.5;
     const shuffleGain = 5.6 + longShotReadiness * 3.4;
     gk.vx = (goalX - gk.x) * retreatGain;
-    gk.vz = Math.max(-9.4, Math.min(9.4, (targetZ - gk.z) * shuffleGain));
+    gk.vz = Math.max(-5.8, Math.min(5.8, (targetZ - gk.z) * shuffleGain));
     gk.facing = baseFacing;
 
     // 6. PHYSICAL SHOT-TO-GOALPOST DIVE COMMITMENT
-    // Keepers either physically reach the ball's 3D path OR genuinely miss higher/lower/wider than the ball like real football!
-    if (BALL.isShot && !BALL.owner && movingTowardGoal && distToGoalX < 23.0 && distToGoalX > 0.6 && !gk.diveCommitted) {
+    // Keepers shuffle on their feet while long-range shots travel in, and only launch their dive when the ball is near!
+    const diveMaxDist = 15.5 - longShotReadiness * 5.0;       // 15.5m max for close rockets -> 10.5m max for long-range shots
+    const diveCommitWindow = 0.46 - longShotReadiness * 0.08; // 0.46s before arrival -> 0.38s for long-range shots
+    if (BALL.isShot && !BALL.owner && movingTowardGoal && distToGoalX <= diveMaxDist && distToGoalX > 0.6 && !gk.diveCommitted) {
         const kDrag = 0.0175;
         const absVx = Math.max(3.2, Math.abs(BALL.vx));
         const timeToLine = (Math.exp(kDrag * distToGoalX) - 1) / (kDrag * absVx);
 
-        // Wait & keep shuffling on feet if ball is still > 0.68s away (unless close to goal)
-        if (timeToLine > 0.68 && distToGoalX > 13.5) {
+        // Stay upright and keep shuffling on feet until the ball is genuinely near (unless point-blank < 4.2m)
+        if (timeToLine > diveCommitWindow && distToGoalX > 4.2) {
             return;
         }
 
@@ -8550,7 +8820,7 @@ function updateGoalkeeperAI(gk, dt) {
             const absZ = Math.abs(zDelta);
 
             // If shot is heading straight at the keeper's standing chest/legs, stay on feet and physically block/catch it!
-            if (absZ < 0.70 && predictedY < 2.15) {
+            if (absZ < 0.72 && predictedY < 2.15) {
                 return;
             }
 
@@ -9043,25 +9313,27 @@ function updateOutfieldAI(p, dt, baseSpeed) {
         const clampAttX = (x) => (attackSign === 1) ? Math.min(maxAttX, Math.max(-34, x)) : Math.max(maxAttX, Math.min(34, x));
 
         if (p.idx >= 8) {
-            // Front Three (RW #7 idx=8, ST #9 idx=9, LW #11 idx=10): Surge ahead & flood the box / channels!
+            // Front Three (RW #7 idx=8, ST #9 idx=9, LW #11 idx=10): Surge ahead while holding smart onside runs!
             const laneZBase = (p.idx === 8) ? (13.5 * attackSign) : (p.idx === 10 ? (-13.5 * attackSign) : 0);
             const carrierIsWide = Math.abs(cZ) > 10.5;
+            const safeOnsideMetric = Math.max(0, cX * attackSign, ctx.oppDefLineX * attackSign - 0.65);
+            const clampOnsideX = (x) => {
+                const clamped = clampAttX(x);
+                return (attackSign === 1) ? Math.min(clamped, safeOnsideMetric) : Math.max(clamped, -safeOnsideMetric);
+            };
 
             if (p.idx === 9) {
-                // Central Striker: darts between center backs, attacking the penalty spot / opposite side of carrier
+                // Central Striker: darts along the defender's shoulder, staying onside for through balls
                 const leadRun = 11.5 + ap * 6.0;
                 const desiredFrontX = cX + attackSign * leadRun;
-                const lineAwareX = (attackSign === 1)
-                    ? Math.min(desiredFrontX, Math.max(ctx.oppDefLineX + 1.2, cX + 8.0))
-                    : Math.max(desiredFrontX, Math.min(ctx.oppDefLineX - 1.2, cX - 8.0));
-                targetX = clampAttX(lineAwareX);
+                targetX = clampOnsideX(desiredFrontX);
                 targetZ = carrierIsWide ? (-Math.sign(cZ) * 3.8) : Math.max(-7, Math.min(7, -cZ * 0.32));
                 moveSpeedMult = 1.05;
             } else {
-                // Wingers (RW / LW): stay wide in build-up, then cut diagonally into the box (near/far post) as attack nears big box!
+                // Wingers (RW / LW): stay wide in build-up & hold onside until cutting diagonally into the box!
                 const sameSideAsCarrier = (Math.sign(laneZBase) === Math.sign(cZ || 1));
                 const leadRun = sameSideAsCarrier ? (9.5 + ap * 4.5) : (12.5 + ap * 6.5);
-                targetX = clampAttX(cX + attackSign * leadRun);
+                targetX = clampOnsideX(cX + attackSign * leadRun);
                 const pinchFactor = ap * (sameSideAsCarrier ? 0.25 : 0.52);
                 targetZ = laneZBase * (1 - pinchFactor) + (carrierIsWide && !sameSideAsCarrier ? 0 : cZ * 0.12);
                 moveSpeedMult = 1.04;
@@ -9415,6 +9687,7 @@ function triggerOutOfBoundsDelay(type, sign) {
     BALL.crossTeamIdx = -1;
     BALL.passTarget = null;
     BALL.passAssistTimer = 0;
+    BALL.offsideSnapshot = null;
     CHARGE.active = false;
     CHARGE.kicker = null;
     CHARGE.displayPower = 0;
@@ -11450,6 +11723,7 @@ function playNextTournamentMatch() {
     if (!nextFx) return;
     selectedTeams[0] = TOURNAMENT.userTeamIdx;
     selectedTeams[1] = nextFx.opponentIdx;
+    resolveDistinctMatchKits(false);
     TOURNAMENT.lastMatchRecorded = false;
     PENALTY_STATE.winnerTeam = null;
     document.getElementById('tournament-hub-screen').classList.add('hidden');
@@ -11702,6 +11976,7 @@ function startKickOffMatch(mode) {
         document.getElementById('touch-controls').classList.remove('hidden');
     }
 
+    resolveDistinctMatchKits(mode === 'AI');
     spawnMatchSquads();
     updateScorebugUI();
     resetPositionsForKickoff(0);
@@ -12173,7 +12448,8 @@ function populateMatchReportModal(titleText) {
         { label: 'GOALKEEPER SAVES', v0: MATCH.stats.saves[0], v1: MATCH.stats.saves[1] },
         { label: 'PASSES COMPLETED', v0: MATCH.stats.passes[0], v1: MATCH.stats.passes[1] },
         { label: 'TACKLES WON', v0: MATCH.stats.tackles[0], v1: MATCH.stats.tackles[1] },
-        { label: 'CORNERS', v0: MATCH.stats.corners[0], v1: MATCH.stats.corners[1] }
+        { label: 'CORNERS', v0: MATCH.stats.corners[0], v1: MATCH.stats.corners[1] },
+        { label: 'OFFSIDES', v0: MATCH.stats.offsides ? MATCH.stats.offsides[0] : 0, v1: MATCH.stats.offsides ? MATCH.stats.offsides[1] : 0 }
     ];
 
     document.getElementById('stats-comparison-rows').innerHTML = rows.map(r => {
@@ -12341,6 +12617,7 @@ function animate(now) {
     updateSimulation(dt);
     updateCrowdAnimation(dt);
     WEATHER_SYS.update(dt);
+    updateOffsideLineVisual(dt);
     SFX.updateCrowd(dt, MATCH.state === 'PLAYING' || MATCH.state === 'PENALTY_SHOOTOUT', MATCH.state === 'GOAL_CELEBRATION' || MATCH.state === 'GOAL_REPLAY');
     renderer.render(scene, camera);
     renderOverheadHUDAndRadar();
