@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Football Stars - Competitive Edition V2</title>
+<title>Football Stars - Competitive Edition V2.8</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -61,10 +61,11 @@
     <div id="menu-screen" class="fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
         <div class="w-full max-w-3xl rounded-3xl glass-panel p-6 md:p-8 border border-emerald-500/25 my-auto space-y-6">
             <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 border-b border-slate-800">
-                <div class="text-center md:text-left">
+                <div class="text-center md:text-left flex items-center justify-center md:justify-start gap-2.5">
                     <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
                         FOOTBALL <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">STARS</span>
                     </h1>
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V2.8</span>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     <button id="menu-profile-btn" onclick="openProfileModal()" class="btn-arcade flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-xs font-black uppercase tracking-wider text-emerald-300 border border-emerald-400/40">
@@ -2470,6 +2471,7 @@ async function hostOnlineRoom() {
             halfMinutes: SETTINGS.halfMinutes || 3,
             weather: SETTINGS.weather || 'CLEAR',
             pitchStyle: SETTINGS.pitchStyle || 'CLASSIC_STRIPES',
+            goalpostStyle: pickRandomGoalpostStyle(),
             status: 'LOBBY',
             createdAt: Date.now()
         });
@@ -2539,6 +2541,7 @@ function listenToLobbyChanges() {
             if (data.halfMinutes) syncHalfDurationSetting(data.halfMinutes);
             if (data.weather) setWeatherMode(data.weather);
             if (data.pitchStyle) updatePitchStyle(data.pitchStyle);
+            if (data.goalpostStyle) applyMatchGoalpostStyle(data.goalpostStyle);
             updateMenuTeamUI();
             const t0 = TEAMS[selectedTeams[0]];
             const t1 = TEAMS[selectedTeams[1]];
@@ -2567,6 +2570,7 @@ function listenToLobbyChanges() {
             ONLINE.p2ActionSeq = 0;
             ONLINE.p2LastProcessedSeq = 0;
             NET_INTERP.reset();
+            if (data.goalpostStyle) applyMatchGoalpostStyle(data.goalpostStyle);
             // Switch from full-room listener to lightweight dedicated child listener for 25Hz match sync
             try { ONLINE.roomRef.off(); } catch (e) {}
             closePvpModal();
@@ -2589,11 +2593,14 @@ function lobbyChangeTeam(slot, dir) {
 
 function hostStartOnlineMatch() {
     if (!ONLINE.roomRef || !ONLINE.isHost) return;
+    const chosenGoalpost = pickRandomGoalpostStyle();
+    applyMatchGoalpostStyle(chosenGoalpost);
     ONLINE.roomRef.update({
         status: 'PLAYING',
         halfMinutes: SETTINGS.halfMinutes || 3,
         weather: SETTINGS.weather || 'CLEAR',
-        pitchStyle: SETTINGS.pitchStyle || 'CLASSIC_STRIPES'
+        pitchStyle: SETTINGS.pitchStyle || 'CLASSIC_STRIPES',
+        goalpostStyle: chosenGoalpost
     });
 }
 
@@ -2610,6 +2617,7 @@ function buildHostSnapshot() {
         ts: Date.now(),
         st: MATCH.state,
         h: MATCH.half,
+        gp: ACTIVE_GOALPOST_STYLE,
         t: _r2(MATCH.timeElapsed),
         sc: [MATCH.score[0], MATCH.score[1]],
         sm: MATCH.stoppageMinutes || 0,
@@ -4643,20 +4651,122 @@ function createWovenNetTexture(repeatX, repeatY) {
     return tex;
 }
 
+const GOALPOST_STYLES = ['SLOPED_PVC', 'STANCHION_BOX', 'D_BRACKET'];
+
+const GOALPOST_PROFILES = {
+    // 1. Thick white angled PVC / straight-back frame (taut, snappy sloped net — image.png)
+    SLOPED_PVC: {
+        label: 'Classic Sloped Frame',
+        topDepth: 1.05,
+        baseDepth: 3.42,
+        kAnchor: 14.8,
+        kNeighbor: 30.0,
+        dampingBase: 0.10,
+        baseStretch: 0.44,
+        maxStretchCap: 0.94,
+        impulseMult: 0.78,
+        radiusMult: 0.80,
+        gravitySagScale: 0.34,
+        reboundRestitution: 0.25,
+        slopedDrop: 0.24
+    },
+    // 2. Deep modern box net suspended by external angled rear stanchion poles & tension wires (deep loose billowing net — image_2.png)
+    STANCHION_BOX: {
+        label: 'Stanchion Box Net',
+        topDepth: GOAL_DEPTH - 0.16,
+        baseDepth: GOAL_DEPTH,
+        kAnchor: 6.2,
+        kNeighbor: 28.5,
+        dampingBase: 0.165,
+        baseStretch: 0.92,
+        maxStretchCap: 1.78,
+        impulseMult: 1.20,
+        radiusMult: 1.18,
+        gravitySagScale: 0.62,
+        reboundRestitution: 0.08,
+        slopedDrop: 0.0
+    },
+    // 3. European curved semicircular D-bracket top runback + free-hanging sloped back net (balanced medium-wave net — image_3.png)
+    D_BRACKET: {
+        label: 'European D-Bracket',
+        topDepth: 1.46,
+        baseDepth: 3.48,
+        kAnchor: 9.6,
+        kNeighbor: 27.0,
+        dampingBase: 0.13,
+        baseStretch: 0.72,
+        maxStretchCap: 1.38,
+        impulseMult: 1.00,
+        radiusMult: 1.02,
+        gravitySagScale: 0.50,
+        reboundRestitution: 0.15,
+        slopedDrop: 0.14
+    }
+};
+
+let ACTIVE_GOALPOST_STYLE = GOALPOST_STYLES[Math.floor(Math.random() * GOALPOST_STYLES.length)];
+
+function pickRandomGoalpostStyle() {
+    return GOALPOST_STYLES[Math.floor(Math.random() * GOALPOST_STYLES.length)];
+}
+
 class BouncingGoalNet {
-    constructor(sideSign) {
+    constructor(sideSign, style = ACTIVE_GOALPOST_STYLE) {
         this.side = sideSign; // -1 left goal (x = -42), +1 right goal (x = +42)
         // Front uprights sit strictly ON the painted goal line at ±42.0m; net extends outward behind the line
         this.goalLineX = sideSign * (PITCH_W / 2);
         this.group = new THREE.Group();
         this.sheets = [];
+        this.style = GOALPOST_PROFILES[style] ? style : 'STANCHION_BOX';
+        this.physics = GOALPOST_PROFILES[this.style];
+        this.dynamicMaxStretch = this.physics.baseStretch;
         this.buildGoalFrameAndLooseNet();
         scene.add(this.group);
     }
 
+    setStyle(style) {
+        const nextStyle = GOALPOST_PROFILES[style] ? style : 'STANCHION_BOX';
+        if (this.style === nextStyle && this.sheets.length > 0) {
+            this.resetToRest();
+            return;
+        }
+        // Cleanly dispose previous frame & net geometries/materials
+        while (this.group.children.length > 0) {
+            const child = this.group.children[0];
+            this.group.remove(child);
+            if (child.geometry) child.geometry.dispose();
+            if (child.material) {
+                if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
+                else child.material.dispose();
+            }
+        }
+        this.sheets = [];
+        this.style = nextStyle;
+        this.physics = GOALPOST_PROFILES[nextStyle];
+        this.dynamicMaxStretch = this.physics.baseStretch;
+        this.buildGoalFrameAndLooseNet();
+    }
+
     getNetBackDepthAtY(y) {
         const v = Math.max(0, Math.min(1, y / GOAL_H));
-        return GOAL_DEPTH - 0.16 * v;
+        const p = this.physics;
+        if (this.style === 'SLOPED_PVC') {
+            // Straight diagonal back sloping linearly from rear ground bar up to short top runback
+            return p.baseDepth - (p.baseDepth - p.topDepth) * v;
+        }
+        if (this.style === 'D_BRACKET') {
+            // Smooth curve following the D-bracket upper overhang then sloping down to the rear ground bar
+            if (v >= 0.80) {
+                const tv = (v - 0.80) / 0.20;
+                return p.topDepth + Math.sin(tv * Math.PI) * 0.12;
+            }
+            const t = 1 - (v / 0.80); // 0 at D-bracket bottom, 1 at ground
+            const curvedT = Math.pow(t, 1.08);
+            return p.topDepth + (p.baseDepth - p.topDepth) * curvedT;
+        }
+        // STANCHION_BOX: deep full-height box net with gentle vertical hourglass inward curve
+        const hourglass = Math.sin(v * Math.PI) * 0.22;
+        return p.baseDepth - 0.16 * v - hourglass;
     }
 
     _addCylinderBetween(pA, pB, radius, mat, castShadow = false) {
@@ -4671,21 +4781,29 @@ class BouncingGoalNet {
     }
 
     buildGoalFrameAndLooseNet() {
-        // Satin-white aluminum tubular frame matching the attached goalpost reference
-        const postMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.26, metalness: 0.10 });
-        const stanchionMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.30, metalness: 0.24 });
-        const metalHardwareMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.40, metalness: 0.65 });
-        const cordMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.55, metalness: 0.35 });
-        const whiteCordMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
-
+        const style = this.style;
+        const p = this.physics;
         const halfZ = GOAL_W / 2;
         const x0 = this.goalLineX; // Exactly ±42.0m on the goal line
-        const backX = x0 + this.side * GOAL_DEPTH; // Outward behind goal line (±45.6m)
-        const rPost = 0.132;
-        const rCorner = 0.24;
+
+        // Shared frame & hardware materials tuned per goalpost type
+        const postMat = new THREE.MeshStandardMaterial({
+            color: (style === 'SLOPED_PVC') ? 0xfbfdff : 0xf1f5f9,
+            roughness: (style === 'SLOPED_PVC') ? 0.18 : 0.28,
+            metalness: (style === 'SLOPED_PVC') ? 0.04 : 0.14
+        });
+        const jointMat = new THREE.MeshStandardMaterial({ color: 0xeff4f9, roughness: 0.22, metalness: 0.06 });
+        const stanchionMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.30, metalness: 0.24 });
+        const metalHardwareMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.38, metalness: 0.68 });
+        const steelStakeMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.35, metalness: 0.72 });
+        const cordMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.50, metalness: 0.38 });
+        const whiteCordMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
+
+        const rPost = (style === 'SLOPED_PVC') ? 0.142 : 0.132;
+        const rCorner = (style === 'SLOPED_PVC') ? 0.20 : 0.24;
         const postHeight = GOAL_H - rCorner;
 
-        // 1. Thick Smooth Tubular Front Uprights, Rounded Corner Elbows & Crossbar
+        // 1. Front Uprights, Rounded Corner Elbows & Crossbar (Common to all 3 goalposts)
         const postGeo = new THREE.CylinderGeometry(rPost, rPost, postHeight, 20);
         [-1, 1].forEach(zSign => {
             const zPos = zSign * halfZ;
@@ -4694,158 +4812,339 @@ class BouncingGoalNet {
             upright.castShadow = true;
             this.group.add(upright);
 
-            // Smooth 90-degree curved tubular top corner elbow connecting upright into crossbar
             const elbow = new THREE.Mesh(new THREE.TorusGeometry(rCorner, rPost, 14, 18, Math.PI / 2), postMat);
             elbow.rotation.y = (zSign > 0) ? -Math.PI / 2 : Math.PI / 2;
             elbow.position.set(x0, GOAL_H - rCorner, zSign * (halfZ - rCorner));
             elbow.castShadow = true;
             this.group.add(elbow);
 
-            // Small metallic net-clip tabs along the rear edge of each upright
-            for (let k = 1; k <= 4; k++) {
-                const clip = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.085, 0.045), metalHardwareMat);
-                clip.position.set(x0 + this.side * (rPost + 0.015), (k / 5) * postHeight, zPos);
-                this.group.add(clip);
+            if (style === 'SLOPED_PVC') {
+                // Chunky molded PVC corner T-coupling sleeves matching reference image 1
+                const cornerHub = new THREE.Mesh(new THREE.SphereGeometry(rPost * 1.24, 14, 12), jointMat);
+                cornerHub.position.set(x0, GOAL_H - 0.04, zPos);
+                this.group.add(cornerHub);
+
+                const vertCollar = new THREE.Mesh(new THREE.CylinderGeometry(rPost * 1.18, rPost * 1.18, 0.34, 16), jointMat);
+                vertCollar.position.set(x0, GOAL_H - 0.24, zPos);
+                this.group.add(vertCollar);
+
+                const barCollar = new THREE.Mesh(new THREE.CylinderGeometry(rPost * 1.18, rPost * 1.18, 0.34, 16), jointMat);
+                barCollar.rotation.x = Math.PI / 2;
+                barCollar.position.set(x0, GOAL_H, zPos - zSign * 0.22);
+                this.group.add(barCollar);
+
+                const baseCollar = new THREE.Mesh(new THREE.CylinderGeometry(rPost * 1.14, rPost * 1.14, 0.22, 14), jointMat);
+                baseCollar.position.set(x0, 0.11, zPos);
+                this.group.add(baseCollar);
+            } else {
+                // Sleek dark metallic net-clip tabs along the rear edge of each front upright
+                for (let k = 1; k <= 4; k++) {
+                    const clip = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.085, 0.045), metalHardwareMat);
+                    clip.position.set(x0 + this.side * (rPost + 0.015), (k / 5) * postHeight, zPos);
+                    this.group.add(clip);
+                }
             }
-
-            // Bottom White Tubular Ground Side Bar + Smooth Rear Corner Joint
-            const sideBarLen = GOAL_DEPTH - 0.14;
-            const sideBar = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.072, sideBarLen, 14), postMat);
-            sideBar.rotation.z = Math.PI / 2;
-            sideBar.position.set(x0 + this.side * (sideBarLen / 2), 0.072, zPos);
-            sideBar.castShadow = true;
-            this.group.add(sideBar);
-
-            const rearCornerBall = new THREE.Mesh(new THREE.SphereGeometry(0.078, 12, 12), postMat);
-            rearCornerBall.position.set(backX, 0.072, zPos);
-            this.group.add(rearCornerBall);
-
-            // Side ground anchor pegs along bottom side bars
-            [0.35, 0.72].forEach(frac => {
-                const peg = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.24, 8), metalHardwareMat);
-                peg.position.set(x0 + this.side * (GOAL_DEPTH * frac), 0.13, zPos - zSign * 0.06);
-                peg.rotation.x = zSign * 0.35;
-                this.group.add(peg);
-            });
         });
 
-        // Crossbar seamlessly spanning between the two rounded corner elbows
-        const crossbarLen = GOAL_W - 2 * rCorner;
+        const crossbarLen = GOAL_W - rCorner * 2;
         const crossbar = new THREE.Mesh(new THREE.CylinderGeometry(rPost, rPost, crossbarLen, 20), postMat);
         crossbar.rotation.x = Math.PI / 2;
         crossbar.position.set(x0, GOAL_H, 0);
         crossbar.castShadow = true;
         this.group.add(crossbar);
 
-        // Bottom Rear White Tubular Ground Bar + Angled Metallic Anchor Pegs
-        const rearGroundBar = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.072, GOAL_W, 16), postMat);
-        rearGroundBar.rotation.x = Math.PI / 2;
-        rearGroundBar.position.set(backX, 0.072, 0);
-        rearGroundBar.castShadow = true;
-        this.group.add(rearGroundBar);
-
-        [-3.4, -1.7, 0, 1.7, 3.4].forEach(pz => {
-            const peg = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.016, 0.30, 8), metalHardwareMat);
-            peg.position.set(backX - this.side * 0.08, 0.15, pz);
-            peg.rotation.z = this.side * 0.42;
-            this.group.add(peg);
-        });
-
-        // 2. Signature Angled Outward Light-Silver Stanchion Poles, Ground Sockets & Taut Tension Cords
-        [-1, 1].forEach(zSign => {
-            const zPos = zSign * halfZ;
-            const poleBase = new THREE.Vector3(backX + this.side * 0.68, 0.0, zPos + zSign * 0.16);
-            const poleTop = new THREE.Vector3(backX + this.side * 1.24, GOAL_H + 0.08, zPos + zSign * 0.32);
-
-            // Outward-leaning silver-white tubular stanchion pole
-            this._addCylinderBetween(poleBase, poleTop, 0.056, stanchionMat, true);
-
-            // Top metallic end-cap ring on stanchion pole
-            const topCap = new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 10), stanchionMat);
-            topCap.position.copy(poleTop);
-            this.group.add(topCap);
-
-            // Small ground tension anchor pin beside the pole base (matching reference photo!)
-            const stakeBase = new THREE.Vector3(poleBase.x + this.side * 0.16, 0.0, poleBase.z + zSign * 0.06);
-            const stakeTop = new THREE.Vector3(poleBase.x + this.side * 0.24, 0.24, poleBase.z + zSign * 0.09);
-            this._addCylinderBetween(stakeBase, stakeTop, 0.022, metalHardwareMat, false);
-            const stakeHead = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.03, 10), metalHardwareMat);
-            stakeHead.position.copy(stakeTop);
-            this.group.add(stakeHead);
-
-            // Taut steel tension cord pulling upper-rear corner of the box net outward to the angled pole top
-            const netCorner = new THREE.Vector3(backX - this.side * 0.16, GOAL_H - 0.14, zPos);
-            this._addCylinderBetween(poleTop, netCorner, 0.012, cordMat, false);
-
-            // Crisp top-side white border rope connecting crossbar corner to rear upper net corner
-            this._addCylinderBetween(
-                new THREE.Vector3(x0, GOAL_H - 0.04, zPos),
-                netCorner,
-                0.022,
-                whiteCordMat,
-                false
-            );
-        });
-
-        // Top Rear White Border Rope spanning across the upper back edge of the box net
-        const rearTopCord = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, GOAL_W, 12), whiteCordMat);
-        rearTopCord.rotation.x = Math.PI / 2;
-        rearTopCord.position.set(backX - this.side * 0.16, GOAL_H - 0.14, 0);
-        this.group.add(rearTopCord);
-
-        // 3. Crisp Open Square-Grid Pure White Woven Net Sheets (Preserving identical spring tension physics!)
+        // Woven pure-white square-grid net materials
         const netMatBack = new THREE.MeshBasicMaterial({
             color: 0xffffff,
-            map: createWovenNetTexture(22, 8),
+            map: createWovenNetTexture(22, style === 'SLOPED_PVC' ? 9 : 8),
             transparent: true, opacity: 1.0, side: THREE.DoubleSide, depthWrite: false
         });
         const netMatRoof = new THREE.MeshBasicMaterial({
             color: 0xffffff,
-            map: createWovenNetTexture(8, 22),
+            map: createWovenNetTexture(style === 'STANCHION_BOX' ? 8 : 4, 22),
             transparent: true, opacity: 1.0, side: THREE.DoubleSide, depthWrite: false
         });
         const netMatSide = new THREE.MeshBasicMaterial({
             color: 0xffffff,
-            map: createWovenNetTexture(8, 8),
+            map: createWovenNetTexture(style === 'STANCHION_BOX' ? 8 : 7, 8),
             transparent: true, opacity: 1.0, side: THREE.DoubleSide, depthWrite: false
         });
 
-        // BACK SHEET: gentle curved catenary box-net back wall
-        this.createLooseSheet(24, 14, (u, v) => {
-            const z = (u - 0.5) * GOAL_W;
-            const y = v * (GOAL_H - 0.14);
-            const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
-            const topSlopeOffset = -0.16 * v;
-            const catenaryDepth = Math.max(0.4, GOAL_DEPTH + topSlopeOffset - sagBell * 0.30);
-            const x = x0 + this.side * catenaryDepth;
-            const sagY = y - sagBell * 0.15;
-            return { x, y: Math.max(0.05, sagY), z, pinned: (v === 0 || (v === 1 && (u === 0 || u === 1))) };
-        }, netMatBack);
+        // 2. Style-Specific Support Frame & Net Sheet Geometry
+        if (style === 'SLOPED_PVC') {
+            // --- TYPE 1: CLASSIC SLOPED WHITE PVC FRAME (image.png) ---
+            const topX = x0 + this.side * p.topDepth;
+            const baseX = x0 + this.side * p.baseDepth;
+            const rSub = 0.105;
 
-        // ROOF SHEET: gently sagging square-grid net from crossbar to rear top cord
-        this.createLooseSheet(12, 22, (u, v) => {
-            const z = (v - 0.5) * GOAL_W;
-            const depth = u * (GOAL_DEPTH - 0.16);
-            const x = x0 + this.side * depth;
-            const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
-            const y = GOAL_H - u * 0.14 - sagBell * 0.36;
-            const pinned = (u === 0) || (u === 1 && (v === 0 || v === 1));
-            return { x, y, z, pinned };
-        }, netMatRoof);
+            [-1, 1].forEach(zSign => {
+                const zPos = zSign * halfZ;
+                const pTopFront = new THREE.Vector3(x0, GOAL_H - 0.02, zPos);
+                const pTopRear = new THREE.Vector3(topX, GOAL_H - 0.06, zPos);
+                const pBotRear = new THREE.Vector3(baseX, 0.09, zPos);
+                const pBotFront = new THREE.Vector3(x0, 0.09, zPos);
 
-        // LEFT & RIGHT SIDE SHEETS: crisp square-grid side nets from front uprights to rear ground/top cords
-        [-1, 1].forEach(zSign => {
-            this.createLooseSheet(12, 12, (u, v) => {
-                const maxDepthAtV = GOAL_DEPTH - 0.16 * v;
-                const x = x0 + this.side * (u * maxDepthAtV);
-                const topYAtU = GOAL_H - u * 0.14;
-                const y = Math.max(0.05, v * topYAtU);
+                // Short horizontal top runback bar
+                this._addCylinderBetween(pTopFront, pTopRear, rSub, postMat, true);
+                // Molded top rear bend joint
+                const topBend = new THREE.Mesh(new THREE.SphereGeometry(rSub * 1.18, 12, 10), jointMat);
+                topBend.position.copy(pTopRear);
+                this.group.add(topBend);
+
+                // Straight angled rear tubular support strut
+                this._addCylinderBetween(pTopRear, pBotRear, rSub, postMat, true);
+
+                // Molded rear bottom corner joint
+                const botBend = new THREE.Mesh(new THREE.SphereGeometry(rSub * 1.18, 12, 10), jointMat);
+                botBend.position.copy(pBotRear);
+                this.group.add(botBend);
+
+                // Ground side bar
+                this._addCylinderBetween(pBotFront, pBotRear, rSub * 0.92, postMat, false);
+
+                // Ground net anchor clips along side bar
+                [0.25, 0.55, 0.82].forEach(frac => {
+                    const clip = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.09, 0.05), metalHardwareMat);
+                    clip.position.set(x0 + this.side * (p.baseDepth * frac), 0.14, zPos - zSign * 0.05);
+                    this.group.add(clip);
+                });
+            });
+
+            // Rear ground base bar
+            this._addCylinderBetween(
+                new THREE.Vector3(baseX, 0.09, -halfZ),
+                new THREE.Vector3(baseX, 0.09, halfZ),
+                rSub * 0.92, postMat, false
+            );
+            // Thin white cord along top rear edge of the roof
+            this._addCylinderBetween(
+                new THREE.Vector3(topX, GOAL_H - 0.06, -halfZ),
+                new THREE.Vector3(topX, GOAL_H - 0.06, halfZ),
+                0.028, whiteCordMat, false
+            );
+
+            // Taut Sloped BACK SHEET (pinned along ground bar, top rear edge, and sloped side struts)
+            this.createLooseSheet(24, 14, (u, v) => {
+                const z = (u - 0.5) * GOAL_W;
+                const y = 0.08 + v * (GOAL_H - 0.14);
+                const depth = p.baseDepth - (p.baseDepth - p.topDepth) * v;
                 const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
-                const z = zSign * halfZ - zSign * sagBell * 0.20;
-                const pinned = (u === 0 || v === 0 || (u === 1 && v === 1));
+                const x = x0 + this.side * (depth - sagBell * 0.14);
+                const pinned = (v === 0 || v === 1 || u === 0 || u === 1);
                 return { x, y, z, pinned };
-            }, netMatSide);
-        });
+            }, netMatBack);
+
+            // Short Taut ROOF SHEET
+            this.createLooseSheet(8, 22, (u, v) => {
+                const z = (v - 0.5) * GOAL_W;
+                const x = x0 + this.side * (u * p.topDepth);
+                const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
+                const y = GOAL_H - u * 0.06 - sagBell * 0.10;
+                const pinned = (u === 0 || u === 1 || v === 0 || v === 1);
+                return { x, y, z, pinned };
+            }, netMatRoof);
+
+            // Trapezoidal Taut SIDE SHEETS matching the exact angled strut
+            [-1, 1].forEach(zSign => {
+                this.createLooseSheet(12, 12, (u, v) => {
+                    const maxDepthAtV = p.baseDepth - (p.baseDepth - p.topDepth) * v;
+                    const x = x0 + this.side * (u * maxDepthAtV);
+                    const y = Math.max(0.08, v * (GOAL_H - u * 0.06));
+                    const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
+                    const z = zSign * halfZ - zSign * sagBell * 0.10;
+                    const pinned = (u === 0 || u === 1 || v === 0 || v === 1);
+                    return { x, y, z, pinned };
+                }, netMatSide);
+            });
+
+        } else if (style === 'D_BRACKET') {
+            // --- TYPE 3: EUROPEAN CURVED "D-BRACKET" GOAL (image_3.png) ---
+            const baseX = x0 + this.side * p.baseDepth;
+            const rBracket = 0.068;
+            const bracketReturnY = GOAL_H * 0.67;
+
+            [-1, 1].forEach(zSign => {
+                const zPos = zSign * halfZ;
+                // Smooth curved semicircular D-shaped tubular net bracket on upper side of each upright
+                const dPts = [
+                    new THREE.Vector3(x0, GOAL_H - 0.05, zPos),
+                    new THREE.Vector3(x0 + this.side * (p.topDepth * 0.65), GOAL_H - 0.05, zPos),
+                    new THREE.Vector3(x0 + this.side * (p.topDepth * 0.98), GOAL_H - 0.16, zPos),
+                    new THREE.Vector3(x0 + this.side * (p.topDepth * 1.07), GOAL_H * 0.84, zPos),
+                    new THREE.Vector3(x0 + this.side * (p.topDepth * 0.90), bracketReturnY + 0.06, zPos),
+                    new THREE.Vector3(x0 + this.side * (p.topDepth * 0.45), bracketReturnY, zPos),
+                    new THREE.Vector3(x0, bracketReturnY, zPos)
+                ];
+                const dCurve = new THREE.CatmullRomCurve3(dPts);
+                const dMesh = new THREE.Mesh(new THREE.TubeGeometry(dCurve, 28, rBracket, 12, false), postMat);
+                dMesh.castShadow = true;
+                this.group.add(dMesh);
+
+                // Ground tubular side bar + curved rear corner joint
+                this._addCylinderBetween(
+                    new THREE.Vector3(x0, 0.075, zPos),
+                    new THREE.Vector3(baseX, 0.075, zPos),
+                    0.072, postMat, false
+                );
+                const rearCorner = new THREE.Mesh(new THREE.SphereGeometry(0.076, 10, 10), postMat);
+                rearCorner.position.set(baseX, 0.075, zPos);
+                this.group.add(rearCorner);
+
+                // Ground net anchor clips
+                [0.24, 0.54, 0.82].forEach(frac => {
+                    const clip = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.020, 0.09, 8), metalHardwareMat);
+                    clip.position.set(x0 + this.side * (p.baseDepth * frac), 0.12, zPos - zSign * 0.06);
+                    this.group.add(clip);
+                });
+
+                // Angled rear ground anchor stake just outside rear corner (matches image_3.png)
+                const stakeBase = new THREE.Vector3(baseX + this.side * 0.34, 0.0, zPos + zSign * 0.08);
+                const stakeTop = new THREE.Vector3(baseX + this.side * 0.48, 0.32, zPos + zSign * 0.08);
+                this._addCylinderBetween(stakeBase, stakeTop, 0.032, steelStakeMat, false);
+                const stakeCap = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.04, 10), steelStakeMat);
+                stakeCap.position.copy(stakeTop);
+                this.group.add(stakeCap);
+            });
+
+            // Rear ground bar
+            this._addCylinderBetween(
+                new THREE.Vector3(baseX, 0.075, -halfZ),
+                new THREE.Vector3(baseX, 0.075, halfZ),
+                0.072, postMat, false
+            );
+            // Rear top border cord connecting the two D-bracket outer curves
+            this._addCylinderBetween(
+                new THREE.Vector3(x0 + this.side * p.topDepth, GOAL_H - 0.14, -halfZ),
+                new THREE.Vector3(x0 + this.side * p.topDepth, GOAL_H - 0.14, halfZ),
+                0.024, whiteCordMat, false
+            );
+
+            // European Sloped Free-Hanging BACK SHEET (pinned at ground bar & upper D-bracket corners; free-flowing mid/lower slope!)
+            this.createLooseSheet(24, 14, (u, v) => {
+                const z = (u - 0.5) * GOAL_W;
+                const y = 0.06 + v * (GOAL_H - 0.18);
+                const baseD = this.getNetBackDepthAtY(y);
+                const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
+                const x = x0 + this.side * Math.max(0.4, baseD - sagBell * 0.24);
+                const pinned = (v === 0 || (v === 1 && (u === 0 || u === 1)));
+                return { x, y: Math.max(0.06, y - sagBell * 0.10), z, pinned };
+            }, netMatBack);
+
+            // ROOF SHEET over D-brackets
+            this.createLooseSheet(10, 22, (u, v) => {
+                const z = (v - 0.5) * GOAL_W;
+                const x = x0 + this.side * (u * p.topDepth);
+                const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
+                const y = GOAL_H - u * 0.14 - sagBell * 0.22;
+                const pinned = (u === 0) || (v === 0 || v === 1);
+                return { x, y, z, pinned };
+            }, netMatRoof);
+
+            // SIDE SHEETS following D-bracket upper curve + sloped rear drop
+            [-1, 1].forEach(zSign => {
+                this.createLooseSheet(12, 12, (u, v) => {
+                    const y = Math.max(0.06, v * (GOAL_H - u * 0.12));
+                    const maxDepthAtV = this.getNetBackDepthAtY(y);
+                    const x = x0 + this.side * (u * maxDepthAtV);
+                    const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
+                    const z = zSign * halfZ - zSign * sagBell * 0.16;
+                    const pinned = (u === 0 || v === 0 || (v >= 0.66 && u === 1) || (v === 1));
+                    return { x, y, z, pinned };
+                }, netMatSide);
+            });
+
+        } else {
+            // --- TYPE 2: DEEP BOX NET WITH EXTERNAL ANGLED STANCHION POLES (image_2.png) ---
+            const backX = x0 + this.side * p.baseDepth;
+
+            [-1, 1].forEach(zSign => {
+                const zPos = zSign * halfZ;
+                // Slim rear bottom edge ground clip bar (subtle, matching open sides in image_2.png)
+                const groundWire = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, p.baseDepth - 0.12, 10), postMat);
+                groundWire.rotation.z = Math.PI / 2;
+                groundWire.position.set(x0 + this.side * (p.baseDepth / 2), 0.036, zPos);
+                this.group.add(groundWire);
+
+                // Tall external outward-angled aluminum rear stanchion pole standing behind the net
+                const poleBase = new THREE.Vector3(backX + this.side * 1.15, 0, zPos + zSign * 0.20);
+                const poleTop = new THREE.Vector3(backX + this.side * 1.62, GOAL_H + 0.44, zPos + zSign * 0.28);
+                this._addCylinderBetween(poleBase, poleTop, 0.064, stanchionMat, true);
+
+                // Ground stake pin right beside the stanchion base (matches image_2.png)
+                const pinBase = new THREE.Vector3(poleBase.x + this.side * 0.24, 0.0, poleBase.z);
+                const pinTop = new THREE.Vector3(poleBase.x + this.side * 0.34, 0.26, poleBase.z);
+                this._addCylinderBetween(pinBase, pinTop, 0.028, steelStakeMat, false);
+                const pinHead = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.045, 0.036, 10), steelStakeMat);
+                pinHead.position.copy(pinTop);
+                this.group.add(pinHead);
+
+                // Stanchion eyelet ring near top
+                const ring = new THREE.Mesh(new THREE.TorusGeometry(0.064, 0.014, 8, 12), metalHardwareMat);
+                ring.position.set(poleTop.x - this.side * 0.05, poleTop.y - 0.09, poleTop.z);
+                this.group.add(ring);
+
+                // Taut steel guy-wire pulling upper rear net corner out toward the external stanchion pole
+                const netCorner = new THREE.Vector3(backX - this.side * 0.16, GOAL_H - 0.12, zPos);
+                this._addCylinderBetween(netCorner, ring.position, 0.015, cordMat, false);
+
+                // White border rope along upper side edge
+                this._addCylinderBetween(
+                    new THREE.Vector3(x0, GOAL_H - 0.04, zPos),
+                    netCorner,
+                    0.022, whiteCordMat, false
+                );
+            });
+
+            // Rear bottom white ground bar
+            const rearGroundBar = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, GOAL_W, 12), postMat);
+            rearGroundBar.rotation.x = Math.PI / 2;
+            rearGroundBar.position.set(backX, 0.052, 0);
+            this.group.add(rearGroundBar);
+
+            // Top rear white border rope
+            const rearTopCord = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, GOAL_W, 12), whiteCordMat);
+            rearTopCord.rotation.x = Math.PI / 2;
+            rearTopCord.position.set(backX - this.side * 0.16, GOAL_H - 0.12, 0);
+            this.group.add(rearTopCord);
+
+            // Deep Loose Box BACK SHEET with classic vertical hourglass inward curve
+            this.createLooseSheet(24, 14, (u, v) => {
+                const z = (u - 0.5) * GOAL_W;
+                const y = v * (GOAL_H - 0.12);
+                const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
+                const hourglassIn = Math.sin(v * Math.PI) * 0.24;
+                const depth = Math.max(0.4, p.baseDepth - 0.16 * v - hourglassIn - sagBell * 0.26);
+                const x = x0 + this.side * depth;
+                const pinned = (v === 0 || (v === 1 && (u === 0 || u === 1)));
+                return { x, y: Math.max(0.05, y - sagBell * 0.14), z, pinned };
+            }, netMatBack);
+
+            // Deep Box ROOF SHEET
+            this.createLooseSheet(12, 22, (u, v) => {
+                const z = (v - 0.5) * GOAL_W;
+                const depth = u * (p.baseDepth - 0.16);
+                const x = x0 + this.side * depth;
+                const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
+                const y = GOAL_H - u * 0.12 - sagBell * 0.34;
+                const pinned = (u === 0) || (u === 1 && (v === 0 || v === 1));
+                return { x, y, z, pinned };
+            }, netMatRoof);
+
+            // Deep Box SIDE SHEETS with matching vertical hourglass rear edge
+            [-1, 1].forEach(zSign => {
+                this.createLooseSheet(12, 12, (u, v) => {
+                    const hourglassIn = Math.sin(v * Math.PI) * 0.24;
+                    const maxDepthAtV = p.baseDepth - 0.16 * v - hourglassIn;
+                    const x = x0 + this.side * (u * maxDepthAtV);
+                    const topYAtU = GOAL_H - u * 0.12;
+                    const y = Math.max(0.05, v * topYAtU);
+                    const sagBell = Math.sin(u * Math.PI) * Math.sin(v * Math.PI);
+                    const z = zSign * halfZ - zSign * sagBell * 0.18;
+                    const pinned = (u === 0 || v === 0 || (u === 1 && v === 1));
+                    return { x, y, z, pinned };
+                }, netMatSide);
+            });
+        }
     }
 
     createLooseSheet(segU, segV, evalFn, material) {
@@ -4884,7 +5183,7 @@ class BouncingGoalNet {
     }
 
     resetToRest() {
-        this.dynamicMaxStretch = 0.85;
+        this.dynamicMaxStretch = this.physics ? this.physics.baseStretch : 0.85;
         this.sheets.forEach(s => {
             const arr = s.posAttr.array;
             for (let i = 0; i < s.count; i++) {
@@ -4903,14 +5202,16 @@ class BouncingGoalNet {
     applyBallImpact(wx, wy, wz, vx, vy, vz) {
         const speed = Math.hypot(vx, vy, vz);
         if (speed < 0.65) return;
+        const p = this.physics || GOALPOST_PROFILES.STANCHION_BOX;
 
-        // Power-scaled net physics: soft finishes gently cradle the net locally; fierce rockets ripple & billow the whole cage
+        // Power-scaled AND goalpost-type-specific net physics:
+        // SLOPED_PVC -> tighter, crisp snappy pocket; D_BRACKET -> balanced flowing wave; STANCHION_BOX -> deep billowing cage
         const powerNorm = Math.max(0.08, Math.min(1.45, Math.pow(speed / 22.0, 1.15)));
-        const radius = 1.65 + Math.min(2.45, powerNorm * 1.95);
-        const impulseGain = 0.28 + Math.min(0.42, powerNorm * 0.30);
-        const liftY = Math.min(1.85, speed * (0.045 + powerNorm * 0.032));
-        const targetStretch = Math.min(1.62, 0.34 + powerNorm * 0.92);
-        this.dynamicMaxStretch = Math.max(this.dynamicMaxStretch || 0.75, targetStretch);
+        const radius = (1.65 + Math.min(2.45, powerNorm * 1.95)) * p.radiusMult;
+        const impulseGain = (0.28 + Math.min(0.42, powerNorm * 0.30)) * p.impulseMult;
+        const liftY = Math.min(1.85, speed * (0.045 + powerNorm * 0.032)) * (this.style === 'SLOPED_PVC' ? 0.68 : 1.0);
+        const targetStretch = Math.min(p.maxStretchCap, (0.30 + powerNorm * 0.90) * (p.maxStretchCap / 1.62));
+        this.dynamicMaxStretch = Math.max(this.dynamicMaxStretch || p.baseStretch, targetStretch);
 
         this.sheets.forEach(s => {
             const arr = s.posAttr.array;
@@ -4923,25 +5224,25 @@ class BouncingGoalNet {
                 const dist = Math.hypot(dx, dy, dz);
                 if (dist < radius) {
                     const falloff = Math.pow(1 - dist / radius, 1.32);
-                    // Cord cinch pulls surrounding mesh inward toward the impact pocket
-                    const tensionPull = Math.min(0.46, powerNorm * 0.34) * falloff;
-                    s.velX[i] += vx * falloff * impulseGain * 1.12;
-                    s.velY[i] += (vy + liftY) * falloff * (impulseGain * 0.86) - dy * tensionPull * 5.8;
-                    s.velZ[i] += vz * falloff * impulseGain - dz * tensionPull * 5.8;
+                    // On D-Bracket, upper vertices near the rigid curved bracket flex less than free-hanging lower sloped net
+                    const heightFlex = (this.style === 'D_BRACKET' && s.restY[i] > GOAL_H * 0.72) ? 0.72 : 1.0;
+                    const tensionPull = Math.min(0.46, powerNorm * 0.34) * falloff * heightFlex;
+                    s.velX[i] += vx * falloff * impulseGain * 1.12 * heightFlex;
+                    s.velY[i] += (vy + liftY) * falloff * (impulseGain * 0.86) * heightFlex - dy * tensionPull * 5.8;
+                    s.velZ[i] += vz * falloff * impulseGain * heightFlex - dz * tensionPull * 5.8;
                 }
             }
         });
     }
 
     update(dt) {
-        // Woven cloth simulation: anchor restoring springs + 4-neighbor cord coupling for natural traveling ripples
-        const kAnchor = 8.4;
-        const kNeighbor = 26.0;
-        const damping = Math.pow(0.135, dt);
-        const maxStretch = this.dynamicMaxStretch || 0.85;
-        // Relax peak stretch cap smoothly back toward resting tension as the net settles
-        if (this.dynamicMaxStretch > 0.85) {
-            this.dynamicMaxStretch = Math.max(0.85, this.dynamicMaxStretch - dt * 0.35);
+        const p = this.physics || GOALPOST_PROFILES.STANCHION_BOX;
+        const kAnchorBase = p.kAnchor;
+        const kNeighbor = p.kNeighbor;
+        const damping = Math.pow(p.dampingBase, dt);
+        const maxStretch = this.dynamicMaxStretch || p.baseStretch;
+        if (this.dynamicMaxStretch > p.baseStretch) {
+            this.dynamicMaxStretch = Math.max(p.baseStretch, this.dynamicMaxStretch - dt * 0.35);
         }
 
         this.sheets.forEach(s => {
@@ -4950,7 +5251,6 @@ class BouncingGoalNet {
             const rows = s.segV + 1;
             let activeEnergy = 0;
 
-            // 1. Snapshot current vertex displacements for symmetric woven-neighbor ripple propagation
             for (let i = 0; i < s.count; i++) {
                 const ix = i * 3;
                 const dx = arr[ix] - s.restX[i];
@@ -4963,7 +5263,6 @@ class BouncingGoalNet {
             }
             if (activeEnergy < 0.008) return;
 
-            // 2. Integrate anchor springs + woven neighbor wave coupling + subtle gravity drape
             for (let iv = 0; iv < rows; iv++) {
                 for (let iu = 0; iu < cols; iu++) {
                     const i = iv * cols + iu;
@@ -4985,8 +5284,13 @@ class BouncingGoalNet {
                     const lapY = (sumDy * invN) - myDy;
                     const lapZ = (sumDz * invN) - myDz;
 
+                    // Height-aware anchor stiffness on D-Bracket (tauter around upper bracket, looser in lower drape)
+                    const kAnchor = (this.style === 'D_BRACKET' && s.restY[i] > GOAL_H * 0.72)
+                        ? kAnchorBase * 1.42
+                        : kAnchorBase;
+
                     const localStretch = Math.hypot(myDx, myDy, myDz);
-                    const gravitySag = -0.52 * Math.min(1.0, localStretch);
+                    const gravitySag = -p.gravitySagScale * Math.min(1.0, localStretch);
 
                     s.velX[i] = (s.velX[i] + (-myDx * kAnchor + lapX * kNeighbor) * dt) * damping;
                     s.velY[i] = (s.velY[i] + (-myDy * kAnchor + lapY * kNeighbor + gravitySag) * dt) * damping;
@@ -4997,11 +5301,9 @@ class BouncingGoalNet {
                     arr[ix + 1] = Math.max(0.03, arr[ix + 1] + s.velY[i] * dt);
                     arr[ix + 2] += s.velZ[i] * dt;
 
-                    // Ensure net vertices never cross into the pitch in front of the goal line
                     if (this.side === 1 && arr[ix] < this.goalLineX + 0.05) arr[ix] = this.goalLineX + 0.05;
                     if (this.side === -1 && arr[ix] > this.goalLineX - 0.05) arr[ix] = this.goalLineX - 0.05;
 
-                    // Power-responsive stretch cap (tight on soft goals, dramatic pocket on thunderbolts)
                     const stretch = Math.hypot(arr[ix] - s.restX[i], arr[ix + 1] - s.restY[i], arr[ix + 2] - s.restZ[i]);
                     if (stretch > maxStretch) {
                         const ratio = maxStretch / stretch;
@@ -5016,8 +5318,17 @@ class BouncingGoalNet {
     }
 }
 
-const leftGoalNet = new BouncingGoalNet(-1);
-const rightGoalNet = new BouncingGoalNet(1);
+const leftGoalNet = new BouncingGoalNet(-1, ACTIVE_GOALPOST_STYLE);
+const rightGoalNet = new BouncingGoalNet(1, ACTIVE_GOALPOST_STYLE);
+
+function applyMatchGoalpostStyle(style) {
+    const resolved = GOALPOST_PROFILES[style] ? style : pickRandomGoalpostStyle();
+    ACTIVE_GOALPOST_STYLE = resolved;
+    if (typeof MATCH !== 'undefined') MATCH.goalpostStyle = resolved;
+    leftGoalNet.setStyle(resolved);
+    rightGoalNet.setStyle(resolved);
+    return resolved;
+}
 
 // ============================================================================
 // 5. STYLIZED 3D STADIUM GRANDSTANDS & ANIMATED 3D CROWD (MATCHING ILLUSTRATION)
@@ -6307,8 +6618,177 @@ function createHumanPlayerMesh(teamIdx, team, pData, isGK) {
 // ============================================================================
 // 7. BALL PHYSICS, PLAYERS & MATCH ENGINE
 // ============================================================================
-const ballGeo = new THREE.SphereGeometry(0.28, 24, 24);
-const ballMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.28, metalness: 0.1 });
+// Classic 32-panel stitched black-and-white leather football (12 black pentagons + 20 white hexagons, matching image_4.png)
+function createClassic32PanelBallTextures() {
+    const W = 512, H = 256;
+    const diffCanvas = document.createElement('canvas');
+    diffCanvas.width = W; diffCanvas.height = H;
+    const dCtx = diffCanvas.getContext('2d');
+    const dImg = dCtx.createImageData(W, H);
+    const dData = dImg.data;
+
+    const bumpCanvas = document.createElement('canvas');
+    bumpCanvas.width = W; bumpCanvas.height = H;
+    const bCtx = bumpCanvas.getContext('2d');
+    const bImg = bCtx.createImageData(W, H);
+    const bData = bImg.data;
+
+    const roughCanvas = document.createElement('canvas');
+    roughCanvas.width = W; roughCanvas.height = H;
+    const rCtx = roughCanvas.getContext('2d');
+    const rImg = rCtx.createImageData(W, H);
+    const rData = rImg.data;
+
+    // Exact 3D unit vectors for the 12 pentagon centers (icosahedron vertices)
+    const PHI = (1 + Math.sqrt(5)) / 2;
+    const invP = 1 / Math.sqrt(1 + PHI * PHI);
+    const pentagons = [];
+    [-1, 1].forEach(a => [-1, 1].forEach(b => {
+        pentagons.push([0, a * invP, b * PHI * invP]);
+        pentagons.push([a * invP, b * PHI * invP, 0]);
+        pentagons.push([b * PHI * invP, 0, a * invP]);
+    }));
+
+    // Exact 3D unit vectors for the 20 hexagon centers (dual dodecahedron vertices)
+    const invH = 1 / Math.sqrt(3);
+    const invPhi = 1 / PHI;
+    const hexagons = [];
+    [-1, 1].forEach(a => [-1, 1].forEach(b => [-1, 1].forEach(c => {
+        hexagons.push([a * invH, b * invH, c * invH]);
+    })));
+    [-1, 1].forEach(a => [-1, 1].forEach(b => {
+        hexagons.push([a * invPhi * invH, 0, b * PHI * invH]);
+        hexagons.push([0, b * PHI * invH, a * invPhi * invH]);
+        hexagons.push([b * PHI * invH, a * invPhi * invH, 0]);
+    }));
+
+    // Fast deterministic 3D value noise for subtle pebble leather grain & light pitch scuffs
+    function hash3(x, y, z) {
+        const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453123;
+        return s - Math.floor(s);
+    }
+
+    const PENT_SCALE = 1.01463; // Exact equal-edge truncated icosahedron ratio cos(17.46°)/cos(19.92°)
+
+    for (let py = 0; py < H; py++) {
+        const v = (py + 0.5) / H;
+        const theta = v * Math.PI;
+        const sinT = Math.sin(theta);
+        const ny = Math.cos(theta);
+
+        for (let px = 0; px < W; px++) {
+            const u = (px + 0.5) / W;
+            const phi = u * Math.PI * 2;
+            const nx = -Math.cos(phi) * sinT;
+            const nz = Math.sin(phi) * sinT;
+
+            let bestP = -2;
+            for (let k = 0; k < 12; k++) {
+                const p = pentagons[k];
+                const d = nx * p[0] + ny * p[1] + nz * p[2];
+                if (d > bestP) bestP = d;
+            }
+
+            let bestH = -2, secondH = -2;
+            for (let k = 0; k < 20; k++) {
+                const h = hexagons[k];
+                const d = nx * h[0] + ny * h[1] + nz * h[2];
+                if (d > bestH) {
+                    secondH = bestH;
+                    bestH = d;
+                } else if (d > secondH) {
+                    secondH = d;
+                }
+            }
+
+            const sP = bestP / PENT_SCALE;
+            const isBlack = sP > bestH;
+
+            // Distance to nearest stitched panel seam
+            const seamDist = isBlack ? (sP - bestH) : Math.min(bestH - sP, bestH - secondH);
+
+            // Micro leather pebble grain + fine stitch variation
+            const gx = Math.floor(nx * 54), gy = Math.floor(ny * 54), gz = Math.floor(nz * 54);
+            const pebble = (hash3(gx, gy, gz) - 0.5) * 14;
+            const microGrain = (hash3(Math.floor(nx * 110), Math.floor(ny * 110), Math.floor(nz * 110)) - 0.5) * 7;
+
+            // Subtle natural match scuffs on white panels (like real grass-played leather in image_4.png)
+            const sx = Math.floor(nx * 9.5), sy = Math.floor(ny * 9.5), sz = Math.floor(nz * 9.5);
+            const scuffSeed = hash3(sx, sy, sz);
+            const scuffMark = (!isBlack && scuffSeed > 0.87 && seamDist > 0.008)
+                ? (scuffSeed - 0.87) * 165 * (0.45 + 0.55 * hash3(Math.floor(nx * 36), Math.floor(ny * 36), Math.floor(nz * 36)))
+                : 0;
+
+            // Smooth recessed seam groove + puffed leather pillow profile near panel edges
+            const groove = Math.min(1, seamDist / 0.0125); // 0 right at seam, 1 inside panel
+            const seamShade = 0.24 + 0.76 * Math.pow(groove, 0.55);
+            // Tiny stitch tick dots just beside the seam
+            const stitchWave = Math.sin((nx * 62 + ny * 62 + nz * 62) * 3.14159);
+            const isStitch = (seamDist > 0.0022 && seamDist < 0.0062 && stitchWave > 0.65);
+
+            let r, g, b, bumpVal, roughVal;
+            if (isBlack) {
+                // Deep satin charcoal-black leather pentagon (matches photo's rich black sheen, not flat void)
+                const base = 24 + pebble * 0.45 + microGrain * 0.35;
+                r = base * seamShade;
+                g = (base + 1) * seamShade;
+                b = (base + 3) * seamShade;
+                roughVal = 78 + (1 - groove) * 95 + pebble * 0.9; // satin leather sheen
+            } else {
+                // Classic warm off-white pebbled leather hexagon with subtle play scuffs
+                const base = 242 + pebble * 0.32 + microGrain * 0.28 - scuffMark;
+                r = base * seamShade;
+                g = (base - 1) * seamShade;
+                b = (base - 4) * seamShade;
+                roughVal = 92 + (1 - groove) * 85 + pebble * 0.8 + scuffMark * 0.5;
+            }
+
+            if (isStitch) {
+                r *= 0.76; g *= 0.76; b *= 0.76;
+            }
+
+            // Bump map: deep dark seam crease, rounded puffed panel pillow, fine leather pebble texture
+            const pillow = Math.min(1, Math.pow(seamDist / 0.045, 0.45));
+            bumpVal = Math.max(0, Math.min(255, 38 + pillow * 192 + pebble * 1.4 + microGrain * 0.8 - (isStitch ? 24 : 0)));
+
+            const idx = (py * W + px) * 4;
+            dData[idx]     = Math.max(0, Math.min(255, r));
+            dData[idx + 1] = Math.max(0, Math.min(255, g));
+            dData[idx + 2] = Math.max(0, Math.min(255, b));
+            dData[idx + 3] = 255;
+
+            bData[idx] = bData[idx + 1] = bData[idx + 2] = bumpVal;
+            bData[idx + 3] = 255;
+
+            const rv = Math.max(45, Math.min(235, roughVal));
+            rData[idx] = rData[idx + 1] = rData[idx + 2] = rv;
+            rData[idx + 3] = 255;
+        }
+    }
+
+    dCtx.putImageData(dImg, 0, 0);
+    bCtx.putImageData(bImg, 0, 0);
+    rCtx.putImageData(rImg, 0, 0);
+
+    const map = new THREE.CanvasTexture(diffCanvas);
+    map.anisotropy = 4;
+    const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+    bumpMap.anisotropy = 4;
+    const roughnessMap = new THREE.CanvasTexture(roughCanvas);
+    roughnessMap.anisotropy = 4;
+    return { map, bumpMap, roughnessMap };
+}
+
+const classicBallTextures = createClassic32PanelBallTextures();
+const ballGeo = new THREE.SphereGeometry(0.28, 36, 28);
+const ballMat = new THREE.MeshStandardMaterial({
+    map: classicBallTextures.map,
+    bumpMap: classicBallTextures.bumpMap,
+    bumpScale: 0.015,
+    roughnessMap: classicBallTextures.roughnessMap,
+    roughness: 0.58,
+    metalness: 0.06
+});
 const ballMesh = new THREE.Mesh(ballGeo, ballMat);
 ballMesh.castShadow = true;
 scene.add(ballMesh);
@@ -10036,10 +10516,16 @@ function updateBallPhysics(dt) {
 
                     const maxNetDepthX = side * (hw + Math.max(0.38, netBackDepth - 0.22));
                     if ((side === 1 && BALL.x > maxNetDepthX) || (side === -1 && BALL.x < maxNetDepthX)) {
+                        const netPhys = activeNet.physics || GOALPOST_PROFILES.STANCHION_BOX;
                         activeNet.applyBallImpact(BALL.x, BALL.y, BALL.z, BALL.vx * 0.95, BALL.vy * 0.95, BALL.vz * 0.95);
                         recordReplayImpact(side, BALL.x, BALL.y, BALL.z, BALL.vx * 0.95, BALL.vy * 0.95, BALL.vz * 0.95);
                         BALL.x = maxNetDepthX;
-                        BALL.vx = -BALL.vx * 0.12;
+                        const impactXSpd = Math.abs(BALL.vx);
+                        BALL.vx = -BALL.vx * (netPhys.reboundRestitution || 0.12);
+                        // Angled back nets (SLOPED_PVC / D_BRACKET) deflect high shots downward onto the turf inside the goal
+                        if (netPhys.slopedDrop > 0 && BALL.y > 0.65) {
+                            BALL.vy = Math.min(BALL.vy, -impactXSpd * netPhys.slopedDrop);
+                        }
                         BALL.vz *= 0.33;
                     }
 
@@ -12381,6 +12867,10 @@ function startKickOffMatch(mode) {
         document.getElementById('touch-controls').classList.remove('hidden');
     }
 
+    // Randomly select 1 of the 3 goalpost styles for each match (Online Guest inherits Host's synced goalpost)
+    if (!(mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost)) {
+        applyMatchGoalpostStyle(pickRandomGoalpostStyle());
+    }
     resolveDistinctMatchKits(mode === 'AI');
     spawnMatchSquads();
     updateScorebugUI();
@@ -13063,6 +13553,9 @@ function predictBallTrajectory(b, dtSec) {
 
 function applyHostSnapshot(snap) {
     if (!snap) return;
+    if (snap.gp && GOALPOST_PROFILES[snap.gp] && snap.gp !== ACTIVE_GOALPOST_STYLE) {
+        applyMatchGoalpostStyle(snap.gp);
+    }
     const nowMs = performance.now();
 
     // Support both compact 25Hz tuple snapshots and legacy minimal snapshots
