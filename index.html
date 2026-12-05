@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Football Stars - Competitive Edition V2.9</title>
+<title>Football Stars - Competitive Edition V3.0</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -83,15 +83,15 @@
         🛡️ Admin
     </button>
 
-    <!-- MAIN MENU OVERLAY (Account Login, Profile, Play vs AI, Play vs Player, World Cup, Euro) -->
-    <div id="menu-screen" class="fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
-        <div class="w-full max-w-3xl rounded-3xl glass-panel p-6 md:p-8 border border-emerald-500/25 my-auto space-y-6">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 border-b border-slate-800">
+    <!-- MAIN MENU OVERLAY (Account Login, Profile, Play vs AI, Play vs Player, World Cup, Euro, Leaderboard) -->
+    <div id="menu-screen" class="fixed inset-0 z-30 flex items-center justify-center p-3 md:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-4xl rounded-3xl glass-panel p-5 md:p-7 border border-emerald-500/25 my-auto space-y-5 max-h-[96vh] overflow-y-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-4 border-b border-slate-800">
                 <div class="text-center md:text-left flex items-center justify-center md:justify-start gap-2.5">
                     <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
                         FOOTBALL <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">STARS</span>
                     </h1>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V2.9</span>
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V3.0</span>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     <button id="menu-profile-btn" onclick="openProfileModal()" class="btn-arcade flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-xs font-black uppercase tracking-wider text-emerald-300 border border-emerald-400/40">
@@ -180,6 +180,50 @@
                     </div>
                     <span class="text-3xl group-hover:translate-x-1 transition-transform">▶</span>
                 </button>
+            </div>
+
+            <!-- MAIN MENU GLOBAL LEADERBOARD (2 SECTIONS: HUMAN ELO & AI ELO) -->
+            <div id="menu-leaderboard-section" class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3 shadow-inner">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800/90">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-lg">🏆</span>
+                        <div>
+                            <div class="text-xs font-black uppercase tracking-wider text-white">Global Player Leaderboard</div>
+                            <div id="lb-status-subtitle" class="text-[10px] font-bold text-slate-400">Loading ranked players...</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input id="lb-search-input" type="text" placeholder="Filter player..." oninput="renderMainMenuLeaderboard()"
+                            class="bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-1.5 text-[11px] font-bold text-white w-36 sm:w-44 focus:outline-none">
+                        <button onclick="loadMainMenuLeaderboard(true)" class="btn-arcade px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-black uppercase text-emerald-300 shrink-0">
+                            ↻ Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- SECTION 1: HUMAN (PVP) ELO LEADERBOARD -->
+                    <div class="rounded-2xl bg-slate-950/80 border border-cyan-500/30 p-3 flex flex-col">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
+                            <span class="text-xs font-black uppercase tracking-wider text-cyan-300">🌐 Human ELO Leaderboard</span>
+                            <span id="lb-human-count" class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/30 text-[10px] font-black text-cyan-200">0 Players</span>
+                        </div>
+                        <div id="lb-human-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+                            <div class="text-center text-[11px] font-bold text-slate-500 py-6">Loading Human ELO rankings...</div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: AI ELO LEADERBOARD -->
+                    <div class="rounded-2xl bg-slate-950/80 border border-emerald-500/30 p-3 flex flex-col">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
+                            <span class="text-xs font-black uppercase tracking-wider text-emerald-300">⚡ AI ELO Leaderboard</span>
+                            <span id="lb-ai-count" class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-black text-emerald-200">0 Players</span>
+                        </div>
+                        <div id="lb-ai-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+                            <div class="text-center text-[11px] font-bold text-slate-500 py-6">Loading AI ELO rankings...</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -1087,6 +1131,9 @@
                 </div>
             </div>
 
+            <!-- Fulltime ELO Rating Change Pill -->
+            <div id="pause-elo-delta-banner" class="hidden px-4 py-2.5 rounded-xl bg-slate-900/95 border border-emerald-400/40 text-xs font-black text-center text-emerald-300"></div>
+
             <!-- Detailed Match Stats Comparison Bars -->
             <div id="stats-comparison-rows" class="space-y-2.5 bg-slate-900/90 p-4 rounded-2xl border border-slate-800 text-xs">
             </div>
@@ -1298,6 +1345,7 @@ function resolveSecureFirebaseConfig() {
 let rtdb = null;
 let fbAuthUid = null;
 let _fbAuthReadyPromise = null;
+let _fbAuthLastError = null;
 
 try {
     const _cfg = resolveSecureFirebaseConfig();
@@ -1305,8 +1353,15 @@ try {
     rtdb = firebase.database();
     if (firebase.auth) {
         _fbAuthReadyPromise = firebase.auth().signInAnonymously()
-            .then(cred => { fbAuthUid = cred && cred.user ? cred.user.uid : null; return fbAuthUid; })
-            .catch(() => null);
+            .then(cred => {
+                fbAuthUid = cred && cred.user ? cred.user.uid : null;
+                _fbAuthLastError = null;
+                return fbAuthUid;
+            })
+            .catch(err => {
+                _fbAuthLastError = err && (err.code || err.message) ? (err.code || err.message) : 'auth_failed';
+                return null;
+            });
     }
 } catch (err) {
     console.warn("Multiplayer backend initialization skipped.");
@@ -1318,6 +1373,17 @@ async function ensureFirebaseAuth() {
     }
     if (firebase && firebase.auth && firebase.auth().currentUser) {
         fbAuthUid = firebase.auth().currentUser.uid;
+        _fbAuthLastError = null;
+        return fbAuthUid;
+    }
+    if (firebase && firebase.auth && !fbAuthUid) {
+        try {
+            const cred = await firebase.auth().signInAnonymously();
+            fbAuthUid = cred && cred.user ? cred.user.uid : null;
+            _fbAuthLastError = null;
+        } catch (err) {
+            _fbAuthLastError = err && (err.code || err.message) ? (err.code || err.message) : 'auth_failed';
+        }
     }
     return fbAuthUid;
 }
@@ -1741,6 +1807,31 @@ function sanitizeStatsObject(raw) {
     return s;
 }
 
+function buildPublicLeaderboardEntry(rec) {
+    const st = sanitizeStatsObject(rec && rec.stats);
+    return {
+        nameKey: String(rec.nameKey || '').slice(0, 24),
+        displayName: String(rec.displayName || rec.nameKey || 'PLAYER').slice(0, 14),
+        avatarId: Math.max(0, Math.min(FOOTBALL_AVATARS.length - 1, Number(rec.avatarId) || 0)),
+        ownerUid: String(rec.ownerUid || fbAuthUid || 'anon'),
+        pvpElo: st.pvpElo,
+        peakPvpElo: st.peakPvpElo,
+        aiElo: st.aiElo,
+        peakAiElo: st.peakAiElo,
+        pvpWins: st.pvpWins,
+        pvpDraws: st.pvpDraws,
+        pvpLosses: st.pvpLosses,
+        aiWins: st.aiWins,
+        aiDraws: st.aiDraws,
+        aiLosses: st.aiLosses,
+        matchesPlayed: st.matchesPlayed,
+        goalsScored: st.goalsScored,
+        worldCupTitles: st.worldCupTitles,
+        euroTitles: st.euroTitles,
+        updatedAt: Date.now()
+    };
+}
+
 async function persistAccountRecord(nameKey, record) {
     await ensureFirebaseAuth();
     const safeRec = {
@@ -1764,6 +1855,15 @@ async function persistAccountRecord(nameKey, record) {
         } catch (err) {
             console.warn('Firebase account save warning:', err && err.message);
         }
+        try {
+            // Sync ONLY public non-sensitive leaderboard fields (never pinHash or salt!)
+            await rtdb.ref(`leaderboard/${nameKey}`).set(buildPublicLeaderboardEntry(safeRec));
+        } catch (err) {
+            console.warn('Firebase leaderboard sync warning:', err && err.message);
+        }
+    }
+    if (typeof loadMainMenuLeaderboard === 'function' && MATCH.state === 'MENU') {
+        loadMainMenuLeaderboard(false);
     }
     return safeRec;
 }
@@ -1791,6 +1891,18 @@ function applyLoggedInProfile(rec) {
     evaluateCareerAchievements(true);
     updateProfileAchievementsBadgeUI();
     updateAuthUI();
+    if (rtdb && PROFILE.nameKey) {
+        ensureFirebaseAuth().then(() => {
+            rtdb.ref(`leaderboard/${PROFILE.nameKey}`).set(buildPublicLeaderboardEntry({
+                nameKey: PROFILE.nameKey,
+                displayName: PROFILE.displayName,
+                avatarId: PROFILE.avatarId,
+                ownerUid: rec.ownerUid || fbAuthUid || 'anon',
+                stats: PROFILE.stats
+            })).catch(() => {});
+        });
+    }
+    if (typeof loadMainMenuLeaderboard === 'function') loadMainMenuLeaderboard(false);
 }
 
 function logoutCurrentProfile() {
@@ -1806,6 +1918,7 @@ function logoutCurrentProfile() {
     const inp = document.getElementById('main-menu-player-name');
     if (inp) inp.value = '';
     updateAuthUI();
+    if (typeof loadMainMenuLeaderboard === 'function') loadMainMenuLeaderboard(false);
 }
 
 function updateAuthUI() {
@@ -2401,6 +2514,32 @@ function renderAchievementsModal() {
     }).join('');
 }
 
+// Team-quality-weighted AI ELO delta:
+// - Playing as a lower-rated team against a 90+ giant -> BIG gain on win, TINY loss on defeat
+// - Playing as a high-rated giant against a weak team -> SMALL gain on win, BIG penalty on upset loss
+function computeAiEloDelta(currentAiElo, myTeamOvr, oppTeamOvr, actualScore, goalDiff) {
+    const myOvr = Number(myTeamOvr) || 80;
+    const oppOvr = Number(oppTeamOvr) || 80;
+    const teamGap = oppOvr - myOvr; // +20 => big underdog; -20 => big favorite
+
+    // Opponent base ELO from their squad quality + strong matchup handicap for team OVR gap
+    const oppBaseElo = 820 + (oppOvr - 70) * 18;
+    const effectiveOppElo = oppBaseElo + teamGap * 16;
+    const expectedScore = 1 / (1 + Math.pow(10, (effectiveOppElo - currentAiElo) / 400));
+
+    const K = 36;
+    let rawDelta = Math.round(K * (actualScore - expectedScore));
+
+    if (actualScore === 1.0) {
+        const marginExtra = Math.min(6, Math.max(0, (goalDiff - 1) * (teamGap >= 0 ? 2 : 1)));
+        rawDelta = Math.max(2, rawDelta + marginExtra);
+    } else if (actualScore === 0.0) {
+        const blowoutPenalty = (goalDiff <= -3 && teamGap < 0) ? Math.min(5, Math.abs(goalDiff) - 2) : 0;
+        rawDelta = Math.min(-2, rawDelta - blowoutPenalty);
+    }
+    return { delta: rawDelta, expectedScore, effectiveOppElo, teamGap };
+}
+
 // Record completed match stats, ELO & achievements into logged-in Firebase profile (or guest local career)
 function recordMatchResultToProfile() {
     if (MATCH.statsRecordedToProfile) return;
@@ -2452,23 +2591,48 @@ function recordMatchResultToProfile() {
         s.currentStreak = 0;
     }
 
-    // Dual ELO calculation: Human (PvP) ELO vs AI ELO tracked independently
+    // Dual ELO calculation: Human (PvP) ELO vs Team-Quality-Weighted AI ELO tracked independently
+    MATCH.lastEloChange = null;
     if (PROFILE.loggedIn && PROFILE.nameKey) {
+        const myTeam = TEAMS[selectedTeams[myIdx]];
         const oppTeam = TEAMS[selectedTeams[oppIdx]];
         const actualScore = isWin ? 1.0 : (isDraw ? 0.5 : 0.0);
-        const marginBonus = isWin ? Math.min(8, Math.max(0, (myGoals - oppGoals - 1) * 2)) : 0;
         if (isPvp) {
+            const prevElo = s.pvpElo;
+            const marginBonus = isWin ? Math.min(8, Math.max(0, (myGoals - oppGoals - 1) * 2)) : 0;
             const oppExpectedElo = 1100;
             const expectedScore = 1 / (1 + Math.pow(10, (oppExpectedElo - s.pvpElo) / 400));
             s.pvpElo = Math.max(100, Math.round(s.pvpElo + 32 * (actualScore - expectedScore) + marginBonus));
             if (s.pvpElo > s.peakPvpElo) s.peakPvpElo = s.pvpElo;
             s.elo = s.pvpElo;
             s.peakElo = s.peakPvpElo;
+            MATCH.lastEloChange = {
+                kind: 'HUMAN',
+                prev: prevElo,
+                next: s.pvpElo,
+                delta: s.pvpElo - prevElo,
+                myCode: myTeam ? myTeam.code : 'ME',
+                myOvr: myTeam ? myTeam.ovr : 80,
+                oppCode: oppTeam ? oppTeam.code : 'OPP',
+                oppOvr: oppTeam ? oppTeam.ovr : 80
+            };
         } else {
-            const oppExpectedElo = 850 + ((oppTeam ? oppTeam.ovr : 80) - 70) * 14;
-            const expectedScore = 1 / (1 + Math.pow(10, (oppExpectedElo - s.aiElo) / 400));
-            s.aiElo = Math.max(100, Math.round(s.aiElo + 24 * (actualScore - expectedScore) + marginBonus));
+            const prevElo = s.aiElo;
+            const myOvr = myTeam ? myTeam.ovr : 80;
+            const oppOvr = oppTeam ? oppTeam.ovr : 80;
+            const calc = computeAiEloDelta(prevElo, myOvr, oppOvr, actualScore, myGoals - oppGoals);
+            s.aiElo = Math.max(100, prevElo + calc.delta);
             if (s.aiElo > s.peakAiElo) s.peakAiElo = s.aiElo;
+            MATCH.lastEloChange = {
+                kind: 'AI',
+                prev: prevElo,
+                next: s.aiElo,
+                delta: s.aiElo - prevElo,
+                myCode: myTeam ? myTeam.code : 'ME',
+                myOvr,
+                oppCode: oppTeam ? oppTeam.code : 'AI',
+                oppOvr
+            };
         }
     }
 
@@ -2683,6 +2847,156 @@ function renderProfileModal() {
         <div class="bg-slate-950 p-2.5 rounded-xl"><div class="text-base font-black text-white">${s.passes} <span class="text-[11px] text-amber-300">(${s.penaltyWins}P)</span></div><div class="text-[10px] font-bold text-slate-400 uppercase">Passes (Pen W)</div></div>`;
 }
 
+// --- MAIN MENU GLOBAL LEADERBOARD (HUMAN ELO & AI ELO) ---
+let _leaderboardCache = [];
+
+function normalizeLeaderboardRecord(key, raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const hasNestedStats = !!(raw.stats && typeof raw.stats === 'object');
+    const st = hasNestedStats ? sanitizeStatsObject(raw.stats) : null;
+    const displayName = String(raw.displayName || key || 'PLAYER').slice(0, 14);
+    const pvpElo = Math.max(100, Math.round(Number(st ? st.pvpElo : (raw.pvpElo !== undefined ? raw.pvpElo : (raw.elo || 1000))) || 1000));
+    const aiElo = Math.max(100, Math.round(Number(st ? st.aiElo : (raw.aiElo !== undefined ? raw.aiElo : 1000)) || 1000));
+    return {
+        nameKey: String(raw.nameKey || key || '').toLowerCase(),
+        displayName,
+        avatarId: Math.max(0, Math.min(FOOTBALL_AVATARS.length - 1, Number(raw.avatarId) || 0)),
+        pvpElo,
+        aiElo,
+        pvpWins: Math.max(0, Number(st ? st.pvpWins : raw.pvpWins) || 0),
+        pvpDraws: Math.max(0, Number(st ? st.pvpDraws : raw.pvpDraws) || 0),
+        pvpLosses: Math.max(0, Number(st ? st.pvpLosses : raw.pvpLosses) || 0),
+        aiWins: Math.max(0, Number(st ? st.aiWins : raw.aiWins) || 0),
+        aiDraws: Math.max(0, Number(st ? st.aiDraws : raw.aiDraws) || 0),
+        aiLosses: Math.max(0, Number(st ? st.aiLosses : raw.aiLosses) || 0),
+        matchesPlayed: Math.max(0, Number(st ? st.matchesPlayed : raw.matchesPlayed) || 0),
+        goalsScored: Math.max(0, Number(st ? st.goalsScored : raw.goalsScored) || 0),
+        worldCupTitles: Math.max(0, Number(st ? st.worldCupTitles : raw.worldCupTitles) || 0),
+        euroTitles: Math.max(0, Number(st ? st.euroTitles : raw.euroTitles) || 0)
+    };
+}
+
+async function loadMainMenuLeaderboard(forceRemote = false) {
+    const subEl = document.getElementById('lb-status-subtitle');
+    if (forceRemote && subEl) subEl.textContent = 'Syncing global rankings...';
+
+    const merged = {};
+    // 1. Seed from local account cache
+    const localCache = loadLocalAccountCache();
+    Object.keys(localCache).forEach(k => {
+        const norm = normalizeLeaderboardRecord(k, localCache[k]);
+        if (norm) merged[norm.nameKey] = norm;
+    });
+
+    // 2. Always include currently signed-in player with latest in-memory stats
+    if (PROFILE.loggedIn && PROFILE.nameKey) {
+        const me = normalizeLeaderboardRecord(PROFILE.nameKey, {
+            nameKey: PROFILE.nameKey,
+            displayName: PROFILE.displayName,
+            avatarId: PROFILE.avatarId,
+            stats: PROFILE.stats
+        });
+        if (me) merged[me.nameKey] = me;
+    }
+
+    // 3. Fetch safe public /leaderboard node from Firebase RTDB
+    let remoteLoaded = false;
+    if (rtdb) {
+        try {
+            await ensureFirebaseAuth();
+            const snap = await rtdb.ref('leaderboard').once('value');
+            if (snap.exists()) {
+                const val = snap.val() || {};
+                Object.keys(val).forEach(k => {
+                    const norm = normalizeLeaderboardRecord(k, val[k]);
+                    if (norm) merged[norm.nameKey] = norm;
+                });
+                remoteLoaded = true;
+            }
+            // If admin, also merge & backfill any older /players accounts into /leaderboard
+            if (isAdminUser()) {
+                try {
+                    const pSnap = await rtdb.ref('players').once('value');
+                    if (pSnap.exists()) {
+                        const pVal = pSnap.val() || {};
+                        Object.keys(pVal).forEach(k => {
+                            const norm = normalizeLeaderboardRecord(k, pVal[k]);
+                            if (norm) merged[norm.nameKey] = norm;
+                            if (!snap.exists() || !snap.val() || !snap.val()[k]) {
+                                rtdb.ref(`leaderboard/${k}`).set(buildPublicLeaderboardEntry({ ...pVal[k], nameKey: k })).catch(() => {});
+                            }
+                        });
+                        remoteLoaded = true;
+                    }
+                } catch (e) {}
+            }
+        } catch (err) {
+            // Gracefully show local/cached players if offline or before rules are updated
+        }
+    }
+
+    _leaderboardCache = Object.values(merged).filter(p => p && p.displayName);
+    if (subEl) {
+        subEl.textContent = _leaderboardCache.length
+            ? `${_leaderboardCache.length} ranked player${_leaderboardCache.length === 1 ? '' : 's'} • ${remoteLoaded ? 'Live Cloud Sync' : 'Local & Cached Rankings'}`
+            : 'Sign in & play matches to appear on the leaderboard!';
+    }
+    renderMainMenuLeaderboard();
+}
+
+function _renderLeaderboardColumn(listEl, countEl, rows, mode) {
+    if (!listEl) return;
+    if (countEl) countEl.textContent = `${rows.length} Player${rows.length === 1 ? '' : 's'}`;
+    if (!rows.length) {
+        listEl.innerHTML = `<div class="text-center text-[11px] font-bold text-slate-500 py-6">No players ranked yet. Sign in to claim #1!</div>`;
+        return;
+    }
+    const isHuman = (mode === 'HUMAN');
+    listEl.innerHTML = rows.map((p, idx) => {
+        const rankNum = idx + 1;
+        const medal = rankNum === 1 ? '🥇' : (rankNum === 2 ? '🥈' : (rankNum === 3 ? '🥉' : `#${rankNum}`));
+        const eloVal = isHuman ? p.pvpElo : p.aiElo;
+        const tier = getRankFromElo(eloVal);
+        const w = isHuman ? p.pvpWins : p.aiWins;
+        const d = isHuman ? p.pvpDraws : p.aiDraws;
+        const l = isHuman ? p.pvpLosses : p.aiLosses;
+        const isMe = !!(PROFILE.loggedIn && PROFILE.nameKey && PROFILE.nameKey === p.nameKey);
+        const rowBorder = isMe
+            ? (isHuman ? 'border-cyan-400/70 bg-cyan-950/35' : 'border-emerald-400/70 bg-emerald-950/35')
+            : 'border-slate-800/90 bg-slate-900/75 hover:bg-slate-900';
+        const trophyIcons = (p.worldCupTitles > 0 ? ' 🏆' : '') + (p.euroTitles > 0 ? ' 🇪🇺' : '');
+        return `
+        <div class="px-2.5 py-2 rounded-xl border ${rowBorder} flex items-center justify-between gap-2 transition">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 text-center text-xs font-black ${rankNum <= 3 ? 'text-amber-300' : 'text-slate-400'} shrink-0">${medal}</span>
+                <div class="w-7 h-7 rounded-lg overflow-hidden border border-slate-700 bg-slate-950 shrink-0">${renderAvatarSVG(p.avatarId)}</div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-black text-white uppercase truncate">${p.displayName}${trophyIcons}</span>
+                        ${isMe ? '<span class="px-1 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[8px] font-black uppercase shrink-0">YOU</span>' : ''}
+                    </div>
+                    <div class="text-[10px] font-bold text-slate-400">${w}W-${d}D-${l}L • <span class="text-slate-300">${tier.name}</span></div>
+                </div>
+            </div>
+            <div class="text-right shrink-0">
+                <div class="text-sm font-black ${isHuman ? 'text-cyan-300' : 'text-emerald-300'} tabular-clock">${eloVal}</div>
+                <div class="text-[9px] font-black uppercase text-slate-500">ELO</div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function renderMainMenuLeaderboard() {
+    const q = (document.getElementById('lb-search-input')?.value || '').trim().toLowerCase();
+    const filtered = _leaderboardCache.filter(p => !q || p.displayName.toLowerCase().includes(q) || p.nameKey.includes(q));
+
+    const humanSorted = filtered.slice().sort((a, b) => (b.pvpElo - a.pvpElo) || (b.pvpWins - a.pvpWins) || a.displayName.localeCompare(b.displayName));
+    const aiSorted = filtered.slice().sort((a, b) => (b.aiElo - a.aiElo) || (b.aiWins - a.aiWins) || a.displayName.localeCompare(b.displayName));
+
+    _renderLeaderboardColumn(document.getElementById('lb-human-list'), document.getElementById('lb-human-count'), humanSorted, 'HUMAN');
+    _renderLeaderboardColumn(document.getElementById('lb-ai-list'), document.getElementById('lb-ai-count'), aiSorted, 'AI');
+}
+
 // --- SOTIRIS ADMIN PANEL ---
 let _adminUsersCache = [];
 
@@ -2694,20 +3008,28 @@ const FIREBASE_SECURITY_RULES_JSON = JSON.stringify({
             ".read": "auth != null && auth.uid === root.child('players/sotiris/ownerUid').val()",
             "$nameKey": {
                 ".read": "auth != null",
-                ".write": "auth != null && newData.exists() && (!data.exists() || auth.uid === root.child('players/sotiris/ownerUid').val() || (newData.child('pinHash').val() === data.child('pinHash').val() && newData.child('salt').val() === data.child('salt').val()))",
-                ".validate": "newData.hasChildren(['displayName','salt','pinHash','hashAlgo','avatarId','stats']) && newData.child('pinHash').isString() && newData.child('pinHash').val().length === 64 && newData.child('salt').isString() && newData.child('salt').val().length === 32 && newData.child('avatarId').isNumber() && newData.child('avatarId').val() >= 0 && newData.child('avatarId').val() <= 11"
+                ".write": "auth != null && newData.exists() && (!data.exists() || data.child('ownerUid').val() === 'anon' || data.child('ownerUid').val() === auth.uid || auth.uid === root.child('players/sotiris/ownerUid').val())",
+                ".validate": "newData.hasChildren(['nameKey','displayName','salt','pinHash','stats'])",
+                "nameKey": { ".validate": "newData.isString() && newData.val() === $nameKey" },
+                "displayName": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 14" },
+                "salt": { ".validate": "newData.isString() && newData.val().length === 32 && (!data.exists() || newData.val() === data.val() || auth.uid === root.child('players/sotiris/ownerUid').val())" },
+                "pinHash": { ".validate": "newData.isString() && newData.val().length === 64 && (!data.exists() || newData.val() === data.val() || auth.uid === root.child('players/sotiris/ownerUid').val())" },
+                "ownerUid": { ".validate": "newData.isString() && newData.val().length > 0" },
+                "stats": { ".validate": "newData.hasChildren(['elo','matchesPlayed'])" }
+            }
+        },
+        "leaderboard": {
+            ".read": "auth != null",
+            "$nameKey": {
+                ".write": "auth != null && (!data.exists() || data.child('ownerUid').val() === 'anon' || data.child('ownerUid').val() === auth.uid || auth.uid === root.child('players/sotiris/ownerUid').val())",
+                ".validate": "newData.hasChildren(['displayName','pvpElo','aiElo','ownerUid']) && !newData.hasChild('pinHash') && !newData.hasChild('salt') && newData.child('displayName').isString() && newData.child('pvpElo').isNumber() && newData.child('aiElo').isNumber()"
             }
         },
         "rooms": {
+            ".read": false,
             "$roomCode": {
                 ".read": "auth != null",
-                ".write": "auth != null"
-            }
-        },
-        "_diagnostics": {
-            "$pingId": {
-                ".read": "auth != null",
-                ".write": "auth != null"
+                ".write": "auth != null && (!data.exists() || data.child('hostUid').val() === auth.uid || data.child('guestUid').val() === auth.uid || !data.child('guestUid').exists())"
             }
         }
     }
@@ -2866,17 +3188,29 @@ async function adminChangeUserPin(targetKey) {
 async function testFirebaseConnection() {
     const dot = document.getElementById('fb-status-dot');
     const txt = document.getElementById('fb-status-text');
+    const errBox = document.getElementById('pvp-error-box');
+    if (errBox) errBox.classList.add('hidden');
     if (!rtdb) {
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
         if (txt) txt.textContent = "Server Unavailable";
         return;
     }
     if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse";
-    if (txt) txt.textContent = "Testing Online Server...";
+    if (txt) txt.textContent = "Authenticating & Testing Online Server...";
+
+    const uid = await ensureFirebaseAuth();
+    if (!uid) {
+        if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
+        if (txt) txt.textContent = "Anonymous Auth Disabled";
+        showPvpError("Firebase Anonymous Sign-In failed" + (_fbAuthLastError ? ` (${_fbAuthLastError})` : "") + ". Enable Authentication → Sign-in method → Anonymous in Firebase Console.");
+        return;
+    }
+
     const t0 = performance.now();
-    const pingRef = rtdb.ref(`_diagnostics/ping_${Math.floor(Math.random() * 99999)}`);
+    const safeUid = String(uid).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 14) || 'anon';
+    const pingRef = rtdb.ref(`rooms/_ping_${safeUid}_${Math.floor(Math.random() * 9999)}`);
     try {
-        await pingRef.set({ t: Date.now() });
+        await pingRef.set({ hostUid: uid, t: Date.now() });
         const snap = await pingRef.once('value');
         await pingRef.remove();
         if (snap.exists()) {
@@ -2886,7 +3220,7 @@ async function testFirebaseConnection() {
     } catch (e) {
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
         if (txt) txt.textContent = "Server Access Restricted";
-        showPvpError("Unable to reach multiplayer room server. Please verify your database access rules.");
+        showPvpError("Unable to reach multiplayer room server. Make sure Anonymous Auth is enabled and paste the hardened rules into Firebase Console → Realtime Database → Rules.");
     }
 }
 
@@ -2936,6 +3270,8 @@ function leaveOnlineRoom() {
 
 async function hostOnlineRoom() {
     if (!rtdb) return showPvpError("Multiplayer service unavailable.");
+    const uid = await ensureFirebaseAuth();
+    if (!uid) return showPvpError("Authentication required. Enable Anonymous Sign-In in Firebase Console.");
     leaveOnlineRoom();
     const code = Math.random().toString(36).substring(2, 6).toUpperCase();
     ONLINE.roomCode = code;
@@ -2943,6 +3279,8 @@ async function hostOnlineRoom() {
     ONLINE.roomRef = rtdb.ref(`rooms/${code}`);
     try {
         await ONLINE.roomRef.set({
+            hostUid: uid,
+            guestUid: null,
             hostName: ONLINE.playerName,
             guestName: null,
             homeTeamIdx: selectedTeams[0],
@@ -2959,12 +3297,14 @@ async function hostOnlineRoom() {
         document.getElementById('lobby-room-code').textContent = code;
         listenToLobbyChanges();
     } catch (e) {
-        showPvpError("Could not create room.");
+        showPvpError("Could not create room. Check Firebase rules & Anonymous Auth.");
     }
 }
 
 async function joinOnlineRoom() {
     if (!rtdb) return showPvpError("Multiplayer service unavailable.");
+    const uid = await ensureFirebaseAuth();
+    if (!uid) return showPvpError("Authentication required. Enable Anonymous Sign-In in Firebase Console.");
     leaveOnlineRoom();
     const code = (document.getElementById('join-room-code').value || '').trim().toUpperCase();
     if (code.length < 4) return showPvpError("Enter a valid 4-character room code.");
@@ -2975,14 +3315,14 @@ async function joinOnlineRoom() {
         ONLINE.roomCode = code;
         ONLINE.isHost = false;
         ONLINE.roomRef = ref;
-        await ref.update({ guestName: ONLINE.playerName });
+        await ref.update({ guestUid: uid, guestName: ONLINE.playerName });
         document.getElementById('pvp-step-select').classList.add('hidden');
         document.getElementById('pvp-step-lobby').classList.remove('hidden');
         document.getElementById('lobby-room-code').textContent = code;
         document.getElementById('lobby-start-btn').classList.add('hidden');
         listenToLobbyChanges();
     } catch (e) {
-        showPvpError("Failed to join room.");
+        showPvpError("Failed to join room. Check room code & Firebase permissions.");
     }
 }
 
@@ -13923,6 +14263,8 @@ function togglePauseMatch() {
         MATCH.prevStateBeforePause = MATCH.state;
         MATCH.state = 'PAUSED';
         populateMatchReportModal('MATCH PAUSED');
+        const eloBan = document.getElementById('pause-elo-delta-banner');
+        if (eloBan) eloBan.classList.add('hidden');
         document.getElementById('btn-open-team-mgmt').classList.toggle('hidden', MATCH.prevStateBeforePause === 'PENALTY_SHOOTOUT');
         document.getElementById('btn-start-second-half').classList.add('hidden');
         document.getElementById('btn-resume-match').classList.remove('hidden');
@@ -13938,6 +14280,8 @@ function togglePauseMatch() {
 function openHalftimeModal() {
     const modal = document.getElementById('pause-modal');
     populateMatchReportModal('⏱️ HALF TIME — MATCH STATS');
+    const eloBan = document.getElementById('pause-elo-delta-banner');
+    if (eloBan) eloBan.classList.add('hidden');
     document.getElementById('pause-time-badge').textContent = "HT 45'";
     document.getElementById('btn-open-team-mgmt').classList.remove('hidden');
     document.getElementById('btn-start-second-half').classList.remove('hidden');
@@ -13976,6 +14320,23 @@ function openFulltimeModal() {
     recordMatchResultToProfile();
     const modal = document.getElementById('pause-modal');
     populateMatchReportModal('🏁 FULL TIME — MATCH STATS');
+    const eloBan = document.getElementById('pause-elo-delta-banner');
+    if (eloBan) {
+        const ch = MATCH.lastEloChange;
+        if (ch) {
+            const sign = ch.delta >= 0 ? '+' : '';
+            const icon = ch.kind === 'HUMAN' ? '🌐 HUMAN ELO' : '⚡ AI ELO';
+            const cls = ch.delta > 0
+                ? 'px-4 py-2.5 rounded-xl bg-emerald-950/80 border border-emerald-400/50 text-xs font-black text-center text-emerald-300'
+                : (ch.delta < 0
+                    ? 'px-4 py-2.5 rounded-xl bg-rose-950/80 border border-rose-400/50 text-xs font-black text-center text-rose-300'
+                    : 'px-4 py-2.5 rounded-xl bg-slate-900/95 border border-slate-700 text-xs font-black text-center text-slate-300');
+            eloBan.className = cls;
+            eloBan.textContent = `${icon}: ${ch.prev} → ${ch.next} (${sign}${ch.delta}) • ${ch.myCode} (${ch.myOvr} OVR) vs ${ch.oppCode} (${ch.oppOvr} OVR)`;
+        } else {
+            eloBan.classList.add('hidden');
+        }
+    }
     document.getElementById('btn-open-team-mgmt').classList.add('hidden');
     document.getElementById('btn-start-second-half').classList.add('hidden');
     document.getElementById('btn-resume-match').classList.add('hidden');
@@ -14034,6 +14395,7 @@ function quitToMainMenu() {
     document.getElementById('tournament-hub-screen').classList.add('hidden');
     document.getElementById('menu-screen').classList.remove('hidden');
     updateAuthUI();
+    if (typeof loadMainMenuLeaderboard === 'function') loadMainMenuLeaderboard(false);
 }
 
 function openSettingsModal() {
@@ -14391,6 +14753,7 @@ spawnMatchSquads();
 resetPositionsForKickoff(0);
 document.getElementById('event-banner').classList.add('hidden');
 restoreSavedProfileSession();
+loadMainMenuLeaderboard(false);
 
 let lastFrameTime = performance.now();
 function animate(now) {
