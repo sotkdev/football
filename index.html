@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Football Stars - Competitive Edition V3.0</title>
+<title>Football Stars - Competitive Edition V3.1</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -83,23 +83,27 @@
         🛡️ Admin
     </button>
 
-    <!-- MAIN MENU OVERLAY (Account Login, Profile, Play vs AI, Play vs Player, World Cup, Euro, Leaderboard) -->
-    <div id="menu-screen" class="fixed inset-0 z-30 flex items-center justify-center p-3 md:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
-        <div class="w-full max-w-4xl rounded-3xl glass-panel p-5 md:p-7 border border-emerald-500/25 my-auto space-y-5 max-h-[96vh] overflow-y-auto">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-4 border-b border-slate-800">
+    <!-- MAIN MENU OVERLAY (Account Login, Profile, Leaderboard, Play vs AI, Play vs Player, World Cup, Euro) -->
+    <div id="menu-screen" class="fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-3xl rounded-3xl glass-panel p-6 md:p-8 border border-emerald-500/25 my-auto space-y-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 border-b border-slate-800">
                 <div class="text-center md:text-left flex items-center justify-center md:justify-start gap-2.5">
                     <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
                         FOOTBALL <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">STARS</span>
                     </h1>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V3.0</span>
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V3.1</span>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-2">
-                    <button id="menu-profile-btn" onclick="openProfileModal()" class="btn-arcade flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-xs font-black uppercase tracking-wider text-emerald-300 border border-emerald-400/40">
+                    <button id="menu-leaderboard-btn" onclick="openLeaderboardModal()" class="btn-arcade flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-xs font-black uppercase tracking-wider text-amber-300 border border-amber-400/45">
+                        <span>🏆</span>
+                        <span>Leaderboard</span>
+                    </button>
+                    <button id="menu-profile-btn" onclick="openProfileModal()" class="btn-arcade flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-xs font-black uppercase tracking-wider text-emerald-300 border border-emerald-400/40">
                         <span id="menu-profile-btn-avatar" class="w-5 h-5 rounded-full overflow-hidden inline-flex items-center justify-center bg-slate-900">👤</span>
                         <span>Profile</span>
                     </button>
-                    <button onclick="openSettingsModal()" class="btn-arcade px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-black uppercase tracking-wider text-slate-200 border border-slate-600">
-                        ⚙️ Settings & Controls
+                    <button onclick="openSettingsModal()" class="btn-arcade px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-black uppercase tracking-wider text-slate-200 border border-slate-600">
+                        ⚙️ Settings
                     </button>
                 </div>
             </div>
@@ -181,47 +185,51 @@
                     <span class="text-3xl group-hover:translate-x-1 transition-transform">▶</span>
                 </button>
             </div>
+        </div>
+    </div>
 
-            <!-- MAIN MENU GLOBAL LEADERBOARD (2 SECTIONS: HUMAN ELO & AI ELO) -->
-            <div id="menu-leaderboard-section" class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3 shadow-inner">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-800/90">
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-lg">🏆</span>
-                        <div>
-                            <div class="text-xs font-black uppercase tracking-wider text-white">Global Player Leaderboard</div>
-                            <div id="lb-status-subtitle" class="text-[10px] font-bold text-slate-400">Loading ranked players...</div>
-                        </div>
+    <!-- GLOBAL LEADERBOARD POP-UP MODAL (2 SECTIONS: HUMAN ELO & AI ELO) -->
+    <div id="leaderboard-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 md:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="w-full max-w-4xl rounded-3xl glass-panel p-5 md:p-6 border border-amber-400/40 my-auto max-h-[92vh] flex flex-col space-y-4 shadow-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/50 flex items-center justify-center text-2xl shrink-0">🏆</div>
+                    <div>
+                        <div class="text-[10px] font-black uppercase tracking-widest text-amber-400">COMPETITIVE RANKINGS</div>
+                        <h2 class="text-2xl font-black text-white uppercase tracking-tight">Global Leaderboard</h2>
+                        <div id="lb-status-subtitle" class="text-[11px] font-bold text-slate-400">Loading ranked players...</div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <input id="lb-search-input" type="text" placeholder="Filter player..." oninput="renderMainMenuLeaderboard()"
-                            class="bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-1.5 text-[11px] font-bold text-white w-36 sm:w-44 focus:outline-none">
-                        <button onclick="loadMainMenuLeaderboard(true)" class="btn-arcade px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-black uppercase text-emerald-300 shrink-0">
-                            ↻ Refresh
-                        </button>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <input id="lb-search-input" name="lb_filter_query" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="Filter player..." oninput="renderMainMenuLeaderboard()"
+                        class="bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-white w-40 sm:w-48 focus:outline-none">
+                    <button onclick="loadMainMenuLeaderboard(true)" class="btn-arcade px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-black uppercase text-emerald-300 shrink-0">
+                        ↻ Refresh
+                    </button>
+                    <button onclick="closeLeaderboardModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-black">✕</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 min-h-0">
+                <!-- SECTION 1: HUMAN (PVP) ELO LEADERBOARD -->
+                <div class="rounded-2xl bg-slate-950/85 border border-cyan-500/35 p-3.5 flex flex-col min-h-0">
+                    <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-800 shrink-0">
+                        <span class="text-xs font-black uppercase tracking-wider text-cyan-300">🌐 Human ELO Leaderboard</span>
+                        <span id="lb-human-count" class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/30 text-[10px] font-black text-cyan-200">0 Players</span>
+                    </div>
+                    <div id="lb-human-list" class="space-y-2 max-h-[54vh] overflow-y-auto pr-1">
+                        <div class="text-center text-xs font-bold text-slate-500 py-8">Loading Human ELO rankings...</div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <!-- SECTION 1: HUMAN (PVP) ELO LEADERBOARD -->
-                    <div class="rounded-2xl bg-slate-950/80 border border-cyan-500/30 p-3 flex flex-col">
-                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
-                            <span class="text-xs font-black uppercase tracking-wider text-cyan-300">🌐 Human ELO Leaderboard</span>
-                            <span id="lb-human-count" class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/30 text-[10px] font-black text-cyan-200">0 Players</span>
-                        </div>
-                        <div id="lb-human-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
-                            <div class="text-center text-[11px] font-bold text-slate-500 py-6">Loading Human ELO rankings...</div>
-                        </div>
+                <!-- SECTION 2: AI ELO LEADERBOARD -->
+                <div class="rounded-2xl bg-slate-950/85 border border-emerald-500/35 p-3.5 flex flex-col min-h-0">
+                    <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-800 shrink-0">
+                        <span class="text-xs font-black uppercase tracking-wider text-emerald-300">⚡ AI ELO Leaderboard</span>
+                        <span id="lb-ai-count" class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-black text-emerald-200">0 Players</span>
                     </div>
-
-                    <!-- SECTION 2: AI ELO LEADERBOARD -->
-                    <div class="rounded-2xl bg-slate-950/80 border border-emerald-500/30 p-3 flex flex-col">
-                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
-                            <span class="text-xs font-black uppercase tracking-wider text-emerald-300">⚡ AI ELO Leaderboard</span>
-                            <span id="lb-ai-count" class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-black text-emerald-200">0 Players</span>
-                        </div>
-                        <div id="lb-ai-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
-                            <div class="text-center text-[11px] font-bold text-slate-500 py-6">Loading AI ELO rankings...</div>
-                        </div>
+                    <div id="lb-ai-list" class="space-y-2 max-h-[54vh] overflow-y-auto pr-1">
+                        <div class="text-center text-xs font-bold text-slate-500 py-8">Loading AI ELO rankings...</div>
                     </div>
                 </div>
             </div>
@@ -958,7 +966,7 @@
             <!-- Summary + Search -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
                 <div id="admin-summary-badges" class="flex flex-wrap gap-2 text-xs font-black"></div>
-                <input id="admin-user-search" type="text" placeholder="Search player name..." oninput="renderAdminUserRows()"
+                <input id="admin-user-search" name="admin_filter_query" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="Search player name..." oninput="renderAdminUserRows()"
                     class="bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs font-bold text-white w-full sm:w-56 focus:outline-none">
             </div>
 
@@ -2984,6 +2992,23 @@ function _renderLeaderboardColumn(listEl, countEl, rows, mode) {
             </div>
         </div>`;
     }).join('');
+}
+
+function openLeaderboardModal() {
+    const inp = document.getElementById('lb-search-input');
+    if (inp) {
+        inp.value = '';
+        inp.setAttribute('readonly', 'readonly');
+    }
+    const modal = document.getElementById('leaderboard-modal');
+    if (modal) modal.classList.remove('hidden');
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+    loadMainMenuLeaderboard(true);
+}
+
+function closeLeaderboardModal() {
+    const modal = document.getElementById('leaderboard-modal');
+    if (modal) modal.classList.add('hidden');
 }
 
 function renderMainMenuLeaderboard() {
