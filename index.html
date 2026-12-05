@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Football Stars - Competitive Edition V3.1</title>
+<title>Football Stars - Competitive Edition V4.2</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -91,7 +91,7 @@
                     <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
                         FOOTBALL <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">STARS</span>
                     </h1>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V3.1</span>
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V4.2</span>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     <button id="menu-leaderboard-btn" onclick="openLeaderboardModal()" class="btn-arcade flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-xs font-black uppercase tracking-wider text-amber-300 border border-amber-400/45">
@@ -646,7 +646,7 @@
 
     <!-- SETTINGS & CONTROLS MODAL (MAIN MENU ONLY) -->
     <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
-        <div class="w-full max-w-lg rounded-3xl glass-panel p-6 border border-slate-700 my-auto max-h-[92vh] overflow-y-auto">
+        <div class="w-full max-w-xl rounded-3xl glass-panel p-5 md:p-6 border border-slate-700 my-auto max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
                 <h2 class="text-lg font-black text-white uppercase">⚙️ Match Settings & Controls</h2>
                 <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-black">✕</button>
@@ -721,26 +721,61 @@
                         📱 AUTO / OFF
                     </button>
                 </div>
-                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1.5 text-slate-300">
-                    <div class="font-black text-white uppercase mb-1">⌨️ Keyboard Controls</div>
-                    <div><strong class="text-emerald-400">Move:</strong> Arrow Keys</div>
-                    <div><strong class="text-emerald-400">Shoot / Clear (Hold for 4-Bar Power):</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">D</kbd> or <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Space</kbd></div>
-                    <div><strong class="text-emerald-400">Short Pass / Standing Tackle:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">S</kbd></div>
-                    <div><strong class="text-emerald-400">Through Ball / Switch Defender:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">W</kbd> or <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Q</kbd></div>
-                    <div><strong class="text-emerald-400">Lob Cross / Sliding Tackle:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">A</kbd></div>
-                    <div><strong class="text-emerald-400">Sprint Boost:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Shift</kbd> • <strong class="text-amber-300">Tactics:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">1</kbd> Def / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">2</kbd> Bal / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">3</kbd> Att</div>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-cyan-500/25 space-y-1.5 text-slate-300">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="font-black text-white uppercase">🎮 Controller (Xbox / PlayStation)</span>
-                        <span id="controller-status-badge" class="px-2 py-0.5 rounded-md bg-slate-800 text-[10px] font-black text-slate-400 uppercase">No Controller</span>
+
+                <!-- INTERACTIVE PER-PLAYER CUSTOM KEYBOARD & CONTROLLER CONTROLS -->
+                <div class="p-3.5 rounded-2xl bg-slate-900/95 border border-emerald-500/30 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
+                        <div>
+                            <div class="font-black text-white uppercase tracking-wide">🎛️ Customize Controls</div>
+                            <div id="controls-profile-label" class="text-[10px] font-bold text-slate-400">Saved per player profile • Click any binding to change</div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button id="ctrl-tab-kb" type="button" onclick="setControlsEditorTab('KEYBOARD')" class="px-3 py-1.5 rounded-lg text-[11px] font-black uppercase bg-emerald-500 text-slate-950">
+                                ⌨️ Keyboard
+                            </button>
+                            <button id="ctrl-tab-pad" type="button" onclick="setControlsEditorTab('CONTROLLER')" class="px-3 py-1.5 rounded-lg text-[11px] font-black uppercase bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">
+                                🎮 Controller
+                            </button>
+                        </div>
                     </div>
-                    <div><strong class="text-cyan-400">Move / Penalty Aim:</strong> Left Stick or D-Pad</div>
-                    <div><strong class="text-cyan-400">Shoot / Clear (Hold Power):</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">B / ○</kbd></div>
-                    <div><strong class="text-cyan-400">Short Pass / Standing Tackle:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">A / ✕</kbd></div>
-                    <div><strong class="text-cyan-400">Through Ball / Switch Defender:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Y / △</kbd> or <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">LB / L1</kbd></div>
-                    <div><strong class="text-cyan-400">Lob Cross / Sliding Tackle:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">X / □</kbd></div>
-                    <div><strong class="text-cyan-400">Sprint:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">RT / R2</kbd> or <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">RB / R1</kbd> • <strong class="text-amber-300">Tactics:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Select</kbd> • <strong class="text-slate-200">Pause:</strong> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">Start</kbd></div>
+
+                    <div id="rebind-prompt-banner" class="hidden p-2.5 rounded-xl bg-amber-400/15 border border-amber-400/60 text-amber-200 text-[11px] font-black flex items-center justify-between gap-2">
+                        <span id="rebind-prompt-text">Press any key to bind...</span>
+                        <button type="button" onclick="cancelActiveRebind()" class="px-2 py-0.5 rounded bg-slate-900 text-slate-200 text-[10px] font-black uppercase border border-slate-700">Cancel</button>
+                    </div>
+
+                    <!-- KEYBOARD CUSTOMIZATION PANEL -->
+                    <div id="controls-panel-kb" class="space-y-2">
+                        <div id="kb-bindings-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[10px] text-slate-400 font-bold">
+                            <span>Tactics: <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-amber-300">1</kbd> Def / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-amber-300">2</kbd> Bal / <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-amber-300">3</kbd> Att</span>
+                            <button type="button" onclick="resetCustomControls('KEYBOARD')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300 font-black uppercase border border-slate-700">
+                                ↺ Reset Keys
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CONTROLLER CUSTOMIZATION PANEL -->
+                    <div id="controls-panel-pad" class="hidden space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/80 p-2 rounded-xl border border-slate-800">
+                            <span id="controller-status-badge" class="px-2 py-0.5 rounded-md bg-slate-800 text-[10px] font-black text-slate-400 uppercase">No Controller</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="applyControllerPreset('CLASSIC')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-[10px] font-black uppercase border border-cyan-500/30" title="B/○ Shoot, A/✕ Pass, X/□ Cross">
+                                    Classic
+                                </button>
+                                <button type="button" onclick="applyControllerPreset('ALTERNATE')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-[10px] font-black uppercase border border-cyan-500/30" title="X/□ Shoot, A/✕ Pass, B/○ Cross">
+                                    PES / Alt
+                                </button>
+                                <button type="button" onclick="resetCustomControls('CONTROLLER')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300 text-[10px] font-black uppercase border border-slate-700">
+                                    ↺ Reset
+                                </button>
+                            </div>
+                        </div>
+                        <div id="pad-bindings-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+                        <div class="text-[10px] font-bold text-slate-400 pt-1">
+                            Move / Penalty Aim: <span class="text-cyan-300">Left Stick or D-Pad</span> • Click any button above, then press a button on your controller to bind it.
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1670,8 +1705,311 @@ function createDefaultStats() {
         subsMade: 0,
         rainSnowWins: 0,
         comebackWins: 0,
-        achievements: {}
+        achievements: {},
+        controls: createDefaultControls()
     };
+}
+
+const CONTROLS_STORAGE_PREFIX = 'football_stars_controls_v42_';
+
+function createDefaultControls() {
+    return {
+        kb: {
+            moveUp: 'ArrowUp',
+            moveDown: 'ArrowDown',
+            moveLeft: 'ArrowLeft',
+            moveRight: 'ArrowRight',
+            shoot: 'KeyD',
+            pass: 'KeyS',
+            through: 'KeyW',
+            cross: 'KeyA',
+            switchPlayer: 'KeyQ',
+            sprint: 'ShiftLeft',
+            pause: 'Escape'
+        },
+        pad: {
+            shoot: 1,        // B / Circle
+            pass: 0,         // A / Cross
+            through: 3,      // Y / Triangle
+            cross: 2,        // X / Square
+            switchPlayer: 4, // LB / L1
+            sprint: 7,       // RT / R2
+            tactics: 8,      // Select / Share
+            pause: 9         // Start / Options
+        }
+    };
+}
+
+function sanitizeControlsObject(raw) {
+    const def = createDefaultControls();
+    const src = (raw && typeof raw === 'object') ? raw : {};
+    const kb = Object.assign({}, def.kb);
+    if (src.kb && typeof src.kb === 'object') {
+        Object.keys(def.kb).forEach(k => {
+            if (typeof src.kb[k] === 'string' && src.kb[k].length > 0 && src.kb[k].length <= 24) {
+                kb[k] = src.kb[k];
+            }
+        });
+    }
+    const pad = Object.assign({}, def.pad);
+    if (src.pad && typeof src.pad === 'object') {
+        Object.keys(def.pad).forEach(k => {
+            const n = Number(src.pad[k]);
+            if (Number.isInteger(n) && n >= 0 && n <= 17) {
+                pad[k] = n;
+            }
+        });
+    }
+    return { kb, pad };
+}
+
+let ACTIVE_CONTROLS = (function initControls() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(CONTROLS_STORAGE_PREFIX + 'guest') || 'null');
+        if (raw) return sanitizeControlsObject(raw);
+    } catch (e) {}
+    return createDefaultControls();
+})();
+
+const KB_ACTION_META = [
+    { key: 'moveUp',       label: 'Move Up' },
+    { key: 'moveDown',     label: 'Move Down' },
+    { key: 'moveLeft',     label: 'Move Left' },
+    { key: 'moveRight',    label: 'Move Right' },
+    { key: 'shoot',        label: 'Shoot / Clear / Header' },
+    { key: 'pass',         label: 'Short Pass / Tackle' },
+    { key: 'through',      label: 'Through Ball' },
+    { key: 'cross',        label: 'Lob Cross / Slide' },
+    { key: 'switchPlayer', label: 'Switch Defender' },
+    { key: 'sprint',       label: 'Sprint Boost' },
+    { key: 'pause',        label: 'Pause / Menu' }
+];
+
+const PAD_ACTION_META = [
+    { key: 'shoot',        label: 'Shoot / Clear / Header' },
+    { key: 'pass',         label: 'Short Pass / Tackle' },
+    { key: 'through',      label: 'Through Ball' },
+    { key: 'cross',        label: 'Lob Cross / Slide' },
+    { key: 'switchPlayer', label: 'Switch Defender' },
+    { key: 'sprint',       label: 'Sprint Boost' },
+    { key: 'tactics',      label: 'Cycle Tactics' },
+    { key: 'pause',        label: 'Pause / Resume' }
+];
+
+const REBIND_STATE = {
+    active: false,
+    device: null,   // 'KEYBOARD' | 'CONTROLLER'
+    action: null,
+    tab: 'KEYBOARD',
+    ignoreHeldButtons: null
+};
+
+function formatKeyCodeLabel(code) {
+    if (!code) return '—';
+    const map = {
+        ArrowUp: '↑ Up', ArrowDown: '↓ Down', ArrowLeft: '← Left', ArrowRight: '→ Right',
+        Space: 'Space', ShiftLeft: 'L-Shift', ShiftRight: 'R-Shift',
+        ControlLeft: 'L-Ctrl', ControlRight: 'R-Ctrl', AltLeft: 'L-Alt', AltRight: 'R-Alt',
+        Enter: 'Enter', Escape: 'Esc', Tab: 'Tab', Backspace: 'Bksp'
+    };
+    if (map[code]) return map[code];
+    if (code.startsWith('Key')) return code.slice(3);
+    if (code.startsWith('Digit')) return code.slice(5);
+    if (code.startsWith('Numpad')) return 'Num ' + code.slice(6);
+    return code;
+}
+
+function formatGamepadBtnLabel(idx) {
+    const map = {
+        0: 'A / ✕', 1: 'B / ○', 2: 'X / □', 3: 'Y / △',
+        4: 'LB / L1', 5: 'RB / R1', 6: 'LT / L2', 7: 'RT / R2',
+        8: 'Select / Share', 9: 'Start / Opt', 10: 'L3', 11: 'R3',
+        12: 'D-Up', 13: 'D-Down', 14: 'D-Left', 15: 'D-Right', 16: 'Home'
+    };
+    return map[idx] ? `${map[idx]} (${idx})` : `Btn ${idx}`;
+}
+
+function loadActiveControlsForCurrentPlayer() {
+    const storageKey = CONTROLS_STORAGE_PREFIX + ((PROFILE.loggedIn && PROFILE.nameKey) ? PROFILE.nameKey : 'guest');
+    if (PROFILE.loggedIn && PROFILE.stats && PROFILE.stats.controls) {
+        ACTIVE_CONTROLS = sanitizeControlsObject(PROFILE.stats.controls);
+    } else {
+        try {
+            const raw = JSON.parse(localStorage.getItem(storageKey) || 'null');
+            ACTIVE_CONTROLS = raw ? sanitizeControlsObject(raw) : createDefaultControls();
+        } catch (e) {
+            ACTIVE_CONTROLS = createDefaultControls();
+        }
+    }
+    renderControlsEditorUI();
+}
+
+function saveActiveControlsForCurrentPlayer() {
+    ACTIVE_CONTROLS = sanitizeControlsObject(ACTIVE_CONTROLS);
+    const storageKey = CONTROLS_STORAGE_PREFIX + ((PROFILE.loggedIn && PROFILE.nameKey) ? PROFILE.nameKey : 'guest');
+    try { localStorage.setItem(storageKey, JSON.stringify(ACTIVE_CONTROLS)); } catch (e) {}
+    if (PROFILE.loggedIn && PROFILE.nameKey) {
+        PROFILE.stats.controls = sanitizeControlsObject(ACTIVE_CONTROLS);
+        saveCurrentProfileStats();
+    }
+    renderControlsEditorUI();
+}
+
+function setControlsEditorTab(tab) {
+    cancelActiveRebind();
+    REBIND_STATE.tab = (tab === 'CONTROLLER') ? 'CONTROLLER' : 'KEYBOARD';
+    const isKb = REBIND_STATE.tab === 'KEYBOARD';
+    const kbTab = document.getElementById('ctrl-tab-kb');
+    const padTab = document.getElementById('ctrl-tab-pad');
+    const kbPanel = document.getElementById('controls-panel-kb');
+    const padPanel = document.getElementById('controls-panel-pad');
+    if (kbTab) kbTab.className = isKb ? 'px-3 py-1.5 rounded-lg text-[11px] font-black uppercase bg-emerald-500 text-slate-950' : 'px-3 py-1.5 rounded-lg text-[11px] font-black uppercase bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700';
+    if (padTab) padTab.className = !isKb ? 'px-3 py-1.5 rounded-lg text-[11px] font-black uppercase bg-cyan-400 text-slate-950' : 'px-3 py-1.5 rounded-lg text-[11px] font-black uppercase bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700';
+    if (kbPanel) kbPanel.classList.toggle('hidden', !isKb);
+    if (padPanel) padPanel.classList.toggle('hidden', isKb);
+    renderControlsEditorUI();
+}
+
+function startControlRebind(device, actionKey) {
+    REBIND_STATE.active = true;
+    REBIND_STATE.device = device;
+    REBIND_STATE.action = actionKey;
+    REBIND_STATE.ignoreHeldButtons = null;
+    if (device === 'CONTROLLER') {
+        const gp = (typeof getActiveGamepad === 'function') ? getActiveGamepad() : null;
+        if (gp && gp.buttons) {
+            REBIND_STATE.ignoreHeldButtons = gp.buttons.map(b => !!(b && (b.pressed || b.value > 0.25)));
+        }
+    }
+    const metaList = (device === 'CONTROLLER') ? PAD_ACTION_META : KB_ACTION_META;
+    const meta = metaList.find(m => m.key === actionKey);
+    const label = meta ? meta.label : actionKey;
+    const banner = document.getElementById('rebind-prompt-banner');
+    const txt = document.getElementById('rebind-prompt-text');
+    if (txt) {
+        txt.textContent = (device === 'CONTROLLER')
+            ? `🎮 Press any controller button for "${label}"...`
+            : `⌨️ Press any key for "${label}"...`;
+    }
+    if (banner) banner.classList.remove('hidden');
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+    renderControlsEditorUI();
+}
+
+function cancelActiveRebind() {
+    REBIND_STATE.active = false;
+    REBIND_STATE.device = null;
+    REBIND_STATE.action = null;
+    REBIND_STATE.ignoreHeldButtons = null;
+    const banner = document.getElementById('rebind-prompt-banner');
+    if (banner) banner.classList.add('hidden');
+    renderControlsEditorUI();
+}
+
+function commitKeyboardRebind(code) {
+    if (!REBIND_STATE.active || REBIND_STATE.device !== 'KEYBOARD') return;
+    const targetAction = REBIND_STATE.action;
+    if (code === 'Escape' && targetAction !== 'pause') {
+        cancelActiveRebind();
+        return;
+    }
+    const prevCode = ACTIVE_CONTROLS.kb[targetAction];
+    // Swap cleanly if another keyboard action already uses this key
+    Object.keys(ACTIVE_CONTROLS.kb).forEach(other => {
+        if (other !== targetAction && ACTIVE_CONTROLS.kb[other] === code) {
+            ACTIVE_CONTROLS.kb[other] = prevCode;
+        }
+    });
+    ACTIVE_CONTROLS.kb[targetAction] = code;
+    cancelActiveRebind();
+    saveActiveControlsForCurrentPlayer();
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+}
+
+function commitGamepadRebind(btnIdx) {
+    if (!REBIND_STATE.active || REBIND_STATE.device !== 'CONTROLLER') return;
+    const targetAction = REBIND_STATE.action;
+    const prevBtn = ACTIVE_CONTROLS.pad[targetAction];
+    // Swap cleanly if another controller action already uses this button
+    Object.keys(ACTIVE_CONTROLS.pad).forEach(other => {
+        if (other !== targetAction && ACTIVE_CONTROLS.pad[other] === btnIdx) {
+            ACTIVE_CONTROLS.pad[other] = prevBtn;
+        }
+    });
+    ACTIVE_CONTROLS.pad[targetAction] = btnIdx;
+    cancelActiveRebind();
+    saveActiveControlsForCurrentPlayer();
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+}
+
+function applyControllerPreset(preset) {
+    cancelActiveRebind();
+    if (preset === 'ALTERNATE') {
+        // Classic PES / FIFA Alternate: X/Square = Shoot, A/Cross = Pass, B/Circle = Cross, Y/Triangle = Through
+        ACTIVE_CONTROLS.pad = Object.assign(createDefaultControls().pad, {
+            shoot: 2,
+            cross: 1,
+            pass: 0,
+            through: 3,
+            switchPlayer: 4,
+            sprint: 7,
+            tactics: 8,
+            pause: 9
+        });
+    } else {
+        ACTIVE_CONTROLS.pad = createDefaultControls().pad;
+    }
+    saveActiveControlsForCurrentPlayer();
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+}
+
+function resetCustomControls(device) {
+    cancelActiveRebind();
+    const def = createDefaultControls();
+    if (device === 'KEYBOARD') ACTIVE_CONTROLS.kb = def.kb;
+    else if (device === 'CONTROLLER') ACTIVE_CONTROLS.pad = def.pad;
+    else ACTIVE_CONTROLS = def;
+    saveActiveControlsForCurrentPlayer();
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+}
+
+function renderControlsEditorUI() {
+    const profLbl = document.getElementById('controls-profile-label');
+    if (profLbl) {
+        profLbl.textContent = (PROFILE.loggedIn && PROFILE.displayName)
+            ? `Custom layout saved for ${PROFILE.displayName} • Click any binding to change`
+            : 'Custom layout saved locally (sign in to sync to your profile)';
+    }
+
+    const kbGrid = document.getElementById('kb-bindings-grid');
+    if (kbGrid) {
+        kbGrid.innerHTML = KB_ACTION_META.map(m => {
+            const listening = REBIND_STATE.active && REBIND_STATE.device === 'KEYBOARD' && REBIND_STATE.action === m.key;
+            const keyLbl = listening ? 'PRESS KEY...' : formatKeyCodeLabel(ACTIVE_CONTROLS.kb[m.key]);
+            const btnCls = listening
+                ? 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-[10px] uppercase animate-pulse border border-amber-200'
+                : 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 font-black text-[10px] uppercase border border-slate-700 transition';
+            return `<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-950/85 border border-slate-800">
+                <span class="text-[11px] font-bold text-slate-300 truncate">${m.label}</span>
+                <button type="button" data-rebind-kb="${m.key}" onclick="startControlRebind('KEYBOARD', '${m.key}')" class="${btnCls} shrink-0">${keyLbl}</button>
+            </div>`;
+        }).join('');
+    }
+
+    const padGrid = document.getElementById('pad-bindings-grid');
+    if (padGrid) {
+        padGrid.innerHTML = PAD_ACTION_META.map(m => {
+            const listening = REBIND_STATE.active && REBIND_STATE.device === 'CONTROLLER' && REBIND_STATE.action === m.key;
+            const btnLbl = listening ? 'PRESS BTN...' : formatGamepadBtnLabel(ACTIVE_CONTROLS.pad[m.key]);
+            const btnCls = listening
+                ? 'px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 font-black text-[10px] uppercase animate-pulse border border-cyan-200'
+                : 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 text-cyan-300 font-black text-[10px] uppercase border border-slate-700 transition';
+            return `<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-950/85 border border-slate-800">
+                <span class="text-[11px] font-bold text-slate-300 truncate">${m.label}</span>
+                <button type="button" data-rebind-pad="${m.key}" onclick="startControlRebind('CONTROLLER', '${m.key}')" class="${btnCls} shrink-0">${btnLbl}</button>
+            </div>`;
+        }).join('');
+    }
 }
 
 function getRankFromElo(elo) {
@@ -1812,6 +2150,7 @@ function sanitizeStatsObject(raw) {
         });
     }
     s.achievements = cleanAch;
+    s.controls = sanitizeControlsObject(s.controls);
     return s;
 }
 
@@ -1898,6 +2237,7 @@ function applyLoggedInProfile(rec) {
 
     evaluateCareerAchievements(true);
     updateProfileAchievementsBadgeUI();
+    loadActiveControlsForCurrentPlayer();
     updateAuthUI();
     if (rtdb && PROFILE.nameKey) {
         ensureFirebaseAuth().then(() => {
@@ -1925,6 +2265,7 @@ function logoutCurrentProfile() {
     try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
     const inp = document.getElementById('main-menu-player-name');
     if (inp) inp.value = '';
+    loadActiveControlsForCurrentPlayer();
     updateAuthUI();
     if (typeof loadMainMenuLeaderboard === 'function') loadMainMenuLeaderboard(false);
 }
@@ -3503,6 +3844,13 @@ function broadcastHostSnapshot(nowMs) {
 function queueGuestOnlineAction(action, power = 0.65) {
     if (!(MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost)) return;
     ONLINE.p2ActionSeq++;
+    const now = performance.now();
+    ONLINE.pendingGuestAction = {
+        action,
+        power: _r2(power),
+        seq: ONLINE.p2ActionSeq,
+        expiresAt: now + 260
+    };
     const inp = getPlayerInputVector();
     const payload = {
         x: _r2(inp.x),
@@ -3513,7 +3861,7 @@ function queueGuestOnlineAction(action, power = 0.65) {
         seq: ONLINE.p2ActionSeq,
         ts: Date.now()
     };
-    ONLINE.lastInputSend = performance.now();
+    ONLINE.lastInputSend = now;
     if (ONLINE.roomRef) {
         try { ONLINE.roomRef.child('p2Input').set(payload); } catch (e) {}
     }
@@ -3524,13 +3872,14 @@ function sendGuestInputToHost(nowMs) {
     if ((nowMs - ONLINE.lastInputSend) < ONLINE.syncIntervalMs) return;
     ONLINE.lastInputSend = nowMs;
     const inp = getPlayerInputVector();
+    const pending = (ONLINE.pendingGuestAction && nowMs < ONLINE.pendingGuestAction.expiresAt) ? ONLINE.pendingGuestAction : null;
     const payload = {
         x: _r2(inp.x),
         z: _r2(inp.z),
         sprint: !!inp.sprint,
-        action: null,
-        power: 0.65,
-        seq: ONLINE.p2ActionSeq,
+        action: pending ? pending.action : null,
+        power: pending ? pending.power : 0.65,
+        seq: pending ? pending.seq : ONLINE.p2ActionSeq,
         ts: Date.now()
     };
     try { ONLINE.roomRef.child('p2Input').set(payload); } catch (e) {}
@@ -8134,6 +8483,10 @@ function resetPositionsForKickoff(kickingTeamIdx) {
     CHARGE.active = false;
     CHARGE.power = 0;
     CHARGE.displayPower = 0;
+    CHARGE.kicker = null;
+    CHARGE.source = null;
+    CHARGE.padBtn = -1;
+    clearPendingUserKick();
 
     players.forEach(p => {
         const sideSign = getTeamAttackSign(p.teamIdx);
@@ -8207,8 +8560,48 @@ const CHARGE = {
     holdTime: 0,
     power: 0,
     displayPower: 0,
-    fadeTimer: 0
+    fadeTimer: 0,
+    source: null, // 'KEYBOARD' | 'GAMEPAD' | 'TOUCH'
+    padBtn: -1
 };
+
+// Short 0.35s input buffer so pressing Pass/Through or releasing a charged Shoot/Cross right as the ball arrives ALWAYS executes!
+const PENDING_USER_KICK = {
+    active: false,
+    type: null,
+    power: 0.6,
+    timer: 0
+};
+
+function clearPendingUserKick() {
+    PENDING_USER_KICK.active = false;
+    PENDING_USER_KICK.type = null;
+    PENDING_USER_KICK.timer = 0;
+}
+
+function fireOrBufferUserKick(actionType, power, preferredKicker = null) {
+    const striker = getStrikingUserPlayer() || (BALL.owner && BALL.owner.teamIdx === 0 ? BALL.owner : null);
+    if (striker) {
+        clearPendingUserKick();
+        executeKick(striker, actionType, power);
+        return true;
+    }
+    // Check if preferredKicker / CHARGE.kicker or controlled player is within generous strike reach of a loose ball
+    const fallback = preferredKicker || CHARGE.kicker || controlledPlayer[0];
+    if (fallback && fallback.teamIdx === 0 && !BALL.owner && Math.hypot(BALL.x - fallback.x, BALL.z - fallback.z) <= 2.65 && BALL.y < 1.85) {
+        clearPendingUserKick();
+        BALL.owner = fallback;
+        controlledPlayer[0] = fallback;
+        executeKick(fallback, actionType, power);
+        return true;
+    }
+    // Buffer kick briefly (0.35s) so it fires automatically the instant the arriving pass reaches our player!
+    PENDING_USER_KICK.active = true;
+    PENDING_USER_KICK.type = actionType;
+    PENDING_USER_KICK.power = Math.max(0.16, Math.min(1.0, power));
+    PENDING_USER_KICK.timer = 0.35;
+    return false;
+}
 
 const TOUCH_INPUT = { x: 0, z: 0 };
 
@@ -8223,12 +8616,14 @@ function getStrikingUserPlayer() {
         return null;
     }
     const u = controlledPlayer[0];
-    if (u && !BALL.owner && Math.hypot(BALL.x - u.x, BALL.z - u.z) < 1.95 && BALL.y < 1.55) {
-        BALL.owner = u;
-        return u;
+    if (u && !BALL.owner && Math.hypot(BALL.x - u.x, BALL.z - u.z) < 2.35 && BALL.y < 1.65) {
+        if (!(u === BALL.lastKicker && BALL.kickIgnoreTimer > 0)) {
+            BALL.owner = u;
+            return u;
+        }
     }
     // Check if any Home teammate is right on a loose ball
-    const nearMate = players.find(p => p.teamIdx === 0 && !BALL.owner && Math.hypot(BALL.x - p.x, BALL.z - p.z) < 1.55 && BALL.y < 1.55);
+    const nearMate = players.find(p => p.teamIdx === 0 && !BALL.owner && Math.hypot(BALL.x - p.x, BALL.z - p.z) < 1.85 && BALL.y < 1.65 && !(p === BALL.lastKicker && BALL.kickIgnoreTimer > 0));
     if (nearMate) {
         controlledPlayer[0] = nearMate;
         BALL.owner = nearMate;
@@ -8381,29 +8776,59 @@ function tryUserHeaderOrQueue() {
     return true;
 }
 
+function isCustomKeyMatch(eCode, actionKey) {
+    const bound = ACTIVE_CONTROLS && ACTIVE_CONTROLS.kb ? ACTIVE_CONTROLS.kb[actionKey] : null;
+    if (bound && eCode === bound) return true;
+    // Allow Space as secondary Shoot key when default KeyD is kept and Space isn't bound elsewhere
+    if (actionKey === 'shoot' && eCode === 'Space' && bound === 'KeyD') {
+        const usedByOther = Object.values(ACTIVE_CONTROLS.kb).includes('Space');
+        if (!usedByOther) return true;
+    }
+    return false;
+}
+
 window.addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
     const code = e.code;
+
+    // Live keyboard control rebinding capture in Settings & Controls
+    if (REBIND_STATE.active && REBIND_STATE.device === 'KEYBOARD') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!e.repeat) commitKeyboardRebind(code);
+        return;
+    }
+
     KEYS[k] = true;
     CODES[code] = true;
 
-    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) {
+    const kb = ACTIVE_CONTROLS.kb;
+    if ([kb.moveUp, kb.moveDown, kb.moveLeft, kb.moveRight, 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
         if (document.activeElement?.tagName !== 'INPUT') e.preventDefault();
     }
 
+    if (document.activeElement?.tagName === 'INPUT') return;
+
+    // Custom Pause / Resume key (default Escape)
+    if (!e.repeat && isCustomKeyMatch(code, 'pause')) {
+        if (MATCH.state === 'PLAYING' || MATCH.state === 'PAUSED' || MATCH.state === 'GOAL_REPLAY' || MATCH.state === 'PENALTY_SHOOTOUT') {
+            togglePauseMatch();
+            return;
+        }
+    }
+
     if (MATCH.state === 'GOAL_REPLAY') {
-        // Allow skipping replay after watching at least 0.6s if Space or Enter is pressed
-        if (REPLAY.elapsedReplayTime > 0.6 && (k === ' ' || k === 'enter' || code === 'Space' || code === 'Enter')) {
+        if (REPLAY.elapsedReplayTime > 0.6 && (k === ' ' || k === 'enter' || code === 'Space' || code === 'Enter' || isCustomKeyMatch(code, 'shoot') || isCustomKeyMatch(code, 'pass'))) {
             finishGoalReplay();
         }
         return;
     }
 
-    const isShootKey = (k === 'd' || k === ' ' || k === 'k' || code === 'KeyD' || code === 'Space' || code === 'KeyK');
-    const isPassKey = (k === 's' || k === 'j' || k === 'enter' || code === 'KeyS' || code === 'KeyJ' || code === 'Enter');
-    const isThroughKey = (k === 'w' || k === 'i' || code === 'KeyW' || code === 'KeyI');
-    const isCrossKey = (k === 'a' || k === 'l' || code === 'KeyA' || code === 'KeyL');
-    const isSwitchKey = (k === 'q' || code === 'KeyQ');
+    const isShootKey = isCustomKeyMatch(code, 'shoot');
+    const isPassKey = isCustomKeyMatch(code, 'pass');
+    const isThroughKey = isCustomKeyMatch(code, 'through');
+    const isCrossKey = isCustomKeyMatch(code, 'cross');
+    const isSwitchKey = isCustomKeyMatch(code, 'switchPlayer');
 
     if (MATCH.state === 'PENALTY_SHOOTOUT') {
         if (PENALTY_STATE.phase === 'AIM') {
@@ -8411,33 +8836,40 @@ window.addEventListener('keydown', e => {
                 if ((isShootKey || isPassKey) && !CHARGE.active) {
                     CHARGE.active = true;
                     CHARGE.type = 'SHOOT';
+                    CHARGE.source = 'KEYBOARD';
+                    CHARGE.padBtn = -1;
                     CHARGE.kicker = PENALTY_STATE.kicker;
                     CHARGE.holdTime = 0;
                     CHARGE.power = 0.16;
                     CHARGE.displayPower = 0.16;
                 }
             } else if (PENALTY_STATE.turnTeam === 1) {
-                if (k === 'arrowleft' || code === 'ArrowLeft' || k === 'a') PENALTY_STATE.userGkDiveDir = -1;
-                else if (k === 'arrowright' || code === 'ArrowRight' || k === 'd') PENALTY_STATE.userGkDiveDir = 1;
-                else if (k === 'arrowup' || k === 'arrowdown' || isPassKey) PENALTY_STATE.userGkDiveDir = 0;
+                if (code === kb.moveLeft || code === 'ArrowLeft') PENALTY_STATE.userGkDiveDir = -1;
+                else if (code === kb.moveRight || code === 'ArrowRight') PENALTY_STATE.userGkDiveDir = 1;
+                else if (code === kb.moveUp || code === kb.moveDown || isPassKey) PENALTY_STATE.userGkDiveDir = 0;
             }
         }
         return;
     }
 
     if (MATCH.state !== 'PLAYING' || MATCH.outOfBoundsPending) return;
+    if (e.repeat) return;
 
     // Online Guest (P2): route actions immediately to Host via Firebase RTDB with local charge gauge
     if (MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost) {
         if (isShootKey && !CHARGE.active) {
             CHARGE.active = true;
             CHARGE.type = 'SHOOT';
+            CHARGE.source = 'KEYBOARD';
+            CHARGE.padBtn = -1;
             CHARGE.kicker = controlledPlayer[1];
             CHARGE.holdTime = 0;
             CHARGE.power = 0.22;
         } else if (isCrossKey && !CHARGE.active) {
             CHARGE.active = true;
             CHARGE.type = 'CROSS';
+            CHARGE.source = 'KEYBOARD';
+            CHARGE.padBtn = -1;
             CHARGE.kicker = controlledPlayer[1];
             CHARGE.holdTime = 0;
             CHARGE.power = 0.24;
@@ -8458,41 +8890,47 @@ window.addEventListener('keydown', e => {
     if (k === '3' || code === 'Digit3') { SETTINGS.tactics[0] = 2; showEventBanner("🔥 TACTICS: ALL OUT ATTACK", 1.8); }
 
     const striker = getStrikingUserPlayer();
+    const uCtrl = controlledPlayer[0];
+    const looseNearMe = !striker && uCtrl && !BALL.owner && !BALL.isCross && Math.hypot(BALL.x - uCtrl.x, BALL.z - uCtrl.z) < 5.2 && BALL.y < 2.2;
 
-    if (striker) {
-        if (striker.isGK && striker.gkHoldingBall && (striker.diveTimer > 0 || striker.gkGetUpTimer > 0)) return;
+    if (striker || looseNearMe) {
+        const cand = striker || uCtrl;
+        if (cand.isGK && cand.gkHoldingBall && (cand.diveTimer > 0 || cand.gkGetUpTimer > 0)) return;
         if (isShootKey && !CHARGE.active) {
             CHARGE.active = true;
             CHARGE.type = 'SHOOT';
-            CHARGE.kicker = striker;
+            CHARGE.source = 'KEYBOARD';
+            CHARGE.padBtn = -1;
+            CHARGE.kicker = cand;
             CHARGE.holdTime = 0;
             CHARGE.power = 0.16;
         } else if (isCrossKey && !CHARGE.active) {
             CHARGE.active = true;
             CHARGE.type = 'CROSS';
-            CHARGE.kicker = striker;
+            CHARGE.source = 'KEYBOARD';
+            CHARGE.padBtn = -1;
+            CHARGE.kicker = cand;
             CHARGE.holdTime = 0;
             CHARGE.power = 0.18;
         } else if (isPassKey) {
             CHARGE.active = false;
-            executeKick(striker, 'PASS', 0.58);
+            fireOrBufferUserKick('PASS', 0.58);
         } else if (isThroughKey) {
             CHARGE.active = false;
-            executeKick(striker, 'THROUGH', 0.72);
+            fireOrBufferUserKick('THROUGH', 0.72);
         }
     } else {
-        const u = controlledPlayer[0];
-        if (!u) return;
+        if (!uCtrl) return;
         if (isSwitchKey || isThroughKey) {
             switchControlledDefender(0);
         } else if (isCrossKey) {
-            triggerSlideTackle(u);
+            triggerSlideTackle(uCtrl);
         } else if (isShootKey) {
             if (!tryUserHeaderOrQueue()) {
-                attemptStandingTackle(u);
+                attemptStandingTackle(uCtrl);
             }
         } else if (isPassKey) {
-            attemptStandingTackle(u);
+            attemptStandingTackle(uCtrl);
         }
     }
 });
@@ -8503,35 +8941,36 @@ window.addEventListener('keyup', e => {
     KEYS[k] = false;
     CODES[code] = false;
 
-    const isShootKey = (k === 'd' || k === ' ' || k === 'k' || code === 'KeyD' || code === 'Space' || code === 'KeyK');
-    const isPassKey = (k === 's' || k === 'j' || k === 'enter' || code === 'KeyS' || code === 'KeyJ' || code === 'Enter');
-    const isCrossKey = (k === 'a' || k === 'l' || code === 'KeyA' || code === 'KeyL');
+    const isShootKey = isCustomKeyMatch(code, 'shoot');
+    const isPassKey = isCustomKeyMatch(code, 'pass');
+    const isCrossKey = isCustomKeyMatch(code, 'cross');
 
     if (MATCH.state === 'PENALTY_SHOOTOUT') {
-        if (CHARGE.active && (isShootKey || isPassKey)) {
+        if (CHARGE.active && CHARGE.source === 'KEYBOARD' && (isShootKey || isPassKey)) {
             const pwr = CHARGE.power;
             CHARGE.displayPower = pwr;
             CHARGE.fadeTimer = 0.85;
             CHARGE.active = false;
             CHARGE.kicker = null;
+            CHARGE.source = null;
             fireUserPenaltyKick(pwr);
         }
         return;
     }
 
-    if (CHARGE.active && ((CHARGE.type === 'SHOOT' && isShootKey) || (CHARGE.type === 'CROSS' && isCrossKey))) {
-        if (MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost) {
-            queueGuestOnlineAction(CHARGE.type, CHARGE.power);
-        } else {
-            const striker = getStrikingUserPlayer() || CHARGE.kicker || controlledPlayer[0];
-            if (striker) {
-                executeKick(striker, CHARGE.type, CHARGE.power);
-            }
-        }
-        CHARGE.displayPower = CHARGE.power;
+    if (CHARGE.active && CHARGE.source === 'KEYBOARD' && ((CHARGE.type === 'SHOOT' && isShootKey) || (CHARGE.type === 'CROSS' && isCrossKey))) {
+        const pwr = CHARGE.power;
+        const cType = CHARGE.type;
+        CHARGE.displayPower = pwr;
         CHARGE.fadeTimer = 0.85;
         CHARGE.active = false;
         CHARGE.kicker = null;
+        CHARGE.source = null;
+        if (MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost) {
+            queueGuestOnlineAction(cType, pwr);
+        } else {
+            fireOrBufferUserKick(cType, pwr);
+        }
     }
 });
 
@@ -8604,15 +9043,17 @@ function triggerTouchAction(action, isDown) {
             if (action === 'SHOOT' || action === 'CROSS') {
                 CHARGE.active = true;
                 CHARGE.type = action;
+                CHARGE.source = 'TOUCH';
+                CHARGE.padBtn = -1;
                 CHARGE.kicker = striker;
                 CHARGE.holdTime = 0;
                 CHARGE.power = 0.18;
             } else if (action === 'PASS') {
                 CHARGE.active = false;
-                executeKick(striker, 'PASS', 0.58);
+                fireOrBufferUserKick('PASS', 0.58);
             } else if (action === 'THROUGH') {
                 CHARGE.active = false;
-                executeKick(striker, 'THROUGH', 0.72);
+                fireOrBufferUserKick('THROUGH', 0.72);
             }
         } else {
             const u = controlledPlayer[0];
@@ -8624,12 +9065,14 @@ function triggerTouchAction(action, isDown) {
             } else if (action === 'PASS') attemptStandingTackle(u);
         }
     } else if (CHARGE.active && CHARGE.type === action) {
-        const striker = getStrikingUserPlayer() || CHARGE.kicker || controlledPlayer[0];
-        if (striker) executeKick(striker, CHARGE.type, CHARGE.power);
-        CHARGE.displayPower = CHARGE.power;
+        const pwr = CHARGE.power;
+        const cType = CHARGE.type;
+        CHARGE.displayPower = pwr;
         CHARGE.fadeTimer = 0.85;
         CHARGE.active = false;
         CHARGE.kicker = null;
+        CHARGE.source = null;
+        fireOrBufferUserKick(cType, pwr);
     }
 }
 
@@ -8639,6 +9082,7 @@ function triggerTouchAction(action, isDown) {
 const GAMEPAD_STATE = {
     connected: false,
     id: '',
+    activeIndex: -1,
     x: 0,
     z: 0,
     sprint: false,
@@ -8666,6 +9110,8 @@ function updateControllerStatusUI() {
 window.addEventListener('gamepadconnected', e => {
     GAMEPAD_STATE.connected = true;
     GAMEPAD_STATE.id = (e.gamepad && e.gamepad.id) || 'Gamepad';
+    if (e.gamepad && typeof e.gamepad.index === 'number') GAMEPAD_STATE.activeIndex = e.gamepad.index;
+    GAMEPAD_STATE.prevButtons = [];
     updateControllerStatusUI();
     SFX.unlock();
     if (MATCH.state === 'PLAYING' || MATCH.state === 'PENALTY_SHOOTOUT') {
@@ -8676,6 +9122,7 @@ window.addEventListener('gamepadconnected', e => {
 window.addEventListener('gamepaddisconnected', () => {
     GAMEPAD_STATE.connected = false;
     GAMEPAD_STATE.id = '';
+    GAMEPAD_STATE.activeIndex = -1;
     GAMEPAD_STATE.x = 0;
     GAMEPAD_STATE.z = 0;
     GAMEPAD_STATE.sprint = false;
@@ -8687,10 +9134,32 @@ function getActiveGamepad() {
     if (!navigator.getGamepads) return null;
     const pads = navigator.getGamepads();
     if (!pads) return null;
+    const isPadActive = (gp) => {
+        if (!gp || !gp.connected) return false;
+        const hasBtn = gp.buttons && gp.buttons.some(b => b && (b.pressed || b.value > 0.25));
+        const hasAxis = gp.axes && gp.axes.some(a => Math.abs(a) > 0.28);
+        return !!(hasBtn || hasAxis);
+    };
+    // Keep the currently active controller sticky whenever it has input so phantom/drifting devices at index 0 cannot hijack it
+    const preferred = (GAMEPAD_STATE.activeIndex >= 0 && pads[GAMEPAD_STATE.activeIndex] && pads[GAMEPAD_STATE.activeIndex].connected)
+        ? pads[GAMEPAD_STATE.activeIndex]
+        : null;
+    if (preferred && isPadActive(preferred)) return preferred;
+
+    let firstConnected = null;
     for (let i = 0; i < pads.length; i++) {
-        if (pads[i] && pads[i].connected) return pads[i];
+        const gp = pads[i];
+        if (!gp || !gp.connected) continue;
+        if (!firstConnected) firstConnected = gp;
+        if (isPadActive(gp)) {
+            if (GAMEPAD_STATE.activeIndex !== i) {
+                GAMEPAD_STATE.activeIndex = i;
+                GAMEPAD_STATE.prevButtons = [];
+            }
+            return gp;
+        }
     }
-    return null;
+    return preferred || firstConnected;
 }
 
 function triggerGamepadRumble(durationMs = 120, weak = 0.35, strong = 0.6) {
@@ -8713,6 +9182,7 @@ function pollGamepadInput(dt) {
         if (GAMEPAD_STATE.connected) {
             GAMEPAD_STATE.connected = false;
             GAMEPAD_STATE.id = '';
+            GAMEPAD_STATE.activeIndex = -1;
             GAMEPAD_STATE.x = 0;
             GAMEPAD_STATE.z = 0;
             GAMEPAD_STATE.sprint = false;
@@ -8722,22 +9192,41 @@ function pollGamepadInput(dt) {
         return;
     }
 
-    if (!GAMEPAD_STATE.connected) {
+    if (!GAMEPAD_STATE.connected || GAMEPAD_STATE.id !== (gp.id || 'Gamepad')) {
         GAMEPAD_STATE.connected = true;
         GAMEPAD_STATE.id = gp.id || 'Gamepad';
         updateControllerStatusUI();
     }
 
+    const btnCount = Math.min(18, (gp.buttons || []).length);
     const btn = (idx) => {
+        if (idx === null || idx === undefined || idx < 0) return false;
         const b = gp.buttons && gp.buttons[idx];
-        return !!(b && (b.pressed || b.value > 0.32));
+        return !!(b && (b.pressed || b.value > 0.22));
     };
-    const wasDown = (idx) => !!GAMEPAD_STATE.prevButtons[idx];
+    const wasDown = (idx) => !!(idx >= 0 && GAMEPAD_STATE.prevButtons[idx]);
     const justPressed = (idx) => btn(idx) && !wasDown(idx);
-    const justReleased = (idx) => !btn(idx) && wasDown(idx);
+
+    // Live controller rebinding capture inside Settings & Controls
+    if (REBIND_STATE.active && REBIND_STATE.device === 'CONTROLLER') {
+        for (let i = 0; i < btnCount; i++) {
+            const downNow = btn(i);
+            const wasIgnored = REBIND_STATE.ignoreHeldButtons && REBIND_STATE.ignoreHeldButtons[i];
+            if (wasIgnored && !downNow) {
+                REBIND_STATE.ignoreHeldButtons[i] = false;
+                continue;
+            }
+            if (downNow && !wasDown(i) && !wasIgnored) {
+                commitGamepadRebind(i);
+                break;
+            }
+        }
+        for (let i = 0; i < btnCount; i++) GAMEPAD_STATE.prevButtons[i] = btn(i);
+        return;
+    }
 
     // Unlock audio on any button press
-    for (let i = 0; i < Math.min(16, (gp.buttons || []).length); i++) {
+    for (let i = 0; i < btnCount; i++) {
         if (justPressed(i)) { SFX.unlock(); break; }
     }
 
@@ -8761,11 +9250,24 @@ function pollGamepadInput(dt) {
 
     GAMEPAD_STATE.x = ax;
     GAMEPAD_STATE.z = az;
-    // Sprint on RT/R2 (7) or RB/R1 (5)
-    GAMEPAD_STATE.sprint = btn(7) || btn(5);
 
-    // Start / Options (9): Pause/Resume or Start 2nd Half from Halftime
-    if (justPressed(9)) {
+    // Resolve player's custom controller bindings
+    const pad = ACTIVE_CONTROLS.pad;
+    const bShoot = pad.shoot;
+    const bPass = pad.pass;
+    const bThrough = pad.through;
+    const bCross = pad.cross;
+    const bSwitch = pad.switchPlayer;
+    const bSprint = pad.sprint;
+    const bTactics = pad.tactics;
+    const bPause = pad.pause;
+
+    // Sprint on custom Sprint button (default RT/R2 = 7, plus RB/R1 = 5 as fallback if unused by another action)
+    const rbUnused = !Object.values(pad).includes(5);
+    GAMEPAD_STATE.sprint = btn(bSprint) || (rbUnused && btn(5));
+
+    // Pause / Resume / Start 2nd Half
+    if (justPressed(bPause)) {
         if (MATCH.state === 'HALFTIME') {
             startSecondHalfFromHalftime();
         } else if (MATCH.state === 'PLAYING' || MATCH.state === 'PAUSED' || MATCH.state === 'GOAL_REPLAY') {
@@ -8773,124 +9275,137 @@ function pollGamepadInput(dt) {
         }
     }
 
-    // Goal Replay skip with A (0) or B (1)
+    // GUARANTEED RELEASE CHECK FOR CHARGED GAMEPAD KICKS:
+    // Checks `!btn(CHARGE.padBtn)` directly (never relies on a fragile single-frame edge that can be skipped!)
+    if (CHARGE.active && CHARGE.source === 'GAMEPAD' && CHARGE.padBtn >= 0 && !btn(CHARGE.padBtn)) {
+        const pwr = CHARGE.power;
+        const cType = CHARGE.type;
+        const kickerRef = CHARGE.kicker;
+        CHARGE.displayPower = pwr;
+        CHARGE.fadeTimer = 0.85;
+        CHARGE.active = false;
+        CHARGE.kicker = null;
+        CHARGE.source = null;
+        CHARGE.padBtn = -1;
+
+        if (MATCH.state === 'PENALTY_SHOOTOUT' && PENALTY_STATE.active && PENALTY_STATE.phase === 'AIM' && PENALTY_STATE.turnTeam === 0) {
+            fireUserPenaltyKick(pwr);
+        } else if (MATCH.state === 'PLAYING' && !MATCH.outOfBoundsPending) {
+            if (MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost) {
+                queueGuestOnlineAction(cType, pwr);
+            } else {
+                fireOrBufferUserKick(cType, pwr, kickerRef);
+            }
+        }
+    }
+
+    // Goal Replay skip with Pass or Shoot button
     if (MATCH.state === 'GOAL_REPLAY') {
-        if (REPLAY.elapsedReplayTime > 0.6 && (justPressed(0) || justPressed(1))) {
+        if (REPLAY.elapsedReplayTime > 0.6 && (justPressed(bPass) || justPressed(bShoot))) {
             finishGoalReplay();
         }
     } else if (MATCH.state === 'HALFTIME') {
-        if (justPressed(0)) startSecondHalfFromHalftime();
+        if (justPressed(bPass)) startSecondHalfFromHalftime();
     } else if (MATCH.state === 'PENALTY_SHOOTOUT' && PENALTY_STATE.active && PENALTY_STATE.phase === 'AIM') {
         if (PENALTY_STATE.turnTeam === 0) {
-            // Left Stick smoothly steers the penalty target reticle inside the goalmouth
             if (Math.abs(ax) > 0.05) {
                 PENALTY_STATE.userAimZ = Math.max(-(GOAL_W / 2 - 0.35), Math.min(GOAL_W / 2 - 0.35, PENALTY_STATE.userAimZ + ax * dt * 8.5));
             }
             if (Math.abs(az) > 0.05) {
                 PENALTY_STATE.userAimY = Math.max(0.45, Math.min(GOAL_H - 0.25, PENALTY_STATE.userAimY - az * dt * 4.2));
             }
-            if ((justPressed(1) || justPressed(0)) && !CHARGE.active) {
+            if (!CHARGE.active && (justPressed(bShoot) || justPressed(bPass))) {
+                const pressedBtn = justPressed(bShoot) ? bShoot : bPass;
                 CHARGE.active = true;
                 CHARGE.type = 'SHOOT';
+                CHARGE.source = 'GAMEPAD';
+                CHARGE.padBtn = pressedBtn;
                 CHARGE.kicker = PENALTY_STATE.kicker;
                 CHARGE.holdTime = 0;
                 CHARGE.power = 0.16;
                 CHARGE.displayPower = 0.16;
             }
-            if ((justReleased(1) || justReleased(0)) && CHARGE.active) {
-                const pwr = CHARGE.power;
-                CHARGE.displayPower = pwr;
-                CHARGE.fadeTimer = 0.85;
-                CHARGE.active = false;
-                CHARGE.kicker = null;
-                fireUserPenaltyKick(pwr);
-            }
         } else if (PENALTY_STATE.turnTeam === 1) {
             if (ax < -0.35) PENALTY_STATE.userGkDiveDir = -1;
             else if (ax > 0.35) PENALTY_STATE.userGkDiveDir = 1;
-            else if (justPressed(0)) PENALTY_STATE.userGkDiveDir = 0;
+            else if (justPressed(bPass)) PENALTY_STATE.userGkDiveDir = 0;
         }
     } else if (MATCH.state === 'PLAYING' && !MATCH.outOfBoundsPending) {
         // Online Guest (P2): route controller actions directly to Host via Firebase RTDB
         if (MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost) {
-            if (justPressed(1) && !CHARGE.active) {
-                CHARGE.active = true; CHARGE.type = 'SHOOT'; CHARGE.kicker = controlledPlayer[1]; CHARGE.holdTime = 0; CHARGE.power = 0.22;
-            } else if (justPressed(2) && !CHARGE.active) {
-                CHARGE.active = true; CHARGE.type = 'CROSS'; CHARGE.kicker = controlledPlayer[1]; CHARGE.holdTime = 0; CHARGE.power = 0.24;
-            } else if (justPressed(0)) {
-                CHARGE.active = false; queueGuestOnlineAction('PASS', 0.58);
-            } else if (justPressed(3)) {
-                CHARGE.active = false; queueGuestOnlineAction('THROUGH', 0.72);
-            } else if (justPressed(4)) {
+            if (justPressed(bPass)) {
+                CHARGE.active = false; CHARGE.source = null; CHARGE.padBtn = -1;
+                queueGuestOnlineAction('PASS', 0.58);
+            } else if (justPressed(bThrough)) {
+                CHARGE.active = false; CHARGE.source = null; CHARGE.padBtn = -1;
+                queueGuestOnlineAction('THROUGH', 0.72);
+            } else if (justPressed(bShoot) && !CHARGE.active) {
+                CHARGE.active = true; CHARGE.type = 'SHOOT'; CHARGE.source = 'GAMEPAD'; CHARGE.padBtn = bShoot;
+                CHARGE.kicker = controlledPlayer[1]; CHARGE.holdTime = 0; CHARGE.power = 0.22;
+            } else if (justPressed(bCross) && !CHARGE.active) {
+                CHARGE.active = true; CHARGE.type = 'CROSS'; CHARGE.source = 'GAMEPAD'; CHARGE.padBtn = bCross;
+                CHARGE.kicker = controlledPlayer[1]; CHARGE.holdTime = 0; CHARGE.power = 0.24;
+            } else if (justPressed(bSwitch)) {
                 queueGuestOnlineAction('SWITCH', 0.5);
             }
-            if (CHARGE.active && ((CHARGE.type === 'SHOOT' && justReleased(1)) || (CHARGE.type === 'CROSS' && justReleased(2)))) {
-                queueGuestOnlineAction(CHARGE.type, CHARGE.power);
-                CHARGE.displayPower = CHARGE.power; CHARGE.fadeTimer = 0.85; CHARGE.active = false; CHARGE.kicker = null;
-            }
         } else {
-        // Select / Back (8): Cycle team tactics mentality
-        if (justPressed(8)) {
-            SETTINGS.tactics[0] = (SETTINGS.tactics[0] + 1) % 3;
-            const tLabels = ['🛡️ TACTICS: DEFENSIVE BLOCK', '⚖️ TACTICS: BALANCED', '🔥 TACTICS: ALL OUT ATTACK'];
-            showEventBanner(tLabels[SETTINGS.tactics[0]], 1.8);
-            SFX.playUIClick();
-        }
+            // Tactics cycle button
+            if (justPressed(bTactics)) {
+                SETTINGS.tactics[0] = (SETTINGS.tactics[0] + 1) % 3;
+                const tLabels = ['🛡️ TACTICS: DEFENSIVE BLOCK', '⚖️ TACTICS: BALANCED', '🔥 TACTICS: ALL OUT ATTACK'];
+                showEventBanner(tLabels[SETTINGS.tactics[0]], 1.8);
+                SFX.playUIClick();
+            }
 
-        const striker = getStrikingUserPlayer();
-        if (striker) {
-            const gkLocked = (striker.isGK && striker.gkHoldingBall && (striker.diveTimer > 0 || striker.gkGetUpTimer > 0));
-            if (!gkLocked) {
-                if (justPressed(1) && !CHARGE.active) { // B / Circle: Shoot (Hold for power)
-                    CHARGE.active = true;
-                    CHARGE.type = 'SHOOT';
-                    CHARGE.kicker = striker;
-                    CHARGE.holdTime = 0;
-                    CHARGE.power = 0.16;
-                } else if (justPressed(2) && !CHARGE.active) { // X / Square: Lob Cross (Hold for power)
-                    CHARGE.active = true;
-                    CHARGE.type = 'CROSS';
-                    CHARGE.kicker = striker;
-                    CHARGE.holdTime = 0;
-                    CHARGE.power = 0.18;
-                } else if (justPressed(0)) { // A / Cross: Short Pass
-                    CHARGE.active = false;
-                    executeKick(striker, 'PASS', 0.58);
-                } else if (justPressed(3)) { // Y / Triangle: Through Ball
-                    CHARGE.active = false;
-                    executeKick(striker, 'THROUGH', 0.72);
+            const striker = getStrikingUserPlayer();
+            const uCtrl = controlledPlayer[0];
+            // Also allow starting a shot/pass cleanly while a loose/arriving pass is within 5.2m of our player!
+            const looseNearMe = !striker && uCtrl && !BALL.owner && !BALL.isCross && Math.hypot(BALL.x - uCtrl.x, BALL.z - uCtrl.z) < 5.2 && BALL.y < 2.2;
+
+            if (striker || looseNearMe) {
+                const cand = striker || uCtrl;
+                const gkLocked = (cand.isGK && cand.gkHoldingBall && (cand.diveTimer > 0 || cand.gkGetUpTimer > 0));
+                if (!gkLocked) {
+                    if (justPressed(bPass)) {
+                        CHARGE.active = false; CHARGE.source = null; CHARGE.padBtn = -1;
+                        fireOrBufferUserKick('PASS', 0.58);
+                    } else if (justPressed(bThrough)) {
+                        CHARGE.active = false; CHARGE.source = null; CHARGE.padBtn = -1;
+                        fireOrBufferUserKick('THROUGH', 0.72);
+                    } else if (justPressed(bShoot) && !CHARGE.active) {
+                        CHARGE.active = true;
+                        CHARGE.type = 'SHOOT';
+                        CHARGE.source = 'GAMEPAD';
+                        CHARGE.padBtn = bShoot;
+                        CHARGE.kicker = cand;
+                        CHARGE.holdTime = 0;
+                        CHARGE.power = 0.16;
+                    } else if (justPressed(bCross) && !CHARGE.active) {
+                        CHARGE.active = true;
+                        CHARGE.type = 'CROSS';
+                        CHARGE.source = 'GAMEPAD';
+                        CHARGE.padBtn = bCross;
+                        CHARGE.kicker = cand;
+                        CHARGE.holdTime = 0;
+                        CHARGE.power = 0.18;
+                    }
                 }
-            }
-        } else {
-            const u = controlledPlayer[0];
-            if (u) {
-                if (justPressed(4) || justPressed(3)) { // LB / L1 or Y / Triangle: Switch Defender
+            } else if (uCtrl) {
+                if (justPressed(bSwitch) || justPressed(bThrough)) {
                     switchControlledDefender(0);
-                } else if (justPressed(2)) { // X / Square: Slide Tackle
-                    triggerSlideTackle(u);
-                } else if (justPressed(1)) { // B / Circle: Header on Cross or Standing Tackle
-                    if (!tryUserHeaderOrQueue()) attemptStandingTackle(u);
-                } else if (justPressed(0)) { // A / Cross: Standing Tackle
-                    attemptStandingTackle(u);
+                } else if (justPressed(bCross)) {
+                    triggerSlideTackle(uCtrl);
+                } else if (justPressed(bShoot)) {
+                    if (!tryUserHeaderOrQueue()) attemptStandingTackle(uCtrl);
+                } else if (justPressed(bPass)) {
+                    attemptStandingTackle(uCtrl);
                 }
             }
-        }
-
-        // Release charged Shoot (B/Circle) or Cross (X/Square)
-        if (CHARGE.active && ((CHARGE.type === 'SHOOT' && justReleased(1)) || (CHARGE.type === 'CROSS' && justReleased(2)))) {
-            const kickPlayer = getStrikingUserPlayer() || CHARGE.kicker || controlledPlayer[0];
-            if (kickPlayer) executeKick(kickPlayer, CHARGE.type, CHARGE.power);
-            CHARGE.displayPower = CHARGE.power;
-            CHARGE.fadeTimer = 0.85;
-            CHARGE.active = false;
-            CHARGE.kicker = null;
-        }
         }
     }
 
     // Store previous button states for edge detection
-    const count = Math.min(18, (gp.buttons || []).length);
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < btnCount; i++) {
         GAMEPAD_STATE.prevButtons[i] = btn(i);
     }
 }
@@ -8898,10 +9413,11 @@ function pollGamepadInput(dt) {
 function getPlayerInputVector() {
     let sx = TOUCH_INPUT.x + GAMEPAD_STATE.x;
     let sy = TOUCH_INPUT.z + GAMEPAD_STATE.z;
-    if (KEYS['arrowright'] || CODES['ArrowRight']) sx += 1;
-    if (KEYS['arrowleft'] || CODES['ArrowLeft']) sx -= 1;
-    if (KEYS['arrowdown'] || CODES['ArrowDown']) sy += 1;
-    if (KEYS['arrowup'] || CODES['ArrowUp']) sy -= 1;
+    const kb = ACTIVE_CONTROLS.kb;
+    if (CODES[kb.moveRight]) sx += 1;
+    if (CODES[kb.moveLeft]) sx -= 1;
+    if (CODES[kb.moveDown]) sy += 1;
+    if (CODES[kb.moveUp]) sy -= 1;
     const rawLen = Math.hypot(sx, sy);
     if (rawLen > 1) { sx /= rawLen; sy /= rawLen; }
 
@@ -8917,11 +9433,14 @@ function getPlayerInputVector() {
         wz = sx * 0.5767 + sy * 0.8170;
     }
 
+    const sprintCode = kb.sprint || 'ShiftLeft';
+    const kbSprintDown = !!CODES[sprintCode] || (sprintCode === 'ShiftLeft' && !!CODES['ShiftRight']) || (sprintCode === 'ShiftRight' && !!CODES['ShiftLeft']);
+
     return {
         x: wx,
         z: wz,
         len: Math.min(1, rawLen),
-        sprint: !!(KEYS['shift'] || CODES['ShiftLeft'] || CODES['ShiftRight'] || GAMEPAD_STATE.sprint)
+        sprint: !!(kbSprintDown || GAMEPAD_STATE.sprint)
     };
 }
 
@@ -8979,7 +9498,7 @@ function executeKick(kicker, actionType, rawPower) {
     }
     // Allow kicking if kicker owns the ball OR is within 2.1m of a loose ball
     if (BALL.owner !== kicker) {
-        if (!BALL.owner && Math.hypot(BALL.x - kicker.x, BALL.z - kicker.z) <= 2.15) {
+        if (!BALL.owner && Math.hypot(BALL.x - kicker.x, BALL.z - kicker.z) <= 2.65) {
             if (checkAndTriggerOffsideForPlayer(kicker)) return;
             BALL.owner = kicker;
         } else {
@@ -9730,16 +10249,36 @@ function updateSimulation(dt) {
         CHARGE.displayPower = CHARGE.power;
         // Auto-release safety if held to full max power so shot never gets stuck
         if (CHARGE.holdTime >= 0.95) {
-            const striker = getStrikingUserPlayer() || CHARGE.kicker || controlledPlayer[0];
-            if (striker) executeKick(striker, CHARGE.type, CHARGE.power);
-            CHARGE.displayPower = CHARGE.power;
+            const pwr = CHARGE.power;
+            const cType = CHARGE.type;
+            const kickerRef = CHARGE.kicker;
+            CHARGE.displayPower = pwr;
             CHARGE.fadeTimer = 0.85;
             CHARGE.active = false;
             CHARGE.kicker = null;
+            CHARGE.source = null;
+            CHARGE.padBtn = -1;
+            fireOrBufferUserKick(cType, pwr, kickerRef);
         }
     } else if (CHARGE.fadeTimer > 0) {
         CHARGE.fadeTimer = Math.max(0, CHARGE.fadeTimer - dt);
         if (CHARGE.fadeTimer === 0) CHARGE.displayPower = 0;
+    }
+
+    // Drain 0.35s kick input buffer as soon as the ball arrives within strike reach of our player!
+    if (PENDING_USER_KICK.active) {
+        PENDING_USER_KICK.timer -= dt;
+        if (PENDING_USER_KICK.timer <= 0) {
+            clearPendingUserKick();
+        } else {
+            const readyStriker = getStrikingUserPlayer();
+            if (readyStriker) {
+                const bType = PENDING_USER_KICK.type;
+                const bPwr = PENDING_USER_KICK.power;
+                clearPendingUserKick();
+                executeKick(readyStriker, bType, bPwr);
+            }
+        }
     }
 
     const isOnlineHost = (MATCH.mode === 'ONLINE' && ONLINE.active && ONLINE.isHost);
@@ -14426,9 +14965,11 @@ function quitToMainMenu() {
 function openSettingsModal() {
     syncSoundUI();
     updateControllerStatusUI();
+    renderControlsEditorUI();
     document.getElementById('settings-modal').classList.remove('hidden');
 }
 function closeSettingsModal() {
+    cancelActiveRebind();
     document.getElementById('settings-modal').classList.add('hidden');
 }
 
@@ -14591,6 +15132,8 @@ function updateOnlineGuestInterpolation(dt) {
             CHARGE.fadeTimer = 0.85;
             CHARGE.active = false;
             CHARGE.kicker = null;
+            CHARGE.source = null;
+            CHARGE.padBtn = -1;
         }
     } else if (CHARGE.fadeTimer > 0) {
         CHARGE.fadeTimer = Math.max(0, CHARGE.fadeTimer - dt);
