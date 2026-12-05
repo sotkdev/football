@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Football Stars - Competitive Edition V4.3</title>
+<title>Football Stars - Competitive Edition V4.4</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -85,26 +85,16 @@
 
     <!-- MAIN MENU OVERLAY (Account Login, Profile, Leaderboard, Play vs AI, Play vs Player, World Cup, Euro) -->
     <div id="menu-screen" class="fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
-        <div class="w-full max-w-3xl rounded-3xl glass-panel p-6 md:p-8 border border-emerald-500/25 my-auto space-y-6">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 border-b border-slate-800">
+        <div class="w-full max-w-3xl rounded-3xl glass-panel p-6 md:p-8 border border-emerald-500/25 my-auto space-y-5">
+            <div class="flex items-center justify-center md:justify-between gap-4 pb-4 border-b border-slate-800">
                 <div class="text-center md:text-left flex items-center justify-center md:justify-start gap-2.5">
                     <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
                         FOOTBALL <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">STARS</span>
                     </h1>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V4.3</span>
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V4.4</span>
                 </div>
-                <div class="flex flex-wrap items-center justify-center gap-2">
-                    <button id="menu-leaderboard-btn" onclick="openLeaderboardModal()" class="btn-arcade flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-xs font-black uppercase tracking-wider text-amber-300 border border-amber-400/45">
-                        <span>🏆</span>
-                        <span>Leaderboard</span>
-                    </button>
-                    <button id="menu-profile-btn" onclick="openProfileModal()" class="btn-arcade flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-xs font-black uppercase tracking-wider text-emerald-300 border border-emerald-400/40">
-                        <span id="menu-profile-btn-avatar" class="w-5 h-5 rounded-full overflow-hidden inline-flex items-center justify-center bg-slate-900">👤</span>
-                        <span>Profile</span>
-                    </button>
-                    <button onclick="openSettingsModal()" class="btn-arcade px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-black uppercase tracking-wider text-slate-200 border border-slate-600">
-                        ⚙️ Settings
-                    </button>
+                <div class="hidden md:block text-[11px] font-black uppercase tracking-widest text-slate-400">
+                    COMPETITIVE EDITION
                 </div>
             </div>
 
@@ -151,44 +141,76 @@
                 </div>
             </div>
 
-            <!-- MAIN GAME MODES (PLAY VS AI, PLAY VS PLAYER, WORLD CUP, EURO) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <button onclick="openModeTeamSelection('AI')" class="btn-arcade group p-5 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-slate-950 text-left flex items-center justify-between shadow-xl border border-emerald-300/40">
-                    <div>
-                        <div class="text-[10px] font-black uppercase tracking-widest text-slate-950/75 mb-0.5">EXHIBITION MATCH</div>
-                        <div class="text-xl md:text-2xl font-black uppercase tracking-tight">⚡ Play vs AI</div>
-                    </div>
-                    <span class="text-3xl group-hover:translate-x-1 transition-transform">▶</span>
-                </button>
+            <!-- MAIN GAME MODES & HUB CARDS (UNIFIED LAYOUT) -->
+            <div class="space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <button onclick="openModeTeamSelection('AI')" class="btn-arcade group p-5 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-slate-950 text-left flex items-center justify-between shadow-xl border border-emerald-300/40">
+                        <div>
+                            <div class="text-[10px] font-black uppercase tracking-widest text-slate-950/75 mb-0.5">EXHIBITION MATCH</div>
+                            <div class="text-xl md:text-2xl font-black uppercase tracking-tight">⚡ Play vs AI</div>
+                        </div>
+                        <span class="text-3xl group-hover:translate-x-1 transition-transform">▶</span>
+                    </button>
 
-                <button onclick="openPvpModal()" class="btn-arcade group p-5 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white text-left flex items-center justify-between shadow-xl border border-cyan-300/40">
-                    <div>
-                        <div class="text-[10px] font-black uppercase tracking-widest text-cyan-100/80 mb-0.5">ONLINE MULTIPLAYER</div>
-                        <div class="text-xl md:text-2xl font-black uppercase tracking-tight">🌐 Play vs Player</div>
-                    </div>
-                    <span class="text-3xl group-hover:translate-x-1 transition-transform">▶</span>
-                </button>
+                    <button onclick="openPvpModal()" class="btn-arcade group p-5 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white text-left flex items-center justify-between shadow-xl border border-cyan-300/40">
+                        <div>
+                            <div class="text-[10px] font-black uppercase tracking-widest text-cyan-100/80 mb-0.5">ONLINE MULTIPLAYER</div>
+                            <div class="text-xl md:text-2xl font-black uppercase tracking-tight">🌐 Play vs Player</div>
+                        </div>
+                        <span class="text-3xl group-hover:translate-x-1 transition-transform">▶</span>
+                    </button>
 
-                <button onclick="openModeTeamSelection('WORLDCUP')" class="btn-arcade group p-5 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-500 text-slate-950 text-left flex items-center justify-between shadow-xl border border-amber-200/50">
-                    <div>
-                        <div class="text-[10px] font-black uppercase tracking-widest text-slate-950/75 mb-0.5">32 NATIONS • 8 GROUPS OF 4</div>
-                        <div class="text-xl md:text-2xl font-black uppercase tracking-tight">🏆 World Cup</div>
-                    </div>
-                    <span class="text-3xl group-hover:translate-x-1 transition-transform">▶</span>
-                </button>
+                    <button onclick="openModeTeamSelection('WORLDCUP')" class="btn-arcade group p-5 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-500 text-slate-950 text-left flex items-center justify-between shadow-xl border border-amber-200/50">
+                        <div>
+                            <div class="text-[10px] font-black uppercase tracking-widest text-slate-950/75 mb-0.5">32 NATIONS • 8 GROUPS OF 4</div>
+                            <div class="text-xl md:text-2xl font-black uppercase tracking-tight">🏆 World Cup</div>
+                        </div>
+                        <span class="text-3xl group-hover:translate-x-1 transition-transform">▶</span>
+                    </button>
 
-                <button onclick="openModeTeamSelection('EURO')" class="btn-arcade group p-5 rounded-2xl bg-gradient-to-br from-indigo-500 via-blue-600 to-sky-500 text-white text-left flex items-center justify-between shadow-xl border border-sky-300/40">
-                    <div>
-                        <div class="text-[10px] font-black uppercase tracking-widest text-sky-200/90 mb-0.5">EUROPEAN NATIONS ONLY • 8 GROUPS</div>
-                        <div class="text-xl md:text-2xl font-black uppercase tracking-tight">🇪🇺 Euro</div>
-                    </div>
-                    <span class="text-3xl group-hover:translate-x-1 transition-transform">▶</span>
-                </button>
+                    <button onclick="openModeTeamSelection('EURO')" class="btn-arcade group p-5 rounded-2xl bg-gradient-to-br from-indigo-500 via-blue-600 to-sky-500 text-white text-left flex items-center justify-between shadow-xl border border-sky-300/40">
+                        <div>
+                            <div class="text-[10px] font-black uppercase tracking-widest text-sky-200/90 mb-0.5">EUROPEAN NATIONS ONLY • 8 GROUPS</div>
+                            <div class="text-xl md:text-2xl font-black uppercase tracking-tight">🇪🇺 Euro</div>
+                        </div>
+                        <span class="text-3xl group-hover:translate-x-1 transition-transform">▶</span>
+                    </button>
+                </div>
+
+                <!-- LEADERBOARD, PROFILE & SETTINGS IN MATCHING CARD LAYOUT -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <button id="menu-leaderboard-btn" onclick="openLeaderboardModal()" class="btn-arcade group p-4 rounded-2xl bg-gradient-to-br from-amber-500/25 via-yellow-500/20 to-slate-900/95 text-white text-left flex items-center justify-between shadow-xl border border-amber-400/45 hover:border-amber-300">
+                        <div>
+                            <div class="text-[10px] font-black uppercase tracking-widest text-amber-300/90 mb-0.5">GLOBAL RANKINGS</div>
+                            <div class="text-lg font-black uppercase tracking-tight text-white">🏆 Leaderboard</div>
+                        </div>
+                        <span class="text-2xl text-amber-300 group-hover:translate-x-1 transition-transform">▶</span>
+                    </button>
+
+                    <button id="menu-profile-btn" onclick="openProfileModal()" class="btn-arcade group p-4 rounded-2xl bg-gradient-to-br from-emerald-500/25 via-teal-500/20 to-slate-900/95 text-white text-left flex items-center justify-between shadow-xl border border-emerald-400/45 hover:border-emerald-300">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span id="menu-profile-btn-avatar" class="w-9 h-9 rounded-xl overflow-hidden inline-flex items-center justify-center bg-slate-950 border border-emerald-400/50 shrink-0 text-base">👤</span>
+                            <div class="min-w-0">
+                                <div class="text-[10px] font-black uppercase tracking-widest text-emerald-300/90 mb-0.5">CAREER &amp; TROPHIES</div>
+                                <div class="text-lg font-black uppercase tracking-tight text-white truncate">Profile</div>
+                            </div>
+                        </div>
+                        <span class="text-2xl text-emerald-300 group-hover:translate-x-1 transition-transform shrink-0">▶</span>
+                    </button>
+
+                    <button id="menu-settings-btn" onclick="openSettingsModal()" class="btn-arcade group p-4 rounded-2xl bg-gradient-to-br from-slate-700/70 via-slate-800/90 to-slate-950 text-white text-left flex items-center justify-between shadow-xl border border-slate-500/50 hover:border-slate-300">
+                        <div>
+                            <div class="text-[10px] font-black uppercase tracking-widest text-slate-300/85 mb-0.5">AUDIO &amp; CONTROLS</div>
+                            <div class="text-lg font-black uppercase tracking-tight text-white">⚙️ Settings</div>
+                        </div>
+                        <span class="text-2xl text-slate-300 group-hover:translate-x-1 transition-transform">▶</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- GLOBAL LEADERBOARD POP-UP MODAL (2 SECTIONS: HUMAN ELO & AI ELO) -->
+    <!-- GLOBAL LEADERBOARD POP-UP MODAL (2 SECTIONS: HUMAN ELO & AI ELO WITH PAGINATION) -->
     <div id="leaderboard-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 md:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
         <div class="w-full max-w-4xl rounded-3xl glass-panel p-5 md:p-6 border border-amber-400/40 my-auto max-h-[92vh] flex flex-col space-y-4 shadow-2xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800 shrink-0">
@@ -201,7 +223,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <input id="lb-search-input" name="lb_filter_query" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="Filter player..." oninput="renderMainMenuLeaderboard()"
+                    <input id="lb-search-input" name="lb_filter_query" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')" placeholder="Filter player..." oninput="resetLeaderboardPages(); renderMainMenuLeaderboard()"
                         class="bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-white w-40 sm:w-48 focus:outline-none">
                     <button onclick="loadMainMenuLeaderboard(true)" class="btn-arcade px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-black uppercase text-emerald-300 shrink-0">
                         ↻ Refresh
@@ -217,9 +239,10 @@
                         <span class="text-xs font-black uppercase tracking-wider text-cyan-300">🌐 Human ELO Leaderboard</span>
                         <span id="lb-human-count" class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/30 text-[10px] font-black text-cyan-200">0 Players</span>
                     </div>
-                    <div id="lb-human-list" class="space-y-2 max-h-[54vh] overflow-y-auto pr-1">
+                    <div id="lb-human-list" class="space-y-2 max-h-[48vh] overflow-y-auto pr-1 flex-1">
                         <div class="text-center text-xs font-bold text-slate-500 py-8">Loading Human ELO rankings...</div>
                     </div>
+                    <div id="lb-human-pager" class="hidden pt-2.5 mt-2.5 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0"></div>
                 </div>
 
                 <!-- SECTION 2: AI ELO LEADERBOARD -->
@@ -228,9 +251,10 @@
                         <span class="text-xs font-black uppercase tracking-wider text-emerald-300">⚡ AI ELO Leaderboard</span>
                         <span id="lb-ai-count" class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-black text-emerald-200">0 Players</span>
                     </div>
-                    <div id="lb-ai-list" class="space-y-2 max-h-[54vh] overflow-y-auto pr-1">
+                    <div id="lb-ai-list" class="space-y-2 max-h-[48vh] overflow-y-auto pr-1 flex-1">
                         <div class="text-center text-xs font-bold text-slate-500 py-8">Loading AI ELO rankings...</div>
                     </div>
+                    <div id="lb-ai-pager" class="hidden pt-2.5 mt-2.5 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0"></div>
                 </div>
             </div>
         </div>
@@ -433,6 +457,12 @@
             <div id="prematch-matchup-banner" class="p-3.5 rounded-2xl bg-slate-900/95 border border-slate-800 flex items-center justify-between gap-3">
             </div>
 
+            <!-- Tournament Random Match Conditions Info Banner (World Cup / Euro only) -->
+            <div id="prematch-tourney-random-note" class="hidden p-3 rounded-2xl bg-amber-500/10 border border-amber-400/35 text-xs font-bold text-amber-200 flex items-center gap-2.5">
+                <span class="text-lg">🎲</span>
+                <span>Global Tournament Settings: <b>Pitch Turf, Time of Day &amp; Weather</b> are automatically randomized for every tournament match! Manage your persistent squad &amp; tactics from the Tournament Hub.</span>
+            </div>
+
             <!-- Match Settings Controls -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
                 <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-2">
@@ -447,7 +477,7 @@
                     </select>
                 </div>
 
-                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-2">
+                <div id="prematch-card-pitch" class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-2">
                     <span class="font-black uppercase tracking-wider text-emerald-400">🌱 Pitch Turf Pattern</span>
                     <select id="prematch-pitch" onchange="updatePitchStyle(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 font-black text-white text-sm focus:outline-none focus:border-emerald-400">
                         <option value="CLASSIC_STRIPES" selected>🏟️ Classic Mowed Stripes</option>
@@ -457,8 +487,8 @@
                     </select>
                 </div>
 
-                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-2">
-                    <span class="font-black uppercase tracking-wider text-emerald-400">☀️ Time of Day & Lighting</span>
+                <div id="prematch-card-daytime" class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-2">
+                    <span class="font-black uppercase tracking-wider text-emerald-400">☀️ Time of Day &amp; Lighting</span>
                     <select id="prematch-daytime" onchange="updateLightingTime(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 font-black text-white text-sm focus:outline-none focus:border-emerald-400">
                         <option value="DAY" selected>☀️ Daylight Broadcast</option>
                         <option value="DUSK">🌇 Golden Sunset</option>
@@ -466,7 +496,7 @@
                     </select>
                 </div>
 
-                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-2">
+                <div id="prematch-card-weather" class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-2">
                     <span class="font-black uppercase tracking-wider text-emerald-400">🌦️ Weather Conditions</span>
                     <select id="prematch-weather" onchange="setWeatherMode(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 font-black text-white text-sm focus:outline-none focus:border-emerald-400">
                         <option value="CLEAR" selected>☀️ Clear Skies</option>
@@ -495,24 +525,23 @@
                 </div>
 
                 <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-2">
-                    <span class="font-black uppercase tracking-wider text-emerald-400">📋 Starting Team Mentality</span>
-                    <select id="prematch-tactics" onchange="SETTINGS.tactics[0] = parseInt(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 font-black text-white text-sm focus:outline-none focus:border-emerald-400">
-                        <option value="0">🛡️ Defensive Block</option>
-                        <option value="1" selected>⚖️ Balanced Formation</option>
-                        <option value="2">🔥 All Out Attack</option>
-                    </select>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-2">
                     <span class="font-black uppercase tracking-wider text-emerald-400">📱 Mobile Touch Overlay</span>
                     <button id="prematch-touch-btn" onclick="toggleTouchControls()" class="py-2.5 px-4 rounded-xl bg-slate-950 border border-slate-700 font-black text-emerald-300 text-sm text-center">
                         📱 AUTO / OFF
                     </button>
                 </div>
+
+                <!-- Match Tactics & Team Management Button (vs AI Pre-Match) -->
+                <div id="prematch-team-mgmt-card" class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/40 flex flex-col justify-between gap-2">
+                    <span class="font-black uppercase tracking-wider text-amber-300">📋 Match Tactics &amp; Squad</span>
+                    <button id="prematch-team-mgmt-btn" onclick="openTeamManagementModal('PREMATCH')" class="btn-arcade py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow">
+                        🔁 Team Management &amp; Opponent XI
+                    </button>
+                </div>
             </div>
 
             <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-2 border-t border-slate-800">
-                <span class="text-xs font-bold text-slate-400">Camera & tactics can also be changed anytime in-game.</span>
+                <span class="text-xs font-bold text-slate-400">Camera, HUD scale &amp; tactics can also be changed in-game.</span>
                 <button id="prematch-confirm-btn" onclick="confirmPreMatchSettingsAndProceed()" class="btn-arcade w-full sm:w-auto py-3.5 px-8 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black text-base uppercase tracking-wider shadow-xl">
                     ⚽ Kick Off Match ▶
                 </button>
@@ -530,11 +559,11 @@
                         🏆 OFFICIAL FIFA WORLD CUP • 32 NATIONS (8 GROUPS OF 4)
                     </div>
                     <h2 id="tourney-title" class="text-2xl md:text-3xl font-black text-white uppercase tracking-tight">
-                        WORLD CUP STANDINGS & FIXTURES
+                        WORLD CUP STANDINGS &amp; FIXTURES
                     </h2>
                 </div>
 
-                <!-- View Tabs (Groups A-H vs Knockout Bracket) -->
+                <!-- View Tabs (Groups A-H vs Knockout Bracket) + Persistent Team Management -->
                 <div class="flex flex-wrap items-center gap-2">
                     <button id="tourney-tab-groups" onclick="switchTournamentTab('GROUPS')" class="btn-arcade px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black uppercase">
                         📊 Group Tables (A–H)
@@ -542,8 +571,11 @@
                     <button id="tourney-tab-knockout" onclick="switchTournamentTab('KNOCKOUT')" class="btn-arcade px-3.5 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-black uppercase border border-slate-700">
                         ⚔️ Knockout Bracket
                     </button>
+                    <button id="tourney-team-mgmt-btn" onclick="openTeamManagementModal('TOURNAMENT_HUB')" class="btn-arcade px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-xs font-black uppercase shadow">
+                        📋 Team Management
+                    </button>
                     <button onclick="openPreMatchSettingsFromTournament()" class="btn-arcade px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-black uppercase text-emerald-300 border border-slate-700">
-                        ⚙️ Match Settings
+                        ⚙️ Settings
                     </button>
                     <button onclick="requestQuitToMainMenu()" class="btn-arcade px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-950 text-xs font-black uppercase text-rose-300 border border-slate-700">
                         🏠 Main Menu
@@ -633,6 +665,9 @@
                             <select id="lobby-p1-select" onchange="lobbySelectTeam(0, this.value)" class="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] font-black text-white focus:outline-none focus:border-emerald-400"></select>
                             <button id="lobby-p1-next" onclick="lobbyChangeTeam(0, 1)" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-black text-white border border-slate-700">▶</button>
                         </div>
+                        <button id="lobby-p1-tm-btn" onclick="openTeamManagementModal('ONLINE_LOBBY', 0)" class="btn-arcade w-full mt-2 py-1.5 px-3 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/45 text-amber-200 text-[10px] font-black uppercase tracking-wider">
+                            📋 Team Management &amp; Tactics
+                        </button>
                     </div>
 
                     <!-- P2 GUEST CARD -->
@@ -652,6 +687,9 @@
                             <select id="lobby-p2-select" onchange="lobbySelectTeam(1, this.value)" class="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] font-black text-white focus:outline-none focus:border-cyan-400"></select>
                             <button id="lobby-p2-next" onclick="lobbyChangeTeam(1, 1)" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-black text-white border border-slate-700">▶</button>
                         </div>
+                        <button id="lobby-p2-tm-btn" onclick="openTeamManagementModal('ONLINE_LOBBY', 1)" class="btn-arcade w-full mt-2 py-1.5 px-3 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/45 text-amber-200 text-[10px] font-black uppercase tracking-wider">
+                            📋 Team Management &amp; Tactics
+                        </button>
                     </div>
                 </div>
 
@@ -735,55 +773,13 @@
     <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
         <div class="w-full max-w-xl rounded-3xl glass-panel p-5 md:p-6 border border-slate-700 my-auto max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
-                <h2 class="text-lg font-black text-white uppercase">⚙️ Match Settings & Controls</h2>
-                <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-black">✕</button>
+                <div>
+                    <h2 class="text-lg font-black text-white uppercase">⚙️ Settings &amp; Controls</h2>
+                    <div class="text-[10px] font-bold text-slate-400">Half length, weather, time of day, turf &amp; camera are configured in Pre-Match / Lobby settings.</div>
+                </div>
+                <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-black shrink-0">✕</button>
             </div>
             <div class="space-y-4 text-xs">
-                <div class="flex items-center justify-between">
-                    <span class="font-bold text-slate-300">Match Half Length</span>
-                    <select id="setting-duration" onchange="syncHalfDurationSetting(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 font-black text-white">
-                        <option value="0.75">45 Secs</option>
-                        <option value="1">1 Min</option>
-                        <option value="2">2 Mins</option>
-                        <option value="3" selected>3 Mins</option>
-                        <option value="5">5 Mins</option>
-                        <option value="10">10 Mins</option>
-                    </select>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="font-bold text-slate-300">Pitch Turf Pattern</span>
-                    <select id="setting-pitch" onchange="updatePitchStyle(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 font-black text-white">
-                        <option value="CLASSIC_STRIPES" selected>🏟️ Classic Mowed Stripes</option>
-                        <option value="CHECKERED">♟️ Checkered Champion Turf</option>
-                        <option value="RINGS">🎯 Concentric Center Rings</option>
-                        <option value="LUSH_SOLID">🌿 Lush Emerald Lawn</option>
-                    </select>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="font-bold text-slate-300">Camera Angle</span>
-                    <select id="setting-camera" onchange="setCameraMode(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 font-black text-white">
-                        <option value="TELEVISION" selected>📺 Television</option>
-                        <option value="SIDELINE">🏟️ Sideline</option>
-                        <option value="TOP_DOWN">🛰️ Top Down (Sensible)</option>
-                        <option value="ISO_CORNER">📐 Iso Corner</option>
-                    </select>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="font-bold text-slate-300">Time of Day</span>
-                    <select id="setting-daytime" onchange="updateLightingTime(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 font-black text-white">
-                        <option value="DAY" selected>☀️ Daylight Broadcast</option>
-                        <option value="DUSK">🌇 Golden Sunset</option>
-                        <option value="NIGHT">🌙 Night Floodlights</option>
-                    </select>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="font-bold text-slate-300">Weather</span>
-                    <select id="setting-weather" onchange="setWeatherMode(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 font-black text-white">
-                        <option value="CLEAR" selected>☀️ Clear</option>
-                        <option value="RAIN">🌧️ Rain</option>
-                        <option value="SNOW">❄️ Snow</option>
-                    </select>
-                </div>
                 <div class="flex items-center justify-between">
                     <span class="font-bold text-slate-300">Radar &amp; Scoreboard Scale</span>
                     <select id="setting-hud-scale" onchange="setHudScale(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 font-black text-white">
@@ -1268,7 +1264,7 @@
             <div id="stats-comparison-rows" class="space-y-2.5 bg-slate-900/90 p-4 rounded-2xl border border-slate-800 text-xs">
             </div>
 
-            <!-- In-Game Camera Angle Selector (Sideline / Top Down / Television / Iso Corner) -->
+            <!-- In-Game Display Controls (Camera & Radar/HUD Scale only — Match conditions are locked pre-match) -->
             <div class="bg-slate-900/95 p-3 rounded-2xl border border-slate-800 space-y-2.5">
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
                     <span class="text-xs font-black uppercase tracking-wider text-emerald-400">🎥 CAMERA</span>
@@ -1287,24 +1283,19 @@
                         </button>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-800/80">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-black uppercase tracking-wider text-cyan-400">🌦️ WEATHER</span>
-                        <div class="grid grid-cols-3 gap-1">
-                            <button id="pause-weather-CLEAR" onclick="setWeatherMode('CLEAR')" class="btn-arcade px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black uppercase text-[10px] border border-emerald-400">Clear</button>
-                            <button id="pause-weather-RAIN" onclick="setWeatherMode('RAIN')" class="btn-arcade px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">Rain</button>
-                            <button id="pause-weather-SNOW" onclick="setWeatherMode('SNOW')" class="btn-arcade px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">Snow</button>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-black uppercase tracking-wider text-amber-400">📐 HUD SCALE</span>
-                        <div class="grid grid-cols-3 gap-1">
-                            <button id="pause-hud-COMPACT" onclick="setHudScale('COMPACT')" class="btn-arcade px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">Cmp</button>
-                            <button id="pause-hud-STANDARD" onclick="setHudScale('STANDARD')" class="btn-arcade px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black uppercase text-[10px] border border-emerald-400">Std</button>
-                            <button id="pause-hud-LARGE" onclick="setHudScale('LARGE')" class="btn-arcade px-2 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">Lrg</button>
-                        </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+                    <span class="text-[11px] font-black uppercase tracking-wider text-amber-400">📐 RADAR &amp; SCOREBOARD SCALE</span>
+                    <div class="grid grid-cols-3 gap-1.5 w-full sm:w-auto">
+                        <button id="pause-hud-COMPACT" onclick="setHudScale('COMPACT')" class="btn-arcade px-3 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">Compact</button>
+                        <button id="pause-hud-STANDARD" onclick="setHudScale('STANDARD')" class="btn-arcade px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black uppercase text-[10px] border border-emerald-400">Standard</button>
+                        <button id="pause-hud-LARGE" onclick="setHudScale('LARGE')" class="btn-arcade px-3 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">Large</button>
                     </div>
                 </div>
+            </div>
+
+            <!-- Online Synchronized 30s Pause Countdown & Remaining Pauses Banner -->
+            <div id="online-pause-banner" class="hidden px-4 py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-400/45 text-xs font-black text-center text-cyan-200">
+                ⏸ PAUSED • 30s REMAINING • Pauses Left: P1 (3/3) • P2 (3/3)
             </div>
 
             <button id="btn-open-team-mgmt" onclick="openTeamManagementModal('PAUSE')" class="w-full btn-arcade py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-black uppercase text-xs tracking-wider shadow-lg flex items-center justify-center gap-2">
@@ -1362,18 +1353,74 @@
         </div>
     </div>
 
-    <!-- TEAM MANAGEMENT & SUBSTITUTIONS MODAL -->
+    <!-- TOURNAMENT SAVE OR FORFEIT MODAL -->
+    <div id="tourney-exit-modal" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="w-full max-w-md rounded-3xl glass-panel p-6 text-center space-y-4 border border-amber-400/45 shadow-2xl">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-2xl">
+                🏆
+            </div>
+            <div class="space-y-1.5">
+                <h3 class="text-lg font-black text-white uppercase tracking-wide">Leave Tournament?</h3>
+                <p id="tourney-exit-desc" class="text-xs font-bold text-slate-300 leading-relaxed">
+                    Save your progress to continue later without penalty, or forfeit the tournament (counts as a forfeit loss and deducts AI ELO).
+                </p>
+            </div>
+            <div class="space-y-2.5 pt-1">
+                <button id="btn-tourney-save-exit" onclick="saveAndExitTournament()" class="btn-arcade w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black uppercase text-xs shadow-lg">
+                    💾 Save Tournament &amp; Exit
+                </button>
+                <button id="btn-tourney-forfeit-exit" onclick="forfeitAndExitTournament()" class="btn-arcade w-full py-3 rounded-xl bg-rose-500/90 hover:bg-rose-500 text-white font-black uppercase text-xs shadow-lg">
+                    🏳️ Forfeit Tournament (-24 AI ELO)
+                </button>
+                <button onclick="closeTourneyExitModal()" class="btn-arcade w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-black uppercase text-xs border border-slate-700">
+                    Cancel — Stay in Tournament
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAVED TOURNAMENT RESUME / START NEW MODAL -->
+    <div id="tourney-resume-modal" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="w-full max-w-md rounded-3xl glass-panel p-6 text-center space-y-4 border border-emerald-400/45 shadow-2xl">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-2xl">
+                💾
+            </div>
+            <div class="space-y-1">
+                <div class="text-[10px] font-black uppercase tracking-widest text-emerald-400">SAVED TOURNAMENT FOUND</div>
+                <h3 id="tourney-resume-title" class="text-xl font-black text-white uppercase tracking-wide">CONTINUE WORLD CUP?</h3>
+            </div>
+            <div id="tourney-resume-overview" class="p-3.5 rounded-2xl bg-slate-900/95 border border-slate-800 text-left space-y-1.5">
+            </div>
+            <div class="space-y-2.5 pt-1">
+                <button id="btn-tourney-continue-saved" onclick="continueSavedTournament()" class="btn-arcade w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black uppercase text-xs tracking-wider shadow-lg">
+                    ▶ Continue Saved Tournament
+                </button>
+                <button id="btn-tourney-start-fresh" onclick="startFreshTournamentFromPrompt()" class="btn-arcade w-full py-3 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/45 text-amber-200 font-black uppercase text-xs tracking-wider">
+                    🆕 Start New Tournament
+                </button>
+                <button onclick="closeTourneyResumeModal()" class="btn-arcade w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-black uppercase text-xs border border-slate-700">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEAM MANAGEMENT, TACTICS & OPPONENT SCOUTING MODAL -->
     <div id="team-mgmt-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md overflow-y-auto">
-        <div class="w-full max-w-4xl rounded-3xl glass-panel p-5 md:p-6 space-y-4 my-auto border border-amber-400/35 shadow-2xl">
+        <div class="w-full max-w-4xl rounded-3xl glass-panel p-5 md:p-6 space-y-4 my-auto max-h-[94vh] overflow-y-auto border border-amber-400/35 shadow-2xl">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
                 <div class="flex items-center gap-3">
                     <div id="tm-team-flag" class="w-10 h-7 rounded overflow-hidden border border-white/20 shrink-0"></div>
                     <div>
-                        <div class="text-[10px] font-black uppercase tracking-widest text-amber-400">📋 TEAM MANAGEMENT</div>
+                        <div class="text-[10px] font-black uppercase tracking-widest text-amber-400">📋 TEAM MANAGEMENT &amp; TACTICS</div>
                         <h2 id="tm-team-name" class="text-lg md:text-xl font-black text-white uppercase tracking-wide">ARGENTINA SQUAD</h2>
                     </div>
                 </div>
-                <div class="flex items-center gap-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div id="tm-squad-tabs" class="flex items-center gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+                        <button id="tm-tab-MY" type="button" onclick="setTeamMgmtTab('MY')" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase">⚽ My Squad</button>
+                        <button id="tm-tab-OPP" type="button" onclick="setTeamMgmtTab('OPP')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase">👀 Opponent XI</button>
+                    </div>
                     <span id="tm-subs-counter" class="px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300 uppercase">
                         🔁 SUBS: 0 / 5
                     </span>
@@ -1383,21 +1430,50 @@
                 </div>
             </div>
 
+            <!-- Online Pause Countdown Strip inside Team Management (visible during Online Pauses) -->
+            <div id="tm-online-pause-strip" class="hidden px-3.5 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/45 text-[11px] font-black text-center text-cyan-200">
+                ⏸ ONLINE PAUSE • 30s REMAINING
+            </div>
+
             <!-- Team Mentality + Helper Prompt -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-slate-900/90 p-3 rounded-2xl border border-slate-800">
+            <div id="tm-controls-bar" class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-slate-900/90 p-3 rounded-2xl border border-slate-800">
                 <div id="tm-status-hint" class="text-xs font-bold text-slate-300">
                     Click a starter on the pitch, then click a bench player to make a substitution — or click another starter to swap positions.
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <span class="text-[10px] font-black uppercase text-slate-400 mr-1">TACTICS:</span>
-                    <button id="tm-tac-0" onclick="setTeamMgmtTactic(0)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">🛡️ Def</button>
-                    <button id="tm-tac-1" onclick="setTeamMgmtTactic(1)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase border border-emerald-400">⚖️ Bal</button>
-                    <button id="tm-tac-2" onclick="setTeamMgmtTactic(2)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">🔥 Att</button>
+                <div id="tm-mentality-controls" class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-[10px] font-black uppercase text-slate-400 mr-1">TEAM MENTALITY:</span>
+                    <button id="tm-tac-0" onclick="setTeamMgmtTactic(0)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">🛡️ Defensive</button>
+                    <button id="tm-tac-1" onclick="setTeamMgmtTactic(1)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase border border-emerald-400">⚖️ Balanced</button>
+                    <button id="tm-tac-2" onclick="setTeamMgmtTactic(2)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">🔥 Attack</button>
+                </div>
+            </div>
+
+            <!-- Opponent XI Read-Only View -->
+            <div id="tm-opp-view" class="hidden space-y-3">
+                <div id="tm-opp-header" class="p-3 rounded-2xl bg-slate-900/90 border border-cyan-500/30 flex items-center justify-between gap-3"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-7 bg-slate-900/75 rounded-2xl border border-slate-800 p-3">
+                        <div class="text-[11px] font-black uppercase tracking-wider text-cyan-300 mb-2 px-1">👀 OPPONENT STARTING XI (4-3-3)</div>
+                        <div class="relative w-full h-[390px] rounded-2xl overflow-hidden border-2 border-cyan-400/30 shadow-inner select-none" style="background: repeating-linear-gradient(to bottom, #15803d 0px, #15803d 39px, #166534 39px, #166534 78px);">
+                            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none opacity-45">
+                                <rect x="3" y="3" width="94" height="94" fill="none" stroke="#ffffff" stroke-width="0.6"/>
+                                <line x1="3" y1="50" x2="97" y2="50" stroke="#ffffff" stroke-width="0.6"/>
+                                <ellipse cx="50" cy="50" rx="13" ry="10.5" fill="none" stroke="#ffffff" stroke-width="0.6"/>
+                                <rect x="23" y="3" width="54" height="17" fill="none" stroke="#ffffff" stroke-width="0.6"/>
+                                <rect x="23" y="80" width="54" height="17" fill="none" stroke="#ffffff" stroke-width="0.6"/>
+                            </svg>
+                            <div id="tm-opp-pitch-nodes" class="absolute inset-0"></div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-slate-900/75 rounded-2xl border border-slate-800 p-3 flex flex-col">
+                        <div class="text-[11px] font-black uppercase tracking-wider text-cyan-300 mb-2 px-1">📋 OPPONENT SQUAD RATINGS</div>
+                        <div id="tm-opp-list" class="space-y-1.5 max-h-[390px] overflow-y-auto pr-1"></div>
+                    </div>
                 </div>
             </div>
 
             <!-- Two-Column Squad Layout: Interactive Pitch Formation vs Substitutes Bench -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div id="tm-my-view" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                 <div class="lg:col-span-7 bg-slate-900/75 rounded-2xl border border-slate-800 p-3 flex flex-col gap-2">
                     <div class="flex items-center justify-between px-1">
                         <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">⚽ FORMATION 4-3-3 (11)</span>
@@ -1534,9 +1610,20 @@ const ONLINE = {
     snapRef: null,
     p2InputRef: null,
     htReadyRef: null,
+    pauseStateRef: null,
+    p2TeamMgmtRef: null,
+    forfeitRef: null,
     p2Joined: false,
     p2LobbyReady: false,
     htP2Ready: false,
+    pausesLeft: [3, 3],
+    pauseState: null,
+    pauseSeq: 0,
+    p2TeamMgmtSeq: 0,
+    lastProcessedP2TeamMgmtSeq: 0,
+    forfeitHandled: false,
+    hostName: 'HOST',
+    guestName: 'GUEST',
     lastSync: 0,
     lastInputSend: 0,
     syncIntervalMs: 40, // 25Hz Firebase Realtime Database sync
@@ -3391,16 +3478,42 @@ async function loadMainMenuLeaderboard(forceRemote = false) {
     renderMainMenuLeaderboard();
 }
 
-function _renderLeaderboardColumn(listEl, countEl, rows, mode) {
+const LB_PAGINATION = {
+    pageSize: 10,
+    HUMAN: 1,
+    AI: 1
+};
+
+function resetLeaderboardPages() {
+    LB_PAGINATION.HUMAN = 1;
+    LB_PAGINATION.AI = 1;
+}
+
+function setLeaderboardPage(mode, delta) {
+    const key = (mode === 'HUMAN') ? 'HUMAN' : 'AI';
+    LB_PAGINATION[key] = Math.max(1, (LB_PAGINATION[key] || 1) + delta);
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+    renderMainMenuLeaderboard();
+}
+
+function _renderLeaderboardColumn(listEl, countEl, pagerEl, rows, mode) {
     if (!listEl) return;
     if (countEl) countEl.textContent = `${rows.length} Player${rows.length === 1 ? '' : 's'}`;
     if (!rows.length) {
         listEl.innerHTML = `<div class="text-center text-[11px] font-bold text-slate-500 py-6">No players ranked yet. Sign in to claim #1!</div>`;
+        if (pagerEl) pagerEl.classList.add('hidden');
         return;
     }
     const isHuman = (mode === 'HUMAN');
-    listEl.innerHTML = rows.map((p, idx) => {
-        const rankNum = idx + 1;
+    const pageSize = LB_PAGINATION.pageSize;
+    const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+    const curPage = Math.max(1, Math.min(totalPages, LB_PAGINATION[mode] || 1));
+    LB_PAGINATION[mode] = curPage;
+    const startIdx = (curPage - 1) * pageSize;
+    const pageRows = rows.slice(startIdx, startIdx + pageSize);
+
+    listEl.innerHTML = pageRows.map((p, idx) => {
+        const rankNum = startIdx + idx + 1;
         const medal = rankNum === 1 ? '🥇' : (rankNum === 2 ? '🥈' : (rankNum === 3 ? '🥉' : `#${rankNum}`));
         const eloVal = isHuman ? p.pvpElo : p.aiElo;
         const tier = getRankFromElo(eloVal);
@@ -3415,7 +3528,7 @@ function _renderLeaderboardColumn(listEl, countEl, rows, mode) {
         return `
         <div class="px-2.5 py-2 rounded-xl border ${rowBorder} flex items-center justify-between gap-2 transition">
             <div class="flex items-center gap-2 min-w-0">
-                <span class="w-6 text-center text-xs font-black ${rankNum <= 3 ? 'text-amber-300' : 'text-slate-400'} shrink-0">${medal}</span>
+                <span class="w-7 text-center text-xs font-black ${rankNum <= 3 ? 'text-amber-300' : 'text-slate-400'} shrink-0">${medal}</span>
                 <div class="w-7 h-7 rounded-lg overflow-hidden border border-slate-700 bg-slate-950 shrink-0">${renderAvatarSVG(p.avatarId)}</div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
@@ -3431,9 +3544,27 @@ function _renderLeaderboardColumn(listEl, countEl, rows, mode) {
             </div>
         </div>`;
     }).join('');
+
+    if (pagerEl) {
+        if (rows.length > pageSize) {
+            pagerEl.classList.remove('hidden');
+            const prevDisabled = curPage <= 1;
+            const nextDisabled = curPage >= totalPages;
+            const accent = isHuman ? 'text-cyan-300 border-cyan-500/35' : 'text-emerald-300 border-emerald-500/35';
+            pagerEl.innerHTML = `
+                <button type="button" onclick="setLeaderboardPage('${mode}', -1)" ${prevDisabled ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-slate-900 border ${accent} text-[10px] font-black uppercase ${prevDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-800'}">◀ Previous</button>
+                <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">Page <b class="text-white">${curPage}</b> / ${totalPages}</span>
+                <button type="button" onclick="setLeaderboardPage('${mode}', 1)" ${nextDisabled ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-slate-900 border ${accent} text-[10px] font-black uppercase ${nextDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-800'}">Next ▶</button>
+            `;
+        } else {
+            pagerEl.classList.add('hidden');
+            pagerEl.innerHTML = '';
+        }
+    }
 }
 
 function openLeaderboardModal() {
+    resetLeaderboardPages();
     const inp = document.getElementById('lb-search-input');
     if (inp) {
         inp.value = '';
@@ -3457,8 +3588,51 @@ function renderMainMenuLeaderboard() {
     const humanSorted = filtered.slice().sort((a, b) => (b.pvpElo - a.pvpElo) || (b.pvpWins - a.pvpWins) || a.displayName.localeCompare(b.displayName));
     const aiSorted = filtered.slice().sort((a, b) => (b.aiElo - a.aiElo) || (b.aiWins - a.aiWins) || a.displayName.localeCompare(b.displayName));
 
-    _renderLeaderboardColumn(document.getElementById('lb-human-list'), document.getElementById('lb-human-count'), humanSorted, 'HUMAN');
-    _renderLeaderboardColumn(document.getElementById('lb-ai-list'), document.getElementById('lb-ai-count'), aiSorted, 'AI');
+    _renderLeaderboardColumn(document.getElementById('lb-human-list'), document.getElementById('lb-human-count'), document.getElementById('lb-human-pager'), humanSorted, 'HUMAN');
+    _renderLeaderboardColumn(document.getElementById('lb-ai-list'), document.getElementById('lb-ai-count'), document.getElementById('lb-ai-pager'), aiSorted, 'AI');
+}
+
+// Deduct ELO & record a forfeit loss when abandoning a Tournament without saving or leaving an Online Human match early
+function applyForfeitEloPenalty(kind = 'AI', penalty = 24) {
+    const s = getActiveCareerStats();
+    const lossAmt = Math.max(10, Math.round(penalty));
+    let prev = 1000, next = 1000;
+    s.matchesPlayed = (s.matchesPlayed || 0) + 1;
+    s.currentStreak = 0;
+    if (kind === 'HUMAN') {
+        s.pvpLosses = (s.pvpLosses || 0) + 1;
+        prev = s.pvpElo || 1000;
+        next = Math.max(100, prev - lossAmt);
+        s.pvpElo = next;
+        s.elo = next;
+    } else {
+        s.aiLosses = (s.aiLosses || 0) + 1;
+        prev = s.aiElo || 1000;
+        next = Math.max(100, prev - lossAmt);
+        s.aiElo = next;
+    }
+    saveActiveCareerStats();
+    updateAuthUI();
+    return { kind, prev, next, delta: next - prev };
+}
+
+// Award opponent forfeit win ELO when the other player leaves an Online Human match
+function applyForfeitWinEloBonus(bonus = 20) {
+    const s = getActiveCareerStats();
+    const gain = Math.max(10, Math.round(bonus));
+    s.matchesPlayed = (s.matchesPlayed || 0) + 1;
+    s.pvpWins = (s.pvpWins || 0) + 1;
+    s.currentStreak = (s.currentStreak || 0) + 1;
+    if (s.currentStreak > (s.bestStreak || 0)) s.bestStreak = s.currentStreak;
+    const prev = s.pvpElo || 1000;
+    const next = prev + gain;
+    s.pvpElo = next;
+    if (next > (s.peakPvpElo || 1000)) s.peakPvpElo = next;
+    s.elo = next;
+    if (next > (s.peakElo || 1000)) s.peakElo = next;
+    saveActiveCareerStats();
+    updateAuthUI();
+    return { kind: 'HUMAN', prev, next, delta: next - prev };
 }
 
 // --- SOTIRIS ADMIN PANEL ---
@@ -3716,15 +3890,15 @@ function populateLobbyTeamSelects() {
 
 function syncOnlineLobbyControlsPermissions() {
     const isHost = !!ONLINE.isHost;
-    // P1 Host controls Home team & kit + shared match conditions; P2 Guest controls Away team & kit + P2 Ready
-    ['lobby-p1-prev', 'lobby-p1-next', 'lobby-p1-select', 'lobby-p1-kit-btn'].forEach(id => {
+    // P1 Host controls Home team, kit & Team Mgmt + shared match conditions; P2 Guest controls Away team, kit, Team Mgmt + P2 Ready
+    ['lobby-p1-prev', 'lobby-p1-next', 'lobby-p1-select', 'lobby-p1-kit-btn', 'lobby-p1-tm-btn'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.disabled = !isHost;
         el.classList.toggle('opacity-50', !isHost);
         el.classList.toggle('cursor-not-allowed', !isHost);
     });
-    ['lobby-p2-prev', 'lobby-p2-next', 'lobby-p2-select', 'lobby-p2-kit-btn'].forEach(id => {
+    ['lobby-p2-prev', 'lobby-p2-next', 'lobby-p2-select', 'lobby-p2-kit-btn', 'lobby-p2-tm-btn'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.disabled = isHost;
@@ -3756,8 +3930,20 @@ function renderOnlineLobbyUI(data) {
     syncOnlineLobbyControlsPermissions();
     if (!data) return;
 
+    const prevT0 = selectedTeams[0];
+    const prevT1 = selectedTeams[1];
     selectedTeams[0] = (typeof data.homeTeamIdx === 'number' && TEAMS[data.homeTeamIdx]) ? data.homeTeamIdx : 0;
     selectedTeams[1] = (typeof data.awayTeamIdx === 'number' && TEAMS[data.awayTeamIdx]) ? data.awayTeamIdx : 1;
+    if (prevT0 !== selectedTeams[0] && typeof clearCustomSquadSlot === 'function') clearCustomSquadSlot(0);
+    if (prevT1 !== selectedTeams[1] && typeof clearCustomSquadSlot === 'function') clearCustomSquadSlot(1);
+
+    ONLINE.hostName = data.hostName || 'HOST';
+    ONLINE.guestName = data.guestName || 'GUEST';
+
+    if (data.p1Lineup && typeof applySyncedLobbyLineup === 'function') applySyncedLobbyLineup(0, selectedTeams[0], data.p1Lineup);
+    if (data.p2Lineup && typeof applySyncedLobbyLineup === 'function') applySyncedLobbyLineup(1, selectedTeams[1], data.p2Lineup);
+    if (typeof data.p1Tactics === 'number') SETTINGS.tactics[0] = data.p1Tactics;
+    if (typeof data.p2Tactics === 'number') SETTINGS.tactics[1] = data.p2Tactics;
 
     if (data.homeKitMode === 'HOME' || data.homeKitMode === 'AWAY') {
         selectedKitMode[0] = data.homeKitMode;
@@ -3955,6 +4141,9 @@ function leaveOnlineRoom() {
         if (ONLINE.snapRef) ONLINE.snapRef.off();
         if (ONLINE.p2InputRef) ONLINE.p2InputRef.off();
         if (ONLINE.htReadyRef) ONLINE.htReadyRef.off();
+        if (ONLINE.pauseStateRef) ONLINE.pauseStateRef.off();
+        if (ONLINE.p2TeamMgmtRef) ONLINE.p2TeamMgmtRef.off();
+        if (ONLINE.forfeitRef) ONLINE.forfeitRef.off();
         if (ONLINE.roomRef) ONLINE.roomRef.off();
     } catch (e) {}
     ONLINE.active = false;
@@ -3964,9 +4153,18 @@ function leaveOnlineRoom() {
     ONLINE.snapRef = null;
     ONLINE.p2InputRef = null;
     ONLINE.htReadyRef = null;
+    ONLINE.pauseStateRef = null;
+    ONLINE.p2TeamMgmtRef = null;
+    ONLINE.forfeitRef = null;
     ONLINE.p2Joined = false;
     ONLINE.p2LobbyReady = false;
     ONLINE.htP2Ready = false;
+    ONLINE.pausesLeft = [3, 3];
+    ONLINE.pauseState = null;
+    ONLINE.pauseSeq = 0;
+    ONLINE.p2TeamMgmtSeq = 0;
+    ONLINE.lastProcessedP2TeamMgmtSeq = 0;
+    ONLINE.forfeitHandled = false;
     ONLINE.snapshotSeq = 0;
     ONLINE.p2ActionSeq = 0;
     ONLINE.p2LastProcessedSeq = 0;
@@ -3974,6 +4172,10 @@ function leaveOnlineRoom() {
     NET_INTERP.reset();
     const netBadge = document.getElementById('hud-net-badge');
     if (netBadge) netBadge.classList.add('hidden');
+    const opBanner = document.getElementById('online-pause-banner');
+    if (opBanner) opBanner.classList.add('hidden');
+    const tmStrip = document.getElementById('tm-online-pause-strip');
+    if (tmStrip) tmStrip.classList.add('hidden');
     const stepSel = document.getElementById('pvp-step-select');
     const stepLob = document.getElementById('pvp-step-lobby');
     const startBtn = document.getElementById('lobby-start-btn');
@@ -3984,12 +4186,211 @@ function leaveOnlineRoom() {
     if (readyBtn) readyBtn.classList.add('hidden');
 }
 
+function updateOnlinePauseUI() {
+    const banner = document.getElementById('online-pause-banner');
+    const tmStrip = document.getElementById('tm-online-pause-strip');
+    const resumeBtn = document.getElementById('btn-resume-match');
+    const isOnlinePaused = (MATCH.mode === 'ONLINE' && ONLINE.active && MATCH.state === 'PAUSED' && ONLINE.pauseState && ONLINE.pauseState.active);
+
+    if (!isOnlinePaused) {
+        if (banner) banner.classList.add('hidden');
+        if (tmStrip) tmStrip.classList.add('hidden');
+        if (resumeBtn) {
+            resumeBtn.disabled = false;
+            resumeBtn.textContent = '▶ Resume Match';
+            resumeBtn.className = 'btn-arcade py-3 rounded-xl bg-emerald-500 text-slate-950 font-black uppercase text-xs' + (MATCH.state === 'PAUSED' ? '' : ' hidden');
+        }
+        return;
+    }
+
+    const ps = ONLINE.pauseState;
+    const remSec = Math.max(0, Math.ceil((ps.endsAt - Date.now()) / 1000));
+    const myIdx = ONLINE.isHost ? 0 : 1;
+    const isInitiator = (ps.byTeam === myIdx);
+    const pLeft = Array.isArray(ps.pausesLeft) ? ps.pausesLeft : ONLINE.pausesLeft;
+    const whoLabel = ps.byName ? `${ps.byName} (P${ps.byTeam + 1})` : `P${ps.byTeam + 1}`;
+
+    if (banner) {
+        banner.classList.remove('hidden');
+        banner.textContent = `⏸ PAUSED BY ${whoLabel} • ${remSec}s REMAINING • Pauses Left: P1 (${pLeft[0]}/3) • P2 (${pLeft[1]}/3)`;
+        banner.className = remSec <= 5
+            ? 'px-4 py-2.5 rounded-xl bg-rose-500/20 border border-rose-400/50 text-xs font-black text-center text-rose-200'
+            : 'px-4 py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-400/45 text-xs font-black text-center text-cyan-200';
+    }
+    if (tmStrip) {
+        tmStrip.classList.remove('hidden');
+        tmStrip.textContent = `⏸ ONLINE PAUSE BY ${whoLabel} • ${remSec}s LEFT (Auto-resumes at 0s)`;
+    }
+    if (resumeBtn) {
+        resumeBtn.classList.remove('hidden');
+        if (isInitiator) {
+            resumeBtn.disabled = false;
+            resumeBtn.textContent = `▶ Resume Now (${remSec}s)`;
+            resumeBtn.className = 'btn-arcade py-3 rounded-xl bg-emerald-500 text-slate-950 font-black uppercase text-xs shadow-lg';
+        } else {
+            resumeBtn.disabled = true;
+            resumeBtn.textContent = `⏳ Resuming in ${remSec}s...`;
+            resumeBtn.className = 'btn-arcade py-3 rounded-xl bg-slate-800 text-cyan-300 border border-cyan-500/35 font-black uppercase text-xs cursor-not-allowed';
+        }
+    }
+}
+
+function applyOnlinePauseState(ps) {
+    if (!(MATCH.mode === 'ONLINE' && ONLINE.active)) return;
+    if (ps && Array.isArray(ps.pausesLeft)) {
+        ONLINE.pausesLeft = [Math.max(0, Number(ps.pausesLeft[0]) || 0), Math.max(0, Number(ps.pausesLeft[1]) || 0)];
+    }
+    if (ps && ps.active && ps.endsAt > Date.now()) {
+        ONLINE.pauseState = ps;
+        if (MATCH.state === 'PLAYING' || MATCH.state === 'GOAL_REPLAY') {
+            if (MATCH.state === 'GOAL_REPLAY') finishGoalReplay();
+            MATCH.prevStateBeforePause = 'PLAYING';
+            MATCH.state = 'PAUSED';
+            CHARGE.active = false;
+            CHARGE.kicker = null;
+            populateMatchReportModal('⏸ ONLINE MATCH PAUSED');
+            const eloBan = document.getElementById('pause-elo-delta-banner');
+            if (eloBan) eloBan.classList.add('hidden');
+            const htBan = document.getElementById('halftime-ready-banner');
+            if (htBan) htBan.classList.add('hidden');
+            const p2Ht = document.getElementById('btn-p2-halftime-ready');
+            if (p2Ht) p2Ht.classList.add('hidden');
+            document.getElementById('btn-open-team-mgmt').classList.remove('hidden');
+            document.getElementById('btn-start-second-half').classList.add('hidden');
+            document.getElementById('btn-tournament-continue').classList.add('hidden');
+            document.getElementById('btn-rematch-match').classList.add('hidden');
+            document.getElementById('btn-resume-match').classList.remove('hidden');
+            const tmModal = document.getElementById('team-mgmt-modal');
+            if (!tmModal || tmModal.classList.contains('hidden')) {
+                document.getElementById('pause-modal').classList.remove('hidden');
+            }
+        }
+        updateOnlinePauseUI();
+    } else if (ONLINE.pauseState && ONLINE.pauseState.active) {
+        ONLINE.pauseState = null;
+        if (MATCH.state === 'PAUSED') {
+            MATCH.state = 'PLAYING';
+            document.getElementById('pause-modal').classList.add('hidden');
+            document.getElementById('team-mgmt-modal').classList.add('hidden');
+            showEventBanner('⚽ MATCH RESUMED!', 1.8);
+        }
+        updateOnlinePauseUI();
+    }
+}
+
+function requestOnlinePause(openTeamMgmtDirectly = false) {
+    if (!(MATCH.mode === 'ONLINE' && ONLINE.active)) return false;
+    if (MATCH.state === 'PAUSED' && ONLINE.pauseState && ONLINE.pauseState.active) {
+        if (openTeamMgmtDirectly) {
+            openTeamManagementModal('PAUSE');
+            return true;
+        }
+        const myIdx = ONLINE.isHost ? 0 : 1;
+        if (ONLINE.pauseState.byTeam === myIdx) {
+            resumeOnlinePause();
+        }
+        return true;
+    }
+    if (MATCH.state !== 'PLAYING' && MATCH.state !== 'GOAL_REPLAY') return false;
+    const myIdx = ONLINE.isHost ? 0 : 1;
+    if ((ONLINE.pausesLeft[myIdx] || 0) <= 0) {
+        showEventBanner('⚠️ NO PAUSES REMAINING (0/3)! WAIT FOR HALFTIME.', 2.6);
+        return false;
+    }
+    ONLINE.pausesLeft[myIdx] = Math.max(0, (ONLINE.pausesLeft[myIdx] || 0) - 1);
+    ONLINE.pauseSeq = (ONLINE.pauseSeq || 0) + 1;
+    const ps = {
+        active: true,
+        byTeam: myIdx,
+        byName: ONLINE.playerName || (myIdx === 0 ? 'HOST' : 'GUEST'),
+        endsAt: Date.now() + 30000,
+        pausesLeft: [ONLINE.pausesLeft[0], ONLINE.pausesLeft[1]],
+        seq: ONLINE.pauseSeq
+    };
+    applyOnlinePauseState(ps);
+    if (openTeamMgmtDirectly) {
+        document.getElementById('pause-modal').classList.add('hidden');
+        openTeamManagementModal('PAUSE');
+    }
+    if (ONLINE.roomRef) {
+        try { ONLINE.roomRef.child('pauseState').set(ps); } catch (e) {}
+    }
+    return true;
+}
+
+function resumeOnlinePause() {
+    if (!(MATCH.mode === 'ONLINE' && ONLINE.active)) return;
+    const nextPs = {
+        active: false,
+        byTeam: ONLINE.pauseState ? ONLINE.pauseState.byTeam : (ONLINE.isHost ? 0 : 1),
+        byName: ONLINE.pauseState ? ONLINE.pauseState.byName : '',
+        endsAt: 0,
+        pausesLeft: [ONLINE.pausesLeft[0], ONLINE.pausesLeft[1]],
+        seq: ++ONLINE.pauseSeq
+    };
+    applyOnlinePauseState(nextPs);
+    if (ONLINE.roomRef) {
+        try { ONLINE.roomRef.child('pauseState').set(nextPs); } catch (e) {}
+    }
+}
+
+function tickOnlinePauseCountdown() {
+    if (!(MATCH.mode === 'ONLINE' && ONLINE.active && MATCH.state === 'PAUSED' && ONLINE.pauseState && ONLINE.pauseState.active)) return;
+    if (Date.now() >= ONLINE.pauseState.endsAt) {
+        resumeOnlinePause();
+    } else {
+        updateOnlinePauseUI();
+    }
+}
+
+function handleOnlineOpponentForfeit(fData) {
+    if (!fData || ONLINE.forfeitHandled || !(MATCH.mode === 'ONLINE' && ONLINE.active)) return;
+    const myIdx = ONLINE.isHost ? 0 : 1;
+    if (fData.byTeam === myIdx) return;
+    ONLINE.forfeitHandled = true;
+    MATCH.statsRecordedToProfile = true;
+    const eloRes = applyForfeitWinEloBonus(20);
+    MATCH.lastEloChange = {
+        kind: 'HUMAN',
+        prev: eloRes.prev,
+        next: eloRes.next,
+        delta: eloRes.delta,
+        myCode: TEAMS[selectedTeams[myIdx]] ? TEAMS[selectedTeams[myIdx]].code : 'ME',
+        myOvr: TEAMS[selectedTeams[myIdx]] ? TEAMS[selectedTeams[myIdx]].ovr : 80,
+        oppCode: TEAMS[selectedTeams[1 - myIdx]] ? TEAMS[selectedTeams[1 - myIdx]].code : 'OPP',
+        oppOvr: TEAMS[selectedTeams[1 - myIdx]] ? TEAMS[selectedTeams[1 - myIdx]].ovr : 80
+    };
+    MATCH.state = 'FULLTIME';
+    showEventBanner(`🏆 ${fData.byName || 'OPPONENT'} LEFT THE MATCH — YOU WIN BY FORFEIT (+${eloRes.delta} HUMAN ELO)!`, 4.0);
+    openFulltimeModal();
+}
+
+function sendP2LiveTeamMgmtCommand(cmd) {
+    if (!(MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost && ONLINE.roomRef)) return;
+    ONLINE.p2TeamMgmtSeq = (ONLINE.p2TeamMgmtSeq || 0) + 1;
+    const payload = Object.assign({}, cmd, { seq: ONLINE.p2TeamMgmtSeq, ts: Date.now() });
+    try { ONLINE.roomRef.child('p2TeamMgmt').set(payload); } catch (e) {}
+}
+
+function processHostP2TeamMgmt(cmd) {
+    if (!cmd || !cmd.seq || cmd.seq <= (ONLINE.lastProcessedP2TeamMgmtSeq || 0)) return;
+    ONLINE.lastProcessedP2TeamMgmtSeq = cmd.seq;
+    if (cmd.type === 'SWAP') {
+        swapPitchPlayers(1, cmd.idxA, cmd.idxB, true);
+    } else if (cmd.type === 'SUB') {
+        executeSubstitution(1, cmd.pitchIdx, cmd.benchIdx, true);
+    } else if (cmd.type === 'TACTIC') {
+        SETTINGS.tactics[1] = Number(cmd.val) || 1;
+    }
+}
+
 async function hostOnlineRoom() {
     if (!rtdb) return showPvpError("Multiplayer service unavailable.");
     const uid = await ensureFirebaseAuth();
     if (!uid) return showPvpError("Authentication required. Enable Anonymous Sign-In in Firebase Console.");
     leaveOnlineRoom();
     NAV_FLOW.mode = 'AI';
+    if (typeof clearCustomSquadSlot === 'function') { clearCustomSquadSlot(0); clearCustomSquadSlot(1); }
     resolveDistinctMatchKits(true);
     const code = Math.random().toString(36).substring(2, 6).toUpperCase();
     ONLINE.roomCode = code;
@@ -4006,6 +4407,8 @@ async function hostOnlineRoom() {
         awayTeamIdx: selectedTeams[1],
         homeKitMode: selectedKitMode[0] || 'HOME',
         awayKitMode: selectedKitMode[1] || 'AWAY',
+        p1Tactics: SETTINGS.tactics[0] || 1,
+        p2Tactics: SETTINGS.tactics[1] || 1,
         halfMinutes: SETTINGS.halfMinutes || 3,
         daytime: SETTINGS.daytime || 'DAY',
         weather: SETTINGS.weather || 'CLEAR',
@@ -4032,6 +4435,7 @@ async function joinOnlineRoom() {
     if (!uid) return showPvpError("Authentication required. Enable Anonymous Sign-In in Firebase Console.");
     leaveOnlineRoom();
     NAV_FLOW.mode = 'AI';
+    if (typeof clearCustomSquadSlot === 'function') { clearCustomSquadSlot(0); clearCustomSquadSlot(1); }
     const code = (document.getElementById('join-room-code').value || '').trim().toUpperCase();
     if (code.length < 4) return showPvpError("Enter a valid 4-character room code.");
     const ref = rtdb.ref(`rooms/${code}`);
@@ -4058,6 +4462,9 @@ function attachOnlineMatchSyncListeners() {
     if (ONLINE.snapRef) { try { ONLINE.snapRef.off(); } catch (e) {} }
     if (ONLINE.p2InputRef) { try { ONLINE.p2InputRef.off(); } catch (e) {} }
     if (ONLINE.htReadyRef) { try { ONLINE.htReadyRef.off(); } catch (e) {} }
+    if (ONLINE.pauseStateRef) { try { ONLINE.pauseStateRef.off(); } catch (e) {} }
+    if (ONLINE.p2TeamMgmtRef) { try { ONLINE.p2TeamMgmtRef.off(); } catch (e) {} }
+    if (ONLINE.forfeitRef) { try { ONLINE.forfeitRef.off(); } catch (e) {} }
 
     ONLINE.htReadyRef = ONLINE.roomRef.child('htP2Ready');
     ONLINE.htReadyRef.on('value', s => {
@@ -4065,11 +4472,28 @@ function attachOnlineMatchSyncListeners() {
         if (MATCH.state === 'HALFTIME') updateHalftimeOnlineReadyUI();
     });
 
+    ONLINE.pauseStateRef = ONLINE.roomRef.child('pauseState');
+    ONLINE.pauseStateRef.on('value', s => {
+        const ps = s.val();
+        if (ps) applyOnlinePauseState(ps);
+    });
+
+    ONLINE.forfeitRef = ONLINE.roomRef.child('forfeit');
+    ONLINE.forfeitRef.on('value', s => {
+        const f = s.val();
+        if (f) handleOnlineOpponentForfeit(f);
+    });
+
     if (ONLINE.isHost) {
         ONLINE.p2InputRef = ONLINE.roomRef.child('p2Input');
         ONLINE.p2InputRef.on('value', s => {
             const inp = s.val();
             if (inp) ONLINE.p2Input = inp;
+        });
+        ONLINE.p2TeamMgmtRef = ONLINE.roomRef.child('p2TeamMgmt');
+        ONLINE.p2TeamMgmtRef.on('value', s => {
+            const cmd = s.val();
+            if (cmd) processHostP2TeamMgmt(cmd);
         });
     } else {
         ONLINE.snapRef = ONLINE.roomRef.child('stateSnapshot');
@@ -4086,7 +4510,7 @@ function listenToLobbyChanges() {
         const data = snap.val();
         if (!data) return;
 
-        // While still in LOBBY, keep teams, kits, match conditions, and P2 Ready state synced live
+        // While still in LOBBY, keep teams, kits, lineups, match conditions, and P2 Ready state synced live
         if (MATCH.state === 'MENU') {
             renderOnlineLobbyUI(data);
         }
@@ -4094,10 +4518,20 @@ function listenToLobbyChanges() {
         if (data.status === 'PLAYING' && MATCH.state === 'MENU') {
             ONLINE.active = true;
             ONLINE.htP2Ready = false;
+            ONLINE.pausesLeft = [3, 3];
+            ONLINE.pauseState = null;
+            ONLINE.pauseSeq = 0;
+            ONLINE.p2TeamMgmtSeq = 0;
+            ONLINE.lastProcessedP2TeamMgmtSeq = 0;
+            ONLINE.forfeitHandled = false;
             ONLINE.snapshotSeq = 0;
             ONLINE.p2ActionSeq = 0;
             ONLINE.p2LastProcessedSeq = 0;
             NET_INTERP.reset();
+            if (data.p1Lineup && typeof applySyncedLobbyLineup === 'function') applySyncedLobbyLineup(0, selectedTeams[0], data.p1Lineup);
+            if (data.p2Lineup && typeof applySyncedLobbyLineup === 'function') applySyncedLobbyLineup(1, selectedTeams[1], data.p2Lineup);
+            if (typeof data.p1Tactics === 'number') SETTINGS.tactics[0] = data.p1Tactics;
+            if (typeof data.p2Tactics === 'number') SETTINGS.tactics[1] = data.p2Tactics;
             if (data.halfMinutes !== undefined && data.halfMinutes !== null) syncHalfDurationSetting(data.halfMinutes);
             if (data.weather) setWeatherMode(data.weather);
             if (data.daytime) updateLightingTime(data.daytime);
@@ -4108,6 +4542,7 @@ function listenToLobbyChanges() {
             // Switch from full-room listener to lightweight dedicated child listeners for 25Hz match sync
             try { ONLINE.roomRef.off(); } catch (e) {}
             closePvpModal();
+            document.getElementById('team-mgmt-modal').classList.add('hidden');
             startKickOffMatch('ONLINE');
             attachOnlineMatchSyncListeners();
         }
@@ -8706,6 +9141,70 @@ const FORMATION_OFFSETS = [
     { x: -3, z: -16 }     // LW
 ];
 
+// Custom Starting XI / Bench storage for Pre-Match (vs AI), Online Lobby (P1 & P2), and persistent Tournament squads
+const PREMATCH_CUSTOM_SQUADS = { 0: null, 1: null };
+
+function cloneTeamDefaultSquad(teamIdx) {
+    const team = TEAMS[teamIdx] || TEAMS[0];
+    return {
+        teamIdx,
+        roster: (team.roster || []).map(p => ({ ...p })),
+        bench: (team.bench || []).map(b => ({ ...b, subbedOff: false }))
+    };
+}
+
+function clearCustomSquadSlot(slot) {
+    PREMATCH_CUSTOM_SQUADS[slot] = null;
+}
+
+function getSquadSnapshotForSlot(slot, forceTeamIdx = null) {
+    const tIdx = (forceTeamIdx !== null && forceTeamIdx !== undefined) ? forceTeamIdx : selectedTeams[slot];
+    // For active World Cup / Euro tournaments, persist the user's Team 0 lineup throughout the tournament
+    if (slot === 0 && TOURNAMENT && TOURNAMENT.active && TOURNAMENT.savedLineup && TOURNAMENT.savedLineup.teamIdx === tIdx) {
+        return TOURNAMENT.savedLineup;
+    }
+    if (PREMATCH_CUSTOM_SQUADS[slot] && PREMATCH_CUSTOM_SQUADS[slot].teamIdx === tIdx) {
+        return PREMATCH_CUSTOM_SQUADS[slot];
+    }
+    const fresh = cloneTeamDefaultSquad(tIdx);
+    PREMATCH_CUSTOM_SQUADS[slot] = fresh;
+    if (slot === 0 && TOURNAMENT && TOURNAMENT.active && TOURNAMENT.userTeamIdx === tIdx) {
+        TOURNAMENT.savedLineup = fresh;
+    }
+    return fresh;
+}
+
+function serializeLineupForSync(squad) {
+    if (!squad) return null;
+    return {
+        teamIdx: squad.teamIdx,
+        roster: (squad.roster || []).map(p => ({ ...p })),
+        bench: (squad.bench || []).map(b => ({ ...b, subbedOff: false }))
+    };
+}
+
+function applySyncedLobbyLineup(slot, teamIdx, payload) {
+    if (!payload || payload.teamIdx !== teamIdx || !Array.isArray(payload.roster) || payload.roster.length !== 11) return;
+    PREMATCH_CUSTOM_SQUADS[slot] = {
+        teamIdx,
+        roster: payload.roster.map(p => ({ ...p })),
+        bench: Array.isArray(payload.bench) ? payload.bench.map(b => ({ ...b, subbedOff: false })) : (TEAMS[teamIdx].bench || []).map(b => ({ ...b, subbedOff: false }))
+    };
+}
+
+function syncCustomLineupToOnlineLobby(slot) {
+    if (!ONLINE.roomRef) return;
+    const squad = getSquadSnapshotForSlot(slot);
+    const key = (slot === 0) ? 'p1Lineup' : 'p2Lineup';
+    const tacKey = (slot === 0) ? 'p1Tactics' : 'p2Tactics';
+    try {
+        ONLINE.roomRef.update({
+            [key]: serializeLineupForSync(squad),
+            [tacKey]: SETTINGS.tactics[slot] !== undefined ? SETTINGS.tactics[slot] : 1
+        });
+    } catch (e) {}
+}
+
 function spawnMatchSquads() {
     players.forEach(p => scene.remove(p.mesh.root));
     players = [];
@@ -8713,10 +9212,15 @@ function spawnMatchSquads() {
     MATCH.subsUsed = [0, 0];
 
     [0, 1].forEach(teamIdx => {
-        const team = TEAMS[selectedTeams[teamIdx]];
+        const tIdx = selectedTeams[teamIdx];
+        const team = TEAMS[tIdx];
         const sideSign = getTeamAttackSign(teamIdx);
-        benchSquads[teamIdx] = (team.bench || []).map(bData => ({ ...bData, subbedOff: false }));
-        team.roster.forEach((pData, idx) => {
+        const snap = getSquadSnapshotForSlot(teamIdx, tIdx);
+        const activeRoster = (snap && snap.roster && snap.roster.length === 11) ? snap.roster : team.roster;
+        const activeBench = (snap && snap.bench) ? snap.bench : (team.bench || []);
+
+        benchSquads[teamIdx] = activeBench.map(bData => ({ ...bData, subbedOff: false }));
+        activeRoster.forEach((pData, idx) => {
             const isGK = (idx === 0);
             const form = FORMATION_OFFSETS[idx];
             const homeX = form.x * sideSign;
@@ -13951,8 +14455,220 @@ const TOURNAMENT = {
         FINAL: []
     },
     championIdx: null,
-    lastMatchRecorded: false
+    lastMatchRecorded: false,
+    savedLineup: null,
+    savedTactics: 1,
+    halfMinutes: 3
 };
+
+const TOURNEY_SAVE_PREFIX = 'football_stars_saved_tourney_v44_';
+let _pendingResumeTourneyType = null;
+
+function getSavedTournamentStorageKey(type) {
+    const who = (PROFILE.loggedIn && PROFILE.nameKey) ? PROFILE.nameKey : 'guest';
+    return `${TOURNEY_SAVE_PREFIX}${who}_${type}`;
+}
+
+function loadSavedTournament(type) {
+    if (!type) return null;
+    try {
+        const raw = localStorage.getItem(getSavedTournamentStorageKey(type));
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.active || parsed.type !== type || !Array.isArray(parsed.groups) || parsed.groups.length !== 8) {
+            return null;
+        }
+        return parsed;
+    } catch (e) {
+        return null;
+    }
+}
+
+function saveCurrentTournament() {
+    if (!TOURNAMENT.active || !TOURNAMENT.type || TOURNAMENT.stage === 'COMPLETED') return false;
+    const payload = {
+        active: true,
+        type: TOURNAMENT.type,
+        stage: TOURNAMENT.stage,
+        matchday: TOURNAMENT.matchday,
+        userTeamIdx: TOURNAMENT.userTeamIdx,
+        userGroupIdx: TOURNAMENT.userGroupIdx,
+        activeTab: TOURNAMENT.activeTab,
+        groups: TOURNAMENT.groups,
+        knockout: TOURNAMENT.knockout,
+        championIdx: TOURNAMENT.championIdx,
+        lastMatchRecorded: TOURNAMENT.lastMatchRecorded,
+        savedLineup: TOURNAMENT.savedLineup ? serializeLineupForSync(TOURNAMENT.savedLineup) : null,
+        savedTactics: SETTINGS.tactics[0] !== undefined ? SETTINGS.tactics[0] : (TOURNAMENT.savedTactics || 1),
+        halfMinutes: SETTINGS.halfMinutes || TOURNAMENT.halfMinutes || 3,
+        savedAt: Date.now()
+    };
+    try {
+        localStorage.setItem(getSavedTournamentStorageKey(TOURNAMENT.type), JSON.stringify(payload));
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+function clearSavedTournament(type) {
+    if (!type) return;
+    try { localStorage.removeItem(getSavedTournamentStorageKey(type)); } catch (e) {}
+}
+
+function restoreSavedTournamentData(saved) {
+    if (!saved) return false;
+    TOURNAMENT.active = true;
+    TOURNAMENT.type = saved.type;
+    TOURNAMENT.stage = saved.stage || 'GROUP';
+    TOURNAMENT.matchday = saved.matchday || 1;
+    TOURNAMENT.userTeamIdx = saved.userTeamIdx || 0;
+    TOURNAMENT.userGroupIdx = saved.userGroupIdx || 0;
+    TOURNAMENT.activeTab = saved.activeTab || (TOURNAMENT.stage === 'GROUP' ? 'GROUPS' : 'KNOCKOUT');
+    TOURNAMENT.groups = saved.groups || [];
+    TOURNAMENT.knockout = saved.knockout || { R16: [], QF: [], SF: [], FINAL: [] };
+    TOURNAMENT.championIdx = saved.championIdx !== undefined ? saved.championIdx : null;
+    TOURNAMENT.lastMatchRecorded = !!saved.lastMatchRecorded;
+    TOURNAMENT.savedLineup = saved.savedLineup ? serializeLineupForSync(saved.savedLineup) : cloneTeamDefaultSquad(TOURNAMENT.userTeamIdx);
+    TOURNAMENT.savedTactics = (typeof saved.savedTactics === 'number') ? saved.savedTactics : 1;
+    TOURNAMENT.halfMinutes = saved.halfMinutes || 3;
+
+    selectedTeams[0] = TOURNAMENT.userTeamIdx;
+    PREMATCH_CUSTOM_SQUADS[0] = TOURNAMENT.savedLineup;
+    SETTINGS.tactics[0] = TOURNAMENT.savedTactics;
+    syncHalfDurationSetting(TOURNAMENT.halfMinutes);
+    return true;
+}
+
+function getSavedTournamentStageOverview(saved) {
+    if (!saved) return '';
+    const stageNames = {
+        GROUP: `Group Stage • Matchday ${saved.matchday || 1} of 3`,
+        R16: 'Knockout Stage • Round of 16',
+        QF: 'Knockout Stage • Quarter-Finals',
+        SF: 'Knockout Stage • Semi-Finals',
+        FINAL: 'Knockout Stage • Grand Final!'
+    };
+    const stageText = stageNames[saved.stage] || saved.stage;
+    let detail = '';
+    if (saved.stage === 'GROUP' && saved.groups && saved.groups[saved.userGroupIdx]) {
+        const grp = saved.groups[saved.userGroupIdx];
+        const rankIdx = (grp.standings || []).findIndex(r => r.teamIdx === saved.userTeamIdx);
+        const row = rankIdx >= 0 ? grp.standings[rankIdx] : null;
+        if (row) {
+            const ord = ['1st', '2nd', '3rd', '4th'][rankIdx] || `${rankIdx + 1}th`;
+            detail = `${grp.name} • ${ord} Place (${row.pts} pts, ${row.w}W-${row.d}D-${row.l}L)`;
+        } else {
+            detail = grp.name;
+        }
+    } else {
+        detail = 'Knockout Bracket Active';
+    }
+    return { stageText, detail };
+}
+
+function openTourneyResumeModal(type, saved) {
+    _pendingResumeTourneyType = type;
+    const t = TEAMS[saved.userTeamIdx] || TEAMS[0];
+    const tourneyName = (type === 'EURO') ? 'UEFA EURO' : 'FIFA WORLD CUP';
+    const info = getSavedTournamentStageOverview(saved);
+    const titleEl = document.getElementById('tourney-resume-title');
+    if (titleEl) titleEl.textContent = `CONTINUE ${tourneyName}?`;
+    const ovEl = document.getElementById('tourney-resume-overview');
+    if (ovEl) {
+        ovEl.innerHTML = `
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-7 rounded overflow-hidden border border-white/20 shrink-0">${renderFlagSVG(t, 44, 28)}</div>
+                <div>
+                    <div class="text-sm font-black text-white uppercase">${t.name} <span class="text-amber-300 text-xs">(OVR ${t.ovr})</span></div>
+                    <div class="text-xs font-black text-emerald-300">${info.stageText}</div>
+                </div>
+            </div>
+            <div class="text-[11px] font-bold text-slate-300 pt-1.5 border-t border-slate-800">${info.detail} • Half Length: ${saved.halfMinutes || 3}m</div>`;
+    }
+    document.getElementById('tourney-resume-modal').classList.remove('hidden');
+}
+
+function closeTourneyResumeModal() {
+    document.getElementById('tourney-resume-modal').classList.add('hidden');
+}
+
+function continueSavedTournament() {
+    const type = _pendingResumeTourneyType;
+    closeTourneyResumeModal();
+    const saved = loadSavedTournament(type);
+    if (!saved) return openModeTeamSelection(type, true);
+    restoreSavedTournamentData(saved);
+    NAV_FLOW.mode = type;
+    document.getElementById('menu-screen').classList.add('hidden');
+    renderTournamentHubUI();
+    document.getElementById('tournament-hub-screen').classList.remove('hidden');
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+}
+
+function startFreshTournamentFromPrompt() {
+    const type = _pendingResumeTourneyType;
+    closeTourneyResumeModal();
+    clearSavedTournament(type);
+    openModeTeamSelection(type, true);
+}
+
+function closeTourneyExitModal() {
+    document.getElementById('tourney-exit-modal').classList.add('hidden');
+}
+
+function saveAndExitTournament() {
+    closeTourneyExitModal();
+    // If exiting from a live tournament match, keep persistent lineup updated before saving
+    if (MATCH.state !== 'MENU' && TOURNAMENT.active) {
+        persistCurrentPitchLineupToTournament();
+    }
+    saveCurrentTournament();
+    TOURNAMENT.active = false;
+    quitToMainMenu();
+    showEventBanner('💾 TOURNAMENT SAVED! CONTINUE ANYTIME FROM THE MAIN MENU.', 3.2);
+}
+
+function forfeitAndExitTournament() {
+    closeTourneyExitModal();
+    const tType = TOURNAMENT.type;
+    clearSavedTournament(tType);
+    TOURNAMENT.active = false;
+    const pen = applyForfeitEloPenalty('AI', 24);
+    quitToMainMenu();
+    showEventBanner(`🏳️ TOURNAMENT FORFEITED (${pen.delta} AI ELO → ${pen.next})`, 3.6);
+}
+
+function persistCurrentPitchLineupToTournament() {
+    if (!TOURNAMENT.active) return;
+    const team0Pitch = players.filter(p => p.teamIdx === 0).sort((a, b) => a.idx - b.idx);
+    if (team0Pitch.length === 11) {
+        TOURNAMENT.savedLineup = {
+            teamIdx: TOURNAMENT.userTeamIdx,
+            roster: team0Pitch.map(p => ({ ...p.data })),
+            bench: (benchSquads[0] || []).map(b => {
+                const clean = { ...b, subbedOff: false };
+                delete clean.outgoingStamina;
+                return clean;
+            })
+        };
+        PREMATCH_CUSTOM_SQUADS[0] = TOURNAMENT.savedLineup;
+    }
+    TOURNAMENT.savedTactics = SETTINGS.tactics[0] !== undefined ? SETTINGS.tactics[0] : 1;
+}
+
+function randomizeTournamentMatchConditions() {
+    const turfOpts = ['CLASSIC_STRIPES', 'CHECKERED', 'RINGS', 'LUSH_SOLID'];
+    const dayOpts = ['DAY', 'DUSK', 'NIGHT'];
+    const weatherOpts = ['CLEAR', 'CLEAR', 'RAIN', 'SNOW'];
+    const turf = turfOpts[Math.floor(Math.random() * turfOpts.length)];
+    const day = dayOpts[Math.floor(Math.random() * dayOpts.length)];
+    const weather = weatherOpts[Math.floor(Math.random() * weatherOpts.length)];
+    updatePitchStyle(turf);
+    setWeatherMode(weather);
+    updateLightingTime(day);
+    return { turf, day, weather };
+}
 
 function isCurrentMatchKnockout() {
     return (MATCH.mode === 'WORLDCUP' || MATCH.mode === 'EURO') && TOURNAMENT.active && TOURNAMENT.stage !== 'GROUP';
@@ -13968,6 +14684,10 @@ function initTournament(type, userTeamIdx) {
     TOURNAMENT.championIdx = null;
     TOURNAMENT.lastMatchRecorded = false;
     TOURNAMENT.knockout = { R16: [], QF: [], SF: [], FINAL: [] };
+    TOURNAMENT.savedLineup = cloneTeamDefaultSquad(userTeamIdx);
+    TOURNAMENT.savedTactics = SETTINGS.tactics[0] !== undefined ? SETTINGS.tactics[0] : 1;
+    TOURNAMENT.halfMinutes = SETTINGS.halfMinutes || 3;
+    PREMATCH_CUSTOM_SQUADS[0] = TOURNAMENT.savedLineup;
 
     // Build candidate pool (European nations only for EURO, all 90 nations for WORLDCUP)
     let poolIndices = [];
@@ -14503,9 +15223,12 @@ function renderTournamentHubUI() {
                     <div class="text-[11px] text-slate-400 font-semibold">Opponent OVR: ${oppTeam.ovr} • Style: ${oppTeam.style}</div>
                 </div>
             </div>
-            <div class="flex items-center gap-2.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="openTeamManagementModal('TOURNAMENT_HUB')" class="px-4 py-3 rounded-xl font-black text-xs uppercase tracking-wider bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-400/45 transition">
+                    📋 Team Management
+                </button>
                 <button onclick="openPreMatchSettingsFromTournament()" class="px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wider bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-                    ⚙️ Match Settings
+                    ⚙️ Settings
                 </button>
                 <button onclick="playNextTournamentMatch()" class="px-6 py-3 rounded-xl font-display font-black text-sm uppercase tracking-wider bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 transition shadow-lg shadow-emerald-500/20">
                     ⚽ Play Next Match ▶
@@ -14534,20 +15257,40 @@ function playNextTournamentMatch() {
     if (!nextFx) return;
     selectedTeams[0] = TOURNAMENT.userTeamIdx;
     selectedTeams[1] = nextFx.opponentIdx;
+    PREMATCH_CUSTOM_SQUADS[1] = null;
+    if (TOURNAMENT.savedLineup && TOURNAMENT.savedLineup.teamIdx === TOURNAMENT.userTeamIdx) {
+        PREMATCH_CUSTOM_SQUADS[0] = TOURNAMENT.savedLineup;
+    }
+    SETTINGS.tactics[0] = (typeof TOURNAMENT.savedTactics === 'number') ? TOURNAMENT.savedTactics : 1;
+    // Randomize Pitch Turf, Time of Day & Weather for every tournament match!
+    const randCond = randomizeTournamentMatchConditions();
     resolveDistinctMatchKits(false);
     TOURNAMENT.lastMatchRecorded = false;
     PENALTY_STATE.winnerTeam = null;
+    saveCurrentTournament();
     document.getElementById('tournament-hub-screen').classList.add('hidden');
     startKickOffMatch(TOURNAMENT.type);
+    showEventBanner(`🎲 MATCH CONDITIONS: ${randCond.day} • ${randCond.weather} • ${randCond.turf.replace('_', ' ')}`, 3.0);
 }
 
 // ============================================================================
 // MAIN MENU -> TEAM SELECTION -> MATCH SETTINGS NAVIGATION CONTROLLERS
 // ============================================================================
 
-function openModeTeamSelection(mode) {
+function openModeTeamSelection(mode, skipSavedCheck = false) {
+    // Check for an existing saved World Cup / Euro tournament before starting fresh
+    if (!skipSavedCheck && (mode === 'WORLDCUP' || mode === 'EURO')) {
+        const saved = loadSavedTournament(mode);
+        if (saved) {
+            openTourneyResumeModal(mode, saved);
+            return;
+        }
+    }
+
     NAV_FLOW.mode = mode;
     NAV_FLOW.fromTournamentHub = false;
+    clearCustomSquadSlot(0);
+    clearCustomSquadSlot(1);
 
     const grid = document.getElementById('team-cards-grid');
     const awayCard = document.getElementById('away-team-card');
@@ -14596,6 +15339,7 @@ function backToMainMenuFromTeamSelect() {
 }
 
 function syncPreMatchSettingsControls() {
+    const isTourneyGlobal = (NAV_FLOW.mode === 'WORLDCUP' || NAV_FLOW.mode === 'EURO' || NAV_FLOW.fromTournamentHub);
     const durEl = document.getElementById('prematch-duration');
     if (durEl) durEl.value = String(SETTINGS.halfMinutes || 3);
     const pitchEl = document.getElementById('prematch-pitch');
@@ -14608,15 +15352,30 @@ function syncPreMatchSettingsControls() {
     if (camEl) camEl.value = SETTINGS.cameraMode || 'TELEVISION';
     const hudScaleEl = document.getElementById('prematch-hud-scale');
     if (hudScaleEl) hudScaleEl.value = SETTINGS.hudScale || 'STANDARD';
-    const tacEl = document.getElementById('prematch-tactics');
-    if (tacEl) tacEl.value = String(SETTINGS.tactics ? SETTINGS.tactics[0] : 1);
+
+    // World Cup & Euro show ONLY global tournament settings (half length, camera, HUD scale, touch) — turf/daytime/weather are randomized per match!
+    ['prematch-card-pitch', 'prematch-card-daytime', 'prematch-card-weather'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', isTourneyGlobal);
+    });
+    const randNote = document.getElementById('prematch-tourney-random-note');
+    if (randNote) randNote.classList.toggle('hidden', !isTourneyGlobal);
+    const tmCard = document.getElementById('prematch-team-mgmt-card');
+    if (tmCard) tmCard.classList.toggle('hidden', isTourneyGlobal);
+
+    const stepBadge = document.getElementById('prematch-step-badge');
+    if (stepBadge) {
+        stepBadge.textContent = isTourneyGlobal
+            ? '⚙️ GLOBAL TOURNAMENT SETTINGS'
+            : '⚙️ STEP 2 OF 2 • MATCH CONDITIONS & TACTICS';
+    }
 
     // Populate matchup preview banner
     const banner = document.getElementById('prematch-matchup-banner');
     if (banner) {
         const t0 = TEAMS[selectedTeams[0]];
         const t1 = TEAMS[selectedTeams[1]];
-        if (NAV_FLOW.mode === 'AI' || NAV_FLOW.fromTournamentHub) {
+        if (NAV_FLOW.mode === 'AI' && !NAV_FLOW.fromTournamentHub) {
             banner.innerHTML = `
                 <div class="flex items-center gap-2.5">
                     <div class="w-10 h-7 rounded overflow-hidden border border-white/20">${renderFlagSVG(t0, 40, 28)}</div>
@@ -14634,7 +15393,7 @@ function syncPreMatchSettingsControls() {
                     <div class="w-10 h-7 rounded overflow-hidden border border-white/20">${renderFlagSVG(t1, 40, 28)}</div>
                 </div>`;
         } else {
-            const modeLabel = NAV_FLOW.mode === 'EURO' ? '🇪🇺 UEFA EURO ENTRY' : '🏆 FIFA WORLD CUP ENTRY';
+            const modeLabel = (NAV_FLOW.mode === 'EURO' || TOURNAMENT.type === 'EURO') ? '🇪🇺 UEFA EURO GLOBAL SETTINGS' : '🏆 FIFA WORLD CUP GLOBAL SETTINGS';
             banner.innerHTML = `
                 <div class="flex items-center gap-3">
                     <div class="w-12 h-8 rounded overflow-hidden border border-white/20">${renderFlagSVG(t0, 48, 32)}</div>
@@ -14643,7 +15402,7 @@ function syncPreMatchSettingsControls() {
                         <div class="text-base font-black text-white uppercase">${t0.name} (OVR ${t0.ovr})</div>
                     </div>
                 </div>
-                <div class="text-xs font-bold text-slate-400">8 Groups of 4 • Group Stage & Knockouts</div>`;
+                <div class="text-xs font-bold text-slate-400">Random Weather, Time &amp; Turf Each Match</div>`;
         }
     }
 }
@@ -14680,18 +15439,11 @@ function backFromPreMatchSettings() {
 }
 
 function confirmPreMatchSettingsAndProceed() {
-    const tacEl = document.getElementById('prematch-tactics');
-    if (tacEl) {
-        const tacIdx = parseInt(tacEl.value);
-        if (!isNaN(tacIdx) && SETTINGS.tactics) {
-            SETTINGS.tactics[0] = tacIdx;
-            if (typeof updateTacticsUI === 'function') updateTacticsUI();
-        }
-    }
-
     document.getElementById('prematch-settings-screen').classList.add('hidden');
 
     if (NAV_FLOW.fromTournamentHub) {
+        TOURNAMENT.halfMinutes = SETTINGS.halfMinutes || 3;
+        saveCurrentTournament();
         document.getElementById('tournament-hub-screen').classList.remove('hidden');
         return;
     }
@@ -14701,13 +15453,20 @@ function confirmPreMatchSettingsAndProceed() {
         startKickOffMatch('AI');
     } else if (NAV_FLOW.mode === 'WORLDCUP' || NAV_FLOW.mode === 'EURO') {
         initTournament(NAV_FLOW.mode, selectedTeams[0]);
+        saveCurrentTournament();
         renderTournamentHubUI();
         document.getElementById('tournament-hub-screen').classList.remove('hidden');
     }
 }
 
 function returnToTournamentHubAfterMatch() {
+    persistCurrentPitchLineupToTournament();
     recordTournamentMatchCompletion();
+    if (TOURNAMENT.stage === 'COMPLETED') {
+        clearSavedTournament(TOURNAMENT.type);
+    } else {
+        saveCurrentTournament();
+    }
     document.getElementById('pause-modal').classList.add('hidden');
     document.getElementById('match-hud').classList.add('hidden');
     MATCH.state = 'MENU';
@@ -14808,9 +15567,11 @@ function startKickOffMatch(mode) {
 
 const TEAM_MGMT_STATE = {
     selectedPitchIdx: null,
-    openedFrom: 'PAUSE',
+    openedFrom: 'PAUSE', // 'PAUSE' | 'HUD' | 'PREMATCH' | 'TOURNAMENT_HUB' | 'ONLINE_LOBBY'
     prevMatchState: 'PLAYING',
-    viewMode: 'PITCH' // 'PITCH' | 'LIST'
+    viewMode: 'PITCH', // 'PITCH' | 'LIST'
+    activeTab: 'MY',   // 'MY' | 'OPP'
+    teamIdx: 0         // 0 (Home/P1) | 1 (Away/P2)
 };
 
 const TM_PITCH_COORDS_433 = [
@@ -14827,47 +15588,103 @@ const TM_PITCH_COORDS_433 = [
     { x: 18, y: 20 }  // 10: LW
 ];
 
+function isTeamMgmtPreMatchContext() {
+    return TEAM_MGMT_STATE.openedFrom === 'PREMATCH'
+        || TEAM_MGMT_STATE.openedFrom === 'TOURNAMENT_HUB'
+        || TEAM_MGMT_STATE.openedFrom === 'ONLINE_LOBBY';
+}
+
 function setTeamMgmtView(mode) {
     TEAM_MGMT_STATE.viewMode = (mode === 'LIST') ? 'LIST' : 'PITCH';
     SFX.playUIClick();
     renderTeamManagementModal();
 }
 
+function setTeamMgmtTab(tab) {
+    TEAM_MGMT_STATE.activeTab = (tab === 'OPP') ? 'OPP' : 'MY';
+    TEAM_MGMT_STATE.selectedPitchIdx = null;
+    SFX.playUIClick();
+    renderTeamManagementModal();
+}
+
 function updateSubsBadgesUI() {
-    const used = (MATCH.subsUsed && MATCH.subsUsed[0]) ? MATCH.subsUsed[0] : 0;
+    const myIdx = (MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost) ? 1 : 0;
+    const used = (MATCH.subsUsed && MATCH.subsUsed[myIdx]) ? MATCH.subsUsed[myIdx] : 0;
     const pauseBadge = document.getElementById('pause-subs-badge');
     if (pauseBadge) pauseBadge.textContent = `${used} / ${MAX_SUBS_PER_MATCH} SUBS`;
     const tmCounter = document.getElementById('tm-subs-counter');
-    if (tmCounter) tmCounter.textContent = `🔁 SUBS: ${used} / ${MAX_SUBS_PER_MATCH}`;
+    if (tmCounter) {
+        if (isTeamMgmtPreMatchContext()) {
+            tmCounter.textContent = '📋 PRE-MATCH XI • UNLIMITED';
+        } else {
+            const tUsed = (MATCH.subsUsed && MATCH.subsUsed[TEAM_MGMT_STATE.teamIdx]) ? MATCH.subsUsed[TEAM_MGMT_STATE.teamIdx] : 0;
+            tmCounter.textContent = `🔁 SUBS: ${tUsed} / ${MAX_SUBS_PER_MATCH}`;
+        }
+    }
 }
 
 function setTeamMgmtTactic(tacVal) {
-    SETTINGS.tactics[0] = tacVal;
+    const tSlot = TEAM_MGMT_STATE.teamIdx || 0;
+    SETTINGS.tactics[tSlot] = tacVal;
+    if (TOURNAMENT.active && tSlot === 0) {
+        TOURNAMENT.savedTactics = tacVal;
+        saveCurrentTournament();
+    }
+    if (TEAM_MGMT_STATE.openedFrom === 'ONLINE_LOBBY') {
+        syncCustomLineupToOnlineLobby(tSlot);
+    } else if (MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost && tSlot === 1) {
+        sendP2LiveTeamMgmtCommand({ type: 'TACTIC', val: tacVal });
+    }
     SFX.playUIClick();
-    const labels = ['🛡️ TACTICS: DEFENSIVE BLOCK', '⚖️ TACTICS: BALANCED', '🔥 TACTICS: ALL OUT ATTACK'];
+    const labels = ['🛡️ TEAM MENTALITY: DEFENSIVE BLOCK', '⚖️ TEAM MENTALITY: BALANCED', '🔥 TEAM MENTALITY: ALL OUT ATTACK'];
     showEventBanner(labels[tacVal] || labels[1], 1.8);
     renderTeamManagementModal();
 }
 
-function openTeamManagementModal(source = 'PAUSE') {
-    if (MATCH.state === 'MENU' || MATCH.state === 'FULLTIME' || MATCH.state === 'PENALTY_SHOOTOUT') return;
-    if (MATCH.state === 'GOAL_REPLAY') finishGoalReplay();
+function openTeamManagementModal(source = 'PAUSE', explicitSlot = null) {
+    const isPreMatch = (source === 'PREMATCH' || source === 'TOURNAMENT_HUB' || source === 'ONLINE_LOBBY');
+    if (!isPreMatch) {
+        if (MATCH.state === 'MENU' || MATCH.state === 'FULLTIME' || MATCH.state === 'PENALTY_SHOOTOUT') return;
+        // In Online matches, clicking the HUD Team button consumes 1 of your 3 pauses and pauses BOTH players for 30s!
+        if (source === 'HUD' && MATCH.mode === 'ONLINE' && ONLINE.active && MATCH.state !== 'PAUSED' && MATCH.state !== 'HALFTIME') {
+            requestOnlinePause(true);
+            return;
+        }
+        if (MATCH.state === 'GOAL_REPLAY') finishGoalReplay();
+    }
+
+    if (source === 'ONLINE_LOBBY') {
+        const mySlot = ONLINE.isHost ? 0 : 1;
+        if (explicitSlot !== null && explicitSlot !== mySlot) return;
+        TEAM_MGMT_STATE.teamIdx = mySlot;
+    } else if (source === 'TOURNAMENT_HUB') {
+        TEAM_MGMT_STATE.teamIdx = 0;
+        selectedTeams[0] = TOURNAMENT.userTeamIdx;
+        const nextFx = getNextUserTournamentFixture();
+        if (nextFx) selectedTeams[1] = nextFx.opponentIdx;
+    } else if (source === 'PREMATCH') {
+        TEAM_MGMT_STATE.teamIdx = 0;
+    } else {
+        TEAM_MGMT_STATE.teamIdx = (MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost) ? 1 : 0;
+    }
 
     TEAM_MGMT_STATE.openedFrom = source;
     TEAM_MGMT_STATE.selectedPitchIdx = null;
+    TEAM_MGMT_STATE.activeTab = 'MY';
 
     if (source === 'HUD') {
         TEAM_MGMT_STATE.prevMatchState = MATCH.state;
         if (MATCH.state === 'PLAYING') {
             MATCH.state = 'PAUSED';
         }
-    } else {
+    } else if (source === 'PAUSE') {
         document.getElementById('pause-modal').classList.add('hidden');
     }
 
     CHARGE.active = false;
     CHARGE.kicker = null;
     renderTeamManagementModal();
+    if (typeof updateOnlinePauseUI === 'function') updateOnlinePauseUI();
     document.getElementById('team-mgmt-modal').classList.remove('hidden');
     SFX.playUIClick();
 }
@@ -14880,12 +15697,16 @@ function closeTeamManagementModal() {
 
     if (TEAM_MGMT_STATE.openedFrom === 'PAUSE') {
         document.getElementById('pause-modal').classList.remove('hidden');
+        if (typeof updateOnlinePauseUI === 'function') updateOnlinePauseUI();
+    } else if (TEAM_MGMT_STATE.openedFrom === 'PREMATCH' || TEAM_MGMT_STATE.openedFrom === 'TOURNAMENT_HUB' || TEAM_MGMT_STATE.openedFrom === 'ONLINE_LOBBY') {
+        if (TEAM_MGMT_STATE.openedFrom === 'TOURNAMENT_HUB') saveCurrentTournament();
     } else {
         MATCH.state = TEAM_MGMT_STATE.prevMatchState || 'PLAYING';
     }
 }
 
 function handleTeamMgmtPitchClick(pitchIdx) {
+    if (TEAM_MGMT_STATE.activeTab !== 'MY') return;
     if (TEAM_MGMT_STATE.selectedPitchIdx === null) {
         TEAM_MGMT_STATE.selectedPitchIdx = pitchIdx;
         SFX.playUIClick();
@@ -14895,12 +15716,16 @@ function handleTeamMgmtPitchClick(pitchIdx) {
         SFX.playUIClick();
         renderTeamManagementModal();
     } else {
-        swapPitchPlayers(0, TEAM_MGMT_STATE.selectedPitchIdx, pitchIdx);
+        swapPitchPlayers(TEAM_MGMT_STATE.teamIdx, TEAM_MGMT_STATE.selectedPitchIdx, pitchIdx);
     }
 }
 
 function handleTeamMgmtBenchClick(benchIdx) {
-    const bench = benchSquads[0] || [];
+    if (TEAM_MGMT_STATE.activeTab !== 'MY') return;
+    const tSlot = TEAM_MGMT_STATE.teamIdx;
+    const bench = isTeamMgmtPreMatchContext()
+        ? (getSquadSnapshotForSlot(tSlot).bench || [])
+        : (benchSquads[tSlot] || []);
     const entry = bench[benchIdx];
     if (!entry || entry.subbedOff) return;
     if (TEAM_MGMT_STATE.selectedPitchIdx === null) {
@@ -14910,7 +15735,7 @@ function handleTeamMgmtBenchClick(benchIdx) {
         }
         return;
     }
-    executeSubstitution(0, TEAM_MGMT_STATE.selectedPitchIdx, benchIdx);
+    executeSubstitution(tSlot, TEAM_MGMT_STATE.selectedPitchIdx, benchIdx);
 }
 
 function rebuildPlayerMeshLive(p) {
@@ -14924,7 +15749,26 @@ function rebuildPlayerMeshLive(p) {
     syncPlayer3D(p, 0.016);
 }
 
-function swapPitchPlayers(teamIdx, idxA, idxB) {
+function swapPitchPlayers(teamIdx, idxA, idxB, fromRemoteSync = false) {
+    if (isTeamMgmtPreMatchContext() && !fromRemoteSync) {
+        const snap = getSquadSnapshotForSlot(teamIdx);
+        if (!snap || !snap.roster[idxA] || !snap.roster[idxB] || idxA === idxB) return;
+        const tmp = snap.roster[idxA];
+        snap.roster[idxA] = snap.roster[idxB];
+        snap.roster[idxB] = tmp;
+        if (TOURNAMENT.active && teamIdx === 0) {
+            TOURNAMENT.savedLineup = snap;
+            saveCurrentTournament();
+        }
+        if (TEAM_MGMT_STATE.openedFrom === 'ONLINE_LOBBY') {
+            syncCustomLineupToOnlineLobby(teamIdx);
+        }
+        TEAM_MGMT_STATE.selectedPitchIdx = null;
+        renderTeamManagementModal();
+        SFX.playUIClick();
+        return;
+    }
+
     const pA = players.find(p => p.teamIdx === teamIdx && p.idx === idxA);
     const pB = players.find(p => p.teamIdx === teamIdx && p.idx === idxB);
     if (!pA || !pB || pA === pB) return;
@@ -14947,18 +15791,48 @@ function swapPitchPlayers(teamIdx, idxA, idxB) {
     rebuildPlayerMeshLive(pA);
     rebuildPlayerMeshLive(pB);
 
+    if (TOURNAMENT.active && teamIdx === 0) {
+        persistCurrentPitchLineupToTournament();
+    }
+    if (!fromRemoteSync && MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost && teamIdx === 1) {
+        sendP2LiveTeamMgmtCommand({ type: 'SWAP', idxA, idxB });
+    }
+
     TEAM_MGMT_STATE.selectedPitchIdx = null;
     renderOverheadHUDAndRadar();
-    renderTeamManagementModal();
-    SFX.playUIClick();
+    if (!fromRemoteSync) {
+        renderTeamManagementModal();
+        SFX.playUIClick();
+    }
     showEventBanner(`🔄 SWAPPED: ${pA.data.name} ⇄ ${pB.data.name}`, 2.0);
 }
 
-function executeSubstitution(teamIdx, pitchIdx, benchIdx) {
+function executeSubstitution(teamIdx, pitchIdx, benchIdx, fromRemoteSync = false) {
+    if (isTeamMgmtPreMatchContext() && !fromRemoteSync) {
+        const snap = getSquadSnapshotForSlot(teamIdx);
+        if (!snap || !snap.roster[pitchIdx] || !snap.bench[benchIdx]) return false;
+        const outgoing = { ...snap.roster[pitchIdx], subbedOff: false };
+        const incoming = { ...snap.bench[benchIdx] };
+        delete incoming.subbedOff;
+        snap.roster[pitchIdx] = incoming;
+        snap.bench[benchIdx] = outgoing;
+        if (TOURNAMENT.active && teamIdx === 0) {
+            TOURNAMENT.savedLineup = snap;
+            saveCurrentTournament();
+        }
+        if (TEAM_MGMT_STATE.openedFrom === 'ONLINE_LOBBY') {
+            syncCustomLineupToOnlineLobby(teamIdx);
+        }
+        TEAM_MGMT_STATE.selectedPitchIdx = null;
+        renderTeamManagementModal();
+        SFX.playUIClick();
+        return true;
+    }
+
     const used = MATCH.subsUsed[teamIdx] || 0;
     if (used >= MAX_SUBS_PER_MATCH) {
         const hint = document.getElementById('tm-status-hint');
-        if (hint) hint.innerHTML = `<span class="text-rose-400">Maximum ${MAX_SUBS_PER_MATCH} substitutions already used!</span> You can still swap players on the pitch.`;
+        if (hint && !fromRemoteSync) hint.innerHTML = `<span class="text-rose-400">Maximum ${MAX_SUBS_PER_MATCH} substitutions already used!</span> You can still swap players on the pitch.`;
         return false;
     }
     const bench = benchSquads[teamIdx] || [];
@@ -14989,10 +15863,19 @@ function executeSubstitution(teamIdx, pitchIdx, benchIdx) {
     MATCH.halfStoppageEvents = (MATCH.halfStoppageEvents || 0) + 0.5;
     TEAM_MGMT_STATE.selectedPitchIdx = null;
 
+    if (TOURNAMENT.active && teamIdx === 0) {
+        persistCurrentPitchLineupToTournament();
+    }
+    if (!fromRemoteSync && MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost && teamIdx === 1) {
+        sendP2LiveTeamMgmtCommand({ type: 'SUB', pitchIdx, benchIdx });
+    }
+
     renderOverheadHUDAndRadar();
     updateSubsBadgesUI();
-    renderTeamManagementModal();
-    SFX.playUIClick();
+    if (!fromRemoteSync) {
+        renderTeamManagementModal();
+        SFX.playUIClick();
+    }
     showEventBanner(`🔁 SUB: #${freshData.num} ${freshData.name} ON for #${outgoing.num} ${outgoing.name}`, 3.0);
     return true;
 }
@@ -15026,18 +15909,130 @@ function getShortDisplaySurname(fullName) {
     return fullName.slice(0, 13);
 }
 
+function renderOpponentXIView(oppSlot) {
+    const oppTeamIdx = selectedTeams[oppSlot];
+    const oppTeam = TEAMS[oppTeamIdx];
+    const oppHeader = document.getElementById('tm-opp-header');
+    const oppNodes = document.getElementById('tm-opp-pitch-nodes');
+    const oppList = document.getElementById('tm-opp-list');
+    if (!oppTeam) return;
+
+    const isPre = isTeamMgmtPreMatchContext();
+    let oppStarters = [];
+    if (isPre) {
+        const snap = getSquadSnapshotForSlot(oppSlot, oppTeamIdx);
+        oppStarters = (snap.roster || oppTeam.roster).map((d, idx) => ({ idx, isGK: idx === 0, data: d, stamina: 100 }));
+    } else {
+        oppStarters = players.filter(p => p.teamIdx === oppSlot).sort((a, b) => a.idx - b.idx);
+        if (oppStarters.length !== 11) {
+            oppStarters = oppTeam.roster.map((d, idx) => ({ idx, isGK: idx === 0, data: d, stamina: 100 }));
+        }
+    }
+
+    if (oppHeader) {
+        oppHeader.innerHTML = `
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-7 rounded overflow-hidden border border-white/20 shrink-0">${renderFlagSVG(oppTeam, 44, 28)}</div>
+                <div>
+                    <div class="text-[10px] font-black uppercase tracking-widest text-cyan-400">OPPONENT SCOUTING REPORT</div>
+                    <div class="text-base font-black text-white uppercase">${oppTeam.name} <span class="text-cyan-300 text-xs">OVR ${oppTeam.ovr}</span></div>
+                </div>
+            </div>
+            <div class="text-[11px] font-black text-slate-300">ATT <b class="text-white">${oppTeam.att}</b> • MID <b class="text-white">${oppTeam.mid}</b> • DEF <b class="text-white">${oppTeam.def}</b></div>`;
+    }
+
+    if (oppNodes) {
+        const kOpp = getEffectiveKitColors(oppSlot);
+        const priCss = hexNumToCss(kOpp.primary);
+        const secCss = hexNumToCss(kOpp.secondary);
+        const txtCss = getContrastTextHex(kOpp.primary);
+        oppNodes.innerHTML = oppStarters.map(p => {
+            const coord = TM_PITCH_COORDS_433[p.idx] || { x: 50, y: 50 };
+            const slotPos = POSITIONS_11[p.idx] || p.data.pos;
+            const bg = p.isGK ? '#f59e0b' : priCss;
+            const bd = p.isGK ? '#fef08a' : secCss;
+            const fg = p.isGK ? '#0f172a' : txtCss;
+            return `
+            <div style="left:${coord.x}%;top:${coord.y}%;" class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                <div class="relative flex items-center justify-center w-9 h-9 rounded-full font-black text-xs shadow-lg border-2" style="background:${bg};border-color:${bd};color:${fg};">
+                    <span>${p.data.num}</span>
+                    <span class="absolute -top-1.5 -right-2 px-1 py-[1px] rounded bg-slate-950/95 border border-cyan-400/70 text-[8px] font-black text-cyan-300 leading-none">${p.data.ovr}</span>
+                </div>
+                <div class="mt-0.5 px-1.5 py-0.5 rounded-md bg-slate-950/90 border border-white/15 shadow text-center min-w-[66px] max-w-[88px]">
+                    <div class="text-[9px] font-black text-white leading-tight truncate"><span class="text-cyan-300 mr-0.5">${slotPos}</span>${getShortDisplaySurname(p.data.name)}</div>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    if (oppList) {
+        oppList.innerHTML = oppStarters.map(p => {
+            const slotPos = POSITIONS_11[p.idx] || p.data.pos;
+            return `
+            <div class="px-2.5 py-2 rounded-xl border border-slate-800 bg-slate-950/75 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-black w-9 text-center shrink-0 ${getPosBadgeClass(slotPos)}">${slotPos}</span>
+                    <span class="text-[11px] font-black text-slate-400 w-5 text-right shrink-0">#${p.data.num}</span>
+                    <div class="min-w-0">
+                        <div class="text-xs font-black text-white truncate">${p.data.name}</div>
+                        <div class="text-[9px] font-bold text-slate-400">PAC ${p.data.pac} • SHO ${p.data.sho} • PAS ${p.data.pas || 75} • DEF ${p.data.def}</div>
+                    </div>
+                </div>
+                <span class="w-7 h-7 rounded-lg bg-slate-800 text-cyan-300 font-black text-xs flex items-center justify-center border border-slate-700 shrink-0">${p.data.ovr}</span>
+            </div>`;
+        }).join('');
+    }
+}
+
 function renderTeamManagementModal() {
-    const t0 = TEAMS[selectedTeams[0]];
+    const tSlot = TEAM_MGMT_STATE.teamIdx || 0;
+    const oppSlot = 1 - tSlot;
+    const isPre = isTeamMgmtPreMatchContext();
+    const myTeam = TEAMS[selectedTeams[tSlot]] || TEAMS[0];
     const flagEl = document.getElementById('tm-team-flag');
     const nameEl = document.getElementById('tm-team-name');
-    if (flagEl) flagEl.innerHTML = renderFlagSVG(t0, 40, 28);
-    if (nameEl) nameEl.textContent = `${t0.name} SQUAD`;
+    if (flagEl) flagEl.innerHTML = renderFlagSVG(myTeam, 40, 28);
+    if (nameEl) nameEl.textContent = `${myTeam.name} SQUAD`;
     updateSubsBadgesUI();
 
+    // Show Opponent XI tab whenever an opponent is defined (vs AI pre-match, Online Lobby, in-match, or Tournament Hub with next fixture)
+    const hasOpponent = !!TEAMS[selectedTeams[oppSlot]] && (
+        TEAM_MGMT_STATE.openedFrom !== 'TOURNAMENT_HUB' || !!getNextUserTournamentFixture()
+    );
+    const tabOppBtn = document.getElementById('tm-tab-OPP');
+    const tabMyBtn = document.getElementById('tm-tab-MY');
+    if (tabOppBtn) tabOppBtn.classList.toggle('hidden', !hasOpponent);
+    if (!hasOpponent && TEAM_MGMT_STATE.activeTab === 'OPP') TEAM_MGMT_STATE.activeTab = 'MY';
+
+    const isOppTab = (TEAM_MGMT_STATE.activeTab === 'OPP');
+    if (tabMyBtn) {
+        tabMyBtn.className = !isOppTab
+            ? 'px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase'
+            : 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase';
+    }
+    if (tabOppBtn) {
+        tabOppBtn.className = isOppTab
+            ? 'px-3 py-1.5 rounded-lg bg-cyan-400 text-slate-950 text-[10px] font-black uppercase'
+            : 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase';
+    }
+
+    const myViewEl = document.getElementById('tm-my-view');
+    const oppViewEl = document.getElementById('tm-opp-view');
+    const ctrlBarEl = document.getElementById('tm-controls-bar');
+    if (myViewEl) myViewEl.classList.toggle('hidden', isOppTab);
+    if (oppViewEl) oppViewEl.classList.toggle('hidden', !isOppTab);
+    if (ctrlBarEl) ctrlBarEl.classList.toggle('hidden', isOppTab);
+
+    if (isOppTab) {
+        renderOpponentXIView(oppSlot);
+        return;
+    }
+
+    const curTac = (SETTINGS.tactics && SETTINGS.tactics[tSlot] !== undefined) ? SETTINGS.tactics[tSlot] : 1;
     [0, 1, 2].forEach(v => {
         const b = document.getElementById(`tm-tac-${v}`);
         if (!b) return;
-        const active = (SETTINGS.tactics[0] === v);
+        const active = (curTac === v);
         b.className = active
             ? 'btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase border border-emerald-400'
             : 'btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700';
@@ -15062,16 +16057,33 @@ function renderTeamManagementModal() {
             : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700';
     }
 
-    const homePitch = players.filter(p => p.teamIdx === 0).sort((a, b) => a.idx - b.idx);
-    const bench = benchSquads[0] || [];
+    let squadPitch = [];
+    let bench = [];
+    if (isPre) {
+        const snap = getSquadSnapshotForSlot(tSlot);
+        squadPitch = (snap.roster || myTeam.roster).map((d, idx) => ({
+            idx, isGK: idx === 0, data: d, stamina: 100, maxStamina: 100
+        }));
+        bench = snap.bench || [];
+    } else {
+        squadPitch = players.filter(p => p.teamIdx === tSlot).sort((a, b) => a.idx - b.idx);
+        bench = benchSquads[tSlot] || [];
+    }
+
     const selIdx = TEAM_MGMT_STATE.selectedPitchIdx;
-    const subsLeft = MAX_SUBS_PER_MATCH - (MATCH.subsUsed[0] || 0);
-    const selP = (selIdx !== null) ? homePitch.find(p => p.idx === selIdx) : null;
+    const subsLeft = isPre ? 99 : (MAX_SUBS_PER_MATCH - (MATCH.subsUsed[tSlot] || 0));
+    const selP = (selIdx !== null) ? squadPitch.find(p => p.idx === selIdx) : null;
 
     const hintEl = document.getElementById('tm-status-hint');
     if (hintEl) {
         if (selP) {
-            hintEl.innerHTML = `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click a bench player to sub (${subsLeft} left) or another starter on the pitch to swap.`;
+            hintEl.innerHTML = isPre
+                ? `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click any bench player to start them or another starter to swap positions.`
+                : `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click a bench player to sub (${subsLeft} left) or another starter on the pitch to swap.`;
+        } else if (isPre) {
+            hintEl.textContent = (TEAM_MGMT_STATE.openedFrom === 'TOURNAMENT_HUB')
+                ? 'Set your starting XI & mentality — changes persist across all tournament matches until you update them.'
+                : 'Set your starting XI & mentality before kickoff — unlimited changes pre-match!';
         } else {
             hintEl.textContent = subsLeft > 0
                 ? 'Click any player on the pitch, then click a bench substitute to sub them on — or click another starter to swap positions.'
@@ -15079,7 +16091,6 @@ function renderTeamManagementModal() {
         }
     }
 
-    // Selected starter stat strip beneath the interactive pitch
     if (selStripEl) {
         if (isPitchView && selP) {
             const stam = Math.round(selP.stamina);
@@ -15104,17 +16115,14 @@ function renderTeamManagementModal() {
         }
     }
 
-    // Render 11 Interactive Positioned Player Tokens on the Football Pitch
     const pitchNodesEl = document.getElementById('tm-pitch-nodes');
     if (pitchNodesEl) {
-        const useAway = (selectedKitMode[0] === 'AWAY');
-        const kitPriNum = useAway ? t0.awayPrimary : t0.primary;
-        const kitSecNum = useAway ? t0.awaySecondary : t0.secondary;
-        const kitPriCss = hexNumToCss(kitPriNum);
-        const kitSecCss = hexNumToCss(kitSecNum);
-        const kitTxtCss = getContrastTextHex(kitPriNum);
+        const effKit = getEffectiveKitColors(tSlot);
+        const kitPriCss = hexNumToCss(effKit.primary);
+        const kitSecCss = hexNumToCss(effKit.secondary);
+        const kitTxtCss = getContrastTextHex(effKit.primary);
 
-        pitchNodesEl.innerHTML = homePitch.map(p => {
+        pitchNodesEl.innerHTML = squadPitch.map(p => {
             const coord = TM_PITCH_COORDS_433[p.idx] || { x: 50, y: 50 };
             const isSel = (p.idx === selIdx);
             const slotPos = POSITIONS_11[p.idx] || p.data.pos;
@@ -15151,7 +16159,7 @@ function renderTeamManagementModal() {
     }
 
     if (pitchListEl) {
-        pitchListEl.innerHTML = homePitch.map(p => {
+        pitchListEl.innerHTML = squadPitch.map(p => {
             const isSel = (p.idx === selIdx);
             const slotPos = POSITIONS_11[p.idx] || p.data.pos;
             const stam = Math.round(p.stamina);
@@ -15179,7 +16187,7 @@ function renderTeamManagementModal() {
                         </div>
                         <div class="relative w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
                             <div class="h-full" style="width:${stam}%;background:${stamColor}"></div>
-                            <div class="absolute top-0 right-0 h-full bg-rose-950/90 border-l border-rose-400/80" style="width:${capLost}%"></div>
+                            <div class="absolute top-0 right-0 h-full bg-rose-950/95 border-l border-rose-400/80" style="width:${capLost}%"></div>
                         </div>
                     </div>
                     <span class="w-7 h-7 rounded-lg bg-slate-800 text-amber-300 font-black text-xs flex items-center justify-center border border-slate-700">${p.data.ovr}</span>
@@ -15191,7 +16199,7 @@ function renderTeamManagementModal() {
     const benchList = document.getElementById('tm-bench-list');
     if (benchList) {
         benchList.innerHTML = bench.map((b, bIdx) => {
-            const disabled = !!b.subbedOff;
+            const disabled = !isPre && !!b.subbedOff;
             const canSubNow = (!disabled && selIdx !== null && subsLeft > 0);
             const rowCls = disabled
                 ? 'border-slate-800/60 bg-slate-950/35 opacity-50 cursor-not-allowed'
@@ -15201,7 +16209,7 @@ function renderTeamManagementModal() {
             const badgeHtml = disabled
                 ? `<span class="px-1.5 py-0.5 rounded bg-rose-950/80 text-rose-300 text-[9px] font-black uppercase">SUBBED OFF</span>`
                 : (canSubNow
-                    ? `<span class="px-1.5 py-0.5 rounded bg-emerald-400 text-slate-950 text-[9px] font-black uppercase">SUB IN</span>`
+                    ? `<span class="px-1.5 py-0.5 rounded bg-emerald-400 text-slate-950 text-[9px] font-black uppercase">${isPre ? 'START' : 'SUB IN'}</span>`
                     : `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[9px] font-black uppercase">100%</span>`);
             return `
             <button type="button" ${disabled ? 'disabled' : ''} onclick="handleTeamMgmtBenchClick(${bIdx})" class="w-full text-left px-2.5 py-2 rounded-xl border ${rowCls} transition-all flex items-center justify-between gap-2">
@@ -15224,6 +16232,7 @@ function renderTeamManagementModal() {
 
 function populateMatchReportModal(titleText) {
     setCameraMode(SETTINGS.cameraMode || 'TELEVISION');
+    setHudScale(SETTINGS.hudScale || 'STANDARD');
     updateSubsBadgesUI();
     const t0 = TEAMS[selectedTeams[0]];
     const t1 = TEAMS[selectedTeams[1]];
@@ -15300,6 +16309,10 @@ function togglePauseMatch() {
         closeTeamManagementModal();
         return;
     }
+    if (MATCH.mode === 'ONLINE' && ONLINE.active) {
+        requestOnlinePause(false);
+        return;
+    }
     if (MATCH.state === 'PLAYING' || MATCH.state === 'GOAL_REPLAY' || MATCH.state === 'PENALTY_SHOOTOUT') {
         if (MATCH.state === 'GOAL_REPLAY') finishGoalReplay();
         MATCH.prevStateBeforePause = MATCH.state;
@@ -15313,6 +16326,8 @@ function togglePauseMatch() {
         if (htBan) htBan.classList.add('hidden');
         const p2Ht = document.getElementById('btn-p2-halftime-ready');
         if (p2Ht) p2Ht.classList.add('hidden');
+        const opBan = document.getElementById('online-pause-banner');
+        if (opBan) opBan.classList.add('hidden');
         document.getElementById('btn-resume-match').classList.remove('hidden');
         document.getElementById('btn-tournament-continue').classList.add('hidden');
         document.getElementById('btn-rematch-match').classList.remove('hidden');
@@ -15427,14 +16442,27 @@ function restartCurrentMatch() {
 }
 
 function requestQuitToMainMenu() {
+    // Active Tournament (in Hub or in Match): prompt Save Tournament vs Forfeit (-24 AI ELO)
+    const inActiveTourney = !!(TOURNAMENT.active && TOURNAMENT.stage !== 'COMPLETED' && (
+        !document.getElementById('tournament-hub-screen').classList.contains('hidden') ||
+        MATCH.mode === 'WORLDCUP' || MATCH.mode === 'EURO'
+    ));
+    if (inActiveTourney) {
+        const descEl = document.getElementById('tourney-exit-desc');
+        if (descEl) {
+            const tName = (TOURNAMENT.type === 'EURO') ? 'UEFA Euro' : 'World Cup';
+            descEl.textContent = `Save your ${tName} progress to resume later with no penalty, or forfeit the tournament (loses 24 AI ELO).`;
+        }
+        document.getElementById('tourney-exit-modal').classList.remove('hidden');
+        return;
+    }
+
     const desc = document.getElementById('quit-confirm-desc');
     if (desc) {
-        if (MATCH.mode === 'ONLINE' && ONLINE.active) {
-            desc.textContent = 'Are you sure you want to leave this online 2-player match and return to the Main Menu?';
+        if (MATCH.mode === 'ONLINE' && ONLINE.active && MATCH.state !== 'FULLTIME') {
+            desc.textContent = 'WARNING: Leaving an active Online Human match counts as a forfeit and you will lose 25 Human ELO!';
         } else if (MATCH.state === 'FULLTIME') {
             desc.textContent = 'Return to the Main Menu now?';
-        } else if (!document.getElementById('tournament-hub-screen').classList.contains('hidden')) {
-            desc.textContent = 'Are you sure you want to exit the tournament hub and return to the Main Menu?';
         } else {
             desc.textContent = 'Are you sure you want to quit? Your current match progress will be lost.';
         }
@@ -15448,6 +16476,23 @@ function closeQuitConfirmModal() {
 
 function confirmQuitToMainMenu() {
     closeQuitConfirmModal();
+    if (MATCH.mode === 'ONLINE' && ONLINE.active && MATCH.state !== 'FULLTIME' && !ONLINE.forfeitHandled) {
+        ONLINE.forfeitHandled = true;
+        const myIdx = ONLINE.isHost ? 0 : 1;
+        if (ONLINE.roomRef) {
+            try {
+                ONLINE.roomRef.child('forfeit').set({
+                    byTeam: myIdx,
+                    byName: ONLINE.playerName || (myIdx === 0 ? 'HOST' : 'GUEST'),
+                    ts: Date.now()
+                });
+            } catch (e) {}
+        }
+        const pen = applyForfeitEloPenalty('HUMAN', 25);
+        quitToMainMenu();
+        showEventBanner(`🏳️ MATCH FORFEITED (${pen.delta} HUMAN ELO → ${pen.next})`, 3.6);
+        return;
+    }
     quitToMainMenu();
 }
 
@@ -15456,6 +16501,8 @@ function quitToMainMenu() {
     MATCH.state = 'MENU';
     PENALTY_STATE.active = false;
     document.getElementById('quit-confirm-modal').classList.add('hidden');
+    const te = document.getElementById('tourney-exit-modal');
+    if (te) te.classList.add('hidden');
     document.getElementById('pause-modal').classList.add('hidden');
     document.getElementById('team-mgmt-modal').classList.add('hidden');
     document.getElementById('match-hud').classList.add('hidden');
@@ -15619,16 +16666,21 @@ function applyHostSnapshot(snap) {
         ONLINE.htP2Ready = false;
         openFulltimeModal();
     } else if (normSnap.st === 'PLAYING' || normSnap.st === 'GOAL_CELEBRATION') {
-        if (MATCH.state === 'HALFTIME' || MATCH.state === 'PAUSED') {
-            const wasHt = (MATCH.state === 'HALFTIME');
-            const pm = document.getElementById('pause-modal');
-            if (pm) pm.classList.add('hidden');
-            const tm = document.getElementById('team-mgmt-modal');
-            if (tm) tm.classList.add('hidden');
-            ONLINE.htP2Ready = false;
-            if (wasHt) SFX.playWhistle('KICKOFF');
+        const activeOnlinePause = !!(ONLINE.pauseState && ONLINE.pauseState.active && Date.now() < ONLINE.pauseState.endsAt);
+        if (activeOnlinePause) {
+            // Stay paused while synchronized 30s pause is active
+        } else {
+            if (MATCH.state === 'HALFTIME' || MATCH.state === 'PAUSED') {
+                const wasHt = (MATCH.state === 'HALFTIME');
+                const pm = document.getElementById('pause-modal');
+                if (pm) pm.classList.add('hidden');
+                const tm = document.getElementById('team-mgmt-modal');
+                if (tm) tm.classList.add('hidden');
+                ONLINE.htP2Ready = false;
+                if (wasHt) SFX.playWhistle('KICKOFF');
+            }
+            MATCH.state = normSnap.st;
         }
-        MATCH.state = normSnap.st;
     }
     updateScorebugUI();
 }
@@ -15844,6 +16896,7 @@ function animate(now) {
     pollGamepadInput(dt);
     updateSimulation(dt);
     if (MATCH.mode === 'ONLINE' && ONLINE.active) {
+        tickOnlinePauseCountdown();
         if (ONLINE.isHost) broadcastHostSnapshot(now);
         else sendGuestInputToHost(now);
     }
