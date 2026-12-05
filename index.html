@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Football Stars - Competitive Edition V4.2</title>
+<title>Football Stars - Competitive Edition V4.3</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -91,7 +91,7 @@
                     <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
                         FOOTBALL <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">STARS</span>
                     </h1>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V4.2</span>
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V4.3</span>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     <button id="menu-leaderboard-btn" onclick="openLeaderboardModal()" class="btn-arcade flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-xs font-black uppercase tracking-wider text-amber-300 border border-amber-400/45">
@@ -565,15 +565,15 @@
     </div>
 
     <!-- ONLINE PVP MODAL -->
-    <div id="pvp-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-        <div class="w-full max-w-xl rounded-3xl glass-panel p-6 border border-cyan-500/30">
-            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+    <div id="pvp-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 md:p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+        <div class="w-full max-w-2xl rounded-3xl glass-panel p-5 md:p-6 border border-cyan-500/30 my-auto max-h-[94vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
                 <h2 class="text-xl font-black text-white uppercase tracking-wide">🌐 Online Multiplayer Lobby</h2>
-                <button onclick="closePvpModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-black">✕</button>
+                <button onclick="closePvpModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-black">✕</button>
             </div>
 
             <!-- SERVER STATUS BAR -->
-            <div class="mb-5 p-3 rounded-2xl bg-slate-900/95 border border-slate-800 flex items-center justify-between gap-2 text-left">
+            <div class="mb-4 p-3 rounded-2xl bg-slate-900/95 border border-slate-800 flex items-center justify-between gap-2 text-left">
                 <div class="flex items-center gap-2.5">
                     <div id="fb-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></div>
                     <div>
@@ -602,43 +602,130 @@
                 </div>
             </div>
 
-            <!-- ACTIVE ROOM LOBBY WITH KIT & STATS -->
+            <!-- ACTIVE ROOM LOBBY WITH LIVE TEAM KITS, MATCH CONDITIONS & P2 READY CHECK -->
             <div id="pvp-step-lobby" class="hidden space-y-4">
-                <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+                <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <div class="text-[10px] font-bold text-slate-400 uppercase">ROOM INVITE CODE</div>
                         <div id="lobby-room-code" class="text-2xl font-black tracking-widest text-amber-400">----</div>
                     </div>
-                    <div id="lobby-status-badge" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-black">
-                        Waiting for P2...
+                    <div id="lobby-status-badge" class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-300 text-xs font-black">
+                        ⏳ Waiting for P2 to Join...
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col items-center text-center">
-                        <div id="lobby-p1-name" class="text-xs font-black text-emerald-400 mb-1">HOST (P1)</div>
-                        <div id="lobby-p1-kit" class="w-16 h-16 my-1 flex items-center justify-center"></div>
-                        <div id="lobby-p1-team" class="text-sm font-black text-white">🇦🇷 ARGENTINA</div>
+                <!-- TEAM & KIT SELECTION CARDS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- P1 HOST CARD -->
+                    <div class="p-3.5 rounded-2xl bg-slate-900/95 border border-emerald-500/30 flex flex-col items-center text-center">
+                        <div class="w-full flex items-center justify-between mb-1">
+                            <span id="lobby-p1-name" class="text-xs font-black text-emerald-400 truncate">HOST (P1)</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-black uppercase">HOST</span>
+                        </div>
+                        <div id="lobby-p1-kit" class="w-24 h-24 my-1 rounded-2xl bg-slate-950/75 border border-slate-800 flex items-center justify-center shadow-inner"></div>
+                        <button id="lobby-p1-kit-btn" onclick="lobbyToggleKit(0)" class="mt-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-black uppercase tracking-wider text-emerald-300">
+                            👕 HOME KIT ↻
+                        </button>
+                        <div id="lobby-p1-team" class="text-sm font-black text-white mt-1.5">🇦🇷 ARGENTINA</div>
                         <div id="lobby-p1-stats" class="text-[10px] font-bold text-amber-400 mt-0.5">OVR 91 • ATT 92 • MID 88 • DEF 87</div>
-                        <div class="flex justify-center gap-2 mt-2">
-                            <button onclick="lobbyChangeTeam(0, -1)" class="px-2.5 py-1 bg-slate-800 rounded text-xs font-black">◀</button>
-                            <button onclick="lobbyChangeTeam(0, 1)" class="px-2.5 py-1 bg-slate-800 rounded text-xs font-black">▶</button>
+                        <div class="w-full flex items-center justify-center gap-1.5 mt-2">
+                            <button id="lobby-p1-prev" onclick="lobbyChangeTeam(0, -1)" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-black text-white border border-slate-700">◀</button>
+                            <select id="lobby-p1-select" onchange="lobbySelectTeam(0, this.value)" class="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] font-black text-white focus:outline-none focus:border-emerald-400"></select>
+                            <button id="lobby-p1-next" onclick="lobbyChangeTeam(0, 1)" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-black text-white border border-slate-700">▶</button>
                         </div>
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col items-center text-center">
-                        <div id="lobby-p2-name" class="text-xs font-black text-cyan-400 mb-1">WAITING...</div>
-                        <div id="lobby-p2-kit" class="w-16 h-16 my-1 flex items-center justify-center"></div>
-                        <div id="lobby-p2-team" class="text-sm font-black text-white">🇫🇷 FRANCE</div>
+
+                    <!-- P2 GUEST CARD -->
+                    <div class="p-3.5 rounded-2xl bg-slate-900/95 border border-cyan-500/30 flex flex-col items-center text-center">
+                        <div class="w-full flex items-center justify-between mb-1">
+                            <span id="lobby-p2-name" class="text-xs font-black text-cyan-400 truncate">WAITING FOR P2...</span>
+                            <span id="lobby-p2-ready-pill" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-black uppercase">⏳ NOT READY</span>
+                        </div>
+                        <div id="lobby-p2-kit" class="w-24 h-24 my-1 rounded-2xl bg-slate-950/75 border border-slate-800 flex items-center justify-center shadow-inner"></div>
+                        <button id="lobby-p2-kit-btn" onclick="lobbyToggleKit(1)" class="mt-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-black uppercase tracking-wider text-cyan-300">
+                            👕 AWAY KIT ↻
+                        </button>
+                        <div id="lobby-p2-team" class="text-sm font-black text-white mt-1.5">🇫🇷 FRANCE</div>
                         <div id="lobby-p2-stats" class="text-[10px] font-bold text-cyan-300 mt-0.5">OVR 92 • ATT 94 • MID 89 • DEF 89</div>
-                        <div class="flex justify-center gap-2 mt-2">
-                            <button onclick="lobbyChangeTeam(1, -1)" class="px-2.5 py-1 bg-slate-800 rounded text-xs font-black">◀</button>
-                            <button onclick="lobbyChangeTeam(1, 1)" class="px-2.5 py-1 bg-slate-800 rounded text-xs font-black">▶</button>
+                        <div class="w-full flex items-center justify-center gap-1.5 mt-2">
+                            <button id="lobby-p2-prev" onclick="lobbyChangeTeam(1, -1)" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-black text-white border border-slate-700">◀</button>
+                            <select id="lobby-p2-select" onchange="lobbySelectTeam(1, this.value)" class="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] font-black text-white focus:outline-none focus:border-cyan-400"></select>
+                            <button id="lobby-p2-next" onclick="lobbyChangeTeam(1, 1)" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-black text-white border border-slate-700">▶</button>
                         </div>
                     </div>
                 </div>
 
-                <button id="lobby-start-btn" onclick="hostStartOnlineMatch()" class="btn-arcade w-full py-3.5 rounded-2xl bg-emerald-500 text-slate-950 font-black uppercase tracking-wider text-sm">
-                    🚀 Start Online Match
+                <!-- MATCH CONDITIONS & DISPLAY SETTINGS (EMBEDDED IN LOBBY POP-UP) -->
+                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                        <span class="text-xs font-black uppercase tracking-wider text-white">⚙️ Match Settings</span>
+                        <span id="lobby-settings-role-hint" class="text-[10px] font-bold text-emerald-300 uppercase tracking-wider">P1 Host controls match conditions</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-emerald-400">⏱️ Half Length</span>
+                            <select id="lobby-duration" onchange="lobbyUpdateMatchSetting('halfMinutes', this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 font-black text-white text-xs focus:outline-none focus:border-emerald-400">
+                                <option value="0.75">45 Secs Half</option>
+                                <option value="1">1 Min Half</option>
+                                <option value="2">2 Mins Half</option>
+                                <option value="3" selected>3 Mins Half</option>
+                                <option value="5">5 Mins Half</option>
+                                <option value="10">10 Mins Half</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-emerald-400">☀️ Time of Day</span>
+                            <select id="lobby-daytime" onchange="lobbyUpdateMatchSetting('daytime', this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 font-black text-white text-xs focus:outline-none focus:border-emerald-400">
+                                <option value="DAY" selected>☀️ Daylight</option>
+                                <option value="DUSK">🌇 Golden Sunset</option>
+                                <option value="NIGHT">🌙 Night Lights</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-emerald-400">🌦️ Weather</span>
+                            <select id="lobby-weather" onchange="lobbyUpdateMatchSetting('weather', this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 font-black text-white text-xs focus:outline-none focus:border-emerald-400">
+                                <option value="CLEAR" selected>☀️ Clear Skies</option>
+                                <option value="RAIN">🌧️ Rain</option>
+                                <option value="SNOW">❄️ Snow</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-emerald-400">🌱 Pitch Turf</span>
+                            <select id="lobby-pitch" onchange="lobbyUpdateMatchSetting('pitchStyle', this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 font-black text-white text-xs focus:outline-none focus:border-emerald-400">
+                                <option value="CLASSIC_STRIPES" selected>🏟️ Classic Stripes</option>
+                                <option value="CHECKERED">♟️ Checkered Turf</option>
+                                <option value="RINGS">🎯 Center Rings</option>
+                                <option value="LUSH_SOLID">🌿 Lush Solid</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-cyan-400">🎥 My Camera</span>
+                            <select id="lobby-camera" onchange="setCameraMode(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 font-black text-white text-xs focus:outline-none focus:border-cyan-400">
+                                <option value="TELEVISION" selected>📺 Television</option>
+                                <option value="SIDELINE">🏟️ Sideline</option>
+                                <option value="TOP_DOWN">🛰️ Top Down</option>
+                                <option value="ISO_CORNER">📐 Iso Corner</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-cyan-400">📐 My HUD Scale</span>
+                            <select id="lobby-hud-scale" onchange="setHudScale(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 font-black text-white text-xs focus:outline-none focus:border-cyan-400">
+                                <option value="COMPACT">Compact</option>
+                                <option value="STANDARD" selected>Standard</option>
+                                <option value="LARGE">Large</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P2 GUEST READY TOGGLE BUTTON -->
+                <button id="lobby-p2-ready-btn" onclick="toggleGuestLobbyReady()" class="hidden btn-arcade w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase tracking-wider text-sm shadow-lg">
+                    ✅ Click When Ready to Play
+                </button>
+
+                <!-- P1 HOST START BUTTON (GATED ON P2 JOINED + P2 READY) -->
+                <button id="lobby-start-btn" onclick="hostStartOnlineMatch()" disabled class="btn-arcade w-full py-3.5 rounded-2xl bg-slate-800 text-slate-400 border border-slate-700 font-black uppercase tracking-wider text-sm cursor-not-allowed">
+                    ⏳ Waiting for P2 to Join...
                 </button>
             </div>
         </div>
@@ -1138,8 +1225,8 @@
     </div>
 
     <!-- PAUSE / FULL-TIME MATCH REPORT & STATS MODAL -->
-    <div id="pause-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
-        <div class="w-full max-w-xl rounded-3xl glass-panel p-6 text-center space-y-4 my-auto border border-emerald-500/30">
+    <div id="pause-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 md:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="w-full max-w-xl rounded-3xl glass-panel p-5 text-center space-y-3 my-auto max-h-[94vh] overflow-y-auto border border-emerald-500/30">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                 <span class="text-[11px] font-black uppercase tracking-widest text-emerald-400">📊 OFFICIAL MATCH REPORT</span>
                 <h2 id="pause-title" class="text-xl font-black text-white uppercase tracking-wider">MATCH PAUSED</h2>
@@ -1225,9 +1312,16 @@
                 <span id="pause-subs-badge" class="px-2 py-0.5 rounded-md bg-slate-950/20 text-[10px]">0 / 5 SUBS</span>
             </button>
 
+            <div id="halftime-ready-banner" class="hidden px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-xs font-black text-center text-amber-300">
+                ⏳ Waiting for P2 (Guest) to Ready Up for 2nd Half...
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                 <button id="btn-start-second-half" onclick="startSecondHalfFromHalftime()" class="hidden btn-arcade py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black uppercase text-xs sm:col-span-2 shadow-lg">
                     ▶ Start 2nd Half
+                </button>
+                <button id="btn-p2-halftime-ready" onclick="toggleGuestHalftimeReady()" class="hidden btn-arcade py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase text-xs sm:col-span-2 shadow-lg">
+                    ✅ Ready for 2nd Half
                 </button>
                 <button id="btn-resume-match" onclick="togglePauseMatch()" class="btn-arcade py-3 rounded-xl bg-emerald-500 text-slate-950 font-black uppercase text-xs">
                     ▶ Resume Match
@@ -1439,6 +1533,10 @@ const ONLINE = {
     roomRef: null,
     snapRef: null,
     p2InputRef: null,
+    htReadyRef: null,
+    p2Joined: false,
+    p2LobbyReady: false,
+    htP2Ready: false,
     lastSync: 0,
     lastInputSend: 0,
     syncIntervalMs: 40, // 25Hz Firebase Realtime Database sync
@@ -3607,10 +3705,256 @@ function closePvpModal() {
     document.getElementById('pvp-modal').classList.add('hidden');
 }
 
+function populateLobbyTeamSelects() {
+    const sel0 = document.getElementById('lobby-p1-select');
+    const sel1 = document.getElementById('lobby-p2-select');
+    if (!sel0 || !sel1 || sel0.options.length === TEAMS.length) return;
+    const opts = TEAMS.map((t, idx) => `<option value="${idx}">${t.name} (${t.ovr})</option>`).join('');
+    sel0.innerHTML = opts;
+    sel1.innerHTML = opts;
+}
+
+function syncOnlineLobbyControlsPermissions() {
+    const isHost = !!ONLINE.isHost;
+    // P1 Host controls Home team & kit + shared match conditions; P2 Guest controls Away team & kit + P2 Ready
+    ['lobby-p1-prev', 'lobby-p1-next', 'lobby-p1-select', 'lobby-p1-kit-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.disabled = !isHost;
+        el.classList.toggle('opacity-50', !isHost);
+        el.classList.toggle('cursor-not-allowed', !isHost);
+    });
+    ['lobby-p2-prev', 'lobby-p2-next', 'lobby-p2-select', 'lobby-p2-kit-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.disabled = isHost;
+        el.classList.toggle('opacity-50', isHost);
+        el.classList.toggle('cursor-not-allowed', isHost);
+    });
+    ['lobby-duration', 'lobby-daytime', 'lobby-weather', 'lobby-pitch'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.disabled = !isHost;
+        el.classList.toggle('opacity-65', !isHost);
+        el.classList.toggle('cursor-not-allowed', !isHost);
+    });
+    const roleHint = document.getElementById('lobby-settings-role-hint');
+    if (roleHint) {
+        roleHint.textContent = isHost ? 'P1 Host controls match conditions' : 'Synced live from P1 Host';
+        roleHint.className = isHost
+            ? 'text-[10px] font-bold text-emerald-300 uppercase tracking-wider'
+            : 'text-[10px] font-bold text-cyan-300 uppercase tracking-wider';
+    }
+    const startBtn = document.getElementById('lobby-start-btn');
+    const readyBtn = document.getElementById('lobby-p2-ready-btn');
+    if (startBtn) startBtn.classList.toggle('hidden', !isHost);
+    if (readyBtn) readyBtn.classList.toggle('hidden', isHost);
+}
+
+function renderOnlineLobbyUI(data) {
+    populateLobbyTeamSelects();
+    syncOnlineLobbyControlsPermissions();
+    if (!data) return;
+
+    selectedTeams[0] = (typeof data.homeTeamIdx === 'number' && TEAMS[data.homeTeamIdx]) ? data.homeTeamIdx : 0;
+    selectedTeams[1] = (typeof data.awayTeamIdx === 'number' && TEAMS[data.awayTeamIdx]) ? data.awayTeamIdx : 1;
+
+    if (data.homeKitMode === 'HOME' || data.homeKitMode === 'AWAY') {
+        selectedKitMode[0] = data.homeKitMode;
+        kitOverride[0] = null;
+    }
+    if (data.awayKitMode === 'HOME' || data.awayKitMode === 'AWAY') {
+        selectedKitMode[1] = data.awayKitMode;
+        kitOverride[1] = null;
+    } else if (!data.homeKitMode && !data.awayKitMode) {
+        resolveDistinctMatchKits(false);
+    }
+
+    if (data.halfMinutes !== undefined && data.halfMinutes !== null) syncHalfDurationSetting(data.halfMinutes);
+    if (data.weather) setWeatherMode(data.weather);
+    if (data.daytime) updateLightingTime(data.daytime);
+    if (data.pitchStyle) updatePitchStyle(data.pitchStyle);
+    if (data.goalpostStyle) applyMatchGoalpostStyle(data.goalpostStyle);
+
+    // Sync local display selects
+    const camSel = document.getElementById('lobby-camera');
+    if (camSel) camSel.value = SETTINGS.cameraMode || 'TELEVISION';
+    const hudSel = document.getElementById('lobby-hud-scale');
+    if (hudSel) hudSel.value = SETTINGS.hudScale || 'STANDARD';
+
+    updateMenuTeamUI();
+    const t0 = TEAMS[selectedTeams[0]];
+    const t1 = TEAMS[selectedTeams[1]];
+    const k0 = getEffectiveKitColors(0);
+    const k1 = getEffectiveKitColors(1);
+
+    const sel0 = document.getElementById('lobby-p1-select');
+    const sel1 = document.getElementById('lobby-p2-select');
+    if (sel0) sel0.value = String(selectedTeams[0]);
+    if (sel1) sel1.value = String(selectedTeams[1]);
+
+    const p1Name = document.getElementById('lobby-p1-name');
+    const p1Team = document.getElementById('lobby-p1-team');
+    const p1Stats = document.getElementById('lobby-p1-stats');
+    const p1Kit = document.getElementById('lobby-p1-kit');
+    const p1KitBtn = document.getElementById('lobby-p1-kit-btn');
+    if (p1Name) p1Name.textContent = `${data.hostName || 'HOST'} (P1)`;
+    if (p1Team) p1Team.innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-5 h-3.5 inline-block rounded-sm overflow-hidden border border-white/20">${renderFlagSVG(t0, 20, 14)}</span> ${t0.name}</span>`;
+    if (p1Stats) p1Stats.textContent = `OVR ${t0.ovr} • ATT ${t0.att} • MID ${t0.mid} • DEF ${t0.def}`;
+    if (p1Kit) p1Kit.innerHTML = renderKitSVG(k0, t0.pattern, 88);
+    if (p1KitBtn) p1KitBtn.textContent = k0.isAwayKit ? '👕 AWAY KIT ↻' : '👕 HOME KIT ↻';
+
+    const p2Joined = !!(data.guestName || data.guestUid);
+    const p2Ready = !!(p2Joined && data.p2Ready);
+    ONLINE.p2Joined = p2Joined;
+    ONLINE.p2LobbyReady = p2Ready;
+
+    const p2Name = document.getElementById('lobby-p2-name');
+    const p2Team = document.getElementById('lobby-p2-team');
+    const p2Stats = document.getElementById('lobby-p2-stats');
+    const p2Kit = document.getElementById('lobby-p2-kit');
+    const p2KitBtn = document.getElementById('lobby-p2-kit-btn');
+    const p2Pill = document.getElementById('lobby-p2-ready-pill');
+    if (p2Name) p2Name.textContent = p2Joined ? `${data.guestName || 'GUEST'} (P2)` : 'WAITING FOR P2...';
+    if (p2Team) p2Team.innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-5 h-3.5 inline-block rounded-sm overflow-hidden border border-white/20">${renderFlagSVG(t1, 20, 14)}</span> ${t1.name}</span>`;
+    if (p2Stats) p2Stats.textContent = `OVR ${t1.ovr} • ATT ${t1.att} • MID ${t1.mid} • DEF ${t1.def}`;
+    if (p2Kit) p2Kit.innerHTML = renderKitSVG(k1, t1.pattern, 88);
+    if (p2KitBtn) p2KitBtn.textContent = kitOverride[1] ? '👕 3RD KIT ↻' : (k1.isAwayKit ? '👕 AWAY KIT ↻' : '👕 HOME KIT ↻');
+    if (p2Pill) {
+        if (!p2Joined) {
+            p2Pill.textContent = '⏳ WAITING';
+            p2Pill.className = 'px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[10px] font-black uppercase';
+        } else if (p2Ready) {
+            p2Pill.textContent = '✅ READY';
+            p2Pill.className = 'px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-[10px] font-black uppercase';
+        } else {
+            p2Pill.textContent = '⏳ NOT READY';
+            p2Pill.className = 'px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase';
+        }
+    }
+
+    const badge = document.getElementById('lobby-status-badge');
+    if (badge) {
+        if (!p2Joined) {
+            badge.textContent = '⏳ Waiting for P2 to Join...';
+            badge.className = 'px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-300 text-xs font-black';
+        } else if (p2Ready) {
+            badge.textContent = '✅ P2 Ready — Ready for Kick Off!';
+            badge.className = 'px-3 py-1.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-xs font-black';
+            const errBox = document.getElementById('pvp-error-box');
+            if (errBox) errBox.classList.add('hidden');
+        } else {
+            badge.textContent = '🟡 P2 Connected — Waiting for P2 Ready';
+            badge.className = 'px-3 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-black';
+        }
+    }
+
+    // Update P1 Host Start Match button gating
+    const startBtn = document.getElementById('lobby-start-btn');
+    if (startBtn) {
+        const canStart = p2Joined && p2Ready;
+        startBtn.disabled = !canStart;
+        if (!p2Joined) {
+            startBtn.textContent = '⏳ Waiting for P2 to Join...';
+            startBtn.className = 'btn-arcade w-full py-3.5 rounded-2xl bg-slate-800 text-slate-400 border border-slate-700 font-black uppercase tracking-wider text-sm cursor-not-allowed' + (ONLINE.isHost ? '' : ' hidden');
+        } else if (!p2Ready) {
+            startBtn.textContent = '⏳ Waiting for P2 to Select Ready...';
+            startBtn.className = 'btn-arcade w-full py-3.5 rounded-2xl bg-amber-500/20 text-amber-300 border border-amber-400/40 font-black uppercase tracking-wider text-sm cursor-not-allowed' + (ONLINE.isHost ? '' : ' hidden');
+        } else {
+            startBtn.textContent = '🚀 P2 Ready — Start Online Match!';
+            startBtn.className = 'btn-arcade w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black uppercase tracking-wider text-sm shadow-xl' + (ONLINE.isHost ? '' : ' hidden');
+        }
+    }
+
+    // Update P2 Guest Ready toggle button
+    const readyBtn = document.getElementById('lobby-p2-ready-btn');
+    if (readyBtn) {
+        if (p2Ready) {
+            readyBtn.textContent = '✅ READY! Waiting for P1 to Kick Off... (Click to Cancel)';
+            readyBtn.className = 'btn-arcade w-full py-3.5 rounded-2xl bg-emerald-500/25 border-2 border-emerald-400 text-emerald-200 font-black uppercase tracking-wider text-sm shadow-lg' + (ONLINE.isHost ? ' hidden' : '');
+        } else {
+            readyBtn.textContent = '✅ Click When Ready to Play';
+            readyBtn.className = 'btn-arcade w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase tracking-wider text-sm shadow-lg' + (ONLINE.isHost ? ' hidden' : '');
+        }
+    }
+}
+
+function updateHalftimeOnlineReadyUI() {
+    const banner = document.getElementById('halftime-ready-banner');
+    const startBtn = document.getElementById('btn-start-second-half');
+    const p2Btn = document.getElementById('btn-p2-halftime-ready');
+    const isOnlineHt = (MATCH.mode === 'ONLINE' && ONLINE.active && MATCH.state === 'HALFTIME');
+
+    if (!isOnlineHt) {
+        if (banner) banner.classList.add('hidden');
+        if (p2Btn) p2Btn.classList.add('hidden');
+        if (startBtn) {
+            startBtn.disabled = false;
+            startBtn.textContent = '▶ Start 2nd Half';
+            startBtn.className = 'btn-arcade py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black uppercase text-xs sm:col-span-2 shadow-lg' + (MATCH.state === 'HALFTIME' ? '' : ' hidden');
+        }
+        return;
+    }
+
+    const ready = !!ONLINE.htP2Ready;
+    if (banner) {
+        banner.classList.remove('hidden');
+        if (ready) {
+            banner.textContent = ONLINE.isHost
+                ? '✅ P2 (Guest) is READY! Click Start 2nd Half whenever you are ready.'
+                : '✅ You are READY! Waiting for P1 (Host) to start the 2nd Half...';
+            banner.className = 'px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-xs font-black text-center text-emerald-300';
+        } else {
+            banner.textContent = ONLINE.isHost
+                ? '⏳ Waiting for P2 (Guest) to select Ready before 2nd Half can start...'
+                : '⏳ Click Ready for 2nd Half once you finish reviewing stats / substitutions!';
+            banner.className = 'px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-xs font-black text-center text-amber-300';
+        }
+    }
+
+    if (ONLINE.isHost) {
+        if (p2Btn) p2Btn.classList.add('hidden');
+        if (startBtn) {
+            startBtn.classList.remove('hidden');
+            startBtn.disabled = !ready;
+            if (ready) {
+                startBtn.textContent = '✅ P2 Ready — Start 2nd Half ▶';
+                startBtn.className = 'btn-arcade py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black uppercase text-xs sm:col-span-2 shadow-lg';
+            } else {
+                startBtn.textContent = '⏳ Waiting for P2 Ready...';
+                startBtn.className = 'btn-arcade py-3 rounded-xl bg-slate-800 text-amber-300 border border-amber-400/35 font-black uppercase text-xs sm:col-span-2 cursor-not-allowed';
+            }
+        }
+    } else {
+        if (startBtn) startBtn.classList.add('hidden');
+        if (p2Btn) {
+            p2Btn.classList.remove('hidden');
+            if (ready) {
+                p2Btn.textContent = '✅ READY! Waiting for P1... (Click to Cancel)';
+                p2Btn.className = 'btn-arcade py-3 rounded-xl bg-emerald-500/25 border-2 border-emerald-400 text-emerald-200 font-black uppercase text-xs sm:col-span-2 shadow-lg';
+            } else {
+                p2Btn.textContent = '✅ Ready for 2nd Half';
+                p2Btn.className = 'btn-arcade py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase text-xs sm:col-span-2 shadow-lg';
+            }
+        }
+    }
+}
+
+function toggleGuestHalftimeReady() {
+    if (!(MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost && MATCH.state === 'HALFTIME')) return;
+    ONLINE.htP2Ready = !ONLINE.htP2Ready;
+    updateHalftimeOnlineReadyUI();
+    if (ONLINE.roomRef) {
+        try { ONLINE.roomRef.child('htP2Ready').set(ONLINE.htP2Ready); } catch (e) {}
+    }
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+}
+
 function leaveOnlineRoom() {
     try {
         if (ONLINE.snapRef) ONLINE.snapRef.off();
         if (ONLINE.p2InputRef) ONLINE.p2InputRef.off();
+        if (ONLINE.htReadyRef) ONLINE.htReadyRef.off();
         if (ONLINE.roomRef) ONLINE.roomRef.off();
     } catch (e) {}
     ONLINE.active = false;
@@ -3619,6 +3963,10 @@ function leaveOnlineRoom() {
     ONLINE.roomRef = null;
     ONLINE.snapRef = null;
     ONLINE.p2InputRef = null;
+    ONLINE.htReadyRef = null;
+    ONLINE.p2Joined = false;
+    ONLINE.p2LobbyReady = false;
+    ONLINE.htP2Ready = false;
     ONLINE.snapshotSeq = 0;
     ONLINE.p2ActionSeq = 0;
     ONLINE.p2LastProcessedSeq = 0;
@@ -3629,9 +3977,11 @@ function leaveOnlineRoom() {
     const stepSel = document.getElementById('pvp-step-select');
     const stepLob = document.getElementById('pvp-step-lobby');
     const startBtn = document.getElementById('lobby-start-btn');
+    const readyBtn = document.getElementById('lobby-p2-ready-btn');
     if (stepSel) stepSel.classList.remove('hidden');
     if (stepLob) stepLob.classList.add('hidden');
     if (startBtn) startBtn.classList.remove('hidden');
+    if (readyBtn) readyBtn.classList.add('hidden');
 }
 
 async function hostOnlineRoom() {
@@ -3639,28 +3989,37 @@ async function hostOnlineRoom() {
     const uid = await ensureFirebaseAuth();
     if (!uid) return showPvpError("Authentication required. Enable Anonymous Sign-In in Firebase Console.");
     leaveOnlineRoom();
+    NAV_FLOW.mode = 'AI';
+    resolveDistinctMatchKits(true);
     const code = Math.random().toString(36).substring(2, 6).toUpperCase();
     ONLINE.roomCode = code;
     ONLINE.isHost = true;
     ONLINE.roomRef = rtdb.ref(`rooms/${code}`);
+    const initialRoom = {
+        hostUid: uid,
+        guestUid: null,
+        hostName: ONLINE.playerName,
+        guestName: null,
+        p2Ready: false,
+        htP2Ready: false,
+        homeTeamIdx: selectedTeams[0],
+        awayTeamIdx: selectedTeams[1],
+        homeKitMode: selectedKitMode[0] || 'HOME',
+        awayKitMode: selectedKitMode[1] || 'AWAY',
+        halfMinutes: SETTINGS.halfMinutes || 3,
+        daytime: SETTINGS.daytime || 'DAY',
+        weather: SETTINGS.weather || 'CLEAR',
+        pitchStyle: SETTINGS.pitchStyle || 'CLASSIC_STRIPES',
+        goalpostStyle: pickRandomGoalpostStyle(),
+        status: 'LOBBY',
+        createdAt: Date.now()
+    };
     try {
-        await ONLINE.roomRef.set({
-            hostUid: uid,
-            guestUid: null,
-            hostName: ONLINE.playerName,
-            guestName: null,
-            homeTeamIdx: selectedTeams[0],
-            awayTeamIdx: selectedTeams[1],
-            halfMinutes: SETTINGS.halfMinutes || 3,
-            weather: SETTINGS.weather || 'CLEAR',
-            pitchStyle: SETTINGS.pitchStyle || 'CLASSIC_STRIPES',
-            goalpostStyle: pickRandomGoalpostStyle(),
-            status: 'LOBBY',
-            createdAt: Date.now()
-        });
+        await ONLINE.roomRef.set(initialRoom);
         document.getElementById('pvp-step-select').classList.add('hidden');
         document.getElementById('pvp-step-lobby').classList.remove('hidden');
         document.getElementById('lobby-room-code').textContent = code;
+        renderOnlineLobbyUI(initialRoom);
         listenToLobbyChanges();
     } catch (e) {
         showPvpError("Could not create room. Check Firebase rules & Anonymous Auth.");
@@ -3672,6 +4031,7 @@ async function joinOnlineRoom() {
     const uid = await ensureFirebaseAuth();
     if (!uid) return showPvpError("Authentication required. Enable Anonymous Sign-In in Firebase Console.");
     leaveOnlineRoom();
+    NAV_FLOW.mode = 'AI';
     const code = (document.getElementById('join-room-code').value || '').trim().toUpperCase();
     if (code.length < 4) return showPvpError("Enter a valid 4-character room code.");
     const ref = rtdb.ref(`rooms/${code}`);
@@ -3681,11 +4041,12 @@ async function joinOnlineRoom() {
         ONLINE.roomCode = code;
         ONLINE.isHost = false;
         ONLINE.roomRef = ref;
-        await ref.update({ guestUid: uid, guestName: ONLINE.playerName });
+        await ref.update({ guestUid: uid, guestName: ONLINE.playerName, p2Ready: false, htP2Ready: false });
+        const joinedData = Object.assign({}, snap.val() || {}, { guestUid: uid, guestName: ONLINE.playerName, p2Ready: false, htP2Ready: false });
         document.getElementById('pvp-step-select').classList.add('hidden');
         document.getElementById('pvp-step-lobby').classList.remove('hidden');
         document.getElementById('lobby-room-code').textContent = code;
-        document.getElementById('lobby-start-btn').classList.add('hidden');
+        renderOnlineLobbyUI(joinedData);
         listenToLobbyChanges();
     } catch (e) {
         showPvpError("Failed to join room. Check room code & Firebase permissions.");
@@ -3696,6 +4057,13 @@ function attachOnlineMatchSyncListeners() {
     if (!ONLINE.roomRef) return;
     if (ONLINE.snapRef) { try { ONLINE.snapRef.off(); } catch (e) {} }
     if (ONLINE.p2InputRef) { try { ONLINE.p2InputRef.off(); } catch (e) {} }
+    if (ONLINE.htReadyRef) { try { ONLINE.htReadyRef.off(); } catch (e) {} }
+
+    ONLINE.htReadyRef = ONLINE.roomRef.child('htP2Ready');
+    ONLINE.htReadyRef.on('value', s => {
+        ONLINE.htP2Ready = !!s.val();
+        if (MATCH.state === 'HALFTIME') updateHalftimeOnlineReadyUI();
+    });
 
     if (ONLINE.isHost) {
         ONLINE.p2InputRef = ONLINE.roomRef.child('p2Input');
@@ -3718,45 +4086,26 @@ function listenToLobbyChanges() {
         const data = snap.val();
         if (!data) return;
 
-        // While still in LOBBY, keep teams, kits, and match settings synced between Host & Guest
+        // While still in LOBBY, keep teams, kits, match conditions, and P2 Ready state synced live
         if (MATCH.state === 'MENU') {
-            selectedTeams[0] = data.homeTeamIdx || 0;
-            selectedTeams[1] = data.awayTeamIdx || 1;
-            resolveDistinctMatchKits(false);
-            if (data.halfMinutes) syncHalfDurationSetting(data.halfMinutes);
-            if (data.weather) setWeatherMode(data.weather);
-            if (data.pitchStyle) updatePitchStyle(data.pitchStyle);
-            if (data.goalpostStyle) applyMatchGoalpostStyle(data.goalpostStyle);
-            updateMenuTeamUI();
-            const t0 = TEAMS[selectedTeams[0]];
-            const t1 = TEAMS[selectedTeams[1]];
-            const k0 = getEffectiveKitColors(0);
-            const k1 = getEffectiveKitColors(1);
-
-            document.getElementById('lobby-p1-name').textContent = `${data.hostName || 'HOST'} (P1)`;
-            document.getElementById('lobby-p1-team').innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-5 h-3.5 inline-block rounded-sm overflow-hidden border border-white/20">${renderFlagSVG(t0, 20, 14)}</span> ${t0.name}</span>`;
-            document.getElementById('lobby-p1-stats').textContent = `OVR ${t0.ovr} • ATT ${t0.att} • MID ${t0.mid} • DEF ${t0.def}`;
-            document.getElementById('lobby-p1-kit').innerHTML = renderKitSVG(k0, t0.pattern, 64);
-
-            document.getElementById('lobby-p2-name').textContent = data.guestName ? `${data.guestName} (P2)` : 'WAITING FOR P2...';
-            document.getElementById('lobby-p2-team').innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="w-5 h-3.5 inline-block rounded-sm overflow-hidden border border-white/20">${renderFlagSVG(t1, 20, 14)}</span> ${t1.name}</span>`;
-            document.getElementById('lobby-p2-stats').textContent = `OVR ${t1.ovr} • ATT ${t1.att} • MID ${t1.mid} • DEF ${t1.def}`;
-            document.getElementById('lobby-p2-kit').innerHTML = renderKitSVG(k1, t1.pattern, 64);
-
-            const badge = document.getElementById('lobby-status-badge');
-            if (data.guestName) {
-                badge.textContent = "P2 Connected — Ready!";
-            }
+            renderOnlineLobbyUI(data);
         }
 
         if (data.status === 'PLAYING' && MATCH.state === 'MENU') {
             ONLINE.active = true;
+            ONLINE.htP2Ready = false;
             ONLINE.snapshotSeq = 0;
             ONLINE.p2ActionSeq = 0;
             ONLINE.p2LastProcessedSeq = 0;
             NET_INTERP.reset();
+            if (data.halfMinutes !== undefined && data.halfMinutes !== null) syncHalfDurationSetting(data.halfMinutes);
+            if (data.weather) setWeatherMode(data.weather);
+            if (data.daytime) updateLightingTime(data.daytime);
+            if (data.pitchStyle) updatePitchStyle(data.pitchStyle);
             if (data.goalpostStyle) applyMatchGoalpostStyle(data.goalpostStyle);
-            // Switch from full-room listener to lightweight dedicated child listener for 25Hz match sync
+            if (data.homeKitMode === 'HOME' || data.homeKitMode === 'AWAY') { selectedKitMode[0] = data.homeKitMode; kitOverride[0] = null; }
+            if (data.awayKitMode === 'HOME' || data.awayKitMode === 'AWAY') { selectedKitMode[1] = data.awayKitMode; kitOverride[1] = null; }
+            // Switch from full-room listener to lightweight dedicated child listeners for 25Hz match sync
             try { ONLINE.roomRef.off(); } catch (e) {}
             closePvpModal();
             startKickOffMatch('ONLINE');
@@ -3769,20 +4118,92 @@ function lobbyChangeTeam(slot, dir) {
     if (!ONLINE.roomRef) return;
     if (slot === 0 && !ONLINE.isHost) return;
     if (slot === 1 && ONLINE.isHost) return;
+    NAV_FLOW.mode = 'AI';
     cycleTeam(slot, dir);
+    const upd = {
+        homeTeamIdx: selectedTeams[0],
+        awayTeamIdx: selectedTeams[1],
+        homeKitMode: selectedKitMode[0] || 'HOME',
+        awayKitMode: selectedKitMode[1] || 'AWAY'
+    };
+    ONLINE.roomRef.update(upd);
+}
+
+function lobbySelectTeam(slot, rawIdx) {
+    if (!ONLINE.roomRef) return;
+    if (slot === 0 && !ONLINE.isHost) return;
+    if (slot === 1 && ONLINE.isHost) return;
+    const idx = parseInt(rawIdx, 10);
+    if (!Number.isInteger(idx) || !TEAMS[idx]) return;
+    selectedTeams[slot] = idx;
+    resolveDistinctMatchKits(true);
+    updateMenuTeamUI();
+    if (MATCH.state === 'MENU') spawnMatchSquads();
     ONLINE.roomRef.update({
         homeTeamIdx: selectedTeams[0],
-        awayTeamIdx: selectedTeams[1]
+        awayTeamIdx: selectedTeams[1],
+        homeKitMode: selectedKitMode[0] || 'HOME',
+        awayKitMode: selectedKitMode[1] || 'AWAY'
     });
+}
+
+function lobbyToggleKit(slot) {
+    if (!ONLINE.roomRef) return;
+    if (slot === 0 && !ONLINE.isHost) return;
+    if (slot === 1 && ONLINE.isHost) return;
+    toggleTeamKitChoice(slot);
+    ONLINE.roomRef.update({
+        homeKitMode: selectedKitMode[0] || 'HOME',
+        awayKitMode: selectedKitMode[1] || 'AWAY'
+    });
+}
+
+function lobbyUpdateMatchSetting(field, rawVal) {
+    if (!ONLINE.isHost) return;
+    const upd = {};
+    if (field === 'halfMinutes') {
+        syncHalfDurationSetting(rawVal);
+        upd.halfMinutes = SETTINGS.halfMinutes;
+    } else if (field === 'daytime') {
+        updateLightingTime(rawVal);
+        upd.daytime = SETTINGS.daytime;
+    } else if (field === 'weather') {
+        setWeatherMode(rawVal);
+        upd.weather = SETTINGS.weather;
+    } else if (field === 'pitchStyle') {
+        updatePitchStyle(rawVal);
+        upd.pitchStyle = SETTINGS.pitchStyle;
+    }
+    if (ONLINE.roomRef && Object.keys(upd).length > 0) {
+        ONLINE.roomRef.update(upd);
+    }
+}
+
+function toggleGuestLobbyReady() {
+    if (!ONLINE.roomRef || ONLINE.isHost) return;
+    const nextReady = !ONLINE.p2LobbyReady;
+    ONLINE.p2LobbyReady = nextReady;
+    ONLINE.roomRef.update({ p2Ready: nextReady });
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
 }
 
 function hostStartOnlineMatch() {
     if (!ONLINE.roomRef || !ONLINE.isHost) return;
+    if (!ONLINE.p2Joined || !ONLINE.p2LobbyReady) {
+        showPvpError(!ONLINE.p2Joined ? "Wait for Player 2 to join the room first." : "Player 2 must select Ready before the match can start.");
+        return;
+    }
     const chosenGoalpost = pickRandomGoalpostStyle();
     applyMatchGoalpostStyle(chosenGoalpost);
     ONLINE.roomRef.update({
         status: 'PLAYING',
+        htP2Ready: false,
+        homeTeamIdx: selectedTeams[0],
+        awayTeamIdx: selectedTeams[1],
+        homeKitMode: selectedKitMode[0] || 'HOME',
+        awayKitMode: selectedKitMode[1] || 'AWAY',
         halfMinutes: SETTINGS.halfMinutes || 3,
+        daytime: SETTINGS.daytime || 'DAY',
         weather: SETTINGS.weather || 'CLEAR',
         pitchStyle: SETTINGS.pitchStyle || 'CLASSIC_STRIPES',
         goalpostStyle: chosenGoalpost
@@ -4783,13 +5204,8 @@ function renderKitSVG(kitColors, pattern = 'SOLID', size = 112) {
     }
 
     return `
-    <svg width="${size}" height="${size}" viewBox="0 0 100 105" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-            <filter id="kitShadow" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity="0.55"/>
-            </filter>
-        </defs>
-        <g filter="url(#kitShadow)">
+    <svg width="${size}" height="${size}" viewBox="0 0 100 105" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 3px 2.5px rgba(0,0,0,0.55));">
+        <g>
             <!-- Left & Right Sleeves -->
             <path d="M30 14 L13 26 L19 37 L31 29 Z" fill="${pri}" stroke="${sec}" stroke-width="1.5"/>
             <path d="M70 14 L87 26 L81 37 L69 29 Z" fill="${pri}" stroke="${sec}" stroke-width="1.5"/>
@@ -5392,6 +5808,8 @@ function syncHalfDurationSetting(val) {
     if (s1 && s1.value !== String(SETTINGS.halfMinutes)) s1.value = String(SETTINGS.halfMinutes);
     const s2 = document.getElementById('prematch-duration');
     if (s2 && s2.value !== String(SETTINGS.halfMinutes)) s2.value = String(SETTINGS.halfMinutes);
+    const s3 = document.getElementById('lobby-duration');
+    if (s3 && s3.value !== String(SETTINGS.halfMinutes)) s3.value = String(SETTINGS.halfMinutes);
 }
 
 function setHudScale(scale) {
@@ -5402,6 +5820,8 @@ function setHudScale(scale) {
     if (s1 && s1.value !== SETTINGS.hudScale) s1.value = SETTINGS.hudScale;
     const s2 = document.getElementById('prematch-hud-scale');
     if (s2 && s2.value !== SETTINGS.hudScale) s2.value = SETTINGS.hudScale;
+    const s3 = document.getElementById('lobby-hud-scale');
+    if (s3 && s3.value !== SETTINGS.hudScale) s3.value = SETTINGS.hudScale;
 
     valid.forEach(sc => {
         const btn = document.getElementById(`pause-hud-${sc}`);
@@ -5612,6 +6032,8 @@ function setWeatherMode(mode) {
     if (w1 && w1.value !== SETTINGS.weather) w1.value = SETTINGS.weather;
     const w2 = document.getElementById('prematch-weather');
     if (w2 && w2.value !== SETTINGS.weather) w2.value = SETTINGS.weather;
+    const w3 = document.getElementById('lobby-weather');
+    if (w3 && w3.value !== SETTINGS.weather) w3.value = SETTINGS.weather;
 
     valid.forEach(wm => {
         const btn = document.getElementById(`pause-weather-${wm}`);
@@ -5634,6 +6056,8 @@ function updateLightingTime(mode) {
     if (d1 && d1.value !== SETTINGS.daytime) d1.value = SETTINGS.daytime;
     const d2 = document.getElementById('prematch-daytime');
     if (d2 && d2.value !== SETTINGS.daytime) d2.value = SETTINGS.daytime;
+    const d3 = document.getElementById('lobby-daytime');
+    if (d3 && d3.value !== SETTINGS.daytime) d3.value = SETTINGS.daytime;
 
     const weather = SETTINGS.weather || 'CLEAR';
     if (mode === 'DAY') {
@@ -5826,6 +6250,8 @@ function updatePitchStyle(style) {
     if (p1 && p1.value !== SETTINGS.pitchStyle) p1.value = SETTINGS.pitchStyle;
     const p2 = document.getElementById('prematch-pitch');
     if (p2 && p2.value !== SETTINGS.pitchStyle) p2.value = SETTINGS.pitchStyle;
+    const p3 = document.getElementById('lobby-pitch');
+    if (p3 && p3.value !== SETTINGS.pitchStyle) p3.value = SETTINGS.pitchStyle;
 
     if (pitchMat.map) pitchMat.map.dispose();
     pitchMat.map = createPitchTexture(SETTINGS.pitchStyle);
@@ -9269,7 +9695,8 @@ function pollGamepadInput(dt) {
     // Pause / Resume / Start 2nd Half
     if (justPressed(bPause)) {
         if (MATCH.state === 'HALFTIME') {
-            startSecondHalfFromHalftime();
+            if (MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost) toggleGuestHalftimeReady();
+            else startSecondHalfFromHalftime();
         } else if (MATCH.state === 'PLAYING' || MATCH.state === 'PAUSED' || MATCH.state === 'GOAL_REPLAY') {
             togglePauseMatch();
         }
@@ -9305,7 +9732,10 @@ function pollGamepadInput(dt) {
             finishGoalReplay();
         }
     } else if (MATCH.state === 'HALFTIME') {
-        if (justPressed(bPass)) startSecondHalfFromHalftime();
+        if (justPressed(bPass)) {
+            if (MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost) toggleGuestHalftimeReady();
+            else startSecondHalfFromHalftime();
+        }
     } else if (MATCH.state === 'PENALTY_SHOOTOUT' && PENALTY_STATE.active && PENALTY_STATE.phase === 'AIM') {
         if (PENALTY_STATE.turnTeam === 0) {
             if (Math.abs(ax) > 0.05) {
@@ -10203,6 +10633,12 @@ function updateSimulation(dt) {
                 MATCH.state = 'HALFTIME';
                 CHARGE.active = false;
                 CHARGE.kicker = null;
+                if (MATCH.mode === 'ONLINE' && ONLINE.active && ONLINE.isHost) {
+                    ONLINE.htP2Ready = false;
+                    if (ONLINE.roomRef) {
+                        try { ONLINE.roomRef.child('htP2Ready').set(false); } catch (e) {}
+                    }
+                }
                 SFX.playWhistle('HALFTIME');
                 openHalftimeModal();
                 return;
@@ -10620,6 +11056,8 @@ function setCameraMode(mode) {
     if (sel && sel.value !== mode) sel.value = mode;
     const pmSel = document.getElementById('prematch-camera');
     if (pmSel && pmSel.value !== mode) pmSel.value = mode;
+    const lbSel = document.getElementById('lobby-camera');
+    if (lbSel && lbSel.value !== mode) lbSel.value = mode;
 
     ['SIDELINE', 'TOP_DOWN', 'TELEVISION', 'ISO_CORNER'].forEach(m => {
         const btn = document.getElementById(`pause-cam-${m}`);
@@ -12545,18 +12983,32 @@ function renderOverheadHUDAndRadar() {
     hudCtx.clearRect(0, 0, hudCanvas.width, hudCanvas.height);
     if (MATCH.state === 'MENU') return;
 
-    const u = controlledPlayer[0];
-    if (u) {
-        const sc = projectToScreen(u.x, 2.55, u.z);
-        const lastName = u.data.name.split(' ').pop();
+    const isOnline = (MATCH.mode === 'ONLINE');
+    const localTeamIdx = (isOnline && ONLINE.active && !ONLINE.isHost) ? 1 : 0;
+
+    const drawControlledMarker = (pObj, opts) => {
+        if (!pObj) return;
+        const sc = projectToScreen(pObj.x, 2.55, pObj.z);
+        const feet = projectToScreen(pObj.x, 0.08, pObj.z);
+        const lastName = pObj.data.name.split(' ').pop();
+        const label = opts.prefix ? `${opts.prefix} • ${lastName}` : lastName;
 
         hudCtx.save();
+        // Crisp ground selection ring under player's feet
+        if (opts.ringColor) {
+            hudCtx.strokeStyle = opts.ringColor;
+            hudCtx.lineWidth = opts.isLocal ? 2.6 : 2.0;
+            hudCtx.beginPath();
+            hudCtx.ellipse(feet.x, feet.y, 17, 7.5, 0, 0, Math.PI * 2);
+            hudCtx.stroke();
+        }
+
         hudCtx.font = '900 12px Inter, sans-serif';
         hudCtx.textAlign = 'center';
-        hudCtx.fillStyle = '#ffffff';
-        hudCtx.shadowColor = 'rgba(0,0,0,0.85)';
+        hudCtx.fillStyle = opts.textColor || '#ffffff';
+        hudCtx.shadowColor = 'rgba(0,0,0,0.9)';
         hudCtx.shadowBlur = 4;
-        hudCtx.fillText(lastName, sc.x, sc.y - 24);
+        hudCtx.fillText(label, sc.x, sc.y - 24);
 
         const barW = 48;
         const barH = 5;
@@ -12564,7 +13016,7 @@ function renderOverheadHUDAndRadar() {
         const by = sc.y - 19;
         hudCtx.fillStyle = 'rgba(15, 23, 42, 0.85)';
         hudCtx.fillRect(bx - 1, by - 1, barW + 2, barH + 2);
-        const maxStamPct = Math.max(0, Math.min(1, (u.maxStamina !== undefined ? u.maxStamina : 100) / 100));
+        const maxStamPct = Math.max(0, Math.min(1, (pObj.maxStamina !== undefined ? pObj.maxStamina : 100) / 100));
         if (maxStamPct < 0.995) {
             const capX = bx + barW * maxStamPct;
             hudCtx.fillStyle = 'rgba(136, 19, 55, 0.78)';
@@ -12572,11 +13024,11 @@ function renderOverheadHUDAndRadar() {
             hudCtx.fillStyle = 'rgba(251, 113, 133, 0.95)';
             hudCtx.fillRect(capX - 0.5, by, 1.2, barH);
         }
-        const stamPct = Math.max(0, Math.min(maxStamPct, u.stamina / 100));
+        const stamPct = Math.max(0, Math.min(maxStamPct, pObj.stamina / 100));
         hudCtx.fillStyle = stamPct > 0.45 ? '#34d399' : (stamPct > 0.25 ? '#fbbf24' : '#f43f5e');
         hudCtx.fillRect(bx, by, barW * stamPct, barH);
 
-        if (CHARGE.displayPower > 0.01) {
+        if (opts.showPower && CHARGE.displayPower > 0.01) {
             const py = by - 8;
             const segW = (barW - 6) / 4;
             const segColors = ['#22c55e', '#eab308', '#f97316', '#ef4444'];
@@ -12592,7 +13044,7 @@ function renderOverheadHUDAndRadar() {
             }
         }
 
-        hudCtx.fillStyle = '#ef4444';
+        hudCtx.fillStyle = opts.arrowColor || '#ef4444';
         hudCtx.beginPath();
         hudCtx.moveTo(sc.x - 6, sc.y - 10);
         hudCtx.lineTo(sc.x + 6, sc.y - 10);
@@ -12600,6 +13052,28 @@ function renderOverheadHUDAndRadar() {
         hudCtx.closePath();
         hudCtx.fill();
         hudCtx.restore();
+    };
+
+    const u = controlledPlayer[0];
+    if (u) {
+        drawControlledMarker(u, {
+            prefix: isOnline ? 'P1' : '',
+            textColor: '#ffffff',
+            arrowColor: '#ef4444',
+            ringColor: isOnline ? 'rgba(239, 68, 68, 0.78)' : null,
+            showPower: localTeamIdx === 0,
+            isLocal: localTeamIdx === 0
+        });
+    }
+    if (isOnline && controlledPlayer[1]) {
+        drawControlledMarker(controlledPlayer[1], {
+            prefix: 'P2',
+            textColor: '#a5f3fc',
+            arrowColor: '#22d3ee',
+            ringColor: 'rgba(34, 211, 238, 0.88)',
+            showPower: localTeamIdx === 1,
+            isLocal: localTeamIdx === 1
+        });
     }
 
     // Tackle Dispossession Feedback Rings (Emerald = Won Ball, Amber = Opponent Evaded)
@@ -12622,7 +13096,7 @@ function renderOverheadHUDAndRadar() {
         const rem = Math.max(0, Math.min(GK_MAX_HOLD_SECONDS, gk.holdTimer || GK_MAX_HOLD_SECONDS));
         const pct = rem / GK_MAX_HOLD_SECONDS;
         const gc = projectToScreen(gk.x, 2.75, gk.z);
-        const yOff = (gk === controlledPlayer[0]) ? -44 : -20;
+        const yOff = (gk === controlledPlayer[0] || (isOnline && gk === controlledPlayer[1])) ? -44 : -20;
         const color = rem <= 1.5 ? '#f43f5e' : (rem <= 3.0 ? '#fbbf24' : '#34d399');
 
         hudCtx.save();
@@ -12972,12 +13446,14 @@ function renderOverheadHUDAndRadar() {
     players.forEach(p => {
         const rx = mToRx(p.x);
         const ry = mToRy(p.z);
+        const isP1Sel = (p === controlledPlayer[0]);
+        const isP2Sel = (MATCH.mode === 'ONLINE' && p === controlledPlayer[1]);
         radarCtx.fillStyle = (p.teamIdx === 0) ? toHexStr(k0.primary) : toHexStr(k1.primary);
         radarCtx.beginPath();
-        radarCtx.arc(rx, ry, p === controlledPlayer[0] ? 4.4 : 3.3, 0, Math.PI * 2);
+        radarCtx.arc(rx, ry, (isP1Sel || isP2Sel) ? 4.4 : 3.3, 0, Math.PI * 2);
         radarCtx.fill();
-        radarCtx.strokeStyle = (p === controlledPlayer[0]) ? '#ffffff' : 'rgba(0,0,0,0.65)';
-        radarCtx.lineWidth = (p === controlledPlayer[0]) ? 1.7 : 1;
+        radarCtx.strokeStyle = isP1Sel ? '#ffffff' : (isP2Sel ? '#22d3ee' : 'rgba(0,0,0,0.65)');
+        radarCtx.lineWidth = (isP1Sel || isP2Sel) ? 1.8 : 1;
         radarCtx.stroke();
     });
 
@@ -14316,7 +14792,9 @@ function startKickOffMatch(mode) {
     if (!(mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost)) {
         applyMatchGoalpostStyle(pickRandomGoalpostStyle());
     }
-    resolveDistinctMatchKits(mode === 'AI');
+    if (mode !== 'ONLINE') {
+        resolveDistinctMatchKits(mode === 'AI');
+    }
     spawnMatchSquads();
     updateScorebugUI();
     resetPositionsForKickoff(0);
@@ -14831,6 +15309,10 @@ function togglePauseMatch() {
         if (eloBan) eloBan.classList.add('hidden');
         document.getElementById('btn-open-team-mgmt').classList.toggle('hidden', MATCH.prevStateBeforePause === 'PENALTY_SHOOTOUT');
         document.getElementById('btn-start-second-half').classList.add('hidden');
+        const htBan = document.getElementById('halftime-ready-banner');
+        if (htBan) htBan.classList.add('hidden');
+        const p2Ht = document.getElementById('btn-p2-halftime-ready');
+        if (p2Ht) p2Ht.classList.add('hidden');
         document.getElementById('btn-resume-match').classList.remove('hidden');
         document.getElementById('btn-tournament-continue').classList.add('hidden');
         document.getElementById('btn-rematch-match').classList.remove('hidden');
@@ -14852,14 +15334,33 @@ function openHalftimeModal() {
     document.getElementById('btn-resume-match').classList.add('hidden');
     document.getElementById('btn-tournament-continue').classList.add('hidden');
     document.getElementById('btn-rematch-match').classList.add('hidden');
+    updateHalftimeOnlineReadyUI();
     modal.classList.remove('hidden');
 }
 
 function startSecondHalfFromHalftime() {
     if (MATCH.state !== 'HALFTIME') return;
+    if (MATCH.mode === 'ONLINE' && ONLINE.active) {
+        if (!ONLINE.isHost) {
+            toggleGuestHalftimeReady();
+            return;
+        }
+        if (!ONLINE.htP2Ready) {
+            updateHalftimeOnlineReadyUI();
+            return;
+        }
+        ONLINE.htP2Ready = false;
+        if (ONLINE.roomRef) {
+            try { ONLINE.roomRef.child('htP2Ready').set(false); } catch (e) {}
+        }
+    }
     document.getElementById('pause-modal').classList.add('hidden');
     document.getElementById('team-mgmt-modal').classList.add('hidden');
     document.getElementById('btn-start-second-half').classList.add('hidden');
+    const p2HtBtn = document.getElementById('btn-p2-halftime-ready');
+    if (p2HtBtn) p2HtBtn.classList.add('hidden');
+    const htBanner = document.getElementById('halftime-ready-banner');
+    if (htBanner) htBanner.classList.add('hidden');
     MATCH.half = 2;
     MATCH.timeElapsed = 45;
     MATCH.stoppageMinutes = 0;
@@ -14884,6 +15385,10 @@ function openFulltimeModal() {
     recordMatchResultToProfile();
     const modal = document.getElementById('pause-modal');
     populateMatchReportModal('🏁 FULL TIME — MATCH STATS');
+    const htBanner = document.getElementById('halftime-ready-banner');
+    if (htBanner) htBanner.classList.add('hidden');
+    const p2HtBtn = document.getElementById('btn-p2-halftime-ready');
+    if (p2HtBtn) p2HtBtn.classList.add('hidden');
     const eloBan = document.getElementById('pause-elo-delta-banner');
     if (eloBan) {
         const ch = MATCH.lastEloChange;
@@ -15106,14 +15611,22 @@ function applyHostSnapshot(snap) {
     }
     if (normSnap.st === 'HALFTIME' && MATCH.state !== 'HALFTIME') {
         MATCH.state = 'HALFTIME';
+        ONLINE.htP2Ready = false;
+        SFX.playWhistle('HALFTIME');
         openHalftimeModal();
     } else if (normSnap.st === 'FULLTIME' && MATCH.state !== 'FULLTIME') {
         MATCH.state = 'FULLTIME';
+        ONLINE.htP2Ready = false;
         openFulltimeModal();
     } else if (normSnap.st === 'PLAYING' || normSnap.st === 'GOAL_CELEBRATION') {
         if (MATCH.state === 'HALFTIME' || MATCH.state === 'PAUSED') {
+            const wasHt = (MATCH.state === 'HALFTIME');
             const pm = document.getElementById('pause-modal');
             if (pm) pm.classList.add('hidden');
+            const tm = document.getElementById('team-mgmt-modal');
+            if (tm) tm.classList.add('hidden');
+            ONLINE.htP2Ready = false;
+            if (wasHt) SFX.playWhistle('KICKOFF');
         }
         MATCH.state = normSnap.st;
     }
