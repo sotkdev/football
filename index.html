@@ -1612,145 +1612,149 @@
         </div>
     </div>
 
-    <!-- PAUSE / FULL-TIME MATCH REPORT & STATS MODAL -->
-    <div id="pause-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 md:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
-        <div class="w-full max-w-xl rounded-3xl glass-panel p-5 text-center space-y-3 my-auto max-h-[94vh] overflow-y-auto border border-emerald-500/30">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span class="text-[11px] font-black uppercase tracking-widest text-emerald-400">📊 OFFICIAL MATCH REPORT</span>
-                <h2 id="pause-title" class="text-xl font-black text-white uppercase tracking-wider">MATCH PAUSED</h2>
-                <span id="pause-time-badge" class="text-xs font-black px-2.5 py-0.5 rounded bg-slate-800 text-amber-400">90'</span>
-            </div>
-
-            <!-- Scoreline & Flags Header -->
-            <div class="grid grid-cols-3 items-center bg-slate-900/95 p-3.5 rounded-2xl border border-slate-800">
-                <div class="flex flex-col items-center gap-1">
-                    <div id="stats-home-flag" class="w-10 h-7 rounded overflow-hidden border border-white/20"></div>
-                    <div id="stats-home-name" class="text-xs font-black text-white uppercase truncate max-w-[130px]">ARGENTINA</div>
+    <!-- PAUSE / HALF-TIME / FULL-TIME MATCH REPORT & STATS MODAL (COMPACT 3-COLUMN RECTANGLE — NO SCROLLING!) -->
+    <div id="pause-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 md:p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="w-full max-w-6xl rounded-3xl glass-panel p-4 md:p-5 text-center flex flex-col gap-3 max-h-[95vh] border border-emerald-500/35 shadow-2xl">
+            <!-- ROW 1: COMPACT BROADCAST HEADER + SCORELINE BAR -->
+            <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-2.5 pb-2.5 border-b border-slate-800 shrink-0">
+                <div class="md:col-span-4 flex items-center justify-between md:justify-start gap-2 text-left">
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-black uppercase tracking-wider text-emerald-300 shrink-0">📊 REPORT</span>
+                    <h2 id="pause-title" class="text-base md:text-lg font-black text-white uppercase tracking-wide truncate">MATCH PAUSED</h2>
+                    <span id="pause-time-badge" class="text-[11px] font-black px-2 py-0.5 rounded-md bg-slate-800 text-amber-400 shrink-0">90'</span>
                 </div>
-                <div class="flex flex-col items-center">
-                    <div id="pause-scoreline" class="tabular-clock text-3xl md:text-4xl font-black text-emerald-400 tracking-tight">0 - 0</div>
-                    <div id="pause-penalty-sub" class="hidden text-[11px] font-black text-amber-300 uppercase tracking-wider mt-0.5">PENALTIES: 0 - 0</div>
-                </div>
-                <div class="flex flex-col items-center gap-1">
-                    <div id="stats-away-flag" class="w-10 h-7 rounded overflow-hidden border border-white/20"></div>
-                    <div id="stats-away-name" class="text-xs font-black text-white uppercase truncate max-w-[130px]">FRANCE</div>
-                </div>
-            </div>
 
-            <!-- Goalscorers Timeline -->
-            <div class="grid grid-cols-2 gap-3 text-left bg-slate-900/60 p-3 rounded-2xl border border-slate-800/80 max-h-28 overflow-y-auto">
-                <div>
-                    <div class="text-[10px] font-black uppercase text-emerald-400 mb-1">⚽ HOME GOALSCORERS</div>
-                    <div id="stats-home-scorers" class="space-y-0.5 text-xs font-bold text-slate-300">None</div>
-                </div>
-                <div class="border-l border-slate-800 pl-3">
-                    <div class="text-[10px] font-black uppercase text-cyan-400 mb-1">⚽ AWAY GOALSCORERS</div>
-                    <div id="stats-away-scorers" class="space-y-0.5 text-xs font-bold text-slate-300">None</div>
-                </div>
-            </div>
-
-            <!-- V6.0: Man of the Match & Player Ratings Banner -->
-            <div id="pause-motm-banner" class="hidden px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/20 via-yellow-500/15 to-slate-900 border border-amber-400/50 text-xs font-black text-center text-amber-200"></div>
-
-            <!-- Fulltime ELO Rating Change Pill -->
-            <div id="pause-elo-delta-banner" class="hidden px-4 py-2.5 rounded-xl bg-slate-900/95 border border-emerald-400/40 text-xs font-black text-center text-emerald-300"></div>
-
-            <!-- Detailed Match Stats Comparison Bars -->
-            <div id="stats-comparison-rows" class="space-y-2.5 bg-slate-900/90 p-4 rounded-2xl border border-slate-800 text-xs">
-            </div>
-
-            <!-- V7.0: INTERACTIVE 2D SHOT MAP & BALL HEATMAP -->
-            <div id="match-visual-analytics" class="bg-slate-900/95 p-3 rounded-2xl border border-slate-800 space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">🗺️ PITCH ANALYTICS</span>
-                    <div class="flex items-center gap-1.5">
-                        <button id="analytics-tab-SHOTS" onclick="setMatchAnalyticsView('SHOTS')" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black uppercase text-[10px]">🎯 Shot Map</button>
-                        <button id="analytics-tab-HEAT" onclick="setMatchAnalyticsView('HEAT')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px]">🔥 Heatmap</button>
+                <!-- Scoreline & Flags Centerpiece -->
+                <div class="md:col-span-5 flex items-center justify-center gap-3 bg-slate-900/95 px-4 py-2 rounded-2xl border border-slate-800">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div id="stats-home-flag" class="w-8 h-5 rounded overflow-hidden border border-white/20 shrink-0"></div>
+                        <div id="stats-home-name" class="text-xs font-black text-white uppercase truncate max-w-[110px]">ARGENTINA</div>
+                    </div>
+                    <div class="flex flex-col items-center px-2 shrink-0">
+                        <div id="pause-scoreline" class="tabular-clock text-2xl md:text-3xl font-black text-emerald-400 tracking-tight leading-none">0 - 0</div>
+                        <div id="pause-penalty-sub" class="hidden text-[10px] font-black text-amber-300 uppercase tracking-wider mt-0.5">PEN: 0 - 0</div>
+                    </div>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div id="stats-away-name" class="text-xs font-black text-white uppercase truncate max-w-[110px]">FRANCE</div>
+                        <div id="stats-away-flag" class="w-8 h-5 rounded overflow-hidden border border-white/20 shrink-0"></div>
                     </div>
                 </div>
-                <canvas id="match-analytics-canvas" width="460" height="250" class="w-full rounded-xl border border-emerald-500/30 bg-emerald-950"></canvas>
-                <div id="analytics-legend" class="flex flex-wrap items-center justify-center gap-3 text-[10px] font-bold text-slate-400">
-                    <span>⭐ Gold = Goal</span><span>🔵 Circle = Saved</span><span>✕ Red = Off Target</span>
+
+                <!-- MOTM & ELO Compact Pills -->
+                <div class="md:col-span-3 flex flex-col gap-1 justify-center">
+                    <div id="pause-motm-banner" class="hidden px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500/20 via-yellow-500/15 to-slate-900 border border-amber-400/50 text-[10px] font-black text-center text-amber-200 truncate"></div>
+                    <div id="pause-elo-delta-banner" class="hidden px-2.5 py-1 rounded-lg bg-slate-900/95 border border-emerald-400/40 text-[10px] font-black text-center text-emerald-300 truncate"></div>
                 </div>
             </div>
 
-            <!-- In-Game Display Controls (Hidden on Full-Time Match Report!) -->
-            <div id="pause-display-controls" class="bg-slate-900/95 p-3 rounded-2xl border border-slate-800 space-y-2.5">
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
-                    <span class="text-xs font-black uppercase tracking-wider text-emerald-400">🎥 CAMERA</span>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full sm:w-auto">
-                        <button id="pause-cam-SIDELINE" onclick="setCameraMode('SIDELINE')" class="btn-arcade px-2.5 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">
-                            🏟️ Sideline
-                        </button>
-                        <button id="pause-cam-TOP_DOWN" onclick="setCameraMode('TOP_DOWN')" class="btn-arcade px-2.5 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">
-                            🛰️ Top Down
-                        </button>
-                        <button id="pause-cam-TELEVISION" onclick="setCameraMode('TELEVISION')" class="btn-arcade px-2.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-black uppercase text-[10px] border border-emerald-400">
-                            📺 TV
-                        </button>
-                        <button id="pause-cam-ISO_CORNER" onclick="setCameraMode('ISO_CORNER')" class="btn-arcade px-2.5 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">
-                            📐 Iso Corner
+            <!-- ROW 2: 3-COLUMN HORIZONTAL REPORT BODY (FITS CLEANLY WITHOUT SCROLLING!) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch flex-1 min-h-0 overflow-y-auto lg:overflow-visible">
+                <!-- COLUMN 1: GOALSCORERS & STATUS BANNERS -->
+                <div class="lg:col-span-3 flex flex-col gap-2.5 text-left">
+                    <div class="flex-1 bg-slate-900/80 p-3 rounded-2xl border border-slate-800/90 flex flex-col gap-2.5 justify-between">
+                        <div>
+                            <div class="text-[10px] font-black uppercase text-emerald-400 mb-1 border-b border-slate-800 pb-1">⚽ HOME GOALSCORERS</div>
+                            <div id="stats-home-scorers" class="space-y-0.5 text-[11px] font-bold text-slate-300 max-h-28 overflow-y-auto">None</div>
+                        </div>
+                        <div class="border-t border-slate-800 pt-2">
+                            <div class="text-[10px] font-black uppercase text-cyan-400 mb-1 border-b border-slate-800 pb-1">⚽ AWAY GOALSCORERS</div>
+                            <div id="stats-away-scorers" class="space-y-0.5 text-[11px] font-bold text-slate-300 max-h-28 overflow-y-auto">None</div>
+                        </div>
+                    </div>
+
+                    <!-- V7.0: ONLINE POST-MATCH REMATCH VOTE PANEL -->
+                    <div id="online-rematch-panel" class="hidden p-2.5 rounded-2xl bg-cyan-500/12 border border-cyan-400/45 space-y-1.5 text-center">
+                        <div id="online-rematch-status" class="text-[11px] font-black text-cyan-200">🌐 Vote for an Instant Rematch!</div>
+                        <button id="btn-online-rematch" onclick="voteOnlineRematch()" class="btn-arcade w-full py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase text-xs shadow-lg">
+                            🔁 Vote Rematch (0/2)
                         </button>
                     </div>
-                </div>
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
-                    <span class="text-[11px] font-black uppercase tracking-wider text-amber-400">📐 RADAR &amp; SCOREBOARD SCALE</span>
-                    <div class="grid grid-cols-3 gap-1.5 w-full sm:w-auto">
-                        <button id="pause-hud-COMPACT" onclick="setHudScale('COMPACT')" class="btn-arcade px-3 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">Compact</button>
-                        <button id="pause-hud-STANDARD" onclick="setHudScale('STANDARD')" class="btn-arcade px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black uppercase text-[10px] border border-emerald-400">Standard</button>
-                        <button id="pause-hud-LARGE" onclick="setHudScale('LARGE')" class="btn-arcade px-3 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px] border border-slate-700">Large</button>
+
+                    <!-- Online Synchronized 30s Pause & Halftime Ready Banners -->
+                    <div id="online-pause-banner" class="hidden px-3 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/45 text-[11px] font-black text-center text-cyan-200">
+                        ⏸ PAUSED • 30s REMAINING
+                    </div>
+                    <div id="halftime-ready-banner" class="hidden px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-[11px] font-black text-center text-amber-300">
+                        ⏳ Waiting for P2 (Guest) to Ready Up...
                     </div>
                 </div>
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
-                    <span class="text-[11px] font-black uppercase tracking-wider text-cyan-400">🎯 ON-PITCH TRAINER &amp; COMMENTARY</span>
-                    <div class="flex items-center gap-1.5">
-                        <button id="pause-trainer-btn" onclick="toggleTrainerOverlay()" class="btn-arcade px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-black uppercase text-[10px] border border-emerald-400/40">🎯 Trainer: ON</button>
-                        <button id="pause-commentary-btn" onclick="toggleCommentaryEnabled()" class="btn-arcade px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-black uppercase text-[10px] border border-emerald-400/40">🎙️ Comm: ON</button>
+
+                <!-- COLUMN 2: MATCH STATS COMPARISON BARS -->
+                <div id="stats-comparison-rows" class="lg:col-span-4 space-y-1.5 bg-slate-900/90 p-3.5 rounded-2xl border border-slate-800 text-xs flex flex-col justify-center">
+                </div>
+
+                <!-- COLUMN 3: 2D PITCH SHOT MAP / HEATMAP + IN-GAME DISPLAY CONTROLS -->
+                <div class="lg:col-span-5 flex flex-col gap-2.5">
+                    <div id="match-visual-analytics" class="bg-slate-900/95 p-3 rounded-2xl border border-slate-800 space-y-1.5 flex-1 flex flex-col justify-center">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-emerald-400">🗺️ PITCH ANALYTICS</span>
+                            <div class="flex items-center gap-1.5">
+                                <button id="analytics-tab-SHOTS" onclick="setMatchAnalyticsView('SHOTS')" class="px-2.5 py-0.5 rounded-lg bg-emerald-500 text-slate-950 font-black uppercase text-[10px]">🎯 Shot Map</button>
+                                <button id="analytics-tab-HEAT" onclick="setMatchAnalyticsView('HEAT')" class="px-2.5 py-0.5 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[10px]">🔥 Heatmap</button>
+                            </div>
+                        </div>
+                        <canvas id="match-analytics-canvas" width="460" height="215" class="w-full rounded-xl border border-emerald-500/30 bg-emerald-950"></canvas>
+                        <div id="analytics-legend" class="flex flex-wrap items-center justify-center gap-3 text-[10px] font-bold text-slate-400">
+                            <span>⭐ Gold = Goal</span><span>🔵 Circle = Saved</span><span>✕ Red = Off Target</span>
+                        </div>
+                    </div>
+
+                    <!-- In-Game Display Controls (Hidden on Full-Time Match Report!) -->
+                    <div id="pause-display-controls" class="bg-slate-900/95 p-2.5 rounded-2xl border border-slate-800 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-emerald-400 shrink-0">🎥 CAM</span>
+                            <div class="grid grid-cols-4 gap-1 flex-1">
+                                <button id="pause-cam-SIDELINE" onclick="setCameraMode('SIDELINE')" class="btn-arcade px-1.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[9px] border border-slate-700">Sideline</button>
+                                <button id="pause-cam-TOP_DOWN" onclick="setCameraMode('TOP_DOWN')" class="btn-arcade px-1.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[9px] border border-slate-700">Top Down</button>
+                                <button id="pause-cam-TELEVISION" onclick="setCameraMode('TELEVISION')" class="btn-arcade px-1.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black uppercase text-[9px] border border-emerald-400">TV</button>
+                                <button id="pause-cam-ISO_CORNER" onclick="setCameraMode('ISO_CORNER')" class="btn-arcade px-1.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-black uppercase text-[9px] border border-slate-700">Iso</button>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-slate-800/80">
+                            <div class="flex items-center gap-1">
+                                <span class="text-[10px] font-black uppercase text-amber-400 mr-1">📐 HUD</span>
+                                <button id="pause-hud-COMPACT" onclick="setHudScale('COMPACT')" class="btn-arcade px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-black uppercase text-[9px] border border-slate-700">S</button>
+                                <button id="pause-hud-STANDARD" onclick="setHudScale('STANDARD')" class="btn-arcade px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950 font-black uppercase text-[9px] border border-emerald-400">M</button>
+                                <button id="pause-hud-LARGE" onclick="setHudScale('LARGE')" class="btn-arcade px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-black uppercase text-[9px] border border-slate-700">L</button>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button id="pause-trainer-btn" onclick="toggleTrainerOverlay()" class="btn-arcade px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-black uppercase text-[9px] border border-emerald-400/40">🎯 Trainer: ON</button>
+                                <button id="pause-commentary-btn" onclick="toggleCommentaryEnabled()" class="btn-arcade px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-black uppercase text-[9px] border border-emerald-400/40">🎙️ Comm: ON</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- V7.0: ONLINE POST-MATCH REMATCH VOTE PANEL -->
-            <div id="online-rematch-panel" class="hidden p-3 rounded-2xl bg-cyan-500/12 border border-cyan-400/45 space-y-2">
-                <div id="online-rematch-status" class="text-xs font-black text-cyan-200">🌐 Online Match Complete — Vote for an Instant Rematch!</div>
-                <button id="btn-online-rematch" onclick="voteOnlineRematch()" class="btn-arcade w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase text-xs shadow-lg">
-                    🔁 Vote Rematch (0/2)
-                </button>
-            </div>
+            <!-- ROW 3: PINNED BOTTOM ACTION FOOTER WITH HIGHLIGHTED CONTINUE BUTTON -->
+            <div class="pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btn-open-team-mgmt" onclick="openTeamManagementModal('PAUSE')" class="btn-arcade px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-black uppercase text-xs tracking-wider shadow flex items-center gap-2">
+                        <span>🔁 Team Mgmt &amp; Subs</span>
+                        <span id="pause-subs-badge" class="px-1.5 py-0.5 rounded bg-slate-950/20 text-[10px]">0 / 5</span>
+                    </button>
+                    <button id="btn-rematch-match" onclick="restartCurrentMatch()" class="btn-arcade px-4 py-2.5 rounded-xl bg-amber-400/90 hover:bg-amber-300 text-slate-950 font-black uppercase text-xs shadow">
+                        🔄 Rematch
+                    </button>
+                    <button id="btn-main-menu-report" onclick="requestQuitToMainMenu()" class="btn-arcade px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-black uppercase text-xs">
+                        🏠 Main Menu
+                    </button>
+                </div>
 
-            <!-- Online Synchronized 30s Pause Countdown & Remaining Pauses Banner -->
-            <div id="online-pause-banner" class="hidden px-4 py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-400/45 text-xs font-black text-center text-cyan-200">
-                ⏸ PAUSED • 30s REMAINING • Pauses Left: P1 (3/3) • P2 (3/3)
-            </div>
-
-            <button id="btn-open-team-mgmt" onclick="openTeamManagementModal('PAUSE')" class="w-full btn-arcade py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-black uppercase text-xs tracking-wider shadow-lg flex items-center justify-center gap-2">
-                <span>🔁 Team Management & Substitutions</span>
-                <span id="pause-subs-badge" class="px-2 py-0.5 rounded-md bg-slate-950/20 text-[10px]">0 / 5 SUBS</span>
-            </button>
-
-            <div id="halftime-ready-banner" class="hidden px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-xs font-black text-center text-amber-300">
-                ⏳ Waiting for P2 (Guest) to Ready Up for 2nd Half...
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-                <button id="btn-start-second-half" onclick="startSecondHalfFromHalftime()" class="hidden btn-arcade py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black uppercase text-xs sm:col-span-2 shadow-lg">
-                    ▶ Start 2nd Half
-                </button>
-                <button id="btn-p2-halftime-ready" onclick="toggleGuestHalftimeReady()" class="hidden btn-arcade py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase text-xs sm:col-span-2 shadow-lg">
-                    ✅ Ready for 2nd Half
-                </button>
-                <button id="btn-resume-match" onclick="togglePauseMatch()" class="btn-arcade py-3 rounded-xl bg-emerald-500 text-slate-950 font-black uppercase text-xs">
-                    ▶ Resume Match
-                </button>
-                <button id="btn-tournament-continue" onclick="returnToTournamentHubAfterMatch()" class="hidden btn-arcade py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black uppercase text-xs sm:col-span-2">
-                    📊 Update Table & Next Game ▶
-                </button>
-                <button id="btn-rematch-match" onclick="restartCurrentMatch()" class="btn-arcade py-3 rounded-xl bg-amber-400 text-slate-950 font-black uppercase text-xs">
-                    🔄 Rematch
-                </button>
-                <button onclick="requestQuitToMainMenu()" class="btn-arcade py-3 rounded-xl bg-slate-800 text-slate-200 font-black uppercase text-xs">
-                    🏠 Main Menu
-                </button>
+                <!-- HIGHLIGHTED PRIMARY CONTINUE ACTIONS -->
+                <div class="flex flex-wrap items-center gap-2 ml-auto">
+                    <button id="btn-start-second-half" onclick="startSecondHalfFromHalftime()" class="hidden btn-arcade px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 text-slate-950 font-black uppercase text-sm tracking-wider ring-2 ring-emerald-200/90 shadow-[0_0_24px_rgba(16,185,129,0.55)] hover:brightness-110">
+                        ▶ Continue — Start 2nd Half ▶
+                    </button>
+                    <button id="btn-p2-halftime-ready" onclick="toggleGuestHalftimeReady()" class="hidden btn-arcade px-7 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase text-sm tracking-wider ring-2 ring-cyan-200/90 shadow-[0_0_24px_rgba(34,211,238,0.55)] hover:brightness-110">
+                        ✅ Continue — Ready for 2nd Half ▶
+                    </button>
+                    <button id="btn-resume-match" onclick="togglePauseMatch()" class="btn-arcade px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 font-black uppercase text-sm tracking-wider ring-2 ring-emerald-200/80 shadow-[0_0_20px_rgba(16,185,129,0.45)] hover:brightness-110">
+                        ▶ Resume Match
+                    </button>
+                    <button id="btn-tournament-continue" onclick="returnToTournamentHubAfterMatch()" class="hidden btn-arcade px-7 py-3 rounded-xl bg-gradient-to-r from-amber-300 via-yellow-400 to-emerald-400 text-slate-950 font-black uppercase text-sm tracking-wider ring-2 ring-amber-200/90 shadow-[0_0_26px_rgba(251,191,36,0.55)] hover:brightness-110">
+                        🏆 Continue ▶
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -4719,8 +4723,8 @@ function updateHalftimeOnlineReadyUI() {
         if (p2Btn) p2Btn.classList.add('hidden');
         if (startBtn) {
             startBtn.disabled = false;
-            startBtn.textContent = '▶ Start 2nd Half';
-            startBtn.className = 'btn-arcade py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black uppercase text-xs sm:col-span-2 shadow-lg' + (MATCH.state === 'HALFTIME' ? '' : ' hidden');
+            startBtn.textContent = '▶ Continue — Start 2nd Half ▶';
+            startBtn.className = 'btn-arcade px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 text-slate-950 font-black uppercase text-sm tracking-wider ring-2 ring-emerald-200/90 shadow-[0_0_24px_rgba(16,185,129,0.55)] hover:brightness-110' + (MATCH.state === 'HALFTIME' ? '' : ' hidden');
         }
         return;
     }
@@ -4730,14 +4734,14 @@ function updateHalftimeOnlineReadyUI() {
         banner.classList.remove('hidden');
         if (ready) {
             banner.textContent = ONLINE.isHost
-                ? '✅ P2 (Guest) is READY! Click Start 2nd Half whenever you are ready.'
+                ? '✅ P2 (Guest) is READY! Click Continue to start the 2nd Half.'
                 : '✅ You are READY! Waiting for P1 (Host) to start the 2nd Half...';
-            banner.className = 'px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-xs font-black text-center text-emerald-300';
+            banner.className = 'px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-[11px] font-black text-center text-emerald-300';
         } else {
             banner.textContent = ONLINE.isHost
-                ? '⏳ Waiting for P2 (Guest) to select Ready before 2nd Half can start...'
-                : '⏳ Click Ready for 2nd Half once you finish reviewing stats / substitutions!';
-            banner.className = 'px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-xs font-black text-center text-amber-300';
+                ? '⏳ Waiting for P2 (Guest) to Ready Up for 2nd Half...'
+                : '⏳ Click Ready for 2nd Half when finished!';
+            banner.className = 'px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-[11px] font-black text-center text-amber-300';
         }
     }
 
@@ -4747,11 +4751,11 @@ function updateHalftimeOnlineReadyUI() {
             startBtn.classList.remove('hidden');
             startBtn.disabled = !ready;
             if (ready) {
-                startBtn.textContent = '✅ P2 Ready — Start 2nd Half ▶';
-                startBtn.className = 'btn-arcade py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black uppercase text-xs sm:col-span-2 shadow-lg';
+                startBtn.textContent = '✅ Continue — Start 2nd Half ▶';
+                startBtn.className = 'btn-arcade px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 text-slate-950 font-black uppercase text-sm tracking-wider ring-2 ring-emerald-200/90 shadow-[0_0_24px_rgba(16,185,129,0.55)]';
             } else {
                 startBtn.textContent = '⏳ Waiting for P2 Ready...';
-                startBtn.className = 'btn-arcade py-3 rounded-xl bg-slate-800 text-amber-300 border border-amber-400/35 font-black uppercase text-xs sm:col-span-2 cursor-not-allowed';
+                startBtn.className = 'btn-arcade px-6 py-3 rounded-xl bg-slate-800 text-amber-300 border border-amber-400/35 font-black uppercase text-xs cursor-not-allowed';
             }
         }
     } else {
@@ -4759,11 +4763,11 @@ function updateHalftimeOnlineReadyUI() {
         if (p2Btn) {
             p2Btn.classList.remove('hidden');
             if (ready) {
-                p2Btn.textContent = '✅ READY! Waiting for P1... (Click to Cancel)';
-                p2Btn.className = 'btn-arcade py-3 rounded-xl bg-emerald-500/25 border-2 border-emerald-400 text-emerald-200 font-black uppercase text-xs sm:col-span-2 shadow-lg';
+                p2Btn.textContent = '✅ READY! Waiting for P1... (Cancel)';
+                p2Btn.className = 'btn-arcade px-6 py-3 rounded-xl bg-emerald-500/25 border-2 border-emerald-400 text-emerald-200 font-black uppercase text-xs shadow-lg';
             } else {
-                p2Btn.textContent = '✅ Ready for 2nd Half';
-                p2Btn.className = 'btn-arcade py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase text-xs sm:col-span-2 shadow-lg';
+                p2Btn.textContent = '✅ Continue — Ready for 2nd Half ▶';
+                p2Btn.className = 'btn-arcade px-7 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase text-sm tracking-wider ring-2 ring-cyan-200/90 shadow-[0_0_24px_rgba(34,211,238,0.55)]';
             }
         }
     }
@@ -7996,14 +8000,6 @@ function updateLightingTime(mode) {
             ? new THREE.FogExp2(0x0b1220, 0.0044)
             : (weather === 'SNOW' ? new THREE.FogExp2(0x182438, 0.0044) : null);
     }
-    if (typeof CROWD_ANIM !== 'undefined' && CROWD_ANIM.floodlightCones) {
-        const showCones = (SETTINGS.daytime === 'NIGHT' || SETTINGS.daytime === 'DUSK');
-        const op = (SETTINGS.daytime === 'NIGHT') ? 0.11 : 0.055;
-        CROWD_ANIM.floodlightCones.forEach(cone => {
-            cone.visible = showCones;
-            if (cone.material) cone.material.opacity = op;
-        });
-    }
 }
 
 // Create Realistic Cross-Cut Grass & Aspect-Corrected Pitch Markings Texture
@@ -8910,7 +8906,6 @@ const CROWD_ANIM = {
     scarves: [],
     roofGroups: [],
     upperWallGroups: [],
-    floodlightCones: [],
     derbyFlaresGroup: null,
     flarePoints: null,
     flareVel: [],
@@ -9494,25 +9489,6 @@ function buildStadiumBowl() {
         bulbPanel.quaternion.copy(headFrame.quaternion);
         bulbPanel.translateZ(0.45);
         tower.add(bulbPanel);
-
-        // Volumetric night/dusk floodlight beam aimed toward pitch center
-        const coneGeo = new THREE.ConeGeometry(16, 48, 16, 1, true);
-        coneGeo.translate(0, -24, 0);
-        coneGeo.rotateX(-Math.PI / 2);
-        const coneMat = new THREE.MeshBasicMaterial({
-            color: 0xfff7d6,
-            transparent: true,
-            opacity: 0.09,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false,
-            side: THREE.DoubleSide
-        });
-        const lightCone = new THREE.Mesh(coneGeo, coneMat);
-        lightCone.position.set(0, 34, 0);
-        lightCone.lookAt(-fx * 0.45, 0, -fz * 0.45);
-        lightCone.visible = (SETTINGS && (SETTINGS.daytime === 'NIGHT' || SETTINGS.daytime === 'DUSK'));
-        tower.add(lightCone);
-        CROWD_ANIM.floodlightCones.push(lightCone);
 
         tower.position.set(fx, 0, fz);
         scene.add(tower);
@@ -23220,18 +23196,30 @@ function populateMatchReportModal(titleText) {
         const w1 = 100 - w0;
         return `
         <div>
-            <div class="flex justify-between font-black text-[11px] mb-1">
+            <div class="flex justify-between font-black text-[10px] mb-0.5 leading-tight">
                 <span class="text-emerald-400 tabular-clock">${r.v0}</span>
                 <span class="text-slate-400 tracking-wider uppercase">${r.label}</span>
                 <span class="text-cyan-400 tabular-clock">${r.v1}</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex">
+            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden flex">
                 <div class="h-full bg-emerald-400 transition-all duration-300" style="width:${w0}%"></div>
                 <div class="h-full bg-cyan-400 transition-all duration-300" style="width:${w1}%"></div>
             </div>
         </div>`;
     }).join('');
     if (typeof renderMatchShotHeatCanvas === 'function') renderMatchShotHeatCanvas();
+}
+
+function setReportMainMenuButtonStyle(highlightAsContinue = false) {
+    const mmBtn = document.getElementById('btn-main-menu-report');
+    if (!mmBtn) return;
+    if (highlightAsContinue) {
+        mmBtn.textContent = '▶ Continue to Main Menu';
+        mmBtn.className = 'btn-arcade px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 text-slate-950 font-black uppercase text-sm tracking-wider ring-2 ring-emerald-200/90 shadow-[0_0_22px_rgba(16,185,129,0.5)] hover:brightness-110';
+    } else {
+        mmBtn.textContent = '🏠 Main Menu';
+        mmBtn.className = 'btn-arcade px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-black uppercase text-xs';
+    }
 }
 
 function togglePauseMatch() {
@@ -23250,6 +23238,7 @@ function togglePauseMatch() {
         MATCH.prevStateBeforePause = MATCH.state;
         MATCH.state = 'PAUSED';
         populateMatchReportModal('MATCH PAUSED');
+        setReportMainMenuButtonStyle(false);
         document.getElementById('pause-display-controls')?.classList.remove('hidden');
         document.getElementById('online-rematch-panel')?.classList.add('hidden');
         const eloBan = document.getElementById('pause-elo-delta-banner');
@@ -23274,7 +23263,8 @@ function togglePauseMatch() {
 
 function openHalftimeModal() {
     const modal = document.getElementById('pause-modal');
-    populateMatchReportModal('⏱️ HALF TIME — MATCH STATS');
+    populateMatchReportModal('⏱️ HALF TIME');
+    setReportMainMenuButtonStyle(false);
     document.getElementById('pause-display-controls')?.classList.remove('hidden');
     document.getElementById('online-rematch-panel')?.classList.add('hidden');
     const eloBan = document.getElementById('pause-elo-delta-banner');
@@ -23335,7 +23325,7 @@ function startSecondHalfFromHalftime() {
 function openFulltimeModal() {
     recordMatchResultToProfile();
     const modal = document.getElementById('pause-modal');
-    populateMatchReportModal('🏁 FULL TIME — MATCH STATS');
+    populateMatchReportModal('🏁 FULL TIME');
     // V7.0 FIX: Hide camera & in-match display controls on the End Match Report!
     document.getElementById('pause-display-controls')?.classList.add('hidden');
     const htBanner = document.getElementById('halftime-ready-banner');
@@ -23347,14 +23337,14 @@ function openFulltimeModal() {
         const ch = MATCH.lastEloChange;
         if (ch) {
             const sign = ch.delta >= 0 ? '+' : '';
-            const icon = ch.kind === 'HUMAN' ? '🌐 HUMAN ELO' : '⚡ AI ELO';
+            const icon = ch.kind === 'HUMAN' ? '🌐 HUMAN' : '⚡ AI';
             const cls = ch.delta > 0
-                ? 'px-4 py-2.5 rounded-xl bg-emerald-950/80 border border-emerald-400/50 text-xs font-black text-center text-emerald-300'
+                ? 'px-2.5 py-1 rounded-lg bg-emerald-950/85 border border-emerald-400/50 text-[10px] font-black text-center text-emerald-300 truncate'
                 : (ch.delta < 0
-                    ? 'px-4 py-2.5 rounded-xl bg-rose-950/80 border border-rose-400/50 text-xs font-black text-center text-rose-300'
-                    : 'px-4 py-2.5 rounded-xl bg-slate-900/95 border border-slate-700 text-xs font-black text-center text-slate-300');
+                    ? 'px-2.5 py-1 rounded-lg bg-rose-950/85 border border-rose-400/50 text-[10px] font-black text-center text-rose-300 truncate'
+                    : 'px-2.5 py-1 rounded-lg bg-slate-900/95 border border-slate-700 text-[10px] font-black text-center text-slate-300 truncate');
             eloBan.className = cls;
-            eloBan.textContent = `${icon}: ${ch.prev} → ${ch.next} (${sign}${ch.delta}) • ${ch.myCode} (${ch.myOvr} OVR) vs ${ch.oppCode} (${ch.oppOvr} OVR)`;
+            eloBan.textContent = `${icon} ELO: ${ch.prev} → ${ch.next} (${sign}${ch.delta})`;
         } else {
             eloBan.classList.add('hidden');
         }
@@ -23374,12 +23364,15 @@ function openFulltimeModal() {
         else tourneyBtn.textContent = '🏆 Continue Tournament ▶';
         tourneyBtn.classList.remove('hidden');
         rematchBtn.classList.add('hidden');
+        setReportMainMenuButtonStyle(false);
     } else if (isOnlineMatch) {
         tourneyBtn.classList.add('hidden');
         rematchBtn.classList.add('hidden');
+        setReportMainMenuButtonStyle(true);
     } else {
         tourneyBtn.classList.add('hidden');
         rematchBtn.classList.remove('hidden');
+        setReportMainMenuButtonStyle(true);
     }
     if (typeof updateOnlineRematchUI === 'function') updateOnlineRematchUI();
     modal.classList.remove('hidden');
@@ -23390,7 +23383,7 @@ function restartCurrentMatch() {
 }
 
 function requestQuitToMainMenu() {
-    // Active Tournament / Club League / European Cup: prompt Save vs Forfeit (-24 AI ELO)
+    // Active unfinished Tournament / Club League / European Cup: prompt Save vs Forfeit (-24 AI ELO)
     const inActiveTourney = !!(TOURNAMENT.active && TOURNAMENT.stage !== 'COMPLETED' && (
         !document.getElementById('tournament-hub-screen').classList.contains('hidden') ||
         MATCH.mode === 'WORLDCUP' || MATCH.mode === 'EURO'
@@ -23415,12 +23408,19 @@ function requestQuitToMainMenu() {
         return;
     }
 
+    // If the match (or competition) has already finished, return directly to Main Menu with no confirmation popup!
+    const isCompletedHub = (TOURNAMENT.active && TOURNAMENT.stage === 'COMPLETED')
+        || (LEAGUE_CAREER.active && LEAGUE_CAREER.stage === 'COMPLETED')
+        || (EUROCUP.active && EUROCUP.stage === 'COMPLETED');
+    if (MATCH.state === 'FULLTIME' || MATCH.state === 'MENU' || isCompletedHub) {
+        confirmQuitToMainMenu();
+        return;
+    }
+
     const desc = document.getElementById('quit-confirm-desc');
     if (desc) {
         if (MATCH.mode === 'ONLINE' && ONLINE.active && MATCH.state !== 'FULLTIME') {
             desc.textContent = 'WARNING: Leaving an active Online Human match counts as a forfeit and you will lose 25 Human ELO!';
-        } else if (MATCH.state === 'FULLTIME') {
-            desc.textContent = 'Return to the Main Menu now?';
         } else {
             desc.textContent = 'Are you sure you want to quit? Your current match progress will be lost.';
         }
