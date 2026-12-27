@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Football Stars - Competitive Edition V8.1</title>
+<title>Football Stars - Competitive Edition V9.0</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -91,7 +91,7 @@
                     <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
                         FOOTBALL <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">STARS</span>
                     </h1>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V8.1</span>
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V9.0</span>
                 </div>
                 <div class="hidden md:block text-[11px] font-black uppercase tracking-widest text-slate-400">
                     COMPETITIVE EDITION
@@ -777,52 +777,60 @@
             </div>
 
             <!-- ENGAGING DESCRIPTIVE TOP NAVIGATION BAR (ALL BUTTONS IN 1 SINGLE ROW) -->
-            <div id="league-nav-bar" class="flex flex-nowrap items-stretch gap-1.5 shrink-0 overflow-x-auto pb-0.5">
-                <button id="league-tab-table" onclick="switchLeagueHubTab('TABLE')" class="btn-arcade flex-1 min-w-0 px-2 py-1.5 rounded-xl bg-purple-500 text-white text-left border border-purple-300/60 shadow">
-                    <div class="text-[11px] font-black uppercase leading-tight truncate">📊 Table</div>
-                    <div class="text-[9px] font-bold opacity-85 truncate">League Standings</div>
-                </button>
-                <button id="league-tab-cups" onclick="switchLeagueHubTab('CUPS')" class="btn-arcade flex-1 min-w-0 px-2 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-left border border-slate-700">
-                    <div class="text-[11px] font-black uppercase leading-tight truncate">🏆 Cups &amp; Euro</div>
-                    <div class="text-[9px] font-bold text-slate-400 truncate">Cup &amp; UEFA</div>
-                </button>
-                <button id="league-tab-playoffs" onclick="switchLeagueHubTab('PLAYOFFS')" class="hidden btn-arcade flex-1 min-w-0 px-2 py-1.5 rounded-xl bg-amber-400/20 text-amber-300 text-left border border-amber-400/45">
-                    <div class="text-[11px] font-black uppercase leading-tight truncate">🔥 Playoffs</div>
-                    <div class="text-[9px] font-bold text-amber-200/80 truncate">Title Deciders</div>
-                </button>
-                <button id="league-tab-fixtures" onclick="switchLeagueHubTab('FIXTURES')" class="btn-arcade flex-1 min-w-0 px-2 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-left border border-slate-700">
-                    <div class="text-[11px] font-black uppercase leading-tight truncate">📅 Calendar</div>
-                    <div class="text-[9px] font-bold text-slate-400 truncate">Season Schedule</div>
-                </button>
-                <button id="league-tab-club" onclick="switchLeagueHubTab('CLUB')" class="btn-arcade flex-1 min-w-0 px-2 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-left border border-slate-700">
-                    <div class="text-[11px] font-black uppercase leading-tight truncate">🏟️ Club &amp; Cash</div>
-                    <div class="text-[9px] font-bold text-slate-400 truncate">Stadium &amp; Board</div>
-                </button>
-                <button id="league-tab-scorers" onclick="switchLeagueHubTab('SCORERS')" class="btn-arcade flex-1 min-w-0 px-2 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-left border border-amber-400/35">
-                    <div class="text-[11px] font-black uppercase leading-tight truncate">👟 Scorers</div>
-                    <div class="text-[9px] font-bold text-amber-200/70 truncate">Golden Boot</div>
-                </button>
-                <button id="league-btn-transfers" onclick="openTransferMarketModal()" class="btn-arcade flex-[1.2] min-w-0 px-2 py-1.5 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-slate-950 text-left border border-emerald-300/60 shadow">
+            <div id="league-nav-bar" class="flex flex-nowrap items-stretch gap-1 shrink-0 overflow-x-auto pb-0.5">
+                <button id="league-tab-inbox" onclick="switchLeagueHubTab('INBOX')" class="btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-left border border-slate-700">
                     <div class="flex items-center justify-between gap-1">
-                        <span class="text-[11px] font-black uppercase leading-tight truncate">💼 Transfers</span>
+                        <span class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">📬 Inbox</span>
+                        <span id="league-inbox-badge" class="hidden px-1 py-0.2 rounded-full bg-rose-500 text-white text-[8px] font-black shrink-0">0</span>
+                    </div>
+                    <div class="text-[8px] xl:text-[9px] font-bold text-slate-400 truncate">Club Mail</div>
+                </button>
+                <button id="league-tab-table" onclick="switchLeagueHubTab('TABLE')" class="btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-purple-500 text-white text-left border border-purple-300/60 shadow">
+                    <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">📊 Table</div>
+                    <div class="text-[8px] xl:text-[9px] font-bold opacity-85 truncate">Standings</div>
+                </button>
+                <button id="league-tab-cups" onclick="switchLeagueHubTab('CUPS')" class="btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-left border border-slate-700">
+                    <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">🏆 Cups</div>
+                    <div class="text-[8px] xl:text-[9px] font-bold text-slate-400 truncate">Cup &amp; UEFA</div>
+                </button>
+                <button id="league-tab-playoffs" onclick="switchLeagueHubTab('PLAYOFFS')" class="hidden btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-amber-400/20 text-amber-300 text-left border border-amber-400/45">
+                    <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">🔥 Playoffs</div>
+                    <div class="text-[8px] xl:text-[9px] font-bold text-amber-200/80 truncate">Deciders</div>
+                </button>
+                <button id="league-tab-fixtures" onclick="switchLeagueHubTab('FIXTURES')" class="btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-left border border-slate-700">
+                    <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">📅 Calendar</div>
+                    <div class="text-[8px] xl:text-[9px] font-bold text-slate-400 truncate">Schedule</div>
+                </button>
+                <button id="league-tab-club" onclick="switchLeagueHubTab('CLUB')" class="btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-left border border-slate-700">
+                    <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">🏟️ Club</div>
+                    <div class="text-[8px] xl:text-[9px] font-bold text-slate-400 truncate">Contracts &amp; Jobs</div>
+                </button>
+                <button id="league-tab-scorers" onclick="switchLeagueHubTab('SCORERS')" class="btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-left border border-amber-400/35">
+                    <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">👟 Scorers</div>
+                    <div class="text-[8px] xl:text-[9px] font-bold text-amber-200/70 truncate">Top Goals</div>
+                </button>
+                <button id="league-btn-transfers" onclick="openTransferMarketModal()" class="btn-arcade flex-[1.2] min-w-0 px-1.5 py-1.5 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-slate-950 text-left border border-emerald-300/60 shadow">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">💼 Transfers</span>
                         <span id="league-window-mini" class="px-1 py-0.5 rounded bg-slate-950/25 text-[7px] font-black uppercase shrink-0">OPEN</span>
                     </div>
-                    <div class="text-[9px] font-extrabold text-slate-950/80 truncate">Buy, Loan, Free</div>
+                    <div class="text-[8px] xl:text-[9px] font-extrabold text-slate-950/80 truncate">Negotiate &amp; Deals</div>
                 </button>
-                <button onclick="openTeamManagementModal('LEAGUE_HUB')" class="btn-arcade flex-1 min-w-0 px-2 py-1.5 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-300 text-slate-950 text-left border border-amber-200/70 shadow">
-                    <div class="text-[11px] font-black uppercase leading-tight truncate">📋 Squad</div>
-                    <div class="text-[9px] font-extrabold text-slate-950/80 truncate">XI, Fitness &amp; Bans</div>
+                <button onclick="openTeamManagementModal('LEAGUE_HUB')" class="btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-300 text-slate-950 text-left border border-amber-200/70 shadow">
+                    <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">📋 Squad</div>
+                    <div class="text-[8px] xl:text-[9px] font-extrabold text-slate-950/80 truncate">XI &amp; Fitness</div>
                 </button>
             </div>
 
-            <!-- V8.0: LIVE MANAGER DASHBOARD STRIP (MONTH • CASH • WAGES • BOARD • STADIUM • WINDOW) -->
+            <!-- V9.0: LIVE MANAGER DASHBOARD STRIP (MONTH • CASH • WAGES • BOARD • STADIUM • MGR REP) -->
             <div id="league-manager-bar" class="px-3.5 py-2 rounded-2xl bg-slate-950/90 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span id="league-season-pill" class="px-2.5 py-1 rounded-lg bg-purple-500/25 border border-purple-400/40 text-purple-200 font-black uppercase text-[10px]">📅 AUG • S1</span>
-                    <span id="league-budget-pill" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black uppercase text-[10px]">💰 €50.0M</span>
-                    <span id="league-wages-pill" class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-400/35 text-rose-300 font-black uppercase text-[10px]">💸 -€3.5M/MO</span>
-                    <span id="league-board-pill" class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 font-black uppercase text-[10px]">🛡️ BOARD: 75%</span>
-                    <span id="league-stadium-pill" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-300 font-black uppercase text-[10px]">🏟️ STADIUM LV.1</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span id="league-season-pill" class="px-2 py-1 rounded-lg bg-purple-500/25 border border-purple-400/40 text-purple-200 font-black uppercase text-[10px]">📅 AUG • S1</span>
+                    <span id="league-budget-pill" class="px-2 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black uppercase text-[10px]">💰 €50.0M</span>
+                    <span id="league-wages-pill" class="px-2 py-1 rounded-lg bg-rose-500/15 border border-rose-400/35 text-rose-300 font-black uppercase text-[10px]">💸 -€3.5M/MO</span>
+                    <span id="league-board-pill" class="px-2 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 font-black uppercase text-[10px]">🛡️ BOARD: 75%</span>
+                    <span id="league-stadium-pill" class="px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-300 font-black uppercase text-[10px]">🏟️ STAD LV.1</span>
+                    <button id="league-mgr-rep-pill" onclick="openManagerJobsModal()" title="View Manager Reputation & Global Job Offers across all 30 leagues" class="px-2 py-1 rounded-lg bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-400/45 text-indigo-200 font-black uppercase text-[10px] cursor-pointer transition">🌍 MGR REP: 70</button>
                     <span id="league-trophies-pill" class="text-[11px] font-bold text-slate-300">🏆 Titles: 0</span>
                 </div>
                 <div id="league-season-actions" class="flex flex-wrap items-center gap-2"></div>
@@ -844,6 +852,7 @@
             <div id="league-next-match-panel" class="px-3 py-2.5 rounded-2xl bg-slate-900/95 border border-purple-400/35 flex flex-nowrap items-center justify-between gap-2 shrink-0 overflow-x-auto"></div>
 
             <!-- TAB VIEWS -->
+            <div id="league-inbox-view" class="hidden overflow-y-auto pr-1 flex-1"></div>
             <div id="league-table-view" class="overflow-y-auto pr-1 flex-1"></div>
             <div id="league-cups-view" class="hidden overflow-y-auto pr-1 flex-1"></div>
             <div id="league-fixtures-view" class="hidden overflow-y-auto pr-1 flex-1"></div>
@@ -853,12 +862,12 @@
         </div>
     </div>
 
-    <!-- V8.0: MANAGER TRANSFER MARKET (WINDOWS • LOANS • FREE AGENTS • SELL • YOUTH ACADEMY) -->
+    <!-- V9.0: MANAGER TRANSFER MARKET (NEGOTIATE • BARGAINS • LOANS • FREE AGENTS • SELL • YOUTH) -->
     <div id="transfer-market-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 md:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
         <div class="w-full max-w-5xl rounded-3xl glass-panel p-5 md:p-6 border border-emerald-400/45 my-auto max-h-[93vh] flex flex-col space-y-3.5 shadow-2xl">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800 shrink-0">
                 <div>
-                    <div class="text-[10px] font-black uppercase tracking-widest text-emerald-400">SEASON CAREER • GLOBAL SCOUTING &amp; CONTRACTS</div>
+                    <div class="text-[10px] font-black uppercase tracking-widest text-emerald-400">SEASON CAREER • GLOBAL SCOUTING &amp; NEGOTIATIONS</div>
                     <h2 class="text-2xl font-black text-white uppercase tracking-tight">💼 Transfer Market</h2>
                 </div>
                 <div class="flex items-center gap-2">
@@ -868,15 +877,16 @@
                 </div>
             </div>
             <div id="tmkt-window-banner" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-xs font-black text-emerald-200 shrink-0">
-                🟢 SUMMER TRANSFER WINDOW OPEN — Buy Players, Loans &amp; Free Agents available!
+                🟢 SUMMER TRANSFER WINDOW OPEN — Negotiate Transfers, Bargains, Loans &amp; Free Agents!
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <div class="flex flex-wrap gap-1.5">
-                    <button id="tmkt-tab-BUY" onclick="setTransferMarketTab('BUY')" class="btn-arcade px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black uppercase">🛒 Buy Players</button>
+                    <button id="tmkt-tab-BUY" onclick="setTransferMarketTab('BUY')" class="btn-arcade px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black uppercase">🛒 Negotiate</button>
+                    <button id="tmkt-tab-BARGAINS" onclick="setTransferMarketTab('BARGAINS')" class="btn-arcade px-3 py-2 rounded-xl bg-slate-800 text-orange-300 text-xs font-black uppercase border border-orange-400/35">🏷️ Bargains</button>
                     <button id="tmkt-tab-LOANS" onclick="setTransferMarketTab('LOANS')" class="btn-arcade px-3 py-2 rounded-xl bg-slate-800 text-cyan-300 text-xs font-black uppercase border border-cyan-400/35">🤝 Loans</button>
                     <button id="tmkt-tab-FREE" onclick="setTransferMarketTab('FREE')" class="btn-arcade px-3 py-2 rounded-xl bg-slate-800 text-lime-300 text-xs font-black uppercase border border-lime-400/35">🆓 Free Agents</button>
                     <button id="tmkt-tab-SELL" onclick="setTransferMarketTab('SELL')" class="btn-arcade px-3 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-black uppercase border border-slate-700">💵 Sell Squad</button>
-                    <button id="tmkt-tab-YOUTH" onclick="setTransferMarketTab('YOUTH')" class="btn-arcade px-3 py-2 rounded-xl bg-slate-800 text-amber-300 text-xs font-black uppercase border border-amber-400/35">🌟 Youth Academy</button>
+                    <button id="tmkt-tab-YOUTH" onclick="setTransferMarketTab('YOUTH')" class="btn-arcade px-3 py-2 rounded-xl bg-slate-800 text-amber-300 text-xs font-black uppercase border border-amber-400/35">🌟 Youth</button>
                 </div>
                 <div id="tmkt-search-wrap" class="flex items-center gap-2">
                     <input id="tmkt-search-input" type="text" oninput="renderTransferMarketModal()" placeholder="Search player or club..."
@@ -1004,19 +1014,23 @@
                 <div><span class="text-slate-400 uppercase text-[9px] block">Match Tempo &amp; Subs</span><span id="lsim-stat-subs" class="text-amber-300">Subs: 0 / 5</span></div>
             </div>
 
-            <!-- MAIN 2-COLUMN BODY: LEFT = LIVE COMMENTARY, RIGHT = TACTICS + ORDERS + LIVE SUBS -->
+            <!-- MAIN 2-COLUMN BODY: LEFT = 2D FM PITCH + COMMENTARY, RIGHT = TACTICS + ORDERS + LIVE SUBS -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1 min-h-0 overflow-hidden">
-                <!-- LEFT (7 cols): MINUTE-BY-MINUTE COMMENTARY FEED -->
-                <div class="lg:col-span-7 rounded-2xl bg-slate-950/85 border border-slate-800 p-3 flex flex-col min-h-[300px] max-h-[58vh]">
-                    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800 shrink-0">
+                <!-- LEFT (7 cols): LIVE 2D FM TACTICAL PITCH + MINUTE-BY-MINUTE COMMENTARY FEED -->
+                <div class="lg:col-span-7 rounded-2xl bg-slate-950/85 border border-slate-800 p-2.5 flex flex-col gap-2 min-h-[340px] max-h-[62vh]">
+                    <div class="rounded-xl overflow-hidden border border-emerald-500/35 bg-emerald-950/60 shrink-0 relative">
+                        <canvas id="lsim-pitch-canvas" width="560" height="205" class="w-full h-[185px] md:h-[205px] block"></canvas>
+                        <div id="lsim-pitch-overlay-tag" class="absolute top-1.5 left-2 px-2 py-0.5 rounded bg-slate-950/80 border border-white/15 text-[9px] font-black uppercase text-emerald-300 pointer-events-none">⚪ 2D TACTICAL VIEW</div>
+                    </div>
+                    <div class="flex items-center justify-between px-1 shrink-0">
                         <span class="text-[11px] font-black uppercase tracking-wider text-cyan-300">🎙️ Live Match Commentary</span>
                         <span id="lsim-momentum-badge" class="text-[10px] font-black text-slate-400 uppercase">Balanced Battle</span>
                     </div>
-                    <div id="lsim-feed" class="flex-1 overflow-y-auto space-y-1.5 pr-1 text-xs"></div>
+                    <div id="lsim-feed" class="flex-1 overflow-y-auto space-y-1.5 pr-1 text-xs min-h-[110px]"></div>
                 </div>
 
                 <!-- RIGHT (5 cols): LIVE TACTICS, TOUCHLINE ORDERS & SUBSTITUTIONS -->
-                <div class="lg:col-span-5 rounded-2xl bg-slate-900/95 border border-slate-800 p-3 flex flex-col gap-2.5 overflow-y-auto max-h-[58vh]">
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900/95 border border-slate-800 p-3 flex flex-col gap-2.5 overflow-y-auto max-h-[62vh]">
                     <!-- FORMATION & MENTALITY -->
                     <div class="space-y-1.5 pb-2 border-b border-slate-800">
                         <div class="flex items-center justify-between gap-2">
@@ -1067,6 +1081,104 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- V9.0: INTERACTIVE TRANSFER NEGOTIATION MODAL (OFFERS • COUNTER-BIDS • PLAYER SWAPS • PATIENCE) -->
+    <div id="transfer-negotiate-modal" style="background:rgba(2,6,23,0.90);" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4">
+        <div style="background:#0b1120;" class="w-full max-w-xl rounded-3xl p-5 md:p-6 border border-emerald-400/50 space-y-4 shadow-2xl text-left">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                <div>
+                    <div class="text-[10px] font-black uppercase tracking-widest text-emerald-400">INTERACTIVE TRANSFER NEGOTIATION</div>
+                    <h3 id="neg-player-title" class="text-xl font-black text-white uppercase mt-0.5">Negotiate Signing</h3>
+                </div>
+                <button onclick="closeTransferNegotiationModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-black">✕</button>
+            </div>
+            <div id="neg-target-card" class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3"></div>
+            <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-black">
+                    <span class="text-slate-400 uppercase">Selling Club Patience</span>
+                    <span id="neg-patience-label" class="text-emerald-300">3 / 3 Rounds</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div id="neg-patience-bar" class="h-full bg-emerald-400 transition-all" style="width:100%"></div>
+                </div>
+            </div>
+            <div id="neg-response-box" class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-200">
+                Make your opening cash offer — or include one of your players in a Player + Cash Swap Deal!
+            </div>
+            <div class="space-y-3">
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between text-xs font-black">
+                        <span class="text-emerald-300 uppercase">💵 Cash Offer</span>
+                        <span id="neg-cash-display" class="text-white text-sm">€40.0M</span>
+                    </div>
+                    <input id="neg-cash-slider" type="range" min="0" max="200" step="0.5" oninput="updateNegotiationOfferPreview()" class="w-full accent-emerald-400">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-black uppercase text-cyan-300 block">🔄 Optional Player Swap (Adds 85% Value to Package)</label>
+                    <select id="neg-swap-select" onchange="updateNegotiationOfferPreview()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white"></select>
+                </div>
+                <div id="neg-package-summary" class="px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-400/35 flex items-center justify-between text-xs font-black">
+                    <span class="text-emerald-200">Total Offer Package:</span>
+                    <span id="neg-total-val" class="text-emerald-300">€40.0M</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-slate-800">
+                <button onclick="closeTransferNegotiationModal()" class="btn-arcade px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-black uppercase border border-slate-700">Walk Away</button>
+                <button id="neg-submit-btn" onclick="submitTransferNegotiationOffer()" class="btn-arcade flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 text-xs font-black uppercase shadow-lg">📨 Submit Offer ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- V9.0: END-OF-SEASON AWARDS CEREMONY MODAL -->
+    <div id="season-awards-modal" style="background:rgba(2,6,23,0.90);" class="hidden fixed inset-0 z-[71] flex items-center justify-center p-3 md:p-4 overflow-y-auto">
+        <div style="background:#0b1120;" class="w-full max-w-4xl rounded-3xl p-5 md:p-6 border border-amber-400/55 my-auto max-h-[93vh] flex flex-col space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800 shrink-0">
+                <div>
+                    <div class="text-[10px] font-black uppercase tracking-widest text-amber-400">END-OF-SEASON GALA • MAY CEREMONY</div>
+                    <h2 id="awards-modal-title" class="text-2xl font-black text-white uppercase tracking-tight">🏅 Season Awards Ceremony</h2>
+                </div>
+                <button onclick="closeSeasonAwardsModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-black">✕</button>
+            </div>
+            <div id="awards-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 shrink-0"></div>
+            <div class="rounded-2xl bg-slate-900 border border-amber-400/35 p-3.5 space-y-2.5 overflow-y-auto flex-1">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black uppercase tracking-wider text-amber-300">⭐ Team of the Season (Official Best XI)</span>
+                    <span class="text-[10px] font-bold text-slate-400">4-3-3 Formation</span>
+                </div>
+                <div id="awards-tots-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+            </div>
+            <div class="flex items-center justify-end gap-2 shrink-0">
+                <button onclick="closeSeasonAwardsModal(); openManagerJobsModal();" class="btn-arcade px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-black uppercase shadow">🌍 View Job Offers</button>
+                <button onclick="closeSeasonAwardsModal()" class="btn-arcade px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-xs font-black uppercase shadow-lg">Continue ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- V9.0: MANAGER REPUTATION & GLOBAL JOB OFFERS MODAL (ALL 30 LEAGUES JOURNEYMAN) -->
+    <div id="season-jobs-modal" style="background:rgba(2,6,23,0.90);" class="hidden fixed inset-0 z-[71] flex items-center justify-center p-3 md:p-4 overflow-y-auto">
+        <div style="background:#0b1120;" class="w-full max-w-5xl rounded-3xl p-5 md:p-6 border border-indigo-400/50 my-auto max-h-[93vh] flex flex-col space-y-3.5 shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800 shrink-0">
+                <div>
+                    <div class="text-[10px] font-black uppercase tracking-widest text-indigo-300">JOURNEYMAN MANAGER CAREER • ALL 30 LEAGUES</div>
+                    <h2 class="text-2xl font-black text-white uppercase tracking-tight">🌍 Manager Reputation &amp; Job Offers</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div id="jobs-mgr-rep-badge" class="px-3.5 py-2 rounded-xl bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 text-xs font-black uppercase">⭐ MANAGER REP: 72</div>
+                    <button onclick="closeManagerJobsModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-black">✕</button>
+                </div>
+            </div>
+            <div id="jobs-history-strip" class="px-3.5 py-2 rounded-xl bg-slate-950/85 border border-slate-800 text-xs font-bold text-slate-300 shrink-0"></div>
+            <div id="jobs-approaches-section" class="space-y-2 shrink-0"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 shrink-0 pt-1 border-t border-slate-800">
+                <span class="text-xs font-black uppercase text-emerald-300">🌐 Browse Open Jobs Across All 30 Leagues</span>
+                <div class="flex items-center gap-2">
+                    <input id="jobs-search-input" type="text" oninput="renderManagerJobsModal()" placeholder="Search club or league..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-bold text-white w-48 focus:outline-none focus:border-indigo-400">
+                    <select id="jobs-league-filter" onchange="renderManagerJobsModal()" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-black text-white max-w-[190px]"></select>
+                </div>
+            </div>
+            <div id="jobs-open-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 overflow-y-auto pr-1 flex-1 min-h-[190px]"></div>
         </div>
     </div>
 
@@ -20698,13 +20810,16 @@ function getTransferWindowLabel() {
 }
 
 function getSeasonPlayerMeta(pData) {
-    if (!pData || !pData.name) return { fitness: 100, form: 0, morale: 78, age: 25, injuredMatches: 0, suspendedMatches: 0, seasonYellows: 0, matchesPlayed: 0, isLoan: false };
+    if (!pData || !pData.name) return { fitness: 100, form: 0, morale: 78, age: 25, injuredMatches: 0, suspendedMatches: 0, seasonYellows: 0, matchesPlayed: 0, isLoan: false, contractYears: 3, benchedStreak: 0, poachedBy: null };
     if (!LEAGUE_CAREER.squadMeta || typeof LEAGUE_CAREER.squadMeta !== 'object') LEAGUE_CAREER.squadMeta = {};
     if (!LEAGUE_CAREER.squadMeta[pData.name]) {
-        // Deterministic realistic age from player name hash
         let h = 0;
         for (let i = 0; i < pData.name.length; i++) h = ((h << 5) - h + pData.name.charCodeAt(i)) | 0;
-        const baseAge = pData.age || (19 + (Math.abs(h) % 15)); // 19..33
+        const absH = Math.abs(h);
+        const baseAge = pData.age || (19 + (absH % 15)); // 19..33
+        // Realistic contract spread: 1..4 years (about 1 in 4 starts at 1 yr left so contract renewals matter right away!)
+        const cSpread = [1, 2, 2, 3, 3, 4, 4, 1];
+        const contractYears = pData.isLoan ? 1 : cSpread[absH % cSpread.length];
         LEAGUE_CAREER.squadMeta[pData.name] = {
             fitness: 100,
             form: 0,
@@ -20714,8 +20829,16 @@ function getSeasonPlayerMeta(pData) {
             suspendedMatches: 0,
             seasonYellows: 0,
             matchesPlayed: 0,
-            isLoan: !!pData.isLoan
+            isLoan: !!pData.isLoan,
+            contractYears,
+            benchedStreak: 0,
+            poachedBy: null
         };
+    } else {
+        const m = LEAGUE_CAREER.squadMeta[pData.name];
+        if (typeof m.contractYears !== 'number') m.contractYears = m.isLoan ? 1 : 2;
+        if (typeof m.benchedStreak !== 'number') m.benchedStreak = 0;
+        if (m.poachedBy === undefined) m.poachedBy = null;
     }
     return LEAGUE_CAREER.squadMeta[pData.name];
 }
@@ -20730,6 +20853,7 @@ function initSeasonSquadMeta(snap, keepExisting = false) {
         m.suspendedMatches = 0;
         m.seasonYellows = 0;
         m.matchesPlayed = 0;
+        m.benchedStreak = 0;
         m.morale = Math.max(72, m.morale || 78);
         m.form = 0;
     });
@@ -21057,6 +21181,8 @@ function initLeagueSeason(leagueId, userTeamIdx, roundsType = 'SINGLE', keepMana
         LEAGUE_CAREER.savedLineup = cloneTeamDefaultSquad(userTeamIdx);
         LEAGUE_CAREER.tutorialShown = false;
         LEAGUE_CAREER.offSeasonReport = null;
+        LEAGUE_CAREER.managerRep = Math.max(55, Math.min(86, Math.round(56 + Math.max(0, (userTeam.ovr || 72) - 65) * 0.9)));
+        LEAGUE_CAREER.careerClubs = [{ leagueId, teamIdx: userTeamIdx, clubName: userTeam.name, seasons: 1, titles: 0 }];
     } else {
         LEAGUE_CAREER.season = (LEAGUE_CAREER.season || 1) + 1;
         LEAGUE_CAREER.uefaQual = null;
@@ -21064,6 +21190,11 @@ function initLeagueSeason(leagueId, userTeamIdx, roundsType = 'SINGLE', keepMana
         if (!LEAGUE_CAREER.savedLineup || LEAGUE_CAREER.savedLineup.teamIdx !== userTeamIdx) {
             LEAGUE_CAREER.savedLineup = cloneTeamDefaultSquad(userTeamIdx);
         }
+        if (typeof LEAGUE_CAREER.managerRep !== 'number') LEAGUE_CAREER.managerRep = 68;
+        if (!Array.isArray(LEAGUE_CAREER.careerClubs)) LEAGUE_CAREER.careerClubs = [];
+        const curClubRec = LEAGUE_CAREER.careerClubs[LEAGUE_CAREER.careerClubs.length - 1];
+        if (curClubRec && curClubRec.teamIdx === userTeamIdx && curClubRec.leagueId === leagueId) curClubRec.seasons++;
+        else LEAGUE_CAREER.careerClubs.push({ leagueId, teamIdx: userTeamIdx, clubName: userTeam.name, seasons: 1, titles: 0 });
     }
 
     initSeasonSquadMeta(LEAGUE_CAREER.savedLineup, keepManagerCareer);
@@ -21093,9 +21224,27 @@ function initLeagueSeason(leagueId, userTeamIdx, roundsType = 'SINGLE', keepMana
     LEAGUE_CAREER.youthPool = generateYouthAcademyPool(LEAGUE_CAREER.season);
     LEAGUE_CAREER.freeAgentsPool = generateFreeAgentsPool(1, LEAGUE_CAREER.season);
     LEAGUE_CAREER.loansPool = generateLoansPool(1, LEAGUE_CAREER.season);
+    LEAGUE_CAREER.bargainsPool = generateTransferBargainsPool(1, LEAGUE_CAREER.season);
+    LEAGUE_CAREER.negotiationBlocked = {}; // { playerName: true } resets each open window
+    LEAGUE_CAREER.inbox = [];
+    LEAGUE_CAREER.jobApproaches = [];
+    LEAGUE_CAREER.lastSeasonAwards = null;
     LEAGUE_CAREER.savedTactics = SETTINGS.tactics[0] !== undefined ? SETTINGS.tactics[0] : 1;
     LEAGUE_CAREER.halfMinutes = SETTINGS.halfMinutes || 3;
     PREMATCH_CUSTOM_SQUADS[0] = LEAGUE_CAREER.savedLineup;
+
+    // Seed actionable initial Manager Inbox messages!
+    const expiringList = [...(LEAGUE_CAREER.savedLineup.roster || []), ...(LEAGUE_CAREER.savedLineup.bench || [])]
+        .filter(p => !getSeasonPlayerMeta(p).isLoan && getSeasonPlayerMeta(p).contractYears <= 1);
+    addInboxMessage('BOARD', `Welcome to Season ${LEAGUE_CAREER.season} at ${userTeam.name}!`, `The board expects a strong campaign across League, ${LEAGUE_CAREER.domesticCup.name}${LEAGUE_CAREER.seasonEuro.active ? ` & ${LEAGUE_CAREER.seasonEuro.short}` : ''}. Summer Transfer Window is OPEN — negotiate signings or check Bargains!`, 'OPEN_TRANSFERS', {});
+    if (expiringList.length) {
+        const topExp = expiringList.slice().sort((a, b) => (b.ovr || 0) - (a.ovr || 0))[0];
+        addInboxMessage('CONTRACT', `⚠️ ${expiringList.length} Players Entering Final Contract Year!`, `${topExp.name} (${topExp.ovr} ${topExp.pos}) and ${Math.max(0, expiringList.length - 1)} others have only 1 year left! Renew them in Club → Contracts or rival clubs can poach them for €0M!`, 'RENEW_PLAYER', { playerName: topExp.name });
+    }
+    if (LEAGUE_CAREER.bargainsPool && LEAGUE_CAREER.bargainsPool.length) {
+        const topB = LEAGUE_CAREER.bargainsPool[0];
+        addInboxMessage('SCOUT', `🔭 Scout Report: Transfer-Listed Bargain Spotted!`, `${topB.player.name} (${topB.player.ovr} ${topB.player.pos}, ${topB.club}) is unhappy and listed at ${topB.discountPct}% OFF (€${topB.saleFee}M instead of €${topB.origFee}M)!`, 'OPEN_BARGAINS', {});
+    }
 
     TOURNAMENT.active = false;
     EUROCUP.active = false;
@@ -21110,6 +21259,12 @@ function ensureV80SeasonState() {
     if (!LEAGUE_CAREER.squadMeta) initSeasonSquadMeta(LEAGUE_CAREER.savedLineup || cloneTeamDefaultSquad(LEAGUE_CAREER.userTeamIdx), false);
     if (!Array.isArray(LEAGUE_CAREER.freeAgentsPool) || !LEAGUE_CAREER.freeAgentsPool.length) LEAGUE_CAREER.freeAgentsPool = generateFreeAgentsPool(LEAGUE_CAREER.month || 1, LEAGUE_CAREER.season || 1);
     if (!Array.isArray(LEAGUE_CAREER.loansPool)) LEAGUE_CAREER.loansPool = generateLoansPool(LEAGUE_CAREER.month || 1, LEAGUE_CAREER.season || 1);
+    if (!Array.isArray(LEAGUE_CAREER.bargainsPool) || !LEAGUE_CAREER.bargainsPool.length) LEAGUE_CAREER.bargainsPool = generateTransferBargainsPool(LEAGUE_CAREER.month || 1, LEAGUE_CAREER.season || 1);
+    if (!LEAGUE_CAREER.negotiationBlocked || typeof LEAGUE_CAREER.negotiationBlocked !== 'object') LEAGUE_CAREER.negotiationBlocked = {};
+    if (!Array.isArray(LEAGUE_CAREER.inbox)) LEAGUE_CAREER.inbox = [];
+    if (typeof LEAGUE_CAREER.managerRep !== 'number') LEAGUE_CAREER.managerRep = 68;
+    if (!Array.isArray(LEAGUE_CAREER.careerClubs)) LEAGUE_CAREER.careerClubs = [{ leagueId: LEAGUE_CAREER.leagueId, teamIdx: LEAGUE_CAREER.userTeamIdx, clubName: TEAMS[LEAGUE_CAREER.userTeamIdx]?.name || 'Club', seasons: LEAGUE_CAREER.season || 1, titles: LEAGUE_CAREER.titlesWon || 0 }];
+    if (!Array.isArray(LEAGUE_CAREER.jobApproaches)) LEAGUE_CAREER.jobApproaches = [];
     if (!LEAGUE_CAREER.domesticCup) LEAGUE_CAREER.domesticCup = buildDomesticCup(LEAGUE_CAREER.leagueId, LEAGUE_CAREER.teamIndices || [], LEAGUE_CAREER.userTeamIdx);
     if (!LEAGUE_CAREER.seasonEuro) LEAGUE_CAREER.seasonEuro = buildSeasonEuropeanCup(null, LEAGUE_CAREER.userTeamIdx);
     if (!Array.isArray(LEAGUE_CAREER.calendar) || !LEAGUE_CAREER.calendar.length) {
@@ -21117,6 +21272,716 @@ function ensureV80SeasonState() {
         LEAGUE_CAREER.calendarCursor = 0;
         LEAGUE_CAREER.month = 1;
     }
+}
+
+// ============================================================================
+// V9.0: MANAGER INBOX • CONTRACTS & POACHING • BARGAINS • NEGOTIATIONS • AWARDS • GLOBAL JOBS
+// ============================================================================
+
+function addInboxMessage(cat, title, body, actionType = null, actionData = null) {
+    if (!Array.isArray(LEAGUE_CAREER.inbox)) LEAGUE_CAREER.inbox = [];
+    const id = 'msg_' + Date.now() + '_' + Math.floor(Math.random() * 9999);
+    LEAGUE_CAREER.inbox.unshift({
+        id,
+        cat, // 'INJURY' | 'SCOUT' | 'COMPLAINT' | 'BID' | 'BOARD' | 'CONTRACT' | 'JOB' | 'AWARDS'
+        month: SEASON_MONTHS[(LEAGUE_CAREER.month || 1) - 1] || 'AUG',
+        title,
+        body,
+        actionType,
+        actionData: actionData || {},
+        read: false,
+        resolved: false
+    });
+    if (LEAGUE_CAREER.inbox.length > 35) LEAGUE_CAREER.inbox.length = 35;
+    return id;
+}
+
+function markAllInboxRead() {
+    (LEAGUE_CAREER.inbox || []).forEach(m => { m.read = true; });
+    saveCurrentLeague();
+    renderLeagueHubUI();
+}
+
+function handleInboxAction(msgId, choice = 'PRIMARY') {
+    const msg = (LEAGUE_CAREER.inbox || []).find(m => m.id === msgId);
+    if (!msg) return;
+    msg.read = true;
+    if (msg.actionType === 'OPEN_SQUAD') {
+        openTeamManagementModal('LEAGUE_HUB');
+    } else if (msg.actionType === 'OPEN_TRANSFERS') {
+        openTransferMarketModal();
+    } else if (msg.actionType === 'OPEN_BARGAINS') {
+        openTransferMarketModal();
+        setTransferMarketTab('BARGAINS');
+    } else if (msg.actionType === 'RENEW_PLAYER' && msg.actionData?.playerName) {
+        const ok = renewPlayerContract(msg.actionData.playerName);
+        if (ok) msg.resolved = true;
+    } else if (msg.actionType === 'RIVAL_BID') {
+        respondToRivalBid(choice === 'ACCEPT');
+        msg.resolved = true;
+    } else if (msg.actionType === 'PLAYER_COMPLAINT' && msg.actionData?.playerName) {
+        const m = LEAGUE_CAREER.squadMeta?.[msg.actionData.playerName];
+        if (choice === 'PROMISE') {
+            if (m) { m.morale = Math.min(100, (m.morale || 70) + 12); m.benchedStreak = 0; }
+            showEventBanner(`🤝 Promised ${msg.actionData.playerName} upcoming starts — Morale restored!`, 2.8);
+        } else {
+            if (m) m.morale = Math.max(30, (m.morale || 70) - 8);
+            showEventBanner(`✋ Told ${msg.actionData.playerName} to earn their spot in training.`, 2.6);
+        }
+        msg.resolved = true;
+    } else if (msg.actionType === 'OPEN_JOBS') {
+        openManagerJobsModal();
+    } else if (msg.actionType === 'OPEN_AWARDS') {
+        openSeasonAwardsModal();
+    }
+    saveCurrentLeague();
+    renderLeagueHubUI();
+}
+
+function renderSeasonInboxView() {
+    ensureV80SeasonState();
+    const list = LEAGUE_CAREER.inbox || [];
+    const unread = list.filter(m => !m.read).length;
+    const catMeta = {
+        INJURY:    { icon: '🏥', cls: 'border-rose-400/45 bg-rose-500/10 text-rose-300' },
+        SCOUT:     { icon: '🔭', cls: 'border-emerald-400/45 bg-emerald-500/10 text-emerald-300' },
+        COMPLAINT: { icon: '😤', cls: 'border-orange-400/45 bg-orange-500/10 text-orange-300' },
+        BID:       { icon: '📩', cls: 'border-amber-400/50 bg-amber-500/15 text-amber-300' },
+        BOARD:     { icon: '🛡️', cls: 'border-sky-400/45 bg-sky-500/10 text-sky-300' },
+        CONTRACT:  { icon: '📝', cls: 'border-purple-400/50 bg-purple-500/15 text-purple-200' },
+        JOB:       { icon: '🌍', cls: 'border-indigo-400/55 bg-indigo-500/15 text-indigo-200' },
+        AWARDS:    { icon: '🏅', cls: 'border-yellow-400/55 bg-yellow-500/15 text-yellow-200' }
+    };
+
+    const renderActionButtons = (m) => {
+        if (m.resolved) return `<span class="px-2 py-1 rounded-lg bg-slate-800 text-emerald-400 text-[10px] font-black uppercase">✅ Handled</span>`;
+        if (m.actionType === 'OPEN_SQUAD') return `<button onclick="handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-black uppercase">📋 Open Squad</button>`;
+        if (m.actionType === 'OPEN_TRANSFERS') return `<button onclick="handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 text-[10px] font-black uppercase">💼 Transfers</button>`;
+        if (m.actionType === 'OPEN_BARGAINS') return `<button onclick="handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-orange-400 text-slate-950 text-[10px] font-black uppercase">🏷️ View Bargains</button>`;
+        if (m.actionType === 'RENEW_PLAYER') return `<button onclick="handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-purple-400 text-slate-950 text-[10px] font-black uppercase">✍️ Renew (+3 Yrs)</button>`;
+        if (m.actionType === 'RIVAL_BID' && LEAGUE_CAREER.pendingBid) return `<div class="flex gap-1.5"><button onclick="handleInboxAction('${m.id}','ACCEPT')" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-400 text-slate-950 text-[10px] font-black uppercase">✅ Accept</button><button onclick="handleInboxAction('${m.id}','REJECT')" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-rose-300 border border-rose-500/40 text-[10px] font-black uppercase">✕ Reject</button></div>`;
+        if (m.actionType === 'PLAYER_COMPLAINT') return `<div class="flex gap-1.5"><button onclick="handleInboxAction('${m.id}','PROMISE')" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-400 text-slate-950 text-[10px] font-black uppercase">🤝 Promise Starts</button><button onclick="handleInboxAction('${m.id}','DISMISS')" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-black uppercase">Dismiss</button></div>`;
+        if (m.actionType === 'OPEN_JOBS') return `<button onclick="handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-indigo-400 text-slate-950 text-[10px] font-black uppercase">🌍 Review Offers</button>`;
+        if (m.actionType === 'OPEN_AWARDS') return `<button onclick="handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-black uppercase">🏅 View Awards</button>`;
+        return '';
+    };
+
+    return `<div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+            <div class="text-xs font-black uppercase text-purple-300">📬 Manager Inbox (${list.length} Messages • ${unread} Unread)</div>
+            ${unread > 0 ? `<button onclick="markAllInboxRead()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-black uppercase text-slate-300 border border-slate-700">✓ Mark All Read</button>` : ''}
+        </div>
+        ${list.length ? list.map(m => {
+            const meta = catMeta[m.cat] || catMeta.BOARD;
+            return `<div class="p-3 rounded-2xl bg-slate-900/95 border ${!m.read ? 'border-emerald-400/60 ring-1 ring-emerald-400/20' : 'border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="flex items-start gap-2.5 min-w-0">
+                    <span class="w-9 h-9 rounded-xl border ${meta.cls} flex items-center justify-center text-base shrink-0">${meta.icon}</span>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            ${!m.read ? `<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>` : ''}
+                            <span class="px-1.5 py-0.5 rounded bg-slate-950 text-[9px] font-black text-slate-400 uppercase">${m.month}</span>
+                            <span class="text-xs font-black text-white">${escapeHtml(m.title)}</span>
+                        </div>
+                        <p class="text-[11px] font-bold text-slate-300 mt-0.5 leading-snug">${escapeHtml(m.body)}</p>
+                    </div>
+                </div>
+                <div class="shrink-0 self-end sm:self-center">${renderActionButtons(m)}</div>
+            </div>`;
+        }).join('') : `<div class="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 text-center text-xs font-bold text-slate-400">Your Manager Inbox is empty. Advance matches to receive scout discoveries, injury reports, and club alerts!</div>`}
+    </div>`;
+}
+
+// --- CONTRACT RENEWALS & RIVAL €0M POACHING ---
+
+function renewPlayerContract(playerName) {
+    ensureV80SeasonState();
+    const snap = LEAGUE_CAREER.savedLineup;
+    const all = [...(snap?.roster || []), ...(snap?.bench || [])];
+    const pl = all.find(p => p && p.name === playerName);
+    if (!pl) return false;
+    const m = getSeasonPlayerMeta(pl);
+    if (m.isLoan) {
+        showEventBanner(`🤝 ${pl.name} is on loan and cannot be renewed directly.`, 2.6);
+        return false;
+    }
+    const signBonus = Math.max(1.0, Math.round(estimatePlayerTransferFee(pl.ovr) * 0.10 * 10) / 10);
+    if ((LEAGUE_CAREER.budget || 0) < signBonus) {
+        showEventBanner(`💰 Need €${signBonus.toFixed(1)}M signing bonus to renew ${pl.name}!`, 2.8);
+        return false;
+    }
+    LEAGUE_CAREER.budget = Math.round((LEAGUE_CAREER.budget - signBonus) * 10) / 10;
+    m.contractYears = Math.min(5, (m.contractYears || 1) + 3);
+    m.poachedBy = null;
+    m.morale = Math.min(100, (m.morale || 75) + 10);
+    addFinanceLedger(`Contract Renewal: ${pl.name} (+3 Yrs)`, -signBonus, 'TRANSFER');
+    saveCurrentLeague();
+    renderLeagueHubUI();
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+    showEventBanner(`✍️ RENEWED ${pl.name} for +3 Years (Now ${m.contractYears} yrs • Bonus €${signBonus.toFixed(1)}M)!`, 3.2);
+    return true;
+}
+
+function checkMonthlyContractsAndScoutInbox(newMonth) {
+    ensureV80SeasonState();
+    const snap = LEAGUE_CAREER.savedLineup;
+    const all = [...(snap?.roster || []), ...(snap?.bench || [])];
+
+    // 1. Rival Club €0M Poaching Threat for players with <= 1 year left!
+    if (newMonth === 5 || newMonth === 6 || newMonth === 8) {
+        const rivals = ['Real Madrid', 'Bayern Munich', 'Paris SG', 'Manchester City', 'Barcelona', 'Inter Milan', 'Chelsea', 'Liverpool'];
+        const myName = TEAMS[LEAGUE_CAREER.userTeamIdx]?.name || '';
+        const expiring = all.filter(p => {
+            const m = getSeasonPlayerMeta(p);
+            return !m.isLoan && m.contractYears <= 1 && !m.poachedBy && (p.ovr || 70) >= 75;
+        });
+        if (expiring.length) {
+            expiring.sort((a, b) => (b.ovr || 0) - (a.ovr || 0));
+            const target = expiring[0];
+            const tm = getSeasonPlayerMeta(target);
+            const poacher = rivals.filter(r => r !== myName)[Math.floor(Math.random() * (rivals.length - 1))] || 'Bayern Munich';
+            if (newMonth >= 6 && Math.random() < 0.58) {
+                tm.poachedBy = poacher;
+                addInboxMessage('CONTRACT', `🚨 RIVAL POACH ALERT: ${poacher} Approaching ${target.name} (€0M)!`, `${target.name} (${target.ovr} ${target.pos}) has under 1 year left and ${poacher} offered a FREE pre-contract! Renew him before May or he leaves for €0M!`, 'RENEW_PLAYER', { playerName: target.name });
+            } else {
+                addInboxMessage('CONTRACT', `📝 Contract Expiring Soon: ${target.name}`, `${target.name} (${target.ovr} ${target.pos}) is in the final year of his contract. Renew now to lock him down!`, 'RENEW_PLAYER', { playerName: target.name });
+            }
+        }
+    }
+
+    // 2. Periodic Scout Discovery (Uncovers Transfer Bargains / Youth)
+    if (newMonth === 3 || newMonth === 6 || newMonth === 8) {
+        LEAGUE_CAREER.bargainsPool = generateTransferBargainsPool(newMonth, LEAGUE_CAREER.season || 1);
+        const topB = LEAGUE_CAREER.bargainsPool[0];
+        if (topB) {
+            addInboxMessage('SCOUT', `🔭 Scout Discovery: ${topB.player.name} (${topB.discountPct}% OFF!)`, `Our scouts flagged ${topB.player.name} (${topB.player.ovr} ${topB.player.pos}, ${topB.club}) — ${topB.reason}. Available for €${topB.saleFee}M in Bargains when the window is open!`, 'OPEN_BARGAINS', {});
+        }
+    }
+
+    // 3. Elite Managerial Approaches if Manager Rep >= 74!
+    if (newMonth === 6 || newMonth === 9) {
+        const approaches = generateManagerJobApproaches();
+        if (approaches.length) {
+            const topApp = approaches[0];
+            addInboxMessage('JOB', `🌍 Job Approach: ${topApp.clubName} (${topApp.leagueName}) Interested!`, `Impressed by your Manager Reputation (${LEAGUE_CAREER.managerRep}), ${topApp.clubName} (OVR ${topApp.ovr}) want you to take over! Review offers anytime in Global Jobs.`, 'OPEN_JOBS', {});
+        }
+    }
+}
+
+// --- TRANSFER-LISTED BARGAINS (25%–40% OFF) ---
+
+function generateTransferBargainsPool(month = 1, season = 1) {
+    const snap = LEAGUE_CAREER.savedLineup || cloneTeamDefaultSquad(LEAGUE_CAREER.userTeamIdx);
+    const owned = new Set([...(snap.roster || []), ...(snap.bench || [])].map(p => p.name));
+    const reasons = ['Unhappy — Wants Move', 'Surplus to Requirements', 'Contract Dispute', 'Fell Out With Manager', 'Club Raising FFP Cash'];
+    const candidates = [];
+    for (let tIdx = 0; tIdx < TEAMS.length; tIdx++) {
+        const tm = TEAMS[tIdx];
+        if (!tm || !tm.isClub || tIdx === LEAGUE_CAREER.userTeamIdx) continue;
+        const list = tm.roster || [];
+        for (let i = 0; i < list.length; i++) {
+            const pl = list[i];
+            if (!pl || owned.has(pl.name)) continue;
+            if (pl.ovr >= 75 && pl.ovr <= 89) {
+                candidates.push({ teamIdx: tIdx, club: tm.name, player: pl });
+            }
+        }
+    }
+    const seed = season * 79 + month * 23;
+    candidates.sort((a, b) => (((a.teamIdx * 41 + a.player.ovr * 7 + seed) % 113) - ((b.teamIdx * 41 + b.player.ovr * 7 + seed) % 113)));
+    return candidates.slice(0, 10).map((c, idx) => {
+        const origFee = estimatePlayerTransferFee(c.player.ovr);
+        const discountPct = 25 + ((seed + idx * 7) % 16); // 25%..40% OFF
+        const saleFee = Math.max(2, Math.round(origFee * (1 - discountPct / 100) * 10) / 10);
+        return {
+            teamIdx: c.teamIdx,
+            club: c.club,
+            player: { ...c.player },
+            origFee,
+            saleFee,
+            discountPct,
+            reason: reasons[(seed + idx) % reasons.length],
+            signed: false
+        };
+    });
+}
+
+// --- INTERACTIVE TRANSFER NEGOTIATION ENGINE (OFFERS • COUNTER-BIDS • SWAPS • WALK-AWAY) ---
+
+const NEG_STATE = {
+    active: false,
+    srcTeamIdx: 0,
+    clubName: '',
+    player: null,
+    isBargain: false,
+    bargainIdx: -1,
+    initialAsk: 40,
+    currentAsk: 40,
+    minAccept: 36,
+    patience: 3,
+    maxPatience: 3,
+    collapsed: false
+};
+
+function openTransferNegotiationModal(srcTeamIdx, playerName, isBargain = false, bargainIdx = -1) {
+    if (!LEAGUE_CAREER.active || !isTransferWindowOpen() || LEAGUE_CAREER.finances?.ffpEmbargo) return;
+    let pl = null, clubName = '', baseAsk = 20;
+    if (isBargain && bargainIdx >= 0 && LEAGUE_CAREER.bargainsPool?.[bargainIdx]) {
+        const bg = LEAGUE_CAREER.bargainsPool[bargainIdx];
+        if (bg.signed) return;
+        pl = bg.player;
+        clubName = bg.club;
+        baseAsk = bg.saleFee;
+    } else {
+        const tm = TEAMS[srcTeamIdx];
+        if (!tm || !tm.roster) return;
+        pl = tm.roster.find(p => p.name === playerName);
+        if (!pl) return;
+        clubName = tm.name;
+        baseAsk = estimatePlayerTransferFee(pl.ovr);
+    }
+    const repCap = getClubReputation() + (isBargain ? 11 : 9);
+    if (pl.ovr > repCap) {
+        showEventBanner(`🔒 ${pl.name} declined — needs Club Reputation ${pl.ovr - (isBargain ? 11 : 9)}+!`, 2.8);
+        return;
+    }
+    if (LEAGUE_CAREER.negotiationBlocked && LEAGUE_CAREER.negotiationBlocked[pl.name]) {
+        showEventBanner(`🚫 ${clubName} walked away from talks for ${pl.name} this window!`, 2.8);
+        return;
+    }
+
+    NEG_STATE.active = true;
+    NEG_STATE.srcTeamIdx = srcTeamIdx;
+    NEG_STATE.clubName = clubName;
+    NEG_STATE.player = { ...pl };
+    NEG_STATE.isBargain = isBargain;
+    NEG_STATE.bargainIdx = bargainIdx;
+    // Selling club opens slightly above market value (or at saleFee for bargains) and will settle ~88%–95% of ask!
+    NEG_STATE.initialAsk = isBargain ? baseAsk : Math.round(baseAsk * 1.06 * 10) / 10;
+    NEG_STATE.currentAsk = NEG_STATE.initialAsk;
+    NEG_STATE.minAccept = Math.round(baseAsk * (isBargain ? 0.90 : 0.92) * 10) / 10;
+    NEG_STATE.patience = 3;
+    NEG_STATE.maxPatience = 3;
+    NEG_STATE.collapsed = false;
+
+    document.getElementById('neg-player-title').textContent = `Negotiate: ${pl.name}`;
+    document.getElementById('neg-target-card').innerHTML = `
+        <div class="flex items-center gap-2.5 min-w-0">
+            <span class="px-2 py-1 rounded-md border text-[10px] font-black ${getPosBadgeClass(pl.pos)}">${pl.pos}</span>
+            <div class="w-9 h-9 rounded-xl bg-slate-800 border border-amber-400/50 text-amber-300 font-black text-sm flex items-center justify-center shrink-0">${pl.ovr}</div>
+            <div class="min-w-0">
+                <div class="text-sm font-black text-white truncate">${escapeHtml(pl.name)} <span class="text-[11px] text-slate-400 font-bold">• ${escapeHtml(clubName)}</span></div>
+                <div class="text-[10px] font-bold text-slate-400">Wage: €${calcPlayerMonthlyWage(pl.ovr).toFixed(2)}M/mo ${isBargain ? '• <span class="text-orange-300">🏷️ Transfer-Listed Bargain!</span>' : ''}</div>
+            </div>
+        </div>
+        <div class="text-right shrink-0">
+            <div class="text-[9px] font-black text-slate-400 uppercase">Club Asking</div>
+            <div id="neg-ask-display" class="text-base font-black text-amber-300">€${NEG_STATE.currentAsk.toFixed(1)}M</div>
+        </div>`;
+
+    // Populate optional Player Swap dropdown
+    const snap = LEAGUE_CAREER.savedLineup || cloneTeamDefaultSquad(LEAGUE_CAREER.userTeamIdx);
+    const swapSel = document.getElementById('neg-swap-select');
+    if (swapSel) {
+        const opts = [`<option value="">None (Cash Only Deal)</option>`];
+        (snap.bench || []).forEach((p, idx) => {
+            if (!getSeasonPlayerMeta(p).isLoan) {
+                const v = Math.round(estimatePlayerTransferFee(p.ovr) * 0.85 * 10) / 10;
+                opts.push(`<option value="B:${idx}:${v}">${escapeHtml(p.name)} (${p.ovr} ${p.pos} • Bench) — Adds €${v}M Value</option>`);
+            }
+        });
+        (snap.roster || []).forEach((p, idx) => {
+            if (idx === 0 || !snap.bench || !snap.bench.length) return;
+            if (!getSeasonPlayerMeta(p).isLoan) {
+                const v = Math.round(estimatePlayerTransferFee(p.ovr) * 0.85 * 10) / 10;
+                opts.push(`<option value="S:${idx}:${v}">${escapeHtml(p.name)} (${p.ovr} ${p.pos} • Starter) — Adds €${v}M Value</option>`);
+            }
+        });
+        swapSel.innerHTML = opts.join('');
+    }
+
+    const slider = document.getElementById('neg-cash-slider');
+    const maxCash = Math.max(10, Math.round(Math.min(LEAGUE_CAREER.budget || 0, NEG_STATE.initialAsk * 1.35) * 10) / 10);
+    if (slider) {
+        slider.min = 0;
+        slider.max = Math.max(maxCash, Math.ceil(NEG_STATE.initialAsk));
+        slider.value = Math.min(LEAGUE_CAREER.budget || 0, Math.round(NEG_STATE.initialAsk * 0.88 * 10) / 10);
+    }
+    const resp = document.getElementById('neg-response-box');
+    if (resp) {
+        resp.className = 'p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs font-bold text-slate-200';
+        resp.textContent = `${clubName} value ${pl.name} at €${NEG_STATE.currentAsk.toFixed(1)}M. Submit a cash bid or include a player swap!`;
+    }
+    const btn = document.getElementById('neg-submit-btn');
+    if (btn) { btn.disabled = false; btn.textContent = '📨 Submit Offer ▶'; }
+
+    updateNegotiationOfferPreview();
+    document.getElementById('transfer-negotiate-modal')?.classList.remove('hidden');
+}
+
+function closeTransferNegotiationModal() {
+    NEG_STATE.active = false;
+    document.getElementById('transfer-negotiate-modal')?.classList.add('hidden');
+    renderTransferMarketModal();
+}
+
+function updateNegotiationOfferPreview() {
+    const cash = parseFloat(document.getElementById('neg-cash-slider')?.value || '0') || 0;
+    const swapValStr = document.getElementById('neg-swap-select')?.value || '';
+    const swapVal = swapValStr ? (parseFloat(swapValStr.split(':')[2]) || 0) : 0;
+    const total = Math.round((cash + swapVal) * 10) / 10;
+    const canAfford = cash <= (LEAGUE_CAREER.budget || 0) + 0.01;
+
+    const cEl = document.getElementById('neg-cash-display');
+    if (cEl) cEl.textContent = `€${cash.toFixed(1)}M ${!canAfford ? '(Exceeds Budget!)' : ''}`;
+    const tEl = document.getElementById('neg-total-val');
+    if (tEl) tEl.textContent = swapVal > 0 ? `€${cash.toFixed(1)}M Cash + €${swapVal.toFixed(1)}M Player = €${total.toFixed(1)}M` : `€${total.toFixed(1)}M`;
+    const pPct = Math.round((NEG_STATE.patience / NEG_STATE.maxPatience) * 100);
+    const pBar = document.getElementById('neg-patience-bar');
+    if (pBar) {
+        pBar.style.width = `${pPct}%`;
+        pBar.className = `h-full transition-all ${pPct > 60 ? 'bg-emerald-400' : (pPct > 30 ? 'bg-amber-400' : 'bg-rose-500')}`;
+    }
+    const pLbl = document.getElementById('neg-patience-label');
+    if (pLbl) pLbl.textContent = `${NEG_STATE.patience} / ${NEG_STATE.maxPatience} Rounds`;
+    const askEl = document.getElementById('neg-ask-display');
+    if (askEl) askEl.textContent = `€${NEG_STATE.currentAsk.toFixed(1)}M`;
+    const btn = document.getElementById('neg-submit-btn');
+    if (btn && !NEG_STATE.collapsed) btn.disabled = !canAfford;
+}
+
+function submitTransferNegotiationOffer() {
+    if (!NEG_STATE.active || NEG_STATE.collapsed) return;
+    const cash = parseFloat(document.getElementById('neg-cash-slider')?.value || '0') || 0;
+    if (cash > (LEAGUE_CAREER.budget || 0) + 0.01) return;
+    const swapValStr = document.getElementById('neg-swap-select')?.value || '';
+    const swapParts = swapValStr ? swapValStr.split(':') : null;
+    const swapVal = swapParts ? (parseFloat(swapParts[2]) || 0) : 0;
+    const totalOffer = Math.round((cash + swapVal) * 10) / 10;
+    const resp = document.getElementById('neg-response-box');
+
+    // 1. ACCEPTED!
+    if (totalOffer >= NEG_STATE.minAccept) {
+        const snap = LEAGUE_CAREER.savedLineup || cloneTeamDefaultSquad(LEAGUE_CAREER.userTeamIdx);
+        let swappedName = null;
+        if (swapParts) {
+            const isStarter = (swapParts[0] === 'S');
+            const sIdx = parseInt(swapParts[1], 10);
+            if (isStarter && snap.roster[sIdx] && snap.bench && snap.bench.length > 0) {
+                swappedName = snap.roster[sIdx].name;
+                const repIdx = pickBestPositionalReplacement(sIdx, snap.roster[sIdx].pos, snap.bench, false);
+                snap.roster[sIdx] = { ...snap.bench.splice(repIdx !== -1 ? repIdx : 0, 1)[0] };
+            } else if (!isStarter && snap.bench && snap.bench[sIdx]) {
+                swappedName = snap.bench.splice(sIdx, 1)[0].name;
+            }
+        }
+        LEAGUE_CAREER.budget = Math.round(((LEAGUE_CAREER.budget || 0) - cash) * 10) / 10;
+        const signed = { ...NEG_STATE.player, subbedOff: false };
+        addPlayerToSeasonBench(snap, signed, false);
+        getSeasonPlayerMeta(signed).contractYears = 4; // Fresh 4-year contract!
+        if (NEG_STATE.isBargain && NEG_STATE.bargainIdx >= 0 && LEAGUE_CAREER.bargainsPool?.[NEG_STATE.bargainIdx]) {
+            LEAGUE_CAREER.bargainsPool[NEG_STATE.bargainIdx].signed = true;
+        }
+        const dealDesc = swappedName ? `Signed ${signed.name} (€${cash.toFixed(1)}M + ${swappedName})` : `Signed ${signed.name} (€${cash.toFixed(1)}M)`;
+        addFinanceLedger(dealDesc, -cash, 'TRANSFER');
+        addInboxMessage('SCOUT', `✅ Transfer Completed: ${signed.name} Joins!`, `${NEG_STATE.clubName} accepted your package (${dealDesc}). ${signed.name} signed a 4-year contract!`, 'OPEN_SQUAD', {});
+        saveCurrentLeague();
+        if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+        showEventBanner(`🤝 DEAL AGREED! ${dealDesc}!`, 3.4);
+        closeTransferNegotiationModal();
+        return;
+    }
+
+    // 2. REJECTED / COUNTER-OFFER OR WALK-AWAY!
+    const lowball = totalOffer < NEG_STATE.minAccept * 0.78;
+    NEG_STATE.patience -= (lowball ? 2 : 1);
+    if (NEG_STATE.patience <= 0) {
+        NEG_STATE.patience = 0;
+        NEG_STATE.collapsed = true;
+        LEAGUE_CAREER.negotiationBlocked[NEG_STATE.player.name] = true;
+        if (resp) {
+            resp.className = 'p-3 rounded-xl bg-rose-500/20 border border-rose-400/60 text-xs font-black text-rose-200';
+            resp.textContent = `🚪 TALKS COLLAPSED! ${NEG_STATE.clubName} lost patience with your low offer (€${totalOffer.toFixed(1)}M) and walked away from negotiations for ${NEG_STATE.player.name} this window!`;
+        }
+        const btn = document.getElementById('neg-submit-btn');
+        if (btn) { btn.disabled = true; btn.textContent = '🚫 Talks Collapsed'; }
+        saveCurrentLeague();
+        updateNegotiationOfferPreview();
+        return;
+    }
+
+    // Counter-offer: seller meets slightly closer to minAccept!
+    NEG_STATE.currentAsk = Math.max(NEG_STATE.minAccept, Math.round(((NEG_STATE.currentAsk + NEG_STATE.minAccept) / 2) * 10) / 10);
+    if (resp) {
+        resp.className = 'p-3 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs font-bold text-amber-200';
+        resp.textContent = `💬 COUNTER-OFFER: ${NEG_STATE.clubName} rejected €${totalOffer.toFixed(1)}M${lowball ? ' (insultingly low!)' : ''}. They countered at €${NEG_STATE.currentAsk.toFixed(1)}M — raise your cash or add a player swap!`;
+    }
+    updateNegotiationOfferPreview();
+}
+
+// --- SEASON AWARDS CEREMONY (MVP • GOLDEN BOOT • GOLDEN GLOVE • YOUNG PLAYER • MANAGER • BEST XI) ---
+
+function computeSeasonAwards() {
+    const lg = CLUB_LEAGUE_MAP[LEAGUE_CAREER.leagueId];
+    sortStandingsRows(LEAGUE_CAREER.standings);
+    const u = LEAGUE_CAREER.userTeamIdx;
+    const champIdx = LEAGUE_CAREER.championIdx !== null ? LEAGUE_CAREER.championIdx : LEAGUE_CAREER.standings[0].teamIdx;
+    const userPos = Math.max(1, LEAGUE_CAREER.standings.findIndex(r => r.teamIdx === u) + 1);
+
+    // 1. Golden Boot (from LEAGUE_CAREER.scorers)
+    const scorerArr = Object.values(LEAGUE_CAREER.scorers || {}).sort((a, b) => (b.goals || 0) - (a.goals || 0));
+    const topScorer = scorerArr[0] || { name: TEAMS[champIdx]?.roster?.[9]?.name || 'Star Striker', teamIdx: champIdx, goals: 16 };
+
+    // 2. Golden Glove (lowest Goals Conceded in league!)
+    const bestDefRow = LEAGUE_CAREER.standings.slice().sort((a, b) => (a.ga - b.ga) || (b.pts - a.pts))[0] || LEAGUE_CAREER.standings[0];
+    const ggTeam = TEAMS[bestDefRow.teamIdx] || TEAMS[0];
+    const ggRoster = (bestDefRow.teamIdx === u && LEAGUE_CAREER.savedLineup?.roster) ? LEAGUE_CAREER.savedLineup.roster : (ggTeam.roster || []);
+    const goldenGlove = { name: ggRoster[0]?.name || 'Goalkeeper', teamIdx: bestDefRow.teamIdx, ga: bestDefRow.ga };
+
+    // Collect top-6 clubs + user club rosters for MVP, Young Player & Best XI
+    const poolClubIds = [...new Set([...LEAGUE_CAREER.standings.slice(0, 6).map(r => r.teamIdx), u])];
+    const allPlayers = [];
+    poolClubIds.forEach(tIdx => {
+        const tm = TEAMS[tIdx];
+        if (!tm) return;
+        const rList = (tIdx === u && LEAGUE_CAREER.savedLineup?.roster) ? LEAGUE_CAREER.savedLineup.roster : (tm.roster || []);
+        const rankBonus = Math.max(0, 8 - (LEAGUE_CAREER.standings.findIndex(r => r.teamIdx === tIdx) + 1));
+        rList.forEach(p => {
+            if (!p) return;
+            const goals = (LEAGUE_CAREER.scorers?.[`${tIdx}_${p.name}`]?.goals) || 0;
+            const age = (tIdx === u) ? getSeasonPlayerMeta(p).age : (19 + (p.name.length * 3 + (p.num || 7)) % 14);
+            allPlayers.push({ ...p, teamIdx: tIdx, clubName: tm.name, goals, age, score: (p.ovr || 75) + rankBonus * 1.1 + goals * 0.9 });
+        });
+    });
+    allPlayers.sort((a, b) => b.score - a.score);
+
+    // 3. League MVP
+    const mvp = allPlayers.find(p => p.pos !== 'GK') || allPlayers[0];
+    // 4. Young Player of the Year (age <= 23, distinct from MVP when possible)
+    const young = allPlayers.find(p => p.age <= 23 && p.name !== mvp?.name) || allPlayers.find(p => p.age <= 23) || allPlayers[1] || mvp;
+    // 5. Manager of the Year
+    const wonAny = (champIdx === u) || (LEAGUE_CAREER.domesticCup?.championIdx === u) || (LEAGUE_CAREER.seasonEuro?.championIdx === u);
+    const mgrWinner = (wonAny || userPos <= 2)
+        ? { name: (PROFILE?.name && PROFILE.loggedIn) ? PROFILE.name : 'You (Manager)', teamIdx: u, note: wonAny ? 'Trophy-Winning Campaign!' : 'Outstanding League Finish!' }
+        : { name: `${TEAMS[champIdx]?.name || 'Champion'} Boss`, teamIdx: champIdx, note: `${lg ? lg.name : 'League'} Title Winner` };
+
+    // 6. Team of the Season (Best XI: 1 GK, 4 DEF, 3 MID, 3 FWD)
+    const picked = new Set();
+    const pickPos = (predicate, count) => {
+        const res = [];
+        for (const p of allPlayers) {
+            if (res.length >= count) break;
+            if (picked.has(p.name)) continue;
+            if (predicate((p.pos || 'CM').toUpperCase())) {
+                picked.add(p.name);
+                res.push(p);
+            }
+        }
+        return res;
+    };
+    const bestXI = [
+        ...pickPos(p => p === 'GK', 1),
+        ...pickPos(p => ['CB', 'LB', 'RB', 'WB'].includes(p), 4),
+        ...pickPos(p => ['CM', 'CDM', 'CAM', 'LM', 'RM'].includes(p), 3),
+        ...pickPos(p => ['ST', 'CF', 'LW', 'RW'].includes(p), 3)
+    ];
+
+    LEAGUE_CAREER.lastSeasonAwards = { season: LEAGUE_CAREER.season || 1, leagueName: lg ? lg.name : 'League', mvp, goldenBoot: topScorer, goldenGlove, young, manager: mgrWinner, bestXI };
+    return LEAGUE_CAREER.lastSeasonAwards;
+}
+
+function openSeasonAwardsModal() {
+    const aw = LEAGUE_CAREER.lastSeasonAwards || computeSeasonAwards();
+    if (!aw) return;
+    const titleEl = document.getElementById('awards-modal-title');
+    if (titleEl) titleEl.textContent = `🏅 ${aw.leagueName} — Season ${aw.season} Awards`;
+
+    const card = (icon, label, name, sub, accent) => `
+        <div class="p-3 rounded-2xl bg-slate-900/95 border ${accent} flex flex-col justify-between gap-1.5 text-left">
+            <div class="flex items-center justify-between"><span class="text-xl">${icon}</span><span class="text-[9px] font-black uppercase tracking-wider opacity-85">${label}</span></div>
+            <div class="text-xs font-black text-white leading-tight truncate">${escapeHtml(name)}</div>
+            <div class="text-[10px] font-bold text-slate-400 truncate">${escapeHtml(sub)}</div>
+        </div>`;
+
+    const grid = document.getElementById('awards-cards-grid');
+    if (grid) {
+        grid.innerHTML =
+            card('🏆', 'League MVP', aw.mvp?.name || 'Star', `${aw.mvp?.clubName || ''} • OVR ${aw.mvp?.ovr || 85}`, 'border-amber-400/60 text-amber-300') +
+            card('👟', 'Golden Boot', aw.goldenBoot?.name || 'Striker', `${TEAMS[aw.goldenBoot?.teamIdx]?.name || ''} • ${aw.goldenBoot?.goals || 0} Goals`, 'border-emerald-400/55 text-emerald-300') +
+            card('🧤', 'Golden Glove', aw.goldenGlove?.name || 'Keeper', `${TEAMS[aw.goldenGlove?.teamIdx]?.name || ''} • Only ${aw.goldenGlove?.ga ?? 0} GA`, 'border-cyan-400/55 text-cyan-300') +
+            card('🌟', 'Young Player', aw.young?.name || 'Wonderkid', `${aw.young?.clubName || ''} • Age ${aw.young?.age || 21}`, 'border-purple-400/55 text-purple-300') +
+            card('👔', 'Manager of Yr', aw.manager?.name || 'Manager', `${TEAMS[aw.manager?.teamIdx]?.name || ''}`, 'border-indigo-400/55 text-indigo-300');
+    }
+    const tots = document.getElementById('awards-tots-grid');
+    if (tots) {
+        tots.innerHTML = (aw.bestXI || []).map(p => `
+            <div class="p-2 rounded-xl bg-slate-950/85 border ${p.teamIdx === LEAGUE_CAREER.userTeamIdx ? 'border-emerald-400/75' : 'border-slate-800'} flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded border text-[9px] font-black w-8 text-center shrink-0 ${getPosBadgeClass(p.pos)}">${p.pos}</span>
+                <div class="min-w-0 flex-1">
+                    <div class="text-[11px] font-black text-white truncate">${escapeHtml(p.name)}</div>
+                    <div class="text-[9px] font-bold text-slate-400 truncate">${escapeHtml(p.clubName)}</div>
+                </div>
+                <span class="text-[10px] font-black text-amber-300 shrink-0">${p.ovr}</span>
+            </div>`).join('');
+    }
+    document.getElementById('season-awards-modal')?.classList.remove('hidden');
+}
+
+function closeSeasonAwardsModal() {
+    document.getElementById('season-awards-modal')?.classList.add('hidden');
+}
+
+// --- MANAGER REPUTATION & GLOBAL JOB OFFERS ACROSS ALL 30 LEAGUES (JOURNEYMAN CAREER) ---
+
+function updateManagerReputation(delta) {
+    if (typeof LEAGUE_CAREER.managerRep !== 'number') LEAGUE_CAREER.managerRep = 68;
+    LEAGUE_CAREER.managerRep = Math.max(45, Math.min(99, Math.round(LEAGUE_CAREER.managerRep + delta)));
+}
+
+function generateManagerJobApproaches() {
+    const rep = LEAGUE_CAREER.managerRep || 68;
+    const approaches = [];
+    // Find clubs across ALL 30 leagues whose OVR is near or slightly above current Manager Rep!
+    const allClubs = [];
+    CLUB_LEAGUES.forEach(lg => {
+        (CLUB_LEAGUE_TEAM_INDICES[lg.id] || []).forEach(tIdx => {
+            if (tIdx === LEAGUE_CAREER.userTeamIdx) return;
+            const tm = TEAMS[tIdx];
+            if (!tm) return;
+            if (tm.ovr <= rep + 4 && tm.ovr >= Math.max(68, rep - 8)) {
+                allClubs.push({ leagueId: lg.id, leagueName: lg.name, country: lg.country, teamIdx: tIdx, clubName: tm.name, ovr: tm.ovr });
+            }
+        });
+    });
+    allClubs.sort((a, b) => b.ovr - a.ovr);
+    // Prioritize giants & different leagues for exciting Journeyman approaches!
+    const diffLeague = allClubs.filter(c => c.leagueId !== LEAGUE_CAREER.leagueId);
+    const pool = diffLeague.length >= 3 ? diffLeague : allClubs;
+    const picks = [];
+    const seenLg = new Set();
+    for (const c of pool) {
+        if (picks.length >= 3) break;
+        if (!seenLg.has(c.leagueId) || picks.length >= 2) {
+            seenLg.add(c.leagueId);
+            picks.push(c);
+        }
+    }
+    LEAGUE_CAREER.jobApproaches = picks;
+    return picks;
+}
+
+function openManagerJobsModal() {
+    ensureV80SeasonState();
+    generateManagerJobApproaches();
+    const lgSel = document.getElementById('jobs-league-filter');
+    if (lgSel && lgSel.options.length <= 1) {
+        lgSel.innerHTML = `<option value="ALL">All 30 Leagues</option>` + CLUB_LEAGUES.map(lg => `<option value="${lg.id}">${lg.country} — ${lg.name}</option>`).join('');
+    }
+    renderManagerJobsModal();
+    document.getElementById('season-jobs-modal')?.classList.remove('hidden');
+}
+
+function closeManagerJobsModal() {
+    document.getElementById('season-jobs-modal')?.classList.add('hidden');
+}
+
+function renderManagerJobsModal() {
+    const rep = LEAGUE_CAREER.managerRep || 68;
+    const badge = document.getElementById('jobs-mgr-rep-badge');
+    if (badge) badge.textContent = `⭐ MANAGER REP: ${rep} / 99`;
+
+    const histEl = document.getElementById('jobs-history-strip');
+    if (histEl) {
+        const clubs = LEAGUE_CAREER.careerClubs || [];
+        histEl.innerHTML = `🧭 <b>Journeyman Career:</b> ${clubs.map(c => `${escapeHtml(c.clubName)} (${c.seasons}s)`).join(' → ')} • <b>Total Titles:</b> ${LEAGUE_CAREER.titlesWon || 0}`;
+    }
+
+    const appEl = document.getElementById('jobs-approaches-section');
+    const apps = LEAGUE_CAREER.jobApproaches || [];
+    if (appEl) {
+        appEl.innerHTML = apps.length ? `
+            <div class="text-[10px] font-black uppercase tracking-wider text-amber-300">⭐ Direct Headhunting Approaches (Clubs Want You!)</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                ${apps.map(a => {
+                    const tm = TEAMS[a.teamIdx];
+                    return `<div class="p-3 rounded-2xl bg-gradient-to-br from-indigo-950/90 to-slate-900 border border-indigo-400/55 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <div class="w-9 h-9 shrink-0">${tm ? renderClubCrestSVG(tm, 36, 36) : ''}</div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-black text-white truncate">${escapeHtml(a.clubName)}</div>
+                                <div class="text-[10px] font-bold text-indigo-300 truncate">${escapeHtml(a.leagueName)} • OVR ${a.ovr}</div>
+                            </div>
+                        </div>
+                        <button onclick="acceptManagerJobOffer('${a.leagueId}', ${a.teamIdx})" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-400 text-slate-950 text-[10px] font-black uppercase shrink-0">Accept ▶</button>
+                    </div>`;
+                }).join('')}
+            </div>` : '';
+    }
+
+    const q = (document.getElementById('jobs-search-input')?.value || '').trim().toLowerCase();
+    const lgFilter = document.getElementById('jobs-league-filter')?.value || 'ALL';
+    const openList = [];
+    CLUB_LEAGUES.forEach(lg => {
+        if (lgFilter !== 'ALL' && lg.id !== lgFilter) return;
+        (CLUB_LEAGUE_TEAM_INDICES[lg.id] || []).forEach(tIdx => {
+            if (tIdx === LEAGUE_CAREER.userTeamIdx) return;
+            const tm = TEAMS[tIdx];
+            if (!tm) return;
+            if (q && !tm.name.toLowerCase().includes(q) && !lg.name.toLowerCase().includes(q) && !lg.country.toLowerCase().includes(q)) return;
+            openList.push({ leagueId: lg.id, leagueName: lg.name, country: lg.country, teamIdx: tIdx, clubName: tm.name, ovr: tm.ovr });
+        });
+    });
+    openList.sort((a, b) => b.ovr - a.ovr);
+
+    const grid = document.getElementById('jobs-open-grid');
+    if (grid) {
+        grid.innerHTML = openList.slice(0, 42).map(j => {
+            const reqRep = Math.max(50, j.ovr - 5);
+            const eligible = rep >= reqRep;
+            const tm = TEAMS[j.teamIdx];
+            return `<div class="p-2.5 rounded-xl bg-slate-900/95 border ${eligible ? 'border-slate-700' : 'border-slate-800 opacity-75'} flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-7 h-7 shrink-0">${tm ? renderClubCrestSVG(tm, 28, 28) : ''}</div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-black text-white truncate">${escapeHtml(j.clubName)} <span class="text-amber-300">(${j.ovr})</span></div>
+                        <div class="text-[9px] font-bold text-slate-400 truncate">${escapeHtml(j.leagueName)}</div>
+                    </div>
+                </div>
+                <button ${eligible ? '' : 'disabled'} onclick="acceptManagerJobOffer('${j.leagueId}', ${j.teamIdx})" class="btn-arcade px-2.5 py-1.5 rounded-lg text-[9px] font-black uppercase shrink-0 ${eligible ? 'bg-indigo-500 hover:bg-indigo-400 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">
+                    ${eligible ? 'Join ▶' : `🔒 Rep ${reqRep}+`}
+                </button>
+            </div>`;
+        }).join('') || `<div class="col-span-full text-center py-6 text-xs text-slate-400">No clubs match your filter.</div>`;
+    }
+}
+
+function acceptManagerJobOffer(newLeagueId, newTeamIdx) {
+    const tm = TEAMS[newTeamIdx];
+    const lg = CLUB_LEAGUE_MAP[newLeagueId];
+    if (!tm || !lg) return;
+    closeManagerJobsModal();
+    // Preserve Journeyman Manager Rep, Titles Won, Season History & Career Club Trail!
+    const savedRep = LEAGUE_CAREER.managerRep || 70;
+    const savedTitles = LEAGUE_CAREER.titlesWon || 0;
+    const savedClubs = (LEAGUE_CAREER.careerClubs || []).slice();
+    const savedHistory = (LEAGUE_CAREER.seasonHistory || []).slice();
+    const savedSeason = (LEAGUE_CAREER.season || 1);
+
+    LEAGUE_CAREER.savedLineup = cloneTeamDefaultSquad(newTeamIdx);
+    LEAGUE_CAREER.budget = Math.round(Math.max(22, Math.min(110, 22 + Math.max(0, (tm.ovr || 75) - 68) * 4.2)));
+    LEAGUE_CAREER.facilities = { stadiumLevel: tm.ovr >= 86 ? 3 : (tm.ovr >= 80 ? 2 : 1), medicalLevel: tm.ovr >= 85 ? 2 : 1 };
+    LEAGUE_CAREER.nextSeasonEuroType = determineSeasonEuroType(newLeagueId, newTeamIdx, false);
+    LEAGUE_CAREER.season = savedSeason; // initLeagueSeason increments by +1
+    initLeagueSeason(newLeagueId, newTeamIdx, LEAGUE_CAREER.roundsType || 'SINGLE', true);
+    LEAGUE_CAREER.managerRep = savedRep;
+    LEAGUE_CAREER.titlesWon = savedTitles;
+    LEAGUE_CAREER.seasonHistory = savedHistory;
+    // Update careerClubs cleanly
+    LEAGUE_CAREER.careerClubs = [...savedClubs, { leagueId: newLeagueId, teamIdx: newTeamIdx, clubName: tm.name, seasons: 1, titles: 0 }];
+    LEAGUE_CAREER.lastAutoSyncKey = '';
+    saveCurrentLeague();
+    renderLeagueHubUI();
+    openSeasonSponsorModal();
+    showEventBanner(`🌍 NEW CHAPTER! Appointed Manager of ${tm.name} (${lg.name})!`, 3.8);
 }
 
 // --- SPONSOR PICKER, INTERACTIVE 5-STEP TUTORIAL & BOARD SACKING MODALS ---
@@ -21321,6 +22186,7 @@ function updateBoardConfidence(delta) {
     if (LEAGUE_CAREER.board.confidence < 25 && !LEAGUE_CAREER.board.ultimatumShown && LEAGUE_CAREER.board.confidence >= 10) {
         LEAGUE_CAREER.board.ultimatumShown = true;
         showEventBanner('⚠️ BOARD ULTIMATUM! Confidence below 25% — win matches or face the sack!', 3.8);
+        addInboxMessage('BOARD', '⚠️ Board Ultimatum: Results Must Improve!', `The club board is alarmed — confidence has dropped to ${LEAGUE_CAREER.board.confidence}%. Win upcoming matches or you will be sacked below 10%!`, 'OPEN_SQUAD', {});
     }
 }
 
@@ -21353,6 +22219,13 @@ function maybeGenerateRivalBid() {
         pos: pick.p.pos,
         offer
     };
+    addInboxMessage(
+        'BID',
+        `📩 Rival Transfer Bid: ${buyerName} Offer €${offer.toFixed(1)}M for ${pick.p.name}`,
+        `${buyerName} have lodged a formal €${offer.toFixed(1)}M bid for ${pick.p.name} (${pick.p.ovr} ${pick.p.pos}). Accept to boost club cash or Reject to keep your star!`,
+        'RIVAL_BID',
+        { playerName: pick.p.name, offer }
+    );
 }
 
 function respondToRivalBid(accept) {
@@ -21361,7 +22234,8 @@ function respondToRivalBid(accept) {
     if (accept) {
         const snap = LEAGUE_CAREER.savedLineup;
         if (snap && snap.roster && snap.roster[bid.slotIdx] && snap.roster[bid.slotIdx].name === bid.playerName && snap.bench && snap.bench.length > 0) {
-            const replacement = snap.bench.shift();
+            const repIdx = pickBestPositionalReplacement(bid.slotIdx, bid.pos, snap.bench, false);
+            const replacement = snap.bench.splice(repIdx !== -1 ? repIdx : 0, 1)[0];
             snap.roster[bid.slotIdx] = { ...replacement };
             LEAGUE_CAREER.budget = Math.round(((LEAGUE_CAREER.budget || 0) + bid.offer) * 10) / 10;
             LEAGUE_CAREER.finances.monthlyWages = calcSquadMonthlyWages(snap);
@@ -21386,10 +22260,12 @@ function processMonthlyWagesAndFFP(newMonth) {
     const mName = SEASON_MONTH_FULL[newMonth - 1] || `Month ${newMonth}`;
     addFinanceLedger(`${mName} Squad Wages Paid`, -wages, 'WAGES');
 
-    // Refresh Free Agents every month & Loans when entering January
+    // Refresh Free Agents every month & Loans/Bargains/Negotiation locks when entering January
     LEAGUE_CAREER.freeAgentsPool = generateFreeAgentsPool(newMonth, LEAGUE_CAREER.season || 1);
     if (newMonth === 6) {
+        LEAGUE_CAREER.negotiationBlocked = {};
         LEAGUE_CAREER.loansPool = generateLoansPool(newMonth, LEAGUE_CAREER.season || 1);
+        LEAGUE_CAREER.bargainsPool = generateTransferBargainsPool(newMonth, LEAGUE_CAREER.season || 1);
         maybeGenerateRivalBid();
         showEventBanner(`❄️ JANUARY TRANSFER WINDOW OPEN! Monthly wages -€${wages.toFixed(1)}M deducted.`, 3.8);
     } else {
@@ -21397,6 +22273,9 @@ function processMonthlyWagesAndFFP(newMonth) {
         if (!isTransferWindowOpen()) LEAGUE_CAREER.pendingBid = null;
         showEventBanner(`📅 ${mName.toUpperCase()} • Squad Wages Paid: -€${wages.toFixed(1)}M`, 3.0);
     }
+
+    // V9.0: Monthly Contract Poaching Alerts, Scout Bargain Discoveries & Job Approaches!
+    checkMonthlyContractsAndScoutInbox(newMonth);
 
     // FFP Debt Enforcement
     if (LEAGUE_CAREER.budget < 0) {
@@ -21411,6 +22290,9 @@ function processMonthlyWagesAndFFP(newMonth) {
             }
             updateBoardConfidence(-10);
             showEventBanner('🚨 FFP SANCTION! Debt below -€10M → -3 LEAGUE POINTS DEDUCTED & Transfer Embargo!', 4.5);
+            addInboxMessage('BOARD', '🚨 FFP Sanction: -3 League Points & Embargo!', 'Club finances fell below -€10M. The league deducted 3 points and imposed a Transfer Embargo until debt is cleared!', 'OPEN_TRANSFERS', {});
+        } else {
+            addInboxMessage('BOARD', '⚠️ FFP Warning: Club in Financial Debt', `Club cash is €${LEAGUE_CAREER.budget.toFixed(1)}M. Sell players or win matches to clear debt and lift the transfer embargo!`, 'OPEN_TRANSFERS', {});
         }
     } else {
         LEAGUE_CAREER.finances.ffpEmbargo = false;
@@ -21542,7 +22424,7 @@ function updateSeasonSquadAfterMatch(userGoals, oppGoals, wasPlayed3D, isDerby) 
     const lost = userGoals < oppGoals;
     const alerts = [];
 
-    // 1. Recover sitting players (bench + injured/suspended players decrement timers)
+    // 1. Recover sitting players (bench + injured/suspended players decrement timers) & track bench complaints
     const starterNames = new Set((snap.roster || []).map(p => p.name));
     Object.keys(LEAGUE_CAREER.squadMeta).forEach(name => {
         const m = LEAGUE_CAREER.squadMeta[name];
@@ -21552,14 +22434,32 @@ function updateSeasonSquadAfterMatch(userGoals, oppGoals, wasPlayed3D, isDerby) 
             m.fitness = Math.min(100, Math.round((m.fitness || 80) + 24 + med.recoveryBonus));
         }
     });
+    (snap.bench || []).forEach(b => {
+        if (!b) return;
+        const bm = getSeasonPlayerMeta(b);
+        if (bm.injuredMatches === 0 && bm.suspendedMatches === 0 && (b.ovr || 70) >= 78) {
+            bm.benchedStreak = (bm.benchedStreak || 0) + 1;
+            if (bm.benchedStreak === 3) {
+                addInboxMessage(
+                    'COMPLAINT',
+                    `😤 Playing Time Complaint: ${b.name} (${b.ovr} ${b.pos})`,
+                    `${b.name} is frustrated after sitting on the bench for 3 straight matches. Promise upcoming starts to restore morale or tell him to earn his place.`,
+                    'PLAYER_COMPLAINT',
+                    { playerName: b.name }
+                );
+            }
+        }
+    });
 
     // 2. Process starters (fatigue, injuries, cards/suspensions, form & morale)
     const pitchByName = {};
     if (wasPlayed3D && Array.isArray(players)) {
         players.filter(p => p.teamIdx === 0).forEach(p => { pitchByName[p.data.name] = p; });
     }
+    const injuredNow = [];
     (snap.roster || []).forEach((p, idx) => {
         const m = getSeasonPlayerMeta(p);
+        m.benchedStreak = 0;
         const preFit = m.fitness || 100;
         m.matchesPlayed = (m.matchesPlayed || 0) + 1;
         // Fatigue drain (GK loses much less)
@@ -21604,6 +22504,7 @@ function updateSeasonSquadAfterMatch(userGoals, oppGoals, wasPlayed3D, isDerby) 
             if (Math.random() < effChance) {
                 m.injuredMatches = 1 + Math.floor(Math.random() * 3); // 1-3 matches
                 alerts.push(`🏥 ${p.name} injured (${m.injuredMatches}g)`);
+                injuredNow.push(`${p.name} (${p.pos}, out ${m.injuredMatches} matches)`);
             }
         }
 
@@ -21614,6 +22515,20 @@ function updateSeasonSquadAfterMatch(userGoals, oppGoals, wasPlayed3D, isDerby) 
         else if (lost && Math.random() < 0.52) m.form = Math.max(-2, (m.form || 0) - 1);
         else if (Math.random() < 0.25 && m.form !== 0) m.form += (m.form > 0 ? -1 : 1);
     });
+
+    if (injuredNow.length) {
+        addInboxMessage(
+            'INJURY',
+            `🏥 Medical Update: ${injuredNow[0]}`,
+            `Club physios report: ${injuredNow.join(' • ')}. Rotate your Starting XI or upgrade your Medical Center to cut recovery times.`,
+            'OPEN_SQUAD',
+            {}
+        );
+    }
+
+    // V9.0: Live Manager Reputation ripple on big wins / derby shocks
+    if (won && (isDerby || (userGoals - oppGoals >= 3))) updateManagerReputation(1);
+    else if (lost && (isDerby || (oppGoals - userGoals >= 3))) updateManagerReputation(-1);
 
     if (alerts.length) {
         showEventBanner(`📋 SQUAD NEWS: ${alerts.slice(0, 2).join(' • ')}`, 3.6);
@@ -22004,6 +22919,47 @@ function finishLeagueSeason(championIdx) {
         saveActiveCareerStats();
         evaluateCareerAchievements(false);
     }
+
+    // V9.0: Manager Reputation Boosts, Journeyman Club History, Season Awards Ceremony & Global Job Offers!
+    const myOvr = TEAMS[u]?.ovr || 78;
+    const totalTeams = Math.max(4, LEAGUE_CAREER.standings.length || 12);
+    let repDelta = 0;
+    let clubTrophiesAdded = 0;
+    if (wonLeague) { repDelta += (myOvr <= 80 ? 8 : 6); clubTrophiesAdded++; }
+    else if (userPos <= 4 && myOvr <= 80) repDelta += 4;
+    else if (userPos <= 4) repDelta += 2;
+    else if (userPos > Math.ceil(totalTeams * 0.65)) repDelta -= 3;
+    if (wonCup) { repDelta += 4; clubTrophiesAdded++; }
+    if (wonEuro) { repDelta += (LEAGUE_CAREER.seasonEuro?.type === 'UCL' ? 9 : 6); clubTrophiesAdded++; }
+    if (repDelta !== 0) updateManagerReputation(repDelta);
+
+    if (Array.isArray(LEAGUE_CAREER.careerClubs) && LEAGUE_CAREER.careerClubs.length) {
+        const curClub = LEAGUE_CAREER.careerClubs[LEAGUE_CAREER.careerClubs.length - 1];
+        curClub.titles = (curClub.titles || 0) + clubTrophiesAdded;
+    }
+
+    const awards = computeSeasonAwards();
+    LEAGUE_CAREER.awardsShown = false;
+    if (awards) {
+        addInboxMessage(
+            'AWARDS',
+            `🏅 Season ${LEAGUE_CAREER.season || 1} Awards Ceremony Results!`,
+            `MVP: ${awards.mvp?.name || 'Star'} (${awards.mvp?.clubName || ''}) • Golden Boot: ${awards.goldenBoot?.name || 'Striker'} (${awards.goldenBoot?.goals || 0}g) • Manager of the Year: ${awards.manager?.name || 'Manager'}. Open the gala to view the Best XI!`,
+            'OPEN_AWARDS',
+            {}
+        );
+    }
+    const jobOffers = generateManagerJobApproaches();
+    if (jobOffers.length) {
+        addInboxMessage(
+            'JOB',
+            `🌍 ${jobOffers.length} Club${jobOffers.length > 1 ? 's' : ''} Want You As Manager!`,
+            `${jobOffers.map(o => `${o.clubName} (${o.leagueName})`).join(', ')} have approached you after Season ${LEAGUE_CAREER.season || 1}. Accept an offer to continue your Journeyman career in a new league!`,
+            'OPEN_JOBS',
+            {}
+        );
+    }
+
     saveCurrentLeague();
 }
 
@@ -22121,12 +23077,16 @@ function renderTransferMarketModal() {
         }
     }
 
-    ['BUY', 'LOANS', 'FREE', 'SELL', 'YOUTH'].forEach(t => {
+    ['BUY', 'BARGAINS', 'LOANS', 'FREE', 'SELL', 'YOUTH'].forEach(t => {
         const b = document.getElementById(`tmkt-tab-${t}`);
         if (!b) return;
-        b.className = (_transferTab === t)
-            ? 'btn-arcade px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black uppercase shadow'
+        const activeStyle = (t === 'BARGAINS')
+            ? 'btn-arcade px-3 py-2 rounded-xl bg-orange-400 text-slate-950 text-xs font-black uppercase shadow'
+            : 'btn-arcade px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black uppercase shadow';
+        const idleStyle = (t === 'BARGAINS')
+            ? 'btn-arcade px-3 py-2 rounded-xl bg-slate-800 text-orange-300 text-xs font-black uppercase border border-orange-400/35'
             : 'btn-arcade px-3 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-black uppercase border border-slate-700';
+        b.className = (_transferTab === t) ? activeStyle : idleStyle;
     });
 
     const filtersBar = document.getElementById('tmkt-search-wrap');
@@ -22142,7 +23102,7 @@ function renderTransferMarketModal() {
             body.innerHTML = `<div class="col-span-full p-8 rounded-2xl bg-slate-900/90 border border-amber-400/35 text-center space-y-2.5">
                 <div class="text-3xl">${embargo ? '🚨' : '🔒'}</div>
                 <div class="text-base font-black text-white uppercase">${embargo ? 'FFP Transfer Embargo Active' : 'Permanent Transfers Closed'}</div>
-                <div class="text-xs font-bold text-slate-400 max-w-md mx-auto">${embargo ? 'Your club is in financial debt (< €0M). Sell squad players or earn match revenue to lift the embargo!' : 'You can only buy players from other clubs during the August (Summer), January (Winter), or Pre-Season windows.'}</div>
+                <div class="text-xs font-bold text-slate-400 max-w-md mx-auto">${embargo ? 'Your club is in financial debt (< €0M). Sell squad players or earn match revenue to lift the embargo!' : 'You can only negotiate permanent transfers during the August (Summer), January (Winter), or Pre-Season windows.'}</div>
                 <button onclick="setTransferMarketTab('FREE')" class="btn-arcade px-4 py-2 rounded-xl bg-lime-400 text-slate-950 text-xs font-black uppercase">🆓 Browse Free Agents (€0M) ▶</button>
             </div>`;
             return;
@@ -22150,6 +23110,7 @@ function renderTransferMarketModal() {
         const q = (document.getElementById('tmkt-search-input')?.value || '').trim().toLowerCase();
         const posFilter = document.getElementById('tmkt-pos-filter')?.value || 'ALL';
         const ownedNames = new Set([...(snap.roster || []), ...(snap.bench || [])].map(p => p.name));
+        const blockedMap = LEAGUE_CAREER.negotiationBlocked || {};
         const candidates = [];
         for (let tIdx = 0; tIdx < TEAMS.length; tIdx++) {
             const tm = TEAMS[tIdx];
@@ -22177,11 +23138,17 @@ function renderTransferMarketModal() {
         }
         body.innerHTML = shown.map(c => {
             const repBlocked = c.player.ovr > (clubRep + 9);
-            const canAfford = !repBlocked && (LEAGUE_CAREER.budget || 0) >= c.fee;
+            const walkedAway = !!blockedMap[c.player.name];
+            const canNegotiate = !repBlocked && !walkedAway;
             const safeName = c.player.name.replace(/'/g, "\\'");
-            const btnLabel = repBlocked ? `🔒 Rep ${c.player.ovr - 9}+` : `€${c.fee}M Buy`;
+            const btnLabel = walkedAway ? '🚫 Walked Away' : (repBlocked ? `🔒 Rep ${c.player.ovr - 9}+` : `🤝 €${c.fee}M`);
+            const btnCls = canNegotiate
+                ? 'bg-emerald-500 text-slate-950 hover:brightness-110'
+                : (walkedAway
+                    ? 'bg-rose-950/75 text-rose-300 border border-rose-500/40 cursor-not-allowed'
+                    : 'bg-purple-950/70 text-purple-300 border border-purple-500/40 cursor-not-allowed');
             return `
-            <div class="p-3 rounded-xl bg-slate-900/95 border ${repBlocked ? 'border-purple-500/30 opacity-80' : 'border-slate-800'} flex items-center justify-between gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-900/95 border ${repBlocked || walkedAway ? 'border-slate-800/80 opacity-80' : 'border-slate-800'} flex items-center justify-between gap-2.5">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <span class="px-2 py-0.5 rounded-md border text-[10px] font-black w-10 text-center shrink-0 ${getPosBadgeClass(c.player.pos)}">${c.player.pos}</span>
                     <div class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 text-amber-300 font-black text-xs flex items-center justify-center shrink-0">${c.player.ovr}</div>
@@ -22190,7 +23157,49 @@ function renderTransferMarketModal() {
                         <div class="text-[10px] font-bold text-slate-400">PAC ${c.player.pac} • SHO ${c.player.sho} • PAS ${c.player.pas || 75} • <span class="text-rose-300">€${c.wage.toFixed(2)}M/mo</span></div>
                     </div>
                 </div>
-                <button ${canAfford ? '' : 'disabled'} title="${repBlocked ? 'Player refuses — win trophies & reach Europe to boost Club Reputation!' : ''}" onclick="buyTransferPlayer(${c.teamIdx}, '${safeName}')" class="btn-arcade px-3 py-2 rounded-xl text-[10px] font-black uppercase shrink-0 ${canAfford ? 'bg-emerald-500 text-slate-950 hover:brightness-110' : (repBlocked ? 'bg-purple-950/70 text-purple-300 border border-purple-500/40 cursor-not-allowed' : 'bg-slate-800 text-slate-500 cursor-not-allowed')}">
+                <button ${canNegotiate ? '' : 'disabled'} title="${walkedAway ? 'Selling club ended talks for this transfer window' : (repBlocked ? 'Player refuses — win trophies & reach Europe to boost Club Reputation!' : 'Open interactive transfer talks (cash + player swap deals!)')}" onclick="openTransferNegotiationModal(${c.teamIdx}, '${safeName}', false, -1)" class="btn-arcade px-3 py-2 rounded-xl text-[10px] font-black uppercase shrink-0 ${btnCls}">
+                    ${btnLabel}
+                </button>
+            </div>`;
+        }).join('');
+    } else if (_transferTab === 'BARGAINS') {
+        if (!winInfo.open || embargo) {
+            body.innerHTML = `<div class="col-span-full p-8 rounded-2xl bg-slate-900/90 border border-orange-400/35 text-center space-y-2.5">
+                <div class="text-3xl">${embargo ? '🚨' : '🔒'}</div>
+                <div class="text-base font-black text-white uppercase">${embargo ? 'Bargains Frozen (FFP Embargo)' : 'Transfer-Listed Bargains Closed'}</div>
+                <div class="text-xs font-bold text-slate-400 max-w-md mx-auto">Discounted transfer-listed players can be signed during the August, January, or Pre-Season windows!</div>
+            </div>`;
+            return;
+        }
+        if (!Array.isArray(LEAGUE_CAREER.bargainsPool) || !LEAGUE_CAREER.bargainsPool.length) {
+            LEAGUE_CAREER.bargainsPool = generateTransferBargainsPool(LEAGUE_CAREER.month || 1, LEAGUE_CAREER.season || 1);
+        }
+        const bargains = LEAGUE_CAREER.bargainsPool || [];
+        const blockedMap = LEAGUE_CAREER.negotiationBlocked || {};
+        body.innerHTML = `<div class="col-span-full px-3 py-2 rounded-xl bg-orange-500/15 border border-orange-400/40 text-[11px] font-bold text-orange-200">
+            🏷️ <b>Transfer-Listed Bargains (25%–40% OFF!):</b> Unhappy or surplus stars listed by rival clubs at steep discounts — negotiate even lower or include a Player Swap!
+        </div>` + bargains.map((bg, idx) => {
+            const walkedAway = !!blockedMap[bg.player.name];
+            const repBlocked = bg.player.ovr > (clubRep + 11); // Bargains are slightly more willing to join!
+            const canNeg = !bg.signed && !walkedAway && !repBlocked;
+            const safeName = bg.player.name.replace(/'/g, "\\'");
+            const btnLabel = bg.signed ? '✅ Signed' : (walkedAway ? '🚫 Walked Away' : (repBlocked ? `🔒 Rep ${bg.player.ovr - 11}+` : `🤝 €${bg.saleFee}M`));
+            return `
+            <div class="p-3 rounded-xl bg-slate-900/95 border border-orange-500/35 flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="px-2 py-0.5 rounded-md border text-[10px] font-black w-10 text-center shrink-0 ${getPosBadgeClass(bg.player.pos)}">${bg.player.pos}</span>
+                    <div class="w-8 h-8 rounded-lg bg-orange-500/20 border border-orange-400/45 text-orange-200 font-black text-xs flex items-center justify-center shrink-0">${bg.player.ovr}</div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-black text-white truncate">${escapeHtml(bg.player.name)} <span class="text-[10px] text-orange-300 font-bold">• ${escapeHtml(bg.club)}</span></div>
+                        <div class="text-[10px] font-bold text-slate-400 flex items-center gap-1.5 flex-wrap">
+                            <span class="px-1.5 py-0.2 rounded bg-orange-500/20 text-orange-300 font-black">-${bg.discountPct}% OFF</span>
+                            <span class="line-through text-slate-500">€${bg.origFee}M</span>
+                            <span class="text-emerald-300 font-black">€${bg.saleFee}M</span>
+                            <span class="text-slate-400">• ${escapeHtml(bg.reason)}</span>
+                        </div>
+                    </div>
+                </div>
+                <button ${canNeg ? '' : 'disabled'} onclick="openTransferNegotiationModal(${bg.teamIdx}, '${safeName}', true, ${idx})" class="btn-arcade px-3 py-2 rounded-xl text-[10px] font-black uppercase shrink-0 ${canNeg ? 'bg-gradient-to-r from-orange-400 to-amber-300 text-slate-950 hover:brightness-110' : 'bg-slate-800 text-slate-400 cursor-not-allowed'}">
                     ${btnLabel}
                 </button>
             </div>`;
@@ -22397,7 +23406,7 @@ function processOffSeasonSquadEvolution() {
     const snap = LEAGUE_CAREER.savedLineup;
     if (!snap) return null;
     const med = MEDICAL_UPGRADES[(LEAGUE_CAREER.facilities?.medicalLevel || 1) - 1] || MEDICAL_UPGRADES[0];
-    const grown = [], declined = [], retired = [], loansEnded = [];
+    const grown = [], declined = [], retired = [], loansEnded = [], expiredFree = [];
 
     const evolveList = (arr, isRoster) => {
         for (let i = arr.length - 1; i >= 0; i--) {
@@ -22413,14 +23422,28 @@ function processOffSeasonSquadEvolution() {
                 } else if (!isRoster) {
                     arr.splice(i, 1);
                 } else {
-                    // Replace with academy reserve so XI stays 11
                     arr[i] = { name: `A. Reserve ${i + 1}`, pos: p.pos, num: 45 + i, ovr: 68, pac: 70, sho: 66, pas: 68, def: 66 };
                 }
                 continue;
             }
-            // 2. Age +1
+            // 2. V9.0 Contract Expiry Countdown & Rival €0M Poaching!
+            m.contractYears = (typeof m.contractYears === 'number' ? m.contractYears : 2) - 1;
+            if (m.contractYears <= 0) {
+                const dest = m.poachedBy ? ` → ${m.poachedBy} (€0M)` : ' (Free €0M)';
+                expiredFree.push(`${p.name}${dest}`);
+                if (isRoster && snap.bench && snap.bench.length > 0) {
+                    const repIdx = pickBestPositionalReplacement(i, p.pos, snap.bench, false);
+                    arr[i] = snap.bench.splice(repIdx !== -1 ? repIdx : 0, 1)[0];
+                } else if (!isRoster) {
+                    arr.splice(i, 1);
+                } else {
+                    arr[i] = { name: `A. Graduate ${i + 1}`, pos: p.pos, num: 40 + i, ovr: 70, pac: 72, sho: 68, pas: 70, def: 68 };
+                }
+                continue;
+            }
+            // 3. Age +1
             m.age = (m.age || 25) + 1;
-            // 3. Youngster Growth (age <= 23) boosted by Medical/Training level!
+            // 4. Youngster Growth (age <= 23) boosted by Medical/Training level!
             if (m.age <= 23 && p.ovr < 93) {
                 const boost = 1 + (Math.random() < (0.45 + med.youthBonus * 0.6) ? 1 : 0) + (Math.random() < (0.15 + med.youthBonus * 0.5) ? 1 : 0) + (med.level >= 4 && Math.random() < 0.25 ? 1 : 0);
                 p.ovr = Math.min(95, p.ovr + boost);
@@ -22447,7 +23470,7 @@ function processOffSeasonSquadEvolution() {
     };
     evolveList(snap.bench || [], false);
     evolveList(snap.roster || [], true);
-    return { grown, declined, retired, loansEnded };
+    return { grown, declined, retired, loansEnded, expiredFree };
 }
 
 function startNextLeagueManagerSeason() {
@@ -22687,7 +23710,12 @@ const LIVE_SIM = {
     userBench: [],        // [ { data, subbedOff } ]
     oppXI: [],
     oppBench: [],
-    feed: []              // [ { min, icon, text, cls } ]
+    feed: [],             // [ { min, icon, text, cls } ]
+    pitchAnimId: null,
+    pitchDots: [],        // 22 animated dots { side, idx, x, y, tx, ty, num, isGK }
+    ball2D: { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, px: 0.5, py: 0.5, flashTimer: 0, flashText: '', flashColor: '#34d399' },
+    ballOwnerSide: 0,
+    lastPitchShiftTick: 0
 };
 
 const LSIM_FORMATIONS = {
@@ -22697,6 +23725,316 @@ const LSIM_FORMATIONS = {
     '3-5-2':   { att: 1.04, mid: 1.12, def: 0.96, wide: 1.04 },
     '5-3-2':   { att: 0.90, mid: 0.96, def: 1.16, wide: 0.94 }
 };
+
+// Normalized 2D top-down coordinates for Home (attacks Left -> Right; Away is mirrored 1 - x)
+const LSIM_2D_COORDS = {
+    '4-3-3': [
+        [0.06, 0.50],
+        [0.21, 0.16], [0.19, 0.38], [0.19, 0.62], [0.21, 0.84],
+        [0.36, 0.28], [0.34, 0.50], [0.36, 0.72],
+        [0.50, 0.18], [0.54, 0.50], [0.50, 0.82]
+    ],
+    '4-4-2': [
+        [0.06, 0.50],
+        [0.20, 0.16], [0.18, 0.38], [0.18, 0.62], [0.20, 0.84],
+        [0.37, 0.14], [0.35, 0.38], [0.35, 0.62], [0.37, 0.86],
+        [0.53, 0.37], [0.53, 0.63]
+    ],
+    '4-2-3-1': [
+        [0.06, 0.50],
+        [0.20, 0.16], [0.18, 0.38], [0.18, 0.62], [0.20, 0.84],
+        [0.32, 0.37], [0.32, 0.63],
+        [0.44, 0.18], [0.44, 0.50], [0.44, 0.82],
+        [0.55, 0.50]
+    ],
+    '3-5-2': [
+        [0.06, 0.50],
+        [0.19, 0.26], [0.18, 0.50], [0.19, 0.74],
+        [0.35, 0.12], [0.33, 0.34], [0.32, 0.50], [0.33, 0.66], [0.35, 0.88],
+        [0.53, 0.36], [0.53, 0.64]
+    ],
+    '5-3-2': [
+        [0.06, 0.50],
+        [0.21, 0.12], [0.17, 0.31], [0.16, 0.50], [0.17, 0.69], [0.21, 0.88],
+        [0.34, 0.28], [0.32, 0.50], [0.34, 0.72],
+        [0.50, 0.38], [0.50, 0.62]
+    ]
+};
+
+function stopLiveSim2DPitch() {
+    if (LIVE_SIM.pitchAnimId) {
+        cancelAnimationFrame(LIVE_SIM.pitchAnimId);
+        LIVE_SIM.pitchAnimId = null;
+    }
+}
+
+function getLiveSim2DTeamBaseCoords(side) {
+    const isUserSide = (side === (LIVE_SIM.userIsHome ? 0 : 1));
+    const formKey = isUserSide ? (LIVE_SIM.formation || '4-3-3') : '4-3-3';
+    return LSIM_2D_COORDS[formKey] || LSIM_2D_COORDS['4-3-3'];
+}
+
+function initLiveSim2DPitch() {
+    stopLiveSim2DPitch();
+    LIVE_SIM.pitchDots = [];
+    LIVE_SIM.ballOwnerSide = 0;
+    LIVE_SIM.ball2D = { x: 0.50, y: 0.50, tx: 0.50, ty: 0.50, px: 0.50, py: 0.50, flashTimer: 0, flashText: '', flashColor: '#34d399' };
+    for (let side = 0; side < 2; side++) {
+        const coords = getLiveSim2DTeamBaseCoords(side);
+        const xi = (side === (LIVE_SIM.userIsHome ? 0 : 1)) ? LIVE_SIM.userXI : LIVE_SIM.oppXI;
+        for (let i = 0; i < 11; i++) {
+            const c = coords[i] || [0.3, 0.5];
+            const bx = side === 0 ? c[0] : (1 - c[0]);
+            const by = side === 0 ? c[1] : (1 - c[1]);
+            const num = xi[i]?.data?.num || (i + 1);
+            LIVE_SIM.pitchDots.push({ side, idx: i, x: bx, y: by, tx: bx, ty: by, num, isGK: i === 0 });
+        }
+    }
+    updateLiveSim2DPitchTargets('KICKOFF', 0);
+    const loop = () => {
+        if (!LIVE_SIM.active) { LIVE_SIM.pitchAnimId = null; return; }
+        renderLiveSim2DPitchFrame();
+        LIVE_SIM.pitchAnimId = requestAnimationFrame(loop);
+    };
+    LIVE_SIM.pitchAnimId = requestAnimationFrame(loop);
+}
+
+function updateLiveSim2DPitchTargets(eventType = 'PLAY', attSide = 0) {
+    if (!LIVE_SIM.pitchDots || !LIVE_SIM.pitchDots.length) return;
+    const userSide = LIVE_SIM.userIsHome ? 0 : 1;
+    LIVE_SIM.ballOwnerSide = attSide;
+
+    // Update overlay tactical badge
+    const tagEl = document.getElementById('lsim-pitch-overlay-tag');
+    if (tagEl) {
+        const mentTxt = LIVE_SIM.mentality === 2 ? 'ATT' : (LIVE_SIM.mentality === 0 ? 'DEF' : 'BAL');
+        const activeOrds = Object.keys(LIVE_SIM.orders || {}).filter(k => LIVE_SIM.orders[k]);
+        tagEl.textContent = `⚪ 2D FM VIEW • ${LIVE_SIM.formation} • ${mentTxt}${activeOrds.length ? ' • ' + activeOrds.join('+') : ''}`;
+    }
+
+    // Attack surge shifts outfield units horizontally toward the defending goal
+    const phaseShift = (eventType === 'KICKOFF') ? 0
+        : (eventType === 'GOAL' || eventType === 'SAVE' || eventType === 'WOODWORK' || eventType === 'CHANCE')
+            ? (attSide === 0 ? 0.24 : -0.24)
+            : (attSide === 0 ? 0.11 : -0.11);
+
+    let passCandidates = [];
+    for (let dIdx = 0; dIdx < LIVE_SIM.pitchDots.length; dIdx++) {
+        const dot = LIVE_SIM.pitchDots[dIdx];
+        const coords = getLiveSim2DTeamBaseCoords(dot.side);
+        const c = coords[dot.idx] || [0.3, 0.5];
+        const xi = (dot.side === userSide) ? LIVE_SIM.userXI : LIVE_SIM.oppXI;
+        if (xi[dot.idx]?.data?.num) dot.num = xi[dot.idx].data.num;
+
+        let x = dot.side === 0 ? c[0] : (1 - c[0]);
+        let y = dot.side === 0 ? c[1] : (1 - c[1]);
+
+        if (!dot.isGK) {
+            // Apply live user tactical shape modifiers!
+            if (dot.side === userSide) {
+                const dir = (dot.side === 0) ? 1 : -1;
+                if (LIVE_SIM.mentality === 2) x += dir * 0.08;
+                else if (LIVE_SIM.mentality === 0) x -= dir * 0.07;
+                if (LIVE_SIM.orders.PRESS && dot.idx >= 5) x += dir * 0.07;
+                if (LIVE_SIM.orders.WASTE) x -= dir * 0.05;
+                if (LIVE_SIM.orders.COUNTER && dot.idx >= 8 && attSide === userSide) x += dir * 0.10;
+                if (LIVE_SIM.orders.WIDE) {
+                    const dy = y - 0.5;
+                    if (Math.abs(dy) > 0.10) y = Math.max(0.06, Math.min(0.94, 0.5 + dy * 1.28));
+                }
+            }
+            // Shift along with ball possession & organic micro-roaming
+            const jitterX = (Math.random() - 0.5) * 0.045;
+            const jitterY = (Math.random() - 0.5) * 0.065;
+            x = Math.max(0.10, Math.min(0.90, x + phaseShift + jitterX));
+            y = Math.max(0.07, Math.min(0.93, y + jitterY));
+            if (dot.side === attSide) passCandidates.push(dot);
+        } else {
+            // Goalkeeper steps slightly off line when team has possession
+            const gkBase = dot.side === 0 ? 0.055 : 0.945;
+            const gkStep = (dot.side === attSide) ? (dot.side === 0 ? 0.045 : -0.045) : 0;
+            x = gkBase + gkStep;
+            y = 0.50 + (Math.random() - 0.5) * 0.08;
+        }
+        dot.tx = x;
+        dot.ty = y;
+    }
+
+    // Move animated ball (passing between teammates or shooting at goal!)
+    const b = LIVE_SIM.ball2D;
+    b.px = b.x;
+    b.py = b.y;
+    const goalX = (attSide === 0) ? 0.975 : 0.025;
+    if (eventType === 'KICKOFF') {
+        b.tx = 0.50; b.ty = 0.50;
+    } else if (eventType === 'GOAL') {
+        b.tx = goalX;
+        b.ty = 0.44 + Math.random() * 0.12;
+        b.flashTimer = 75;
+        b.flashText = '⚽ GOAL!';
+        b.flashColor = (attSide === userSide) ? '#34d399' : '#fb7185';
+    } else if (eventType === 'SAVE') {
+        b.tx = (attSide === 0) ? 0.92 : 0.08;
+        b.ty = 0.42 + Math.random() * 0.16;
+        b.flashTimer = 50;
+        b.flashText = '🧤 SAVE!';
+        b.flashColor = '#38bdf8';
+    } else if (eventType === 'WOODWORK') {
+        b.tx = (attSide === 0) ? 0.955 : 0.045;
+        b.ty = Math.random() < 0.5 ? 0.36 : 0.64;
+        b.flashTimer = 50;
+        b.flashText = '💥 POST!';
+        b.flashColor = '#fbbf24';
+    } else if (eventType === 'CHANCE') {
+        b.tx = (attSide === 0) ? 0.91 : 0.09;
+        b.ty = 0.28 + Math.random() * 0.44;
+    } else if (passCandidates.length) {
+        const carrier = passCandidates[Math.floor(Math.random() * passCandidates.length)];
+        b.tx = carrier.tx + (attSide === 0 ? 0.018 : -0.018);
+        b.ty = carrier.ty;
+    }
+}
+
+function renderLiveSim2DPitchFrame() {
+    const canvas = document.getElementById('lsim-pitch-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const W = canvas.width, H = canvas.height;
+    const padX = 18, padY = 10;
+    const pw = W - padX * 2, ph = H - padY * 2;
+
+    // 1. Mowed emerald grass stripes
+    ctx.fillStyle = '#0f3d26';
+    ctx.fillRect(0, 0, W, H);
+    const stripes = 10;
+    const sw = pw / stripes;
+    for (let i = 0; i < stripes; i++) {
+        ctx.fillStyle = (i % 2 === 0) ? '#14532d' : '#166534';
+        ctx.fillRect(padX + i * sw, padY, sw + 0.5, ph);
+    }
+
+    // 2. Crisp white pitch markings
+    ctx.strokeStyle = 'rgba(255,255,255,0.62)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(padX, padY, pw, ph);
+    // Halfway line & center circle
+    ctx.beginPath();
+    ctx.moveTo(W / 2, padY);
+    ctx.lineTo(W / 2, padY + ph);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(W / 2, H / 2, ph * 0.16, 0, Math.PI * 2);
+    ctx.stroke();
+    // Penalty boxes & 6-yard boxes
+    const boxW = pw * 0.145, boxH = ph * 0.56;
+    const sixW = pw * 0.055, sixH = ph * 0.28;
+    ctx.strokeRect(padX, H / 2 - boxH / 2, boxW, boxH);
+    ctx.strokeRect(padX, H / 2 - sixH / 2, sixW, sixH);
+    ctx.strokeRect(padX + pw - boxW, H / 2 - boxH / 2, boxW, boxH);
+    ctx.strokeRect(padX + pw - sixW, H / 2 - sixH / 2, sixW, sixH);
+    // Goals
+    const goalH = ph * 0.22;
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.fillRect(padX - 8, H / 2 - goalH / 2, 8, goalH);
+    ctx.strokeRect(padX - 8, H / 2 - goalH / 2, 8, goalH);
+    ctx.fillRect(padX + pw, H / 2 - goalH / 2, 8, goalH);
+    ctx.strokeRect(padX + pw, H / 2 - goalH / 2, 8, goalH);
+
+    // 3. Smoothly lerp dots & ball (paused when phase HT/FT or speed 0, except flash fade)
+    const moving = (LIVE_SIM.speed !== 0 && LIVE_SIM.phase !== 'HT' && LIVE_SIM.phase !== 'FT');
+    const dotLerp = moving ? 0.095 : 0.04;
+    const ballLerp = moving ? 0.16 : 0.06;
+
+    const hTeam = TEAMS[LIVE_SIM.homeIdx] || {};
+    const aTeam = TEAMS[LIVE_SIM.awayIdx] || {};
+    const hFill = hTeam.c1 || '#10b981';
+    const hRing = hTeam.c2 || '#ffffff';
+    let aFill = aTeam.c1 || '#ef4444';
+    const aRing = aTeam.c2 || '#f8fafc';
+    if (aFill.toLowerCase() === hFill.toLowerCase()) aFill = (aTeam.c2 && aTeam.c2.toLowerCase() !== hFill.toLowerCase()) ? aTeam.c2 : '#f59e0b';
+
+    const userSide = LIVE_SIM.userIsHome ? 0 : 1;
+    for (let i = 0; i < LIVE_SIM.pitchDots.length; i++) {
+        const d = LIVE_SIM.pitchDots[i];
+        d.x += (d.tx - d.x) * dotLerp;
+        d.y += (d.ty - d.y) * dotLerp;
+        const xi = (d.side === userSide) ? LIVE_SIM.userXI : LIVE_SIM.oppXI;
+        if (xi[d.idx]?.redCard) continue; // Sent-off player leaves the pitch!
+
+        const cx = padX + d.x * pw;
+        const cy = padY + d.y * ph;
+        // Shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.35)';
+        ctx.beginPath();
+        ctx.arc(cx + 1.2, cy + 1.8, 7.2, 0, Math.PI * 2);
+        ctx.fill();
+        // Player dot
+        ctx.fillStyle = d.isGK ? '#facc15' : (d.side === 0 ? hFill : aFill);
+        ctx.beginPath();
+        ctx.arc(cx, cy, 7.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = (d.side === userSide) ? 2.0 : 1.4;
+        ctx.strokeStyle = d.isGK ? '#0f172a' : (d.side === 0 ? hRing : aRing);
+        ctx.stroke();
+        // Jersey number
+        ctx.fillStyle = d.isGK ? '#0f172a' : '#ffffff';
+        ctx.font = 'bold 8px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(d.num || (d.idx + 1)), cx, cy + 0.5);
+    }
+
+    // 4. Animated ball + subtle pass trail
+    const b = LIVE_SIM.ball2D;
+    b.x += (b.tx - b.x) * ballLerp;
+    b.y += (b.ty - b.y) * ballLerp;
+    const bx = padX + b.x * pw;
+    const by = padY + b.y * ph;
+    const pbx = padX + b.px * pw;
+    const pby = padY + b.py * ph;
+    const dist = Math.hypot(bx - pbx, by - pby);
+    if (dist > 4 && dist < 240) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(pbx, pby);
+        ctx.lineTo(bx, by);
+        ctx.stroke();
+        ctx.setLineDash([]);
+    }
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.beginPath();
+    ctx.arc(bx + 1, by + 1.5, 4.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(bx, by, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // 5. Event Flash Overlay (GOAL! / SAVE! / POST!)
+    if (b.flashTimer > 0) {
+        b.flashTimer--;
+        const alpha = Math.min(1, b.flashTimer / 18);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.78)';
+        ctx.fillRect(W / 2 - 74, H / 2 - 20, 148, 40);
+        ctx.strokeStyle = b.flashColor || '#34d399';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(W / 2 - 74, H / 2 - 20, 148, 40);
+        ctx.fillStyle = b.flashColor || '#34d399';
+        ctx.font = '900 16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(b.flashText, W / 2, H / 2 + 1);
+        ctx.restore();
+    }
+}
 
 function startLiveTacticalSim() {
     if (!LEAGUE_CAREER.active || LEAGUE_CAREER.stage === 'COMPLETED') return;
@@ -22764,6 +24102,7 @@ function startLiveTacticalSim() {
     document.getElementById('lsim-finish-btn')?.classList.add('hidden');
     document.getElementById('season-live-sim-modal')?.classList.remove('hidden');
     renderLiveSimUI();
+    initLiveSim2DPitch();
     scheduleLiveSimTimer();
     if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
 }
@@ -22792,6 +24131,7 @@ function setLiveSimFormation(formKey) {
     LIVE_SIM.formation = formKey;
     if (typeof SETTINGS !== 'undefined' && SETTINGS.formations) SETTINGS.formations[0] = formKey;
     addLiveSimEvent(LIVE_SIM.minute, '📋', `Tactical Switch: Your team shifts into a ${formKey} shape!`, 'bg-purple-500/15 border-purple-400/40 text-purple-200');
+    updateLiveSim2DPitchTargets('PLAY', LIVE_SIM.ballOwnerSide);
     renderLiveSimUI();
 }
 
@@ -22800,6 +24140,7 @@ function setLiveSimMentality(val) {
     LEAGUE_CAREER.savedTactics = val;
     const labels = ['🛡️ Defensive (Tight Block)', '⚖️ Balanced', '⚔️ Attacking (Push Forward)'];
     addLiveSimEvent(LIVE_SIM.minute, '🧭', `Mentality changed to ${labels[val] || 'Balanced'}.`, 'bg-sky-500/15 border-sky-400/35 text-sky-200');
+    updateLiveSim2DPitchTargets('PLAY', LIVE_SIM.ballOwnerSide);
     renderLiveSimUI();
 }
 
@@ -22811,6 +24152,7 @@ function toggleLiveSimOrder(key) {
     if (key === 'PRESS' && LIVE_SIM.orders.PRESS) LIVE_SIM.orders.WASTE = false;
     const names = { PRESS: '🔥 High Press', COUNTER: '⚡ Counter-Attack', WIDE: '🎯 Play Wide', WASTE: '⏱️ Waste Time' };
     addLiveSimEvent(LIVE_SIM.minute, '📢', `Touchline Order: ${names[key]} ${LIVE_SIM.orders[key] ? 'ACTIVATED' : 'OFF'}.`, 'bg-amber-500/15 border-amber-400/35 text-amber-200');
+    updateLiveSim2DPitchTargets('PLAY', LIVE_SIM.ballOwnerSide);
     renderLiveSimUI();
 }
 
@@ -22961,9 +24303,13 @@ function tickLiveSimMinute() {
     if (LIVE_SIM.orders.WASTE) eventChance *= 0.72;
     if (LIVE_SIM.orders.PRESS || LIVE_SIM.mentality === 2) eventChance *= 1.14;
 
+    let pitchEventType = 'PLAY';
+    let pitchAttSide = (Math.random() < hPossShare) ? 0 : 1;
+
     if (Math.random() < eventChance) {
         const homeAttacks = Math.random() < hPossShare;
         const attSide = homeAttacks ? 0 : 1;
+        pitchAttSide = attSide;
         const defSide = 1 - attSide;
         const attIsUser = (attSide === (LIVE_SIM.userIsHome ? 0 : 1));
         const attXI = attIsUser ? LIVE_SIM.userXI : LIVE_SIM.oppXI;
@@ -22997,6 +24343,7 @@ function tickLiveSimMinute() {
             const shotOutcome = Math.random();
             if (shotOutcome < quality) {
                 // GOAL!
+                pitchEventType = 'GOAL';
                 LIVE_SIM.shotsOn[attSide]++;
                 LIVE_SIM.score[attSide]++;
                 const assistTxt = (assister && assister.data.name !== striker.data.name) ? ` (Assist: ${assister.data.name})` : '';
@@ -23015,15 +24362,19 @@ function tickLiveSimMinute() {
                 );
                 if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
             } else if (shotOutcome < quality + 0.34) {
+                pitchEventType = 'SAVE';
                 LIVE_SIM.shotsOn[attSide]++;
                 addLiveSimEvent(LIVE_SIM.minute, '🧤', `BIG SAVE! ${striker.data.name} strikes powerfully, but ${gk?.data?.name || 'the goalkeeper'} tips it wide!`, 'bg-cyan-500/10 border-cyan-400/30 text-cyan-100');
             } else if (shotOutcome < quality + 0.44) {
+                pitchEventType = 'WOODWORK';
                 addLiveSimEvent(LIVE_SIM.minute, '💥', `WOODWORK! ${striker.data.name}'s ferocious strike rattles the crossbar!`, 'bg-amber-500/15 border-amber-400/35 text-amber-100');
             } else {
+                pitchEventType = 'CHANCE';
                 addLiveSimEvent(LIVE_SIM.minute, '🎯', `Close chance for ${attTeamName} — ${striker.data.name} drags a shot just past the post.`, 'bg-slate-900/80 border-slate-800 text-slate-300');
             }
         }
     }
+    updateLiveSim2DPitchTargets(pitchEventType, pitchAttSide);
 
     // 4. Half-Time / Full-Time / Extra-Time / Penalties transitions
     if (LIVE_SIM.phase === '1H' && LIVE_SIM.minute >= 45) {
@@ -23073,6 +24424,7 @@ function resumeLiveSimFromHalfTime() {
     document.getElementById('lsim-half-btn')?.classList.add('hidden');
     addLiveSimEvent(46, '▶️', `Second Half is underway!`, 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200');
     if (LIVE_SIM.speed === 0) LIVE_SIM.speed = 1;
+    updateLiveSim2DPitchTargets('KICKOFF', 1);
     renderLiveSimUI();
     scheduleLiveSimTimer();
 }
@@ -23090,6 +24442,7 @@ function concludeLiveSimMatch() {
 
 function finishLiveSimAndReturn() {
     if (LIVE_SIM.timerId) { clearInterval(LIVE_SIM.timerId); LIVE_SIM.timerId = null; }
+    stopLiveSim2DPitch();
     document.getElementById('season-live-sim-modal')?.classList.add('hidden');
     if (!LIVE_SIM.active) return;
     LIVE_SIM.active = false;
@@ -23489,12 +24842,29 @@ function renderSeasonClubFinancesView() {
         <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 text-xs space-y-1">
             <div class="font-black text-emerald-300 uppercase">🌱 Season ${LEAGUE_CAREER.season} Squad Evolution Report</div>
             <div class="text-slate-300 font-bold">
-                ${offRep.grown.length ? `📈 Grown: ${offRep.grown.slice(0, 4).join(', ')} ` : ''}
-                ${offRep.declined.length ? `• 📉 Declined: ${offRep.declined.slice(0, 3).join(', ')} ` : ''}
-                ${offRep.retired.length ? `• 👋 Retired: ${offRep.retired.join(', ')} ` : ''}
-                ${offRep.loansEnded.length ? `• 🤝 Loans Returned: ${offRep.loansEnded.join(', ')}` : ''}
+                ${offRep.grown && offRep.grown.length ? `📈 Grown: ${offRep.grown.slice(0, 4).join(', ')} ` : ''}
+                ${offRep.declined && offRep.declined.length ? `• 📉 Declined: ${offRep.declined.slice(0, 3).join(', ')} ` : ''}
+                ${offRep.retired && offRep.retired.length ? `• 👋 Retired: ${offRep.retired.join(', ')} ` : ''}
+                ${offRep.loansEnded && offRep.loansEnded.length ? `• 🤝 Loans Returned: ${offRep.loansEnded.join(', ')} ` : ''}
+                ${offRep.expiredFree && offRep.expiredFree.length ? `• <span class="text-rose-300">🚨 Left Free (€0M): ${offRep.expiredFree.join(', ')}</span>` : ''}
             </div>
         </div>` : '';
+
+    // V9.0: Build Squad Contract Expiry List (sorted by fewest contractYears first!)
+    const snap = LEAGUE_CAREER.savedLineup || cloneTeamDefaultSquad(LEAGUE_CAREER.userTeamIdx);
+    const contractRows = [...(snap.roster || []), ...(snap.bench || [])]
+        .filter(Boolean)
+        .map(p => {
+            const m = getSeasonPlayerMeta(p);
+            const bonus = Math.max(1.0, Math.round(estimatePlayerTransferFee(p.ovr) * 0.10 * 10) / 10);
+            return { p, m, bonus };
+        })
+        .filter(x => !x.m.isLoan)
+        .sort((a, b) => (a.m.contractYears - b.m.contractYears) || ((b.p.ovr || 0) - (a.p.ovr || 0)));
+
+    const mgrRep = LEAGUE_CAREER.managerRep || 68;
+    const clubsTrail = (LEAGUE_CAREER.careerClubs || []).map(c => `<span class="px-2 py-0.5 rounded-lg bg-slate-950 border border-indigo-400/30 text-[10px] font-black text-indigo-200">${escapeHtml(c.clubName)} <span class="text-slate-400">(${c.seasons || 1}S • 🏆${c.titles || 0})</span></span>`).join('');
+    const appCount = (LEAGUE_CAREER.jobApproaches || []).length;
 
     return `<div class="space-y-3.5">
         ${offSeasonBanner}
@@ -23525,6 +24895,57 @@ function renderSeasonClubFinancesView() {
                 ${medNext
                     ? `<button ${canMed ? '' : 'disabled'} onclick="upgradeClubMedical()" class="btn-arcade w-full py-2.5 rounded-xl text-xs font-black uppercase ${canMed ? 'bg-gradient-to-r from-sky-400 to-cyan-300 text-slate-950 shadow' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">⬆️ Upgrade to Lv.${medNext.level} (${medNext.name}) — €${medNext.cost}M</button>`
                     : `<div class="py-2 rounded-xl bg-emerald-500/15 text-emerald-300 text-xs font-black text-center uppercase">✅ Maximum World-Class Campus Reached!</div>`}
+            </div>
+        </div>
+
+        <!-- V9.0: SQUAD CONTRACTS (1–4 YRS & RIVAL €0M POACHING) + JOURNEYMAN MANAGER REPUTATION -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-slate-900/95 border border-purple-400/40 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black uppercase text-purple-300">📝 Squad Contracts &amp; Expirations</span>
+                    <span class="text-[10px] font-bold text-rose-300">1 Yr Left = Rival €0M Poach Risk!</span>
+                </div>
+                <div class="max-h-52 overflow-y-auto space-y-1.5 pr-1">
+                    ${contractRows.map(x => {
+                        const yrs = x.m.contractYears;
+                        const urgent = yrs <= 1;
+                        const safeName = x.p.name.replace(/'/g, "\\'");
+                        const canRenew = (LEAGUE_CAREER.budget || 0) >= x.bonus && yrs < 5;
+                        const badge = x.m.poachedBy
+                            ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/25 border border-rose-400/60 text-rose-200 text-[9px] font-black">🚨 POACHED: ${escapeHtml(x.m.poachedBy)}</span>`
+                            : (urgent
+                                ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400/60 text-amber-200 text-[9px] font-black">⚠️ 1 YR LEFT</span>`
+                                : `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[9px] font-black">${yrs} YRS</span>`);
+                        return `<div class="px-2.5 py-1.5 rounded-xl bg-slate-950/85 border ${urgent ? 'border-amber-400/45' : 'border-slate-800'} flex items-center justify-between gap-2 text-[11px]">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="px-1.5 py-0.5 rounded text-[9px] font-black ${getPosBadgeClass(x.p.pos)}">${x.p.pos}</span>
+                                <span class="font-black text-white truncate">${escapeHtml(x.p.name)}</span>
+                                <span class="text-[10px] font-black text-amber-300">${x.p.ovr}</span>
+                                ${badge}
+                            </div>
+                            <button ${canRenew ? '' : 'disabled'} onclick="renewPlayerContract('${safeName}')" class="btn-arcade px-2.5 py-1 rounded-lg text-[9px] font-black uppercase shrink-0 ${canRenew ? 'bg-purple-500 hover:bg-purple-400 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">
+                                ${yrs >= 5 ? 'Locked' : `✍️ +3Y (€${x.bonus}M)`}
+                            </button>
+                        </div>`;
+                    }).join('')}
+                </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900/95 border border-indigo-400/45 space-y-3 flex flex-col justify-between">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-black uppercase text-indigo-300">🌍 Manager Reputation &amp; Global Jobs</span>
+                        <span class="px-2.5 py-0.5 rounded-lg bg-indigo-500/25 border border-indigo-400/50 text-xs font-black text-white">REP ${mgrRep} / 99</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-indigo-400 to-cyan-300 transition-all" style="width:${mgrRep}%"></div>
+                    </div>
+                    <div class="text-[11px] font-bold text-slate-300">Overachieve &amp; win titles to attract elite clubs across all <b>30 World Leagues</b>! Move clubs anytime while preserving your Manager Rep &amp; Trophy Record.</div>
+                    <div class="flex flex-wrap gap-1.5 pt-1">${clubsTrail}</div>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="openManagerJobsModal()" class="btn-arcade flex-1 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-sky-400 text-slate-950 text-xs font-black uppercase shadow">🌍 Browse 30-League Jobs${appCount ? ` (${appCount} Offer${appCount > 1 ? 's' : ''})` : ''} ▶</button>
+                    ${LEAGUE_CAREER.lastSeasonAwards ? `<button onclick="openSeasonAwardsModal()" class="btn-arcade px-3 py-2.5 rounded-xl bg-amber-400/20 border border-amber-400/50 text-amber-200 text-xs font-black uppercase">🏅 Awards</button>` : ''}
+                </div>
             </div>
         </div>
 
@@ -23588,12 +25009,13 @@ function renderLeagueHubUI() {
     const titleEl = document.getElementById('league-hub-title');
     if (titleEl && lg) titleEl.textContent = `${userTeam ? userTeam.name : ''} — ${lg.name} Season ${seasonNum}`;
 
-    // V8.0 Live Manager Dashboard Strip
+    // V8.0 + V9.0 Live Manager Dashboard Strip
     const sEl = document.getElementById('league-season-pill');
     const bEl = document.getElementById('league-budget-pill');
     const wEl = document.getElementById('league-wages-pill');
     const bdEl = document.getElementById('league-board-pill');
     const stEl = document.getElementById('league-stadium-pill');
+    const repEl = document.getElementById('league-mgr-rep-pill');
     const tEl = document.getElementById('league-trophies-pill');
     const aEl = document.getElementById('league-season-actions');
     const wmEl = document.getElementById('league-window-mini');
@@ -23615,6 +25037,7 @@ function renderLeagueHubUI() {
         bdEl.textContent = `🛡️ BOARD: ${conf}%`;
     }
     if (stEl) stEl.textContent = `🏟️ STADIUM LV.${LEAGUE_CAREER.facilities?.stadiumLevel || 1}`;
+    if (repEl) repEl.textContent = `🌍 MGR REP: ${LEAGUE_CAREER.managerRep || 68}`;
     if (tEl) tEl.textContent = `🏆 Titles: ${LEAGUE_CAREER.titlesWon || 0}`;
     if (wmEl) {
         wmEl.textContent = winInfo.short;
@@ -23622,9 +25045,24 @@ function renderLeagueHubUI() {
             ? 'px-1 py-0.5 rounded bg-slate-950/30 text-slate-950 text-[8px] font-black uppercase'
             : 'px-1 py-0.5 rounded bg-rose-950/80 text-rose-200 text-[8px] font-black uppercase';
     }
+    // V9.0 Unread Manager Inbox Badge
+    const unreadCount = (LEAGUE_CAREER.inbox || []).filter(m => !m.read).length;
+    const inboxBadge = document.getElementById('league-inbox-badge');
+    if (inboxBadge) {
+        if (unreadCount > 0) {
+            inboxBadge.textContent = String(unreadCount);
+            inboxBadge.classList.remove('hidden');
+        } else {
+            inboxBadge.classList.add('hidden');
+        }
+    }
     if (aEl) {
         if (LEAGUE_CAREER.stage === 'COMPLETED') {
-            aEl.innerHTML = `<button onclick="startNextLeagueManagerSeason()" class="btn-arcade px-3 py-1 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-[10px] font-black uppercase shadow">🚀 Start Season ${seasonNum + 1} ▶</button>`;
+            aEl.innerHTML = `<div class="flex items-center gap-1.5">
+                <button onclick="openSeasonAwardsModal()" class="btn-arcade px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-black uppercase shadow">🏅 Awards</button>
+                <button onclick="openManagerJobsModal()" class="btn-arcade px-2.5 py-1 rounded-lg bg-indigo-500 text-white text-[10px] font-black uppercase shadow">🌍 Jobs</button>
+                <button onclick="startNextLeagueManagerSeason()" class="btn-arcade px-3 py-1 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-[10px] font-black uppercase shadow">🚀 Season ${seasonNum + 1} ▶</button>
+            </div>`;
         } else {
             const lm = LEAGUE_CAREER.finances?.lastMatchFinance;
             aEl.innerHTML = lm
@@ -23669,8 +25107,8 @@ function renderLeagueHubUI() {
         }
     }
 
-    // Engaging Descriptive Top Navigation Bar Active Styling (STRICTLY 1 SINGLE ROW)
-    const tabs = ['TABLE', 'CUPS', 'FIXTURES', 'CLUB', 'SCORERS', 'PLAYOFFS'];
+    // Engaging Descriptive Top Navigation Bar Active Styling (STRICTLY 1 SINGLE ROW — 9 buttons fit cleanly!)
+    const tabs = ['INBOX', 'TABLE', 'CUPS', 'FIXTURES', 'CLUB', 'SCORERS', 'PLAYOFFS'];
     tabs.forEach(t => {
         const btn = document.getElementById('league-tab-' + t.toLowerCase());
         const view = document.getElementById('league-' + t.toLowerCase() + '-view');
@@ -23681,14 +25119,17 @@ function renderLeagueHubUI() {
             } else {
                 btn.classList.remove('hidden');
                 btn.className = act
-                    ? 'btn-arcade flex-1 min-w-0 px-2 py-1.5 rounded-xl bg-purple-500 text-white text-left border border-purple-300/70 shadow-lg ring-1 ring-purple-300/40'
-                    : 'btn-arcade flex-1 min-w-0 px-2 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-left border border-slate-700';
+                    ? 'btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-purple-500 text-white text-left border border-purple-300/70 shadow-lg ring-1 ring-purple-300/40'
+                    : 'btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-left border border-slate-700';
             }
         }
         if (view) view.classList.toggle('hidden', !act);
     });
 
-    if (LEAGUE_CAREER.activeTab === 'CUPS') {
+    if (LEAGUE_CAREER.activeTab === 'INBOX') {
+        const el = document.getElementById('league-inbox-view');
+        if (el) el.innerHTML = renderSeasonInboxView();
+    } else if (LEAGUE_CAREER.activeTab === 'CUPS') {
         const el = document.getElementById('league-cups-view');
         if (el) el.innerHTML = renderSeasonCupsView();
     } else if (LEAGUE_CAREER.activeTab === 'CLUB') {
@@ -23718,10 +25159,19 @@ function renderLeagueHubUI() {
                     </div>
                 </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="startNextLeagueManagerSeason()" class="btn-arcade px-4 py-2.5 rounded-xl font-black text-xs uppercase bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 shadow-lg whitespace-nowrap">🚀 Start Season ${seasonNum + 1} ▶</button>
-                <button onclick="requestQuitToMainMenu()" class="btn-arcade px-3 py-2.5 rounded-xl font-black text-xs uppercase bg-slate-800 text-slate-200 border border-slate-700 whitespace-nowrap">🏠 Menu</button>
+            <div class="flex flex-nowrap items-center gap-1.5 shrink-0">
+                <button onclick="openSeasonAwardsModal()" class="btn-arcade px-3 py-2.5 rounded-xl font-black text-[11px] uppercase bg-amber-400 text-slate-950 shadow whitespace-nowrap">🏅 Awards</button>
+                <button onclick="openManagerJobsModal()" class="btn-arcade px-3 py-2.5 rounded-xl font-black text-[11px] uppercase bg-indigo-500 text-white shadow whitespace-nowrap">🌍 Jobs</button>
+                <button onclick="startNextLeagueManagerSeason()" class="btn-arcade px-3.5 py-2.5 rounded-xl font-black text-[11px] uppercase bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 shadow-lg whitespace-nowrap">🚀 Season ${seasonNum + 1} ▶</button>
+                <button onclick="requestQuitToMainMenu()" class="btn-arcade px-2.5 py-2.5 rounded-xl font-black text-[11px] uppercase bg-slate-800 text-slate-200 border border-slate-700 whitespace-nowrap">🏠</button>
             </div>`;
+        // Auto-open the Season Awards Ceremony Gala once every May!
+        if (!LEAGUE_CAREER.awardsShown && LEAGUE_CAREER.lastSeasonAwards) {
+            LEAGUE_CAREER.awardsShown = true;
+            setTimeout(() => {
+                if (LEAGUE_CAREER.active && LEAGUE_CAREER.stage === 'COMPLETED') openSeasonAwardsModal();
+            }, 180);
+        }
     } else if (nextFx && !nextFx.bye) {
         const opp = TEAMS[nextFx.opponentIdx];
         const compColor = nextFx.comp === 'EURO' ? 'text-indigo-300' : (nextFx.comp === 'CUP' ? 'text-amber-300' : 'text-purple-300');
@@ -23751,7 +25201,7 @@ function renderLeagueHubUI() {
             <div class="flex flex-nowrap items-center gap-1.5 shrink-0">
                 <button onclick="simNextLeagueMatchday(true)" title="Instant Quick Simulation (Shows Match Score)" class="btn-arcade px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-black uppercase whitespace-nowrap">⏩ Sim</button>
                 <button onclick="startLiveTacticalSim()" title="Minute-by-Minute Commentary Sim with 1x/2x/3x Speed, Live Tactics, Orders & Subs" class="btn-arcade px-2.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-sky-500 hover:brightness-110 text-white border border-sky-300/40 text-[11px] font-black uppercase shadow whitespace-nowrap">🎙️ Live Sim</button>
-                <button onclick="playNextLeagueMatch()" title="Play Full 3D Match on the Pitch" class="btn-arcade px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 text-[11px] font-black uppercase shadow-lg whitespace-nowrap">⚽ Play ▶</button>
+                <button onclick="playNextLeagueMatch()" title="Play Full 3D Match on the Pitch" class="btn-arcade px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 border border-emerald-200/40 text-[11px] font-black uppercase shadow-lg whitespace-nowrap">⚽ Play ▶</button>
             </div>`;
     } else {
         nextPanel.innerHTML = `
