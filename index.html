@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Football Stars - Competitive Edition V9.0</title>
+<title>Football Stars - Competitive Edition V9.1</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -91,7 +91,7 @@
                     <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
                         FOOTBALL <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">STARS</span>
                     </h1>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V9.0</span>
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V9.1</span>
                 </div>
                 <div class="hidden md:block text-[11px] font-black uppercase tracking-widest text-slate-400">
                     COMPETITIVE EDITION
@@ -978,64 +978,92 @@
         </div>
     </div>
 
-    <!-- V8.1: LIVE TACTICAL TEXT-SIM COMMENTARY MODAL (1x/2x/3x • LIVE TACTICS • ORDERS • SUBS) -->
-    <div id="season-live-sim-modal" class="hidden fixed inset-0 z-[68] flex items-center justify-center p-2.5 md:p-4 bg-slate-950/92 backdrop-blur-md overflow-y-auto">
-        <div class="w-full max-w-6xl rounded-3xl glass-panel p-4 md:p-5 border border-cyan-400/45 my-auto max-h-[95vh] flex flex-col space-y-3 shadow-2xl">
-            <!-- TOP SCOREBOARD & SPEED CONTROLS -->
-            <div class="p-3 rounded-2xl bg-slate-950/95 border border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span id="lsim-comp-badge" class="px-2.5 py-1 rounded-lg bg-purple-500/25 border border-purple-400/40 text-purple-200 text-[10px] font-black uppercase truncate">LEAGUE</span>
-                    <div class="flex items-center gap-2">
-                        <div id="lsim-home-crest" class="w-8 h-8 shrink-0"></div>
-                        <span id="lsim-home-name" class="text-xs md:text-sm font-black text-white uppercase truncate max-w-[130px]">HOME</span>
-                        <span id="lsim-score" class="px-3 py-1 rounded-xl bg-slate-900 border border-emerald-400/40 text-xl font-black text-white">0 - 0</span>
-                        <span id="lsim-away-name" class="text-xs md:text-sm font-black text-white uppercase truncate max-w-[130px]">AWAY</span>
-                        <div id="lsim-away-crest" class="w-8 h-8 shrink-0"></div>
+    <!-- V9.1: LIVE TACTICAL SIM (PROMINENT CLOCK/STATS • REALISTIC 2D FM PITCH • MINI TEAM MANAGEMENT & RATINGS) -->
+    <div id="season-live-sim-modal" style="background:rgba(2,6,23,0.92);" class="hidden fixed inset-0 z-[68] flex items-center justify-center p-2 md:p-3 overflow-y-auto">
+        <div style="background:#0b1120;" class="w-full max-w-6xl rounded-3xl p-3.5 md:p-4 border border-cyan-400/50 my-auto max-h-[96vh] flex flex-col space-y-2.5 shadow-2xl">
+            <!-- TOP BROADCAST SCOREBOARD, PROMINENT CLOCK & SPEED CONTROLS -->
+            <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 space-y-2 shrink-0">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span id="lsim-comp-badge" class="px-2.5 py-1 rounded-lg bg-purple-500/25 border border-purple-400/40 text-purple-200 text-[10px] font-black uppercase truncate">LEAGUE</span>
+                        <div class="flex items-center gap-2">
+                            <div id="lsim-home-crest" class="w-9 h-9 shrink-0"></div>
+                            <span id="lsim-home-name" class="text-xs md:text-sm font-black text-white uppercase truncate max-w-[135px]">HOME</span>
+                            <span id="lsim-score" class="px-3.5 py-1 rounded-xl bg-slate-950 border border-emerald-400/50 text-2xl font-black text-white tracking-wider shadow">0 - 0</span>
+                            <span id="lsim-away-name" class="text-xs md:text-sm font-black text-white uppercase truncate max-w-[135px]">AWAY</span>
+                            <div id="lsim-away-crest" class="w-9 h-9 shrink-0"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <!-- PROMINENT MATCH CLOCK -->
+                        <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-500/20 border-2 border-emerald-400/70 shadow-lg">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <div id="lsim-clock-pill" class="text-xl md:text-2xl font-black text-emerald-300 tabular-nums leading-none">0'</div>
+                        </div>
+                        <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-700">
+                            <button id="lsim-spd-0" onclick="setLiveSimSpeed(0)" class="px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase text-slate-300 hover:bg-slate-800">⏸</button>
+                            <button id="lsim-spd-1" onclick="setLiveSimSpeed(1)" class="px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase bg-emerald-400 text-slate-950">1x</button>
+                            <button id="lsim-spd-2" onclick="setLiveSimSpeed(2)" class="px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase text-slate-300 hover:bg-slate-800">2x</button>
+                            <button id="lsim-spd-3" onclick="setLiveSimSpeed(3)" class="px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase text-slate-300 hover:bg-slate-800">3x</button>
+                        </div>
+                        <button id="lsim-half-btn" onclick="resumeLiveSimFromHalfTime()" class="hidden btn-arcade px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-xs font-black uppercase shadow">▶ 2nd Half</button>
+                        <button id="lsim-finish-btn" onclick="finishLiveSimAndReturn()" class="hidden btn-arcade px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 text-xs font-black uppercase shadow-lg">Continue ▶</button>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <div id="lsim-clock-pill" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-sm font-black tabular-nums">0'</div>
-                    <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700">
-                        <button id="lsim-spd-0" onclick="setLiveSimSpeed(0)" class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase text-slate-300 hover:bg-slate-800">⏸</button>
-                        <button id="lsim-spd-1" onclick="setLiveSimSpeed(1)" class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase bg-emerald-400 text-slate-950">1x</button>
-                        <button id="lsim-spd-2" onclick="setLiveSimSpeed(2)" class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase text-slate-300 hover:bg-slate-800">2x</button>
-                        <button id="lsim-spd-3" onclick="setLiveSimSpeed(3)" class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase text-slate-300 hover:bg-slate-800">3x</button>
-                    </div>
-                    <button id="lsim-half-btn" onclick="resumeLiveSimFromHalfTime()" class="hidden btn-arcade px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-xs font-black uppercase shadow">▶ 2nd Half</button>
-                    <button id="lsim-finish-btn" onclick="finishLiveSimAndReturn()" class="hidden btn-arcade px-4 py-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 text-xs font-black uppercase shadow-lg">Continue ▶</button>
+                <!-- LIVE MATCH CLOCK TIMELINE BAR -->
+                <div class="w-full h-1.5 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
+                    <div id="lsim-clock-bar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-300 transition-all duration-300" style="width:0%"></div>
                 </div>
             </div>
 
-            <!-- LIVE MATCH STATS BAR -->
-            <div id="lsim-stats-bar" class="px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-800 grid grid-cols-4 gap-2 text-center text-[11px] font-black shrink-0">
-                <div><span class="text-slate-400 uppercase text-[9px] block">Possession</span><span id="lsim-stat-poss" class="text-emerald-300">50% — 50%</span></div>
-                <div><span class="text-slate-400 uppercase text-[9px] block">Shots (On Target)</span><span id="lsim-stat-shots" class="text-white">0 (0) — 0 (0)</span></div>
-                <div><span class="text-slate-400 uppercase text-[9px] block">Expected Goals (xG)</span><span id="lsim-stat-xg" class="text-cyan-300">0.00 — 0.00</span></div>
-                <div><span class="text-slate-400 uppercase text-[9px] block">Match Tempo &amp; Subs</span><span id="lsim-stat-subs" class="text-amber-300">Subs: 0 / 5</span></div>
+            <!-- PROMINENT MAIN MATCH STATS BAR -->
+            <div id="lsim-stats-bar" class="px-3.5 py-2.5 rounded-2xl bg-slate-900 border border-slate-800 grid grid-cols-2 md:grid-cols-4 gap-3 text-center shrink-0">
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between text-[10px] font-black uppercase">
+                        <span class="text-slate-400">Possession</span>
+                        <span id="lsim-stat-poss" class="text-emerald-300 text-xs">50% — 50%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden flex border border-slate-700/70">
+                        <div id="lsim-poss-bar-h" class="h-full bg-emerald-400 transition-all duration-300" style="width:50%"></div>
+                        <div id="lsim-poss-bar-a" class="h-full bg-rose-400 transition-all duration-300" style="width:50%"></div>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-center">
+                    <span class="text-slate-400 uppercase text-[9px] font-black">Shots (On Target)</span>
+                    <span id="lsim-stat-shots" class="text-white text-sm md:text-base font-black tabular-nums">0 (0) — 0 (0)</span>
+                </div>
+                <div class="flex flex-col justify-center">
+                    <span class="text-slate-400 uppercase text-[9px] font-black">Expected Goals (xG)</span>
+                    <span id="lsim-stat-xg" class="text-cyan-300 text-sm md:text-base font-black tabular-nums">0.00 — 0.00</span>
+                </div>
+                <div class="flex flex-col justify-center">
+                    <span class="text-slate-400 uppercase text-[9px] font-black">Team Strength &amp; Subs</span>
+                    <span id="lsim-stat-subs" class="text-amber-300 text-xs md:text-sm font-black">Subs: 0 / 5</span>
+                </div>
             </div>
 
-            <!-- MAIN 2-COLUMN BODY: LEFT = 2D FM PITCH + COMMENTARY, RIGHT = TACTICS + ORDERS + LIVE SUBS -->
+            <!-- MAIN 2-COLUMN BODY: LEFT = 2D FM PITCH + COMMENTARY, RIGHT = TACTICS + MINI TEAM MANAGEMENT -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1 min-h-0 overflow-hidden">
-                <!-- LEFT (7 cols): LIVE 2D FM TACTICAL PITCH + MINUTE-BY-MINUTE COMMENTARY FEED -->
-                <div class="lg:col-span-7 rounded-2xl bg-slate-950/85 border border-slate-800 p-2.5 flex flex-col gap-2 min-h-[340px] max-h-[62vh]">
-                    <div class="rounded-xl overflow-hidden border border-emerald-500/35 bg-emerald-950/60 shrink-0 relative">
-                        <canvas id="lsim-pitch-canvas" width="560" height="205" class="w-full h-[185px] md:h-[205px] block"></canvas>
-                        <div id="lsim-pitch-overlay-tag" class="absolute top-1.5 left-2 px-2 py-0.5 rounded bg-slate-950/80 border border-white/15 text-[9px] font-black uppercase text-emerald-300 pointer-events-none">⚪ 2D TACTICAL VIEW</div>
+                <!-- LEFT (7 cols): REALISTIC 2D FM PITCH + KIT-COLORED COMMENTARY FEED -->
+                <div class="lg:col-span-7 rounded-2xl bg-slate-900 border border-slate-800 p-2.5 flex flex-col gap-2 min-h-[360px] max-h-[64vh]">
+                    <div class="rounded-xl overflow-hidden border border-emerald-500/40 bg-emerald-950 shrink-0 relative">
+                        <canvas id="lsim-pitch-canvas" width="560" height="215" class="w-full h-[195px] md:h-[215px] block"></canvas>
+                        <div id="lsim-pitch-overlay-tag" class="absolute top-1.5 left-2 px-2 py-0.5 rounded bg-slate-950/85 border border-white/15 text-[9px] font-black uppercase text-emerald-300 pointer-events-none">⚪ 2D FM VIEW</div>
                     </div>
                     <div class="flex items-center justify-between px-1 shrink-0">
                         <span class="text-[11px] font-black uppercase tracking-wider text-cyan-300">🎙️ Live Match Commentary</span>
                         <span id="lsim-momentum-badge" class="text-[10px] font-black text-slate-400 uppercase">Balanced Battle</span>
                     </div>
-                    <div id="lsim-feed" class="flex-1 overflow-y-auto space-y-1.5 pr-1 text-xs min-h-[110px]"></div>
+                    <div id="lsim-feed" class="flex-1 overflow-y-auto space-y-1.5 pr-1 text-xs min-h-[115px]"></div>
                 </div>
 
-                <!-- RIGHT (5 cols): LIVE TACTICS, TOUCHLINE ORDERS & SUBSTITUTIONS -->
-                <div class="lg:col-span-5 rounded-2xl bg-slate-900/95 border border-slate-800 p-3 flex flex-col gap-2.5 overflow-y-auto max-h-[62vh]">
+                <!-- RIGHT (5 cols): LIVE TACTICS + MINI TEAM MANAGEMENT VIEW (PITCH + MATCH RATINGS + BIDIRECTIONAL SUBS) -->
+                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-2.5 flex flex-col gap-2 overflow-y-auto max-h-[64vh]">
                     <!-- FORMATION & MENTALITY -->
-                    <div class="space-y-1.5 pb-2 border-b border-slate-800">
+                    <div class="space-y-1.5 pb-2 border-b border-slate-800 shrink-0">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-[10px] font-black uppercase text-purple-300">📋 Formation &amp; Mentality</span>
-                            <select id="lsim-formation-sel" onchange="setLiveSimFormation(this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] font-black text-white">
+                            <span class="text-[10px] font-black uppercase text-purple-300">📋 Tactics &amp; Orders</span>
+                            <select id="lsim-formation-sel" onchange="setLiveSimFormation(this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[10px] font-black text-white">
                                 <option value="4-3-3">4-3-3 Wing Play</option>
                                 <option value="4-4-2">4-4-2 Twin Strikers</option>
                                 <option value="4-2-3-1">4-2-3-1 Control</option>
@@ -1043,41 +1071,42 @@
                                 <option value="5-3-2">5-3-2 Fortress</option>
                             </select>
                         </div>
-                        <div class="grid grid-cols-3 gap-1.5">
-                            <button id="lsim-ment-0" onclick="setLiveSimMentality(0)" class="py-1.5 rounded-lg text-[10px] font-black uppercase bg-slate-800 text-slate-300 border border-slate-700">🛡️ Defensive</button>
-                            <button id="lsim-ment-1" onclick="setLiveSimMentality(1)" class="py-1.5 rounded-lg text-[10px] font-black uppercase bg-emerald-500 text-slate-950">⚖️ Balanced</button>
-                            <button id="lsim-ment-2" onclick="setLiveSimMentality(2)" class="py-1.5 rounded-lg text-[10px] font-black uppercase bg-slate-800 text-slate-300 border border-slate-700">⚔️ Attacking</button>
+                        <div class="grid grid-cols-3 gap-1">
+                            <button id="lsim-ment-0" onclick="setLiveSimMentality(0)" class="py-1 rounded-lg text-[9px] font-black uppercase bg-slate-800 text-slate-300 border border-slate-700">🛡️ Defensive</button>
+                            <button id="lsim-ment-1" onclick="setLiveSimMentality(1)" class="py-1 rounded-lg text-[9px] font-black uppercase bg-emerald-500 text-slate-950">⚖️ Balanced</button>
+                            <button id="lsim-ment-2" onclick="setLiveSimMentality(2)" class="py-1 rounded-lg text-[9px] font-black uppercase bg-slate-800 text-slate-300 border border-slate-700">⚔️ Attacking</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1">
+                            <button id="lsim-ord-PRESS" onclick="toggleLiveSimOrder('PRESS')" title="+Attack/Mid, but drains stamina & leaves space behind defense!" class="py-1 px-2 rounded-lg text-[9px] font-black uppercase bg-slate-800 text-slate-200 border border-slate-700 text-left">🔥 High Press</button>
+                            <button id="lsim-ord-COUNTER" onclick="toggleLiveSimOrder('COUNTER')" title="Deadly transitions on the break, slightly less possession" class="py-1 px-2 rounded-lg text-[9px] font-black uppercase bg-slate-800 text-slate-200 border border-slate-700 text-left">⚡ Counter</button>
+                            <button id="lsim-ord-WIDE" onclick="toggleLiveSimOrder('WIDE')" title="Stretch wing play & crosses" class="py-1 px-2 rounded-lg text-[9px] font-black uppercase bg-slate-800 text-slate-200 border border-slate-700 text-left">🎯 Play Wide</button>
+                            <button id="lsim-ord-WASTE" onclick="toggleLiveSimOrder('WASTE')" title="Slow tempo, protect lead & save stamina" class="py-1 px-2 rounded-lg text-[9px] font-black uppercase bg-slate-800 text-slate-200 border border-slate-700 text-left">⏱️ Waste Time</button>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button id="lsim-shout-btn" onclick="triggerLiveSimShout()" class="btn-arcade flex-1 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-200 text-[9px] font-black uppercase">🗣️ Shout: Demand More!</button>
+                            <button id="lsim-autosub-btn" onclick="autoSubLiveSimTired()" title="1-Click Auto-Sub tired starter with best positional bench sub" class="btn-arcade px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[9px] font-black uppercase shrink-0">⚡ Auto-Sub</button>
                         </div>
                     </div>
 
-                    <!-- TOUCHLINE ORDERS / SHOUTS -->
-                    <div class="space-y-1.5 pb-2 border-b border-slate-800">
-                        <div class="text-[10px] font-black uppercase text-amber-300">📢 Touchline Orders (Live Match Impact)</div>
-                        <div class="grid grid-cols-2 gap-1.5">
-                            <button id="lsim-ord-PRESS" onclick="toggleLiveSimOrder('PRESS')" class="py-1.5 px-2 rounded-lg text-[10px] font-black uppercase bg-slate-800 text-slate-200 border border-slate-700 text-left">🔥 High Press</button>
-                            <button id="lsim-ord-COUNTER" onclick="toggleLiveSimOrder('COUNTER')" class="py-1.5 px-2 rounded-lg text-[10px] font-black uppercase bg-slate-800 text-slate-200 border border-slate-700 text-left">⚡ Counter-Attack</button>
-                            <button id="lsim-ord-WIDE" onclick="toggleLiveSimOrder('WIDE')" class="py-1.5 px-2 rounded-lg text-[10px] font-black uppercase bg-slate-800 text-slate-200 border border-slate-700 text-left">🎯 Play Wide</button>
-                            <button id="lsim-ord-WASTE" onclick="toggleLiveSimOrder('WASTE')" class="py-1.5 px-2 rounded-lg text-[10px] font-black uppercase bg-slate-800 text-slate-200 border border-slate-700 text-left">⏱️ Waste Time</button>
+                    <!-- MINI TEAM MANAGEMENT VIEW (LIVE PITCH + STAMINA + MATCH RATINGS + BIDIRECTIONAL SUBS) -->
+                    <div class="space-y-1.5 flex-1 flex flex-col min-h-0">
+                        <div class="flex items-center justify-between shrink-0">
+                            <span class="text-[10px] font-black uppercase text-emerald-300">📋 Mini Team Management (Ratings &amp; Subs)</span>
+                            <span id="lsim-sub-hint" class="text-[9px] font-bold text-slate-400 truncate">Click starter or sub</span>
                         </div>
-                        <button id="lsim-shout-btn" onclick="triggerLiveSimShout()" class="btn-arcade w-full py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-200 text-[10px] font-black uppercase">🗣️ Shout: Demand More! (+Morale Boost)</button>
-                    </div>
-
-                    <!-- LIVE SUBSTITUTIONS PANEL -->
-                    <div class="space-y-1.5 flex-1">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-black uppercase text-emerald-300">🔄 Live Substitutions</span>
-                            <span id="lsim-sub-hint" class="text-[9px] font-bold text-slate-400">Select starter → bench sub</span>
+                        <!-- MINI PITCH BOARD -->
+                        <div id="lsim-mini-pitch" class="relative w-full h-[185px] rounded-xl overflow-hidden border border-emerald-400/40 shrink-0 select-none" style="background: repeating-linear-gradient(to bottom, #14532d 0px, #14532d 23px, #166534 23px, #166534 46px);">
+                            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none opacity-40">
+                                <rect x="2" y="2" width="96" height="96" fill="none" stroke="#ffffff" stroke-width="0.7"/>
+                                <line x1="2" y1="50" x2="98" y2="50" stroke="#ffffff" stroke-width="0.7"/>
+                                <ellipse cx="50" cy="50" rx="13" ry="11" fill="none" stroke="#ffffff" stroke-width="0.7"/>
+                                <rect x="24" y="2" width="52" height="16" fill="none" stroke="#ffffff" stroke-width="0.7"/>
+                                <rect x="24" y="82" width="52" height="16" fill="none" stroke="#ffffff" stroke-width="0.7"/>
+                            </svg>
+                            <div id="lsim-mini-pitch-nodes" class="absolute inset-0"></div>
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <div class="text-[9px] font-black uppercase text-slate-400 mb-1">On Pitch XI</div>
-                                <div id="lsim-xi-list" class="space-y-1 max-h-40 overflow-y-auto pr-0.5"></div>
-                            </div>
-                            <div>
-                                <div class="text-[9px] font-black uppercase text-slate-400 mb-1">Bench Subs</div>
-                                <div id="lsim-bench-list" class="space-y-1 max-h-40 overflow-y-auto pr-0.5"></div>
-                            </div>
-                        </div>
+                        <!-- MATCHDAY SUBS (FIRST 9 ONLY) -->
+                        <div id="lsim-bench-list" class="grid grid-cols-3 gap-1 overflow-y-auto pr-0.5 flex-1"></div>
                     </div>
                 </div>
             </div>
@@ -2139,7 +2168,7 @@
                 🏆
             </div>
             <div class="space-y-1.5">
-                <h3 class="text-lg font-black text-white uppercase tracking-wide">Leave Tournament?</h3>
+                <h3 id="tourney-exit-title" class="text-lg font-black text-white uppercase tracking-wide">Leave Tournament?</h3>
                 <p id="tourney-exit-desc" class="text-xs font-bold text-slate-300 leading-relaxed">
                     Save your progress to continue later without penalty, or forfeit the tournament (counts as a forfeit loss and deducts AI ELO).
                 </p>
@@ -2151,7 +2180,7 @@
                 <button id="btn-tourney-forfeit-exit" onclick="forfeitAndExitTournament()" class="btn-arcade w-full py-3 rounded-xl bg-rose-500/90 hover:bg-rose-500 text-white font-black uppercase text-xs shadow-lg">
                     🏳️ Forfeit Tournament (-24 AI ELO)
                 </button>
-                <button onclick="closeTourneyExitModal()" class="btn-arcade w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-black uppercase text-xs border border-slate-700">
+                <button id="btn-tourney-cancel-exit" onclick="closeTourneyExitModal()" class="btn-arcade w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-black uppercase text-xs border border-slate-700">
                     Cancel — Stay in Tournament
                 </button>
             </div>
@@ -2232,11 +2261,14 @@
                         </select>
                     </div>
                 </div>
-                <div id="tm-mentality-controls" class="flex flex-wrap items-center justify-end gap-1.5 pt-2 border-t border-slate-800/70">
-                    <span class="text-[10px] font-black uppercase text-slate-400 mr-1">TEAM MENTALITY:</span>
-                    <button id="tm-tac-0" onclick="setTeamMgmtTactic(0)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">🛡️ Defensive</button>
-                    <button id="tm-tac-1" onclick="setTeamMgmtTactic(1)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase border border-emerald-400">⚖️ Balanced</button>
-                    <button id="tm-tac-2" onclick="setTeamMgmtTactic(2)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">🔥 Attack</button>
+                <div id="tm-mentality-controls" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/70">
+                    <button id="tm-autofix-btn" type="button" onclick="autoManageTeamSquad()" title="1-Click Smart Fix: Automatically replace tired, injured, suspended or red-carded starters with the best position-matched fresh bench/reserve players" class="btn-arcade px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-[10px] font-black uppercase shadow">⚡ Auto-Fix Squad</button>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[10px] font-black uppercase text-slate-400 mr-1">TEAM MENTALITY:</span>
+                        <button id="tm-tac-0" onclick="setTeamMgmtTactic(0)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">🛡️ Defensive</button>
+                        <button id="tm-tac-1" onclick="setTeamMgmtTactic(1)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase border border-emerald-400">⚖️ Balanced</button>
+                        <button id="tm-tac-2" onclick="setTeamMgmtTactic(2)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">🔥 Attack</button>
+                    </div>
                 </div>
             </div>
 
@@ -2306,8 +2338,8 @@
                 </div>
                 <div class="lg:col-span-5 bg-slate-900/75 rounded-2xl border border-slate-800 p-3 flex flex-col">
                     <div class="flex items-center justify-between mb-2 px-1">
-                        <span class="text-[11px] font-black uppercase tracking-wider text-amber-400">🪑 SUBSTITUTES BENCH (9)</span>
-                        <span class="text-[10px] font-bold text-slate-400">100% FRESH</span>
+                        <span id="tm-bench-header-title" class="text-[11px] font-black uppercase tracking-wider text-amber-400">🪑 SUBSTITUTES BENCH (9)</span>
+                        <span id="tm-bench-header-sub" class="text-[10px] font-bold text-slate-400">TOP 9 MATCHDAY</span>
                     </div>
                     <div id="tm-bench-list" class="space-y-1.5 max-h-[435px] overflow-y-auto pr-1"></div>
                 </div>
@@ -6398,19 +6430,70 @@ function generateClubSquad(globalIdx, clubCode, flagCode, ovr, att, mid, def, st
 
     const usedOnPitch = new Set(names11);
     const explicitBench = rawNames.length > 11 ? rawNames.slice(11) : [];
-    const bench = BENCH_POSITIONS_9.map((pos, bIdx) => {
+    // V9.1: Canonical 2026/27 Club Bench Order + Exact Real-World Position Overrides across all clubs!
+    const CLUB_BENCH_POSITIONS_9 = ["GK","CB","CB","LB","CM","CM","RW","LW","ST"];
+    const PLAYER_TRUE_POS_OVERRIDES = {
+        // Panathinaikos & Super League Greece
+        "K. KANGWA": "CM", "S. ANDINO": "LW", "G. KYRIAKOPOULOS": "LB", "V. KRISTIANSEN": "LB",
+        "V. TABORDA": "CM", "L. GARCIA": "ST", "S. INGASON": "CB", "E. PALMER-BROWN": "CB",
+        "M. PEDERSEN": "RB", "R. YAREMCHUK": "ST", "J. ROCA": "LW", "G. MARTINS": "RW",
+        "C. LYKOGIANNIS": "LB", "P. MANTALOS": "CM", "JOAO MARIO": "CM", "M. GACINOVIC": "CM",
+        "B. VARGA": "ST", "D. KUTESA": "LW", "ZINI": "ST",
+        "S. BANZA": "ST", "F. CHALOV": "ST", "K. DESPODOV": "RW", "A. BABA": "LB",
+        // Premier League
+        "E. EZE": "CM", "N. MADUEKE": "RW", "V. GYOKERES": "ST", "M. LEWIS-SKELLY": "LB",
+        "C. BRADLEY": "RB", "J. GOMEZ": "CB", "H. EKITIKE": "ST",
+        "R. LEWIS": "RB", "R. AIT-NOURI": "LB", "ALLAN": "CM",
+        "M. GUSTO": "RB", "M. PALESTRA": "RB", "E. EMEGHA": "ST",
+        "N. MAZRAOUI": "RB", "M. DE LIGT": "CB", "J. ZIRKZEE": "ST", "M. RASHFORD": "LW",
+        "D. UDOGIE": "LB", "D. KULUSEVSKI": "RW", "M. TEL": "LW", "RICHARLISON": "ST",
+        // La Liga
+        "T. ALEXANDER-ARNOLD": "RB", "A. RUDIGER": "CB", "E. MILITAO": "CB", "A. GULER": "CM", "Y. DIOMANDE": "LW", "RODRYGO": "RW", "ENDRICK": "ST",
+        "J. CANCELO": "RB", "G. MARTIN": "LB", "A. CHRISTENSEN": "CB", "F. LOPEZ": "CM", "A. GORDON": "LW", "K. ADEYEMI": "RW",
+        "M. PUBILL": "RB", "J. CARDOSO": "CM", "G. SIMEONE": "RW", "J. DAVID": "ST", "A. SORLOTH": "ST",
+        // Serie A
+        "B. PAVARD": "RB", "Y. BISSECK": "CB", "A. STANKOVIC": "CM", "C. AUGUSTO": "LB", "F. ESPOSITO": "ST",
+        "L. SPINAZZOLA": "LB", "D. NERES": "RW", "L. LUCCA": "ST",
+        "A. SAELEMAEKERS": "RB", "D. MOREIRA": "LB", "S. CHUKWUEZE": "RW", "F. CAMARDA": "ST",
+        "P. KALULU": "RB", "P. SARR": "CM", "K. ALAJBEGOVIC": "LW", "J. BOGA": "LW", "N. WOLTEMADE": "ST",
+        // Bundesliga & Ligue 1
+        "J. STANISIC": "RB", "A. DAVIES": "LB", "S. GNABRY": "RW", "L. KARL": "RW", "N. JACKSON": "ST",
+        "Y. COUTO": "RB", "R. BENSEBAINI": "LB", "K. KARETSAS": "CM", "E. NWANERI": "RW", "F. SILVA": "ST",
+        "L. DIGNE": "LB", "M. AKLIOUCHE": "RW", "M. GODTS": "LW", "O. DEMBELE": "RW"
+    };
+    const poolBands = {
+        GK: [0, 1, 2],
+        CB: [5, 6, 19, 20, 3, 4],
+        RB: [3, 4, 18, 19, 5, 6],
+        LB: [7, 8, 21, 5, 6, 3],
+        CM: [9, 10, 11, 12, 22, 23, 24],
+        RW: [13, 16, 17, 26, 27, 28],
+        LW: [16, 17, 13, 27, 28, 29],
+        ST: [14, 15, 25, 26, 16, 17]
+    };
+
+    const bench = CLUB_BENCH_POSITIONS_9.map((slotPos, bIdx) => {
         const seed = seedBase + 401 + bIdx * 31;
         let picked = null;
         if (bIdx < explicitBench.length && explicitBench[bIdx]) {
             picked = explicitBench[bIdx];
             usedOnPitch.add(picked);
         } else {
-            for (let k = 0; k < poolLen; k++) {
-                const cand = pool[(seed + k) % poolLen];
-                if (!usedOnPitch.has(cand)) { picked = cand; usedOnPitch.add(cand); break; }
+            const band = poolBands[slotPos] || [9, 10, 11, 12, 13];
+            for (let k = 0; k < band.length; k++) {
+                const idxP = band[(seed + k) % band.length];
+                const cand = pool[idxP % poolLen];
+                if (cand && !usedOnPitch.has(cand)) { picked = cand; usedOnPitch.add(cand); break; }
+            }
+            if (!picked) {
+                for (let k = 0; k < poolLen; k++) {
+                    const cand = pool[(seed + k) % poolLen];
+                    if (!usedOnPitch.has(cand)) { picked = cand; usedOnPitch.add(cand); break; }
+                }
             }
             if (!picked) picked = pool[(seed) % poolLen] + ' JR';
         }
+        const pos = PLAYER_TRUE_POS_OVERRIDES[(picked || '').toUpperCase()] || slotPos;
         let baseOvr = ovr - 3;
         if (pos === 'GK' || pos === 'CB' || pos === 'LB' || pos === 'RB') baseOvr = def - 3;
         else if (pos === 'CM') baseOvr = mid - 3;
@@ -11528,7 +11611,11 @@ function spawnMatchSquads() {
         });
 
         const applySeasonMeta = (teamIdx === 0 && MATCH.mode === 'LEAGUE' && typeof LEAGUE_CAREER !== 'undefined' && LEAGUE_CAREER.active && typeof getSeasonPlayerMeta === 'function');
-        benchSquads[teamIdx] = activeBench.map(bData => ({ ...bData, subbedOff: false }));
+        // V9.1: Only first 9 bench players are available during the match; additional Season Reserves are preserved cleanly!
+        benchSquads[teamIdx] = activeBench.slice(0, 9).map(bData => ({ ...bData, subbedOff: false }));
+        if (teamIdx === 0) {
+            MATCH._seasonReserves = activeBench.slice(9).map(bData => ({ ...bData, subbedOff: false }));
+        }
         activeRoster.forEach((pData, idx) => {
             const isGK = (idx === 0);
             const isCaptain = (!isGK && idx === captainIdx);
@@ -19563,8 +19650,14 @@ function saveAndExitTournament() {
 function forfeitAndExitTournament() {
     closeTourneyExitModal();
     if (LEAGUE_CAREER.active) {
+        const wasCompleted = (LEAGUE_CAREER.stage === 'COMPLETED');
         clearSavedLeague(LEAGUE_CAREER.leagueId);
         LEAGUE_CAREER.active = false;
+        if (wasCompleted) {
+            quitToMainMenu();
+            showEventBanner('🏁 SEASON FINISHED WITHOUT SAVING — NO ELO AFFECTED!', 3.2);
+            return;
+        }
         const pen = applyForfeitEloPenalty('AI', 24);
         quitToMainMenu();
         showEventBanner(`🏳️ LEAGUE SEASON FORFEITED (${pen.delta} AI ELO → ${pen.next})`, 3.6);
@@ -21138,16 +21231,23 @@ function generateLoansPool(month = 1, season = 1) {
     }));
 }
 
-function initLeagueSeason(leagueId, userTeamIdx, roundsType = 'SINGLE', keepManagerCareer = false) {
+function getOfficialLeagueRounds(leagueId) {
+    // Official real-world regular-season format per league (Liga MX & Argentina play single round + knockout playoffs; European & major leagues play full Home & Away Double round-robin)
+    const singleRoundLeagues = new Set(['LMX', 'ARG']);
+    return singleRoundLeagues.has(leagueId) ? 'SINGLE' : 'DOUBLE';
+}
+
+function initLeagueSeason(leagueId, userTeamIdx, roundsType = null, keepManagerCareer = false) {
+    const resolvedRounds = roundsType || getOfficialLeagueRounds(leagueId);
     const indices = (CLUB_LEAGUE_TEAM_INDICES[leagueId] || []).slice();
-    const numRounds = (roundsType === 'DOUBLE') ? 2 : 1;
+    const numRounds = (resolvedRounds === 'DOUBLE') ? 2 : 1;
     const fixtures = generateRoundRobinSchedule(indices, numRounds);
     const userTeam = TEAMS[userTeamIdx] || TEAMS[0];
 
     LEAGUE_CAREER.active = true;
     LEAGUE_CAREER.leagueId = leagueId;
     LEAGUE_CAREER.userTeamIdx = userTeamIdx;
-    LEAGUE_CAREER.roundsType = roundsType;
+    LEAGUE_CAREER.roundsType = resolvedRounds;
     LEAGUE_CAREER.stage = 'REGULAR';
     LEAGUE_CAREER.matchday = 1;
     LEAGUE_CAREER.totalRegularMatchdays = fixtures.length;
@@ -21971,7 +22071,7 @@ function acceptManagerJobOffer(newLeagueId, newTeamIdx) {
     LEAGUE_CAREER.facilities = { stadiumLevel: tm.ovr >= 86 ? 3 : (tm.ovr >= 80 ? 2 : 1), medicalLevel: tm.ovr >= 85 ? 2 : 1 };
     LEAGUE_CAREER.nextSeasonEuroType = determineSeasonEuroType(newLeagueId, newTeamIdx, false);
     LEAGUE_CAREER.season = savedSeason; // initLeagueSeason increments by +1
-    initLeagueSeason(newLeagueId, newTeamIdx, LEAGUE_CAREER.roundsType || 'SINGLE', true);
+    initLeagueSeason(newLeagueId, newTeamIdx, getOfficialLeagueRounds(newLeagueId), true);
     LEAGUE_CAREER.managerRep = savedRep;
     LEAGUE_CAREER.titlesWon = savedTitles;
     LEAGUE_CAREER.seasonHistory = savedHistory;
@@ -22434,16 +22534,33 @@ function updateSeasonSquadAfterMatch(userGoals, oppGoals, wasPlayed3D, isDerby) 
             m.fitness = Math.min(100, Math.round((m.fitness || 80) + 24 + med.recoveryBonus));
         }
     });
+    // V9.1: Only the club's TOP players (top 5 highest OVR & above squad average) can complain, and far less often!
+    const allClubPlayers = [...(snap.roster || []), ...(snap.bench || [])].filter(Boolean);
+    const clubAvgOvr = allClubPlayers.length
+        ? allClubPlayers.reduce((s, p) => s + (p.ovr || 72), 0) / allClubPlayers.length
+        : 75;
+    const topClubStarNames = new Set(
+        allClubPlayers.slice()
+            .sort((a, b) => (b.ovr || 0) - (a.ovr || 0))
+            .slice(0, 5)
+            .filter(p => (p.ovr || 0) >= Math.ceil(clubAvgOvr + 1))
+            .map(p => p.name)
+    );
+    let complainedThisMatch = false;
     (snap.bench || []).forEach(b => {
         if (!b) return;
         const bm = getSeasonPlayerMeta(b);
-        if (bm.injuredMatches === 0 && bm.suspendedMatches === 0 && (b.ovr || 70) >= 78) {
+        if (bm.complaintCooldown > 0) bm.complaintCooldown--;
+        if (bm.injuredMatches === 0 && bm.suspendedMatches === 0 && topClubStarNames.has(b.name)) {
             bm.benchedStreak = (bm.benchedStreak || 0) + 1;
-            if (bm.benchedStreak === 3) {
+            if (!complainedThisMatch && bm.benchedStreak >= 6 && !(bm.complaintCooldown > 0) && Math.random() < 0.45) {
+                complainedThisMatch = true;
+                bm.complaintCooldown = 8;
+                bm.benchedStreak = 0;
                 addInboxMessage(
                     'COMPLAINT',
-                    `😤 Playing Time Complaint: ${b.name} (${b.ovr} ${b.pos})`,
-                    `${b.name} is frustrated after sitting on the bench for 3 straight matches. Promise upcoming starts to restore morale or tell him to earn his place.`,
+                    `😤 Star Player Unhappy: ${b.name} (${b.ovr} ${b.pos})`,
+                    `Key star ${b.name} has been left out of the Starting XI for 6+ matches and wants first-team football. Promise upcoming starts or tell him to earn his place.`,
                     'PLAYER_COMPLAINT',
                     { playerName: b.name }
                 );
@@ -23030,18 +23147,14 @@ function setTransferMarketTab(tab) {
 
 function addPlayerToSeasonBench(snap, signed, isLoan = false, age = null) {
     if (!Array.isArray(snap.bench)) snap.bench = [];
-    if (snap.bench.length >= 9) {
-        let lowIdx = -1;
-        for (let i = 0; i < snap.bench.length; i++) {
-            const m = getSeasonPlayerMeta(snap.bench[i]);
-            if (m.isLoan) continue; // Keep active loan signings on the bench!
-            if (lowIdx === -1 || (snap.bench[i].ovr || 70) < (snap.bench[lowIdx].ovr || 70)) lowIdx = i;
-        }
-        if (lowIdx === -1) lowIdx = 0;
-        snap.bench[lowIdx] = signed;
-    } else {
-        snap.bench.push(signed);
+    // V9.1: Unlimited squad members in Season Mode! First 9 are Matchday Subs; slots 10+ are Club Reserves!
+    const usedNums = new Set([...(snap.roster || []), ...snap.bench].map(p => Number(p?.num)).filter(n => !isNaN(n)));
+    if (!signed.num || usedNums.has(Number(signed.num))) {
+        let nextNum = 21;
+        while (usedNums.has(nextNum) && nextNum < 99) nextNum++;
+        signed.num = nextNum;
     }
+    snap.bench.push(signed);
     const meta = getSeasonPlayerMeta(signed);
     meta.isLoan = isLoan;
     if (age) meta.age = age;
@@ -23706,16 +23819,20 @@ const LIVE_SIM = {
     subsUsed: 0,
     oppSubsUsed: 0,
     selectedXiIdx: null,
-    userXI: [],           // [ { data, slotPos, stamina, yellowCards, redCard } ]
-    userBench: [],        // [ { data, subbedOff } ]
+    selectedBenchIdx: null,
+    userXI: [],           // [ { data, slotPos, stamina, rating, goals, assists, yellowCards, redCard } ]
+    userBench: [],        // First 9 matchday subs [ { data, subbedOff, unavail, fitness } ]
+    userReserves: [],     // Overflow Season Reserves (preserved after match!)
     oppXI: [],
     oppBench: [],
-    feed: [],             // [ { min, icon, text, cls } ]
+    feed: [],             // [ { min, icon, text, cls, style } ]
     pitchAnimId: null,
-    pitchDots: [],        // 22 animated dots { side, idx, x, y, tx, ty, num, isGK }
-    ball2D: { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, px: 0.5, py: 0.5, flashTimer: 0, flashText: '', flashColor: '#34d399' },
+    pitchDots: [],        // 22 animated dots { side, idx, x, y, vx, vy, tx, ty, num, isGK, phaseOff }
+    ball2D: { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, px: 0.5, py: 0.5, carrierKey: '', flashTimer: 0, flashText: '', flashColor: '#34d399' },
+    ballZoneX: 0.5,
+    ballZoneY: 0.5,
     ballOwnerSide: 0,
-    lastPitchShiftTick: 0
+    pitchTick: 0
 };
 
 const LSIM_FORMATIONS = {
@@ -23726,38 +23843,39 @@ const LSIM_FORMATIONS = {
     '5-3-2':   { att: 0.90, mid: 0.96, def: 1.16, wide: 0.94 }
 };
 
-// Normalized 2D top-down coordinates for Home (attacks Left -> Right; Away is mirrored 1 - x)
+// Realistic 2D top-down role anchor coordinates for Home (attacks Left -> Right; Away is mirrored 1 - x)
+// Spread naturally across own half & attacking pockets so defenders stay back, mids link center, forwards hold line!
 const LSIM_2D_COORDS = {
     '4-3-3': [
-        [0.06, 0.50],
-        [0.21, 0.16], [0.19, 0.38], [0.19, 0.62], [0.21, 0.84],
-        [0.36, 0.28], [0.34, 0.50], [0.36, 0.72],
-        [0.50, 0.18], [0.54, 0.50], [0.50, 0.82]
+        [0.055, 0.50],
+        [0.24, 0.14], [0.21, 0.37], [0.21, 0.63], [0.24, 0.86],
+        [0.44, 0.27], [0.40, 0.50], [0.44, 0.73],
+        [0.64, 0.16], [0.68, 0.50], [0.64, 0.84]
     ],
     '4-4-2': [
-        [0.06, 0.50],
-        [0.20, 0.16], [0.18, 0.38], [0.18, 0.62], [0.20, 0.84],
-        [0.37, 0.14], [0.35, 0.38], [0.35, 0.62], [0.37, 0.86],
-        [0.53, 0.37], [0.53, 0.63]
+        [0.055, 0.50],
+        [0.23, 0.14], [0.20, 0.37], [0.20, 0.63], [0.23, 0.86],
+        [0.45, 0.14], [0.42, 0.38], [0.42, 0.62], [0.45, 0.86],
+        [0.66, 0.36], [0.66, 0.64]
     ],
     '4-2-3-1': [
-        [0.06, 0.50],
-        [0.20, 0.16], [0.18, 0.38], [0.18, 0.62], [0.20, 0.84],
-        [0.32, 0.37], [0.32, 0.63],
-        [0.44, 0.18], [0.44, 0.50], [0.44, 0.82],
-        [0.55, 0.50]
+        [0.055, 0.50],
+        [0.23, 0.15], [0.20, 0.37], [0.20, 0.63], [0.23, 0.85],
+        [0.37, 0.37], [0.37, 0.63],
+        [0.56, 0.17], [0.55, 0.50], [0.56, 0.83],
+        [0.70, 0.50]
     ],
     '3-5-2': [
-        [0.06, 0.50],
-        [0.19, 0.26], [0.18, 0.50], [0.19, 0.74],
-        [0.35, 0.12], [0.33, 0.34], [0.32, 0.50], [0.33, 0.66], [0.35, 0.88],
-        [0.53, 0.36], [0.53, 0.64]
+        [0.055, 0.50],
+        [0.21, 0.25], [0.19, 0.50], [0.21, 0.75],
+        [0.43, 0.12], [0.41, 0.33], [0.39, 0.50], [0.41, 0.67], [0.43, 0.88],
+        [0.66, 0.36], [0.66, 0.64]
     ],
     '5-3-2': [
-        [0.06, 0.50],
-        [0.21, 0.12], [0.17, 0.31], [0.16, 0.50], [0.17, 0.69], [0.21, 0.88],
-        [0.34, 0.28], [0.32, 0.50], [0.34, 0.72],
-        [0.50, 0.38], [0.50, 0.62]
+        [0.055, 0.50],
+        [0.24, 0.11], [0.19, 0.31], [0.18, 0.50], [0.19, 0.69], [0.24, 0.89],
+        [0.42, 0.28], [0.39, 0.50], [0.42, 0.72],
+        [0.63, 0.38], [0.63, 0.62]
     ]
 };
 
@@ -23774,11 +23892,21 @@ function getLiveSim2DTeamBaseCoords(side) {
     return LSIM_2D_COORDS[formKey] || LSIM_2D_COORDS['4-3-3'];
 }
 
+function getLiveSimTeamKitHex(teamIdx) {
+    const tm = TEAMS[teamIdx] || {};
+    const c1 = (typeof tm.c1 === 'string') ? tm.c1 : (typeof tm.primary === 'number' ? hexNumToCss(tm.primary) : '#10b981');
+    const c2 = (typeof tm.c2 === 'string') ? tm.c2 : (typeof tm.secondary === 'number' ? hexNumToCss(tm.secondary) : '#ffffff');
+    return { c1, c2 };
+}
+
 function initLiveSim2DPitch() {
     stopLiveSim2DPitch();
     LIVE_SIM.pitchDots = [];
     LIVE_SIM.ballOwnerSide = 0;
-    LIVE_SIM.ball2D = { x: 0.50, y: 0.50, tx: 0.50, ty: 0.50, px: 0.50, py: 0.50, flashTimer: 0, flashText: '', flashColor: '#34d399' };
+    LIVE_SIM.ballZoneX = 0.50;
+    LIVE_SIM.ballZoneY = 0.50;
+    LIVE_SIM.pitchTick = 0;
+    LIVE_SIM.ball2D = { x: 0.50, y: 0.50, tx: 0.50, ty: 0.50, px: 0.50, py: 0.50, carrierKey: '', flashTimer: 0, flashText: '', flashColor: '#34d399' };
     for (let side = 0; side < 2; side++) {
         const coords = getLiveSim2DTeamBaseCoords(side);
         const xi = (side === (LIVE_SIM.userIsHome ? 0 : 1)) ? LIVE_SIM.userXI : LIVE_SIM.oppXI;
@@ -23787,7 +23915,13 @@ function initLiveSim2DPitch() {
             const bx = side === 0 ? c[0] : (1 - c[0]);
             const by = side === 0 ? c[1] : (1 - c[1]);
             const num = xi[i]?.data?.num || (i + 1);
-            LIVE_SIM.pitchDots.push({ side, idx: i, x: bx, y: by, tx: bx, ty: by, num, isGK: i === 0 });
+            LIVE_SIM.pitchDots.push({
+                side, idx: i,
+                x: bx, y: by, vx: 0, vy: 0,
+                tx: bx, ty: by,
+                num, isGK: i === 0,
+                phaseOff: (side * 11 + i) * 0.73
+            });
         }
     }
     updateLiveSim2DPitchTargets('KICKOFF', 0);
@@ -23812,13 +23946,28 @@ function updateLiveSim2DPitchTargets(eventType = 'PLAY', attSide = 0) {
         tagEl.textContent = `⚪ 2D FM VIEW • ${LIVE_SIM.formation} • ${mentTxt}${activeOrds.length ? ' • ' + activeOrds.join('+') : ''}`;
     }
 
-    // Attack surge shifts outfield units horizontally toward the defending goal
-    const phaseShift = (eventType === 'KICKOFF') ? 0
-        : (eventType === 'GOAL' || eventType === 'SAVE' || eventType === 'WOODWORK' || eventType === 'CHANCE')
-            ? (attSide === 0 ? 0.24 : -0.24)
-            : (attSide === 0 ? 0.11 : -0.11);
+    // Smoothly evolve ball zone organically (no teleporting all 22 players left/right!)
+    const attDir = (attSide === 0) ? 1 : -1;
+    if (eventType === 'KICKOFF') {
+        LIVE_SIM.ballZoneX = 0.50;
+        LIVE_SIM.ballZoneY = 0.50;
+    } else if (eventType === 'GOAL' || eventType === 'SAVE' || eventType === 'WOODWORK' || eventType === 'CHANCE') {
+        LIVE_SIM.ballZoneX = (attSide === 0) ? (0.78 + Math.random() * 0.11) : (0.11 + Math.random() * 0.11);
+        LIVE_SIM.ballZoneY = 0.28 + Math.random() * 0.44;
+    } else {
+        // Gradual progressive passing drift toward the attacking side
+        const driftX = attDir * (0.04 + Math.random() * 0.10) + (Math.random() - 0.5) * 0.06;
+        const driftY = (Math.random() - 0.5) * 0.24;
+        LIVE_SIM.ballZoneX = Math.max(0.18, Math.min(0.82, LIVE_SIM.ballZoneX * 0.55 + (0.50 + attDir * 0.16) * 0.45 + driftX * 0.5));
+        LIVE_SIM.ballZoneY = Math.max(0.12, Math.min(0.88, LIVE_SIM.ballZoneY * 0.6 + (0.50 + driftY) * 0.4));
+    }
 
-    let passCandidates = [];
+    const bzX = LIVE_SIM.ballZoneX;
+    const bzY = LIVE_SIM.ballZoneY;
+
+    // 1. Compute realistic zone-anchored target for each player (defenders hold line, mids link, forwards probe!)
+    let attCandidates = [];
+    let defCandidates = [];
     for (let dIdx = 0; dIdx < LIVE_SIM.pitchDots.length; dIdx++) {
         const dot = LIVE_SIM.pitchDots[dIdx];
         const coords = getLiveSim2DTeamBaseCoords(dot.side);
@@ -23826,72 +23975,110 @@ function updateLiveSim2DPitchTargets(eventType = 'PLAY', attSide = 0) {
         const xi = (dot.side === userSide) ? LIVE_SIM.userXI : LIVE_SIM.oppXI;
         if (xi[dot.idx]?.data?.num) dot.num = xi[dot.idx].data.num;
 
-        let x = dot.side === 0 ? c[0] : (1 - c[0]);
-        let y = dot.side === 0 ? c[1] : (1 - c[1]);
+        let baseX = dot.side === 0 ? c[0] : (1 - c[0]);
+        let baseY = dot.side === 0 ? c[1] : (1 - c[1]);
+        const dir = (dot.side === 0) ? 1 : -1;
 
-        if (!dot.isGK) {
-            // Apply live user tactical shape modifiers!
-            if (dot.side === userSide) {
-                const dir = (dot.side === 0) ? 1 : -1;
-                if (LIVE_SIM.mentality === 2) x += dir * 0.08;
-                else if (LIVE_SIM.mentality === 0) x -= dir * 0.07;
-                if (LIVE_SIM.orders.PRESS && dot.idx >= 5) x += dir * 0.07;
-                if (LIVE_SIM.orders.WASTE) x -= dir * 0.05;
-                if (LIVE_SIM.orders.COUNTER && dot.idx >= 8 && attSide === userSide) x += dir * 0.10;
-                if (LIVE_SIM.orders.WIDE) {
-                    const dy = y - 0.5;
-                    if (Math.abs(dy) > 0.10) y = Math.max(0.06, Math.min(0.94, 0.5 + dy * 1.28));
-                }
-            }
-            // Shift along with ball possession & organic micro-roaming
-            const jitterX = (Math.random() - 0.5) * 0.045;
-            const jitterY = (Math.random() - 0.5) * 0.065;
-            x = Math.max(0.10, Math.min(0.90, x + phaseShift + jitterX));
-            y = Math.max(0.07, Math.min(0.93, y + jitterY));
-            if (dot.side === attSide) passCandidates.push(dot);
-        } else {
-            // Goalkeeper steps slightly off line when team has possession
-            const gkBase = dot.side === 0 ? 0.055 : 0.945;
-            const gkStep = (dot.side === attSide) ? (dot.side === 0 ? 0.045 : -0.045) : 0;
-            x = gkBase + gkStep;
-            y = 0.50 + (Math.random() - 0.5) * 0.08;
+        if (dot.isGK) {
+            const gkHome = (dot.side === 0) ? 0.052 : 0.948;
+            const stepOut = (dot.side === attSide) ? dir * 0.032 : dir * 0.008;
+            dot.tx = gkHome + stepOut;
+            dot.ty = 0.50 + (bzY - 0.50) * 0.24;
+            continue;
         }
-        dot.tx = x;
-        dot.ty = y;
+
+        // Determine role elasticity (defenders move LEAST horizontally; mids/forwards move dynamically!)
+        const isDef = (dot.idx >= 1 && dot.idx <= (dot.side === userSide && LIVE_SIM.formation === '5-3-2' ? 5 : (dot.side === userSide && LIVE_SIM.formation === '3-5-2' ? 3 : 4)));
+        const isFwd = (dot.idx >= 8);
+
+        // Tactical shape modifiers for user side
+        if (dot.side === userSide) {
+            if (LIVE_SIM.mentality === 2) baseX += dir * (isDef ? 0.045 : 0.075);
+            else if (LIVE_SIM.mentality === 0) baseX -= dir * (isDef ? 0.045 : 0.065);
+            if (LIVE_SIM.orders.PRESS && !isDef) baseX += dir * 0.065;
+            if (LIVE_SIM.orders.WASTE) baseX -= dir * 0.045;
+            if (LIVE_SIM.orders.COUNTER && isFwd && attSide === userSide) baseX += dir * 0.08;
+            if (LIVE_SIM.orders.WIDE) {
+                const dy = baseY - 0.5;
+                if (Math.abs(dy) > 0.12) baseY = Math.max(0.065, Math.min(0.935, 0.5 + dy * 1.24));
+            }
+        }
+
+        // Subtle realistic pull toward ball zone — NEVER shifting everyone forward/back in lockstep!
+        const xElastic = isDef ? 0.14 : (isFwd ? 0.24 : 0.28);
+        const yElastic = isDef ? 0.16 : 0.22;
+        let tx = baseX + (bzX - baseX) * xElastic + (Math.random() - 0.5) * 0.035;
+        let ty = baseY + (bzY - baseY) * yElastic + (Math.random() - 0.5) * 0.045;
+
+        // Hard realistic pitch line clamps so defenders never abandon defense & forwards stay menacing
+        if (isDef) {
+            tx = (dot.side === 0) ? Math.max(0.11, Math.min(0.54, tx)) : Math.max(0.46, Math.min(0.89, tx));
+        } else if (isFwd) {
+            tx = (dot.side === 0) ? Math.max(0.38, Math.min(0.90, tx)) : Math.max(0.10, Math.min(0.62, tx));
+        } else {
+            tx = Math.max(0.18, Math.min(0.82, tx));
+        }
+        ty = Math.max(0.07, Math.min(0.93, ty));
+        dot.tx = tx;
+        dot.ty = ty;
+
+        if (!xi[dot.idx]?.redCard) {
+            if (dot.side === attSide) attCandidates.push(dot);
+            else defCandidates.push(dot);
+        }
     }
 
-    // Move animated ball (passing between teammates or shooting at goal!)
+    // 2. Pick a realistic nearby ball carrier (weighted toward ball zone) + 1 pressing defender!
     const b = LIVE_SIM.ball2D;
     b.px = b.x;
     b.py = b.y;
     const goalX = (attSide === 0) ? 0.975 : 0.025;
+
     if (eventType === 'KICKOFF') {
-        b.tx = 0.50; b.ty = 0.50;
+        b.tx = 0.50; b.ty = 0.50; b.carrierKey = '';
     } else if (eventType === 'GOAL') {
         b.tx = goalX;
         b.ty = 0.44 + Math.random() * 0.12;
-        b.flashTimer = 75;
+        b.carrierKey = '';
+        b.flashTimer = 80;
         b.flashText = '⚽ GOAL!';
         b.flashColor = (attSide === userSide) ? '#34d399' : '#fb7185';
     } else if (eventType === 'SAVE') {
-        b.tx = (attSide === 0) ? 0.92 : 0.08;
+        b.tx = (attSide === 0) ? 0.925 : 0.075;
         b.ty = 0.42 + Math.random() * 0.16;
-        b.flashTimer = 50;
+        b.carrierKey = '';
+        b.flashTimer = 55;
         b.flashText = '🧤 SAVE!';
         b.flashColor = '#38bdf8';
     } else if (eventType === 'WOODWORK') {
         b.tx = (attSide === 0) ? 0.955 : 0.045;
         b.ty = Math.random() < 0.5 ? 0.36 : 0.64;
-        b.flashTimer = 50;
+        b.carrierKey = '';
+        b.flashTimer = 55;
         b.flashText = '💥 POST!';
         b.flashColor = '#fbbf24';
     } else if (eventType === 'CHANCE') {
         b.tx = (attSide === 0) ? 0.91 : 0.09;
         b.ty = 0.28 + Math.random() * 0.44;
-    } else if (passCandidates.length) {
-        const carrier = passCandidates[Math.floor(Math.random() * passCandidates.length)];
-        b.tx = carrier.tx + (attSide === 0 ? 0.018 : -0.018);
+        b.carrierKey = '';
+    } else if (attCandidates.length) {
+        // Choose among the 3 attackers/mids closest to the ball zone for fluid passing chains!
+        attCandidates.sort((a, c) => Math.hypot(a.tx - bzX, a.ty - bzY) - Math.hypot(c.tx - bzX, c.ty - bzY));
+        const poolPick = attCandidates.slice(0, Math.min(3, attCandidates.length));
+        const carrier = poolPick[Math.floor(Math.random() * poolPick.length)];
+        // Pull carrier smoothly onto the passing lane & nearest defender to close down
+        carrier.tx = Math.max(0.12, Math.min(0.88, carrier.tx * 0.65 + bzX * 0.35));
+        carrier.ty = Math.max(0.08, Math.min(0.92, carrier.ty * 0.65 + bzY * 0.35));
+        b.tx = carrier.tx + attDir * 0.015;
         b.ty = carrier.ty;
+        b.carrierKey = `${carrier.side}_${carrier.idx}`;
+
+        if (defCandidates.length) {
+            defCandidates.sort((a, c) => Math.hypot(a.tx - carrier.tx, a.ty - carrier.ty) - Math.hypot(c.tx - carrier.tx, c.ty - carrier.ty));
+            const presser = defCandidates[0];
+            presser.tx = Math.max(0.10, Math.min(0.90, presser.tx * 0.55 + (carrier.tx - attDir * 0.04) * 0.45));
+            presser.ty = Math.max(0.08, Math.min(0.92, presser.ty * 0.55 + carrier.ty * 0.45));
+        }
     }
 }
 
@@ -23903,20 +24090,28 @@ function renderLiveSim2DPitchFrame() {
     const W = canvas.width, H = canvas.height;
     const padX = 18, padY = 10;
     const pw = W - padX * 2, ph = H - padY * 2;
+    const moving = (LIVE_SIM.speed !== 0 && LIVE_SIM.phase !== 'HT' && LIVE_SIM.phase !== 'FT');
+    if (moving) LIVE_SIM.pitchTick = (LIVE_SIM.pitchTick || 0) + 0.045;
+    const t = LIVE_SIM.pitchTick || 0;
 
-    // 1. Mowed emerald grass stripes
-    ctx.fillStyle = '#0f3d26';
+    // 1. Rich manicured Football Manager emerald pitch with subtle stadium vignette
+    ctx.fillStyle = '#0a2f1d';
     ctx.fillRect(0, 0, W, H);
-    const stripes = 10;
+    const stripes = 12;
     const sw = pw / stripes;
     for (let i = 0; i < stripes; i++) {
         ctx.fillStyle = (i % 2 === 0) ? '#14532d' : '#166534';
-        ctx.fillRect(padX + i * sw, padY, sw + 0.5, ph);
+        ctx.fillRect(padX + i * sw, padY, sw + 0.6, ph);
     }
+    const grad = ctx.createRadialGradient(W / 2, H / 2, ph * 0.2, W / 2, H / 2, W * 0.62);
+    grad.addColorStop(0, 'rgba(255,255,255,0.04)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.22)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(padX, padY, pw, ph);
 
-    // 2. Crisp white pitch markings
-    ctx.strokeStyle = 'rgba(255,255,255,0.62)';
-    ctx.lineWidth = 1.5;
+    // 2. Crisp white broadcast pitch markings (including penalty arcs, spots & corner arcs)
+    ctx.strokeStyle = 'rgba(255,255,255,0.68)';
+    ctx.lineWidth = 1.4;
     ctx.strokeRect(padX, padY, pw, ph);
     // Halfway line & center circle
     ctx.beginPath();
@@ -23924,69 +24119,99 @@ function renderLiveSim2DPitchFrame() {
     ctx.lineTo(W / 2, padY + ph);
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(W / 2, H / 2, ph * 0.16, 0, Math.PI * 2);
+    ctx.arc(W / 2, H / 2, ph * 0.165, 0, Math.PI * 2);
     ctx.stroke();
-    // Penalty boxes & 6-yard boxes
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.beginPath(); ctx.arc(W / 2, H / 2, 2.2, 0, Math.PI * 2); ctx.fill();
+    // Penalty boxes, 6-yard boxes, spots & D-arcs
     const boxW = pw * 0.145, boxH = ph * 0.56;
-    const sixW = pw * 0.055, sixH = ph * 0.28;
+    const sixW = pw * 0.052, sixH = ph * 0.28;
     ctx.strokeRect(padX, H / 2 - boxH / 2, boxW, boxH);
     ctx.strokeRect(padX, H / 2 - sixH / 2, sixW, sixH);
     ctx.strokeRect(padX + pw - boxW, H / 2 - boxH / 2, boxW, boxH);
     ctx.strokeRect(padX + pw - sixW, H / 2 - sixH / 2, sixW, sixH);
+    ctx.beginPath(); ctx.arc(padX + pw * 0.105, H / 2, 1.8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(padX + pw - pw * 0.105, H / 2, 1.8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(padX + pw * 0.105, H / 2, ph * 0.14, -0.65, 0.65); ctx.stroke();
+    ctx.beginPath(); ctx.arc(padX + pw - pw * 0.105, H / 2, ph * 0.14, Math.PI - 0.65, Math.PI + 0.65); ctx.stroke();
     // Goals
     const goalH = ph * 0.22;
-    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
     ctx.fillRect(padX - 8, H / 2 - goalH / 2, 8, goalH);
     ctx.strokeRect(padX - 8, H / 2 - goalH / 2, 8, goalH);
     ctx.fillRect(padX + pw, H / 2 - goalH / 2, 8, goalH);
     ctx.strokeRect(padX + pw, H / 2 - goalH / 2, 8, goalH);
 
-    // 3. Smoothly lerp dots & ball (paused when phase HT/FT or speed 0, except flash fade)
-    const moving = (LIVE_SIM.speed !== 0 && LIVE_SIM.phase !== 'HT' && LIVE_SIM.phase !== 'FT');
-    const dotLerp = moving ? 0.095 : 0.04;
-    const ballLerp = moving ? 0.16 : 0.06;
+    // 3. Smooth spring-damped velocity physics for realistic organic FM 2D circles!
+    const springK = moving ? 0.012 : 0.006;
+    const damp = moving ? 0.80 : 0.72;
+    const ballLerp = moving ? 0.15 : 0.06;
 
-    const hTeam = TEAMS[LIVE_SIM.homeIdx] || {};
-    const aTeam = TEAMS[LIVE_SIM.awayIdx] || {};
-    const hFill = hTeam.c1 || '#10b981';
-    const hRing = hTeam.c2 || '#ffffff';
-    let aFill = aTeam.c1 || '#ef4444';
-    const aRing = aTeam.c2 || '#f8fafc';
-    if (aFill.toLowerCase() === hFill.toLowerCase()) aFill = (aTeam.c2 && aTeam.c2.toLowerCase() !== hFill.toLowerCase()) ? aTeam.c2 : '#f59e0b';
+    const hKit = getLiveSimTeamKitHex(LIVE_SIM.homeIdx);
+    const aKit = getLiveSimTeamKitHex(LIVE_SIM.awayIdx);
+    const hFill = hKit.c1;
+    const hRing = hKit.c2;
+    let aFill = aKit.c1;
+    const aRing = aKit.c2;
+    if (aFill.toLowerCase() === hFill.toLowerCase()) aFill = (aRing.toLowerCase() !== hFill.toLowerCase()) ? aRing : '#f59e0b';
 
     const userSide = LIVE_SIM.userIsHome ? 0 : 1;
+    const b = LIVE_SIM.ball2D;
     for (let i = 0; i < LIVE_SIM.pitchDots.length; i++) {
         const d = LIVE_SIM.pitchDots[i];
-        d.x += (d.tx - d.x) * dotLerp;
-        d.y += (d.ty - d.y) * dotLerp;
         const xi = (d.side === userSide) ? LIVE_SIM.userXI : LIVE_SIM.oppXI;
-        if (xi[d.idx]?.redCard) continue; // Sent-off player leaves the pitch!
+        if (xi[d.idx]?.redCard) continue;
+
+        // Gentle organic idle sway so players feel alive like real footballers reading play
+        const swayX = (moving && !d.isGK) ? Math.cos(t * 0.9 + d.phaseOff) * 0.009 : 0;
+        const swayY = (moving && !d.isGK) ? Math.sin(t * 1.15 + d.phaseOff) * 0.013 : 0;
+        const goalTx = Math.max(0.04, Math.min(0.96, d.tx + swayX));
+        const goalTy = Math.max(0.06, Math.min(0.94, d.ty + swayY));
+        d.vx = d.vx * damp + (goalTx - d.x) * springK;
+        d.vy = d.vy * damp + (goalTy - d.y) * springK;
+        d.x += d.vx;
+        d.y += d.vy;
 
         const cx = padX + d.x * pw;
         const cy = padY + d.y * ph;
-        // Shadow
-        ctx.fillStyle = 'rgba(0,0,0,0.35)';
+        const isCarrier = (`${d.side}_${d.idx}` === b.carrierKey);
+
+        // Soft ground shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.38)';
         ctx.beginPath();
-        ctx.arc(cx + 1.2, cy + 1.8, 7.2, 0, Math.PI * 2);
+        ctx.arc(cx + 1.5, cy + 2.2, 7.6, 0, Math.PI * 2);
         ctx.fill();
-        // Player dot
-        ctx.fillStyle = d.isGK ? '#facc15' : (d.side === 0 ? hFill : aFill);
+
+        // Subtle pulse halo around ball carrier
+        if (isCarrier) {
+            ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 10.2, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+
+        // Crisp player circle (classic FM 2D style!)
+        const fillCol = d.isGK ? '#facc15' : (d.side === 0 ? hFill : aFill);
+        const ringCol = d.isGK ? '#0f172a' : (d.side === 0 ? hRing : aRing);
+        ctx.fillStyle = fillCol;
         ctx.beginPath();
-        ctx.arc(cx, cy, 7.2, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 7.6, 0, Math.PI * 2);
         ctx.fill();
-        ctx.lineWidth = (d.side === userSide) ? 2.0 : 1.4;
-        ctx.strokeStyle = d.isGK ? '#0f172a' : (d.side === 0 ? hRing : aRing);
+        ctx.lineWidth = (d.side === userSide) ? 2.1 : 1.6;
+        ctx.strokeStyle = ringCol;
         ctx.stroke();
-        // Jersey number
-        ctx.fillStyle = d.isGK ? '#0f172a' : '#ffffff';
+
+        // Auto-contrast jersey number
+        const hexNum = parseInt(fillCol.replace('#', ''), 16) || 0;
+        ctx.fillStyle = d.isGK ? '#0f172a' : getContrastTextHex(hexNum);
         ctx.font = 'bold 8px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(String(d.num || (d.idx + 1)), cx, cy + 0.5);
     }
 
-    // 4. Animated ball + subtle pass trail
-    const b = LIVE_SIM.ball2D;
+    // 4. Animated ball + smooth curved pass trail
     b.x += (b.tx - b.x) * ballLerp;
     b.y += (b.ty - b.y) * ballLerp;
     const bx = padX + b.x * pw;
@@ -23994,46 +24219,78 @@ function renderLiveSim2DPitchFrame() {
     const pbx = padX + b.px * pw;
     const pby = padY + b.py * ph;
     const dist = Math.hypot(bx - pbx, by - pby);
-    if (dist > 4 && dist < 240) {
-        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    if (dist > 6 && dist < 260) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.32)';
         ctx.lineWidth = 1.6;
-        ctx.setLineDash([3, 3]);
+        ctx.setLineDash([4, 3]);
         ctx.beginPath();
         ctx.moveTo(pbx, pby);
-        ctx.lineTo(bx, by);
+        ctx.quadraticCurveTo((pbx + bx) / 2, (pby + by) / 2 - 8, bx, by);
         ctx.stroke();
         ctx.setLineDash([]);
     }
-    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fillStyle = 'rgba(0,0,0,0.48)';
     ctx.beginPath();
-    ctx.arc(bx + 1, by + 1.5, 4.4, 0, Math.PI * 2);
+    ctx.arc(bx + 1.2, by + 1.8, 4.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.arc(bx, by, 4.2, 0, Math.PI * 2);
+    ctx.arc(bx, by, 4.3, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = '#0f172a';
     ctx.lineWidth = 1.2;
     ctx.stroke();
 
-    // 5. Event Flash Overlay (GOAL! / SAVE! / POST!)
+    // 5. Broadcast Event Flash Overlay (GOAL! / SAVE! / POST!)
     if (b.flashTimer > 0) {
         b.flashTimer--;
         const alpha = Math.min(1, b.flashTimer / 18);
         ctx.save();
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = 'rgba(2, 6, 23, 0.78)';
-        ctx.fillRect(W / 2 - 74, H / 2 - 20, 148, 40);
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.84)';
+        ctx.fillRect(W / 2 - 78, H / 2 - 21, 156, 42);
         ctx.strokeStyle = b.flashColor || '#34d399';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(W / 2 - 74, H / 2 - 20, 148, 40);
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(W / 2 - 78, H / 2 - 21, 156, 42);
         ctx.fillStyle = b.flashColor || '#34d399';
-        ctx.font = '900 16px sans-serif';
+        ctx.font = '900 17px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(b.flashText, W / 2, H / 2 + 1);
         ctx.restore();
     }
+}
+
+function hexToRgbTuple(hex) {
+    if (!hex || typeof hex !== 'string') return [16, 185, 129];
+    let h = hex.trim().replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    const num = parseInt(h, 16);
+    if (isNaN(num)) return [16, 185, 129];
+    return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+}
+
+function getLiveSimEventStyle(teamIdx, kind) {
+    const kit = getLiveSimTeamKitHex(teamIdx);
+    const [r1, g1, b1] = hexToRgbTuple(kit.c1);
+    const [r2, g2, b2] = hexToRgbTuple(kit.c2);
+    if (kind === 'GOAL') {
+        return `background: linear-gradient(90deg, rgba(${r1},${g1},${b1},0.62) 0%, rgba(${r1},${g1},${b1},0.40) 58%, rgba(${r2},${g2},${b2},0.34) 100%); border-color: ${kit.c1}; border-left: 4px solid ${kit.c1}; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.75);`;
+    }
+    if (kind === 'CHANCE' || kind === 'SAVE' || kind === 'WOODWORK') {
+        return `background: linear-gradient(90deg, rgba(${r1},${g1},${b1},0.38) 0%, rgba(${r1},${g1},${b1},0.22) 60%, rgba(${r2},${g2},${b2},0.18) 100%); border-color: rgba(${r1},${g1},${b1},0.72); border-left: 4px solid ${kit.c1}; color: #f8fafc; text-shadow: 0 1px 2px rgba(0,0,0,0.55);`;
+    }
+    if (kind === 'YELLOW') {
+        return `background: linear-gradient(90deg, rgba(${r1},${g1},${b1},0.60) 0%, rgba(${r1},${g1},${b1},0.52) 49.5%, rgba(234,179,8,0.62) 50.5%, rgba(250,204,21,0.78) 100%); border-color: #facc15; border-left: 4px solid ${kit.c1}; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.78);`;
+    }
+    if (kind === 'RED') {
+        return `background: linear-gradient(90deg, rgba(${r1},${g1},${b1},0.60) 0%, rgba(${r1},${g1},${b1},0.52) 49.5%, rgba(220,38,38,0.66) 50.5%, rgba(239,68,68,0.82) 100%); border-color: #f87171; border-left: 4px solid ${kit.c1}; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.78);`;
+    }
+    return '';
+}
+
+function clampLiveSimRating(r) {
+    return Math.max(4.0, Math.min(9.9, Math.round(r * 10) / 10));
 }
 
 function startLiveTacticalSim() {
@@ -24075,21 +24332,25 @@ function startLiveTacticalSim() {
     LIVE_SIM.subsUsed = 0;
     LIVE_SIM.oppSubsUsed = 0;
     LIVE_SIM.selectedXiIdx = null;
+    LIVE_SIM.selectedBenchIdx = null;
     LIVE_SIM.feed = [];
 
     LIVE_SIM.userXI = (snap.roster || []).map((p, idx) => {
         const m = getSeasonPlayerMeta(p);
         const slotPos = (idx === 0) ? 'GK' : ((typeof POSITIONS_11 !== 'undefined' && POSITIONS_11[idx]) || p.pos || 'CM');
-        return { data: { ...p }, slotPos, stamina: Math.max(52, Math.round(m.fitness || 100)), form: m.form || 0, yellowCards: 0, redCard: false };
+        return { data: { ...p }, slotPos, stamina: Math.max(52, Math.round(m.fitness || 100)), form: m.form || 0, rating: 6.5, goals: 0, assists: 0, yellowCards: 0, redCard: false };
     });
-    LIVE_SIM.userBench = (snap.bench || []).map(b => {
+    // V9.1: Only first 9 bench players travel as matchday subs; reserves (index 9+) stay in club squad
+    const allBench = snap.bench || [];
+    LIVE_SIM.userBench = allBench.slice(0, 9).map(b => {
         const m = getSeasonPlayerMeta(b);
         return { data: { ...b }, subbedOff: false, unavail: (m.injuredMatches > 0 || m.suspendedMatches > 0), fitness: Math.max(52, Math.round(m.fitness || 100)) };
     });
+    LIVE_SIM.userReserves = allBench.slice(9).map(b => ({ ...b }));
     LIVE_SIM.oppXI = (oppTeam.roster || []).slice(0, 11).map((p, idx) => ({
-        data: { ...p }, slotPos: (idx === 0) ? 'GK' : (p.pos || 'CM'), stamina: 100, form: 0, yellowCards: 0, redCard: false
+        data: { ...p }, slotPos: (idx === 0) ? 'GK' : (p.pos || 'CM'), stamina: 100, form: 0, rating: 6.5, goals: 0, assists: 0, yellowCards: 0, redCard: false
     }));
-    LIVE_SIM.oppBench = (oppTeam.bench || []).map(b => ({ data: { ...b }, subbedOff: false }));
+    LIVE_SIM.oppBench = (oppTeam.bench || []).slice(0, 9).map(b => ({ data: { ...b }, subbedOff: false }));
 
     const hTeam = TEAMS[LIVE_SIM.homeIdx];
     const aTeam = TEAMS[LIVE_SIM.awayIdx];
@@ -24107,8 +24368,8 @@ function startLiveTacticalSim() {
     if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
 }
 
-function addLiveSimEvent(min, icon, text, cls = 'bg-slate-900/90 border-slate-800 text-slate-200') {
-    LIVE_SIM.feed.unshift({ min, icon, text, cls });
+function addLiveSimEvent(min, icon, text, cls = 'bg-slate-900/90 border-slate-800 text-slate-200', styleStr = '') {
+    LIVE_SIM.feed.unshift({ min, icon, text, cls, style: styleStr || '' });
     if (LIVE_SIM.feed.length > 75) LIVE_SIM.feed.length = 75;
 }
 
@@ -24150,7 +24411,7 @@ function toggleLiveSimOrder(key) {
     // Mutually exclusive Waste Time vs High Press
     if (key === 'WASTE' && LIVE_SIM.orders.WASTE) LIVE_SIM.orders.PRESS = false;
     if (key === 'PRESS' && LIVE_SIM.orders.PRESS) LIVE_SIM.orders.WASTE = false;
-    const names = { PRESS: '🔥 High Press', COUNTER: '⚡ Counter-Attack', WIDE: '🎯 Play Wide', WASTE: '⏱️ Waste Time' };
+    const names = { PRESS: '🔥 High Press (+Attack/Mid, drains stamina & risks space behind)', COUNTER: '⚡ Counter-Attack', WIDE: '🎯 Play Wide', WASTE: '⏱️ Waste Time' };
     addLiveSimEvent(LIVE_SIM.minute, '📢', `Touchline Order: ${names[key]} ${LIVE_SIM.orders[key] ? 'ACTIVATED' : 'OFF'}.`, 'bg-amber-500/15 border-amber-400/35 text-amber-200');
     updateLiveSim2DPitchTargets('PLAY', LIVE_SIM.ballOwnerSide);
     renderLiveSimUI();
@@ -24164,67 +24425,156 @@ function triggerLiveSimShout() {
     renderLiveSimUI();
 }
 
-function selectLiveSimPitchIdx(idx) {
-    if (LIVE_SIM.phase === 'FT') return;
-    LIVE_SIM.selectedXiIdx = (LIVE_SIM.selectedXiIdx === idx) ? null : idx;
-    renderLiveSimUI();
-}
-
-function subLiveSimBenchIdx(bIdx) {
-    if (LIVE_SIM.phase === 'FT' || LIVE_SIM.selectedXiIdx === null) return;
-    if (LIVE_SIM.subsUsed >= 5) return;
+function executeLiveSimSub(xiIdx, bIdx) {
+    if (LIVE_SIM.phase === 'FT' || LIVE_SIM.subsUsed >= 5) return false;
     const sub = LIVE_SIM.userBench[bIdx];
-    const starter = LIVE_SIM.userXI[LIVE_SIM.selectedXiIdx];
-    if (!sub || sub.subbedOff || sub.unavail || !starter || starter.redCard) return;
+    const starter = LIVE_SIM.userXI[xiIdx];
+    if (!sub || sub.subbedOff || sub.unavail || !starter || starter.redCard) return false;
 
     const outName = starter.data.name;
     const inData = { ...sub.data };
     const prevData = { ...starter.data };
     starter.data = inData;
     starter.stamina = sub.fitness || 100;
+    starter.rating = 6.4;
+    starter.goals = 0;
+    starter.assists = 0;
     starter.yellowCards = 0;
     sub.data = prevData;
     sub.subbedOff = true;
     LIVE_SIM.subsUsed++;
+
+    // Sync jersey number on the live 2D FM pitch dot
+    const userSide = LIVE_SIM.userIsHome ? 0 : 1;
+    const dot = LIVE_SIM.pitchDots.find(d => d.side === userSide && d.idx === xiIdx);
+    if (dot) dot.num = inData.num || (xiIdx + 1);
+
     const compat = getPositionCompatibilityScore(starter.slotPos, inData.pos);
     const fitNote = compat < 0 ? ' (playing out of position!)' : '';
     addLiveSimEvent(LIVE_SIM.minute, '🔄', `SUB (${LIVE_SIM.subsUsed}/5): ${inData.name} (${inData.pos}, ${inData.ovr}) comes on for ${outName}${fitNote}.`, 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200');
     LIVE_SIM.selectedXiIdx = null;
+    LIVE_SIM.selectedBenchIdx = null;
     renderLiveSimUI();
     if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+    return true;
+}
+
+function selectLiveSimPitchIdx(idx) {
+    if (LIVE_SIM.phase === 'FT') return;
+    // Bidirectional: if a bench sub was picked FIRST, clicking a pitch starter executes the sub immediately!
+    if (LIVE_SIM.selectedBenchIdx !== null) {
+        if (LIVE_SIM.subsUsed >= 5) {
+            LIVE_SIM.selectedBenchIdx = null;
+            renderLiveSimUI();
+            return;
+        }
+        if (executeLiveSimSub(idx, LIVE_SIM.selectedBenchIdx)) return;
+        LIVE_SIM.selectedBenchIdx = null;
+        renderLiveSimUI();
+        return;
+    }
+    // Starter <-> Starter pitch position swap!
+    if (LIVE_SIM.selectedXiIdx !== null && LIVE_SIM.selectedXiIdx !== idx) {
+        const a = LIVE_SIM.userXI[LIVE_SIM.selectedXiIdx];
+        const b = LIVE_SIM.userXI[idx];
+        if (a && b) {
+            const tmp = { ...a, slotPos: b.slotPos };
+            const tmpB = { ...b, slotPos: a.slotPos };
+            LIVE_SIM.userXI[LIVE_SIM.selectedXiIdx] = tmpB;
+            LIVE_SIM.userXI[idx] = tmp;
+            const userSide = LIVE_SIM.userIsHome ? 0 : 1;
+            const dA = LIVE_SIM.pitchDots.find(d => d.side === userSide && d.idx === LIVE_SIM.selectedXiIdx);
+            const dB = LIVE_SIM.pitchDots.find(d => d.side === userSide && d.idx === idx);
+            if (dA) dA.num = tmpB.data.num || (LIVE_SIM.selectedXiIdx + 1);
+            if (dB) dB.num = tmp.data.num || (idx + 1);
+            addLiveSimEvent(LIVE_SIM.minute, '🔁', `Positional Switch: ${tmp.data.name} ↔ ${tmpB.data.name}.`, 'bg-cyan-500/15 border-cyan-400/35 text-cyan-200');
+        }
+        LIVE_SIM.selectedXiIdx = null;
+        renderLiveSimUI();
+        return;
+    }
+    LIVE_SIM.selectedXiIdx = (LIVE_SIM.selectedXiIdx === idx) ? null : idx;
+    renderLiveSimUI();
+}
+
+function subLiveSimBenchIdx(bIdx) {
+    if (LIVE_SIM.phase === 'FT' || LIVE_SIM.subsUsed >= 5) return;
+    const sub = LIVE_SIM.userBench[bIdx];
+    if (!sub || sub.subbedOff || sub.unavail) return;
+    // Starter already selected -> execute sub immediately!
+    if (LIVE_SIM.selectedXiIdx !== null) {
+        executeLiveSimSub(LIVE_SIM.selectedXiIdx, bIdx);
+        return;
+    }
+    // Bidirectional: select bench sub FIRST, then click any pitch starter to bring them on!
+    LIVE_SIM.selectedBenchIdx = (LIVE_SIM.selectedBenchIdx === bIdx) ? null : bIdx;
+    renderLiveSimUI();
+}
+
+function autoSubLiveSimTired() {
+    if (!LIVE_SIM.active || LIVE_SIM.phase === 'FT' || LIVE_SIM.subsUsed >= 5) return false;
+    // Pick most fatigued outfield starter (prioritise <68% stamina or yellow-carded tired player; else lowest stamina)
+    let targetIdx = -1, lowestScore = 999;
+    LIVE_SIM.userXI.forEach((p, idx) => {
+        if (idx === 0 || p.redCard) return;
+        const fatigueScore = p.stamina - (p.yellowCards > 0 ? 12 : 0) - (p.rating < 6.1 ? 6 : 0);
+        if (fatigueScore < lowestScore) { lowestScore = fatigueScore; targetIdx = idx; }
+    });
+    if (targetIdx === -1) return false;
+    const starter = LIVE_SIM.userXI[targetIdx];
+    const benchDatas = LIVE_SIM.userBench.map(b => (b.subbedOff || b.unavail) ? null : b.data);
+    const bestBIdx = pickBestPositionalReplacement(targetIdx, starter.slotPos, benchDatas, false);
+    if (bestBIdx === -1) return false;
+    return executeLiveSimSub(targetIdx, bestBIdx);
 }
 
 function computeLiveSimTeamRatings(xiArr, isUser) {
-    let attSum = 0, midSum = 0, defSum = 0, activeCount = 0;
+    let attSum = 0, midSum = 0, defSum = 0, attCnt = 0, midCnt = 0, defCnt = 0;
+    let rawOvrSum = 0, effOvrSum = 0, activeCount = 0;
     xiArr.forEach(p => {
         if (p.redCard) return;
         activeCount++;
-        const stamFactor = 0.72 + 0.28 * (Math.max(25, p.stamina) / 100);
+        const st = Math.max(20, Math.min(100, p.stamina || 100));
+        // V9.1: Nonlinear stamina curve — fresh legs shine, below 55% drops sharply!
+        const stamFactor = st >= 60
+            ? (0.90 + 0.12 * ((st - 60) / 40))
+            : (0.62 + 0.28 * ((st - 20) / 40));
         const compat = getPositionCompatibilityScore(p.slotPos, p.data.pos);
-        const posPenalty = compat >= 60 ? 1.0 : (compat >= 10 ? 0.94 : 0.82);
-        const formBoost = (p.form || 0) * 1.6;
-        const eff = ((p.data.ovr || 75) + formBoost) * stamFactor * posPenalty;
+        const posPenalty = compat >= 60 ? 1.0 : (compat >= 10 ? 0.94 : 0.80);
+        const formBoost = (p.form || 0) * 1.4;
+        const rawOvr = p.data.ovr || 75;
+        const eff = (rawOvr + formBoost) * stamFactor * posPenalty;
+        rawOvrSum += rawOvr;
+        effOvrSum += eff;
         const pos = (p.slotPos || p.data.pos || 'CM').toUpperCase();
-        if (['ST', 'CF', 'LW', 'RW'].includes(pos)) attSum += eff;
-        else if (['CM', 'CDM', 'CAM', 'LM', 'RM'].includes(pos)) midSum += eff;
-        else defSum += eff;
+        if (['ST', 'CF', 'LW', 'RW'].includes(pos)) { attSum += eff; attCnt++; }
+        else if (['CM', 'CDM', 'CAM', 'LM', 'RM'].includes(pos)) { midSum += eff; midCnt++; }
+        else { defSum += eff; defCnt++; }
     });
-    const redMult = Math.max(0.55, activeCount / 11);
-    let att = (attSum / 3.0) * redMult;
-    let mid = (midSum / 3.0) * redMult;
-    let def = (defSum / 5.0) * redMult;
+    const redMult = Math.max(0.54, activeCount / 11);
+    const baseAvg = activeCount ? (effOvrSum / activeCount) : 65;
+    let att = (attCnt ? attSum / attCnt : baseAvg) * redMult;
+    let mid = (midCnt ? midSum / midCnt : baseAvg) * redMult;
+    let def = (defCnt ? defSum / defCnt : baseAvg) * redMult;
     if (isUser) {
         const fMod = LSIM_FORMATIONS[LIVE_SIM.formation] || LSIM_FORMATIONS['4-3-3'];
         att *= fMod.att; mid *= fMod.mid; def *= fMod.def;
-        if (LIVE_SIM.mentality === 2) { att *= 1.14; def *= 0.88; }
-        else if (LIVE_SIM.mentality === 0) { att *= 0.86; def *= 1.15; }
-        if (LIVE_SIM.orders.PRESS) { mid *= 1.10; att *= 1.06; }
-        if (LIVE_SIM.orders.COUNTER) { att *= 1.08; }
-        if (LIVE_SIM.orders.WIDE) { att *= (1.05 * (fMod.wide || 1)); }
-        if (LIVE_SIM.orders.WASTE) { att *= 0.82; def *= 1.08; }
-        if (LIVE_SIM.shoutTimer > 0) { att *= 1.10; mid *= 1.08; }
+        // Authentic tactical risk/reward trade-offs!
+        if (LIVE_SIM.mentality === 2) { att *= 1.15; mid *= 1.04; def *= 0.87; }
+        else if (LIVE_SIM.mentality === 0) { att *= 0.84; mid *= 0.96; def *= 1.16; }
+        if (LIVE_SIM.orders.PRESS) { att *= 1.09; mid *= 1.11; def *= 0.90; }   // High Press: win ball high & attack, but leave space behind!
+        if (LIVE_SIM.orders.COUNTER) { att *= 1.11; mid *= 0.95; def *= 1.02; }
+        if (LIVE_SIM.orders.WIDE) { att *= (1.06 * (fMod.wide || 1)); mid *= 0.97; }
+        if (LIVE_SIM.orders.WASTE) { att *= 0.80; mid *= 0.96; def *= 1.09; }
+        if (LIVE_SIM.shoutTimer > 0) { att *= 1.08; mid *= 1.07; def *= 1.02; }
     }
-    return { att: Math.max(40, att), mid: Math.max(40, mid), def: Math.max(40, def) };
+    return {
+        att: Math.max(40, att),
+        mid: Math.max(40, mid),
+        def: Math.max(40, def),
+        avgOvr: Math.round(rawOvrSum / Math.max(1, activeCount)),
+        effOvr: Math.round(effOvrSum / Math.max(1, activeCount))
+    };
 }
 
 function pickLiveSimPlayerByRole(xiArr, role) {
@@ -24235,8 +24585,9 @@ function pickLiveSimPlayerByRole(xiArr, role) {
     if (!outfield.length) return avail[0];
     const weights = outfield.map(p => {
         const pos = (p.data.pos || 'CM').toUpperCase();
-        if (role === 'ATT') return ['ST', 'CF'].includes(pos) ? 38 : (['LW', 'RW'].includes(pos) ? 26 : (['CAM', 'CM', 'LM', 'RM'].includes(pos) ? 14 : 4));
-        if (role === 'MID') return ['CM', 'CAM', 'CDM', 'LM', 'RM'].includes(pos) ? 30 : (['LW', 'RW', 'LB', 'RB'].includes(pos) ? 16 : 6);
+        const ovrBias = Math.max(0.7, ((p.data.ovr || 75) - 55) / 30);
+        if (role === 'ATT') return (['ST', 'CF'].includes(pos) ? 38 : (['LW', 'RW'].includes(pos) ? 26 : (['CAM', 'CM', 'LM', 'RM'].includes(pos) ? 14 : 4))) * ovrBias;
+        if (role === 'MID') return (['CM', 'CAM', 'CDM', 'LM', 'RM'].includes(pos) ? 30 : (['LW', 'RW', 'LB', 'RB'].includes(pos) ? 16 : 6)) * ovrBias;
         return ['CB', 'LB', 'RB', 'CDM'].includes(pos) ? 32 : 10;
     });
     const sum = weights.reduce((a, b) => a + b, 0) || 1;
@@ -24251,7 +24602,7 @@ function pickLiveSimPlayerByRole(xiArr, role) {
 function runLiveSimAiOpponentSub() {
     if (LIVE_SIM.oppSubsUsed >= 3 || !LIVE_SIM.oppBench.length) return;
     // Find most fatigued outfield opponent player & replace with position-compatible bench player!
-    let worstIdx = -1, lowestStam = 78;
+    let worstIdx = -1, lowestStam = 76;
     LIVE_SIM.oppXI.forEach((p, idx) => {
         if (idx === 0 || p.redCard) return;
         if (p.stamina < lowestStam) { lowestStam = p.stamina; worstIdx = idx; }
@@ -24268,6 +24619,7 @@ function runLiveSimAiOpponentSub() {
     subSlot.subbedOff = true;
     starter.data = inData;
     starter.stamina = 100;
+    starter.rating = 6.4;
     LIVE_SIM.oppSubsUsed++;
     const oppName = TEAMS[LIVE_SIM.fx.opponentIdx]?.name || 'Opponent';
     addLiveSimEvent(LIVE_SIM.minute, '🔁', `${oppName} Sub: ${inData.name} (${inData.pos}) replaces ${outName}.`, 'bg-slate-900 border-slate-700 text-slate-300');
@@ -24279,56 +24631,90 @@ function tickLiveSimMinute() {
     if (LIVE_SIM.shoutTimer > 0) LIVE_SIM.shoutTimer--;
     if (LIVE_SIM.shoutCooldown > 0) LIVE_SIM.shoutCooldown--;
 
-    // 1. Stamina drain per minute (higher for Attacking / High Press)
-    const userDrain = 0.28 + (LIVE_SIM.orders.PRESS ? 0.14 : 0) + (LIVE_SIM.mentality === 2 ? 0.08 : (LIVE_SIM.mentality === 0 ? -0.05 : 0));
-    LIVE_SIM.userXI.forEach((p, i) => { if (!p.redCard) p.stamina = Math.max(22, p.stamina - (i === 0 ? 0.06 : userDrain)); });
-    LIVE_SIM.oppXI.forEach((p, i) => { if (!p.redCard) p.stamina = Math.max(25, p.stamina - (i === 0 ? 0.06 : 0.30)); });
+    // 1. Stamina drain per minute (High Press & Attacking burn noticeably more stamina; Waste Time & Defensive conserve)
+    const userDrain = Math.max(0.16, 0.30 + (LIVE_SIM.orders.PRESS ? 0.22 : 0) + (LIVE_SIM.orders.WASTE ? -0.08 : 0) + (LIVE_SIM.mentality === 2 ? 0.10 : (LIVE_SIM.mentality === 0 ? -0.07 : 0)));
+    LIVE_SIM.userXI.forEach((p, i) => { if (!p.redCard) p.stamina = Math.max(20, p.stamina - (i === 0 ? 0.06 : userDrain)); });
+    LIVE_SIM.oppXI.forEach((p, i) => { if (!p.redCard) p.stamina = Math.max(22, p.stamina - (i === 0 ? 0.06 : 0.31)); });
 
-    // Opponent smart positional subs between 60' and 80'
+    // Opponent smart positional subs between 60' and 82'
     if (LIVE_SIM.minute >= 60 && LIVE_SIM.minute <= 82 && LIVE_SIM.minute % 8 === 0) {
         runLiveSimAiOpponentSub();
     }
 
-    // 2. Compute live ratings & possession share
+    // 2. Compute live ratings (OVR + Stamina + Tactics) & possession / attack share
     const uRat = computeLiveSimTeamRatings(LIVE_SIM.userXI, true);
     const oRat = computeLiveSimTeamRatings(LIVE_SIM.oppXI, false);
     const hRat = LIVE_SIM.userIsHome ? uRat : oRat;
     const aRat = LIVE_SIM.userIsHome ? oRat : uRat;
-    const hPossShare = Math.max(0.28, Math.min(0.72, 0.50 + (hRat.mid - aRat.mid) * 0.008 + (LIVE_SIM.userIsHome ? 0.02 : -0.02)));
+
+    const homeAdvantage = 0.02;
+    const hPossShare = Math.max(0.24, Math.min(0.76, 0.50 + (hRat.mid - aRat.mid) * 0.012 + homeAdvantage));
+    const hAttShare = Math.max(0.20, Math.min(0.80, 0.50 + ((hRat.mid * 0.55 + hRat.att * 0.45) - (aRat.mid * 0.55 + aRat.att * 0.45)) * 0.014 + homeAdvantage));
     LIVE_SIM.possAcc[0] += hPossShare;
     LIVE_SIM.possAcc[1] += (1 - hPossShare);
 
-    // 3. Chance/Event probability per minute (Waste Time dampens tempo!)
-    let eventChance = 0.16;
-    if (LIVE_SIM.orders.WASTE) eventChance *= 0.72;
-    if (LIVE_SIM.orders.PRESS || LIVE_SIM.mentality === 2) eventChance *= 1.14;
+    // Subtle organic rating nudges every 10 minutes based on team dominance & fatigue
+    if (LIVE_SIM.minute % 10 === 0) {
+        const uDom = (LIVE_SIM.userIsHome ? hPossShare : (1 - hPossShare)) - 0.5;
+        LIVE_SIM.userXI.forEach((p, i) => {
+            if (p.redCard) return;
+            const delta = uDom * 0.35 + (p.stamina < 45 ? -0.10 : 0.03) + (i <= 4 && LIVE_SIM.score[LIVE_SIM.userIsHome ? 1 : 0] === 0 ? 0.06 : 0);
+            p.rating = clampLiveSimRating((p.rating || 6.5) + delta);
+        });
+    }
+
+    // 3. Chance/Event probability per minute (High Press / Attacking open up BOTH ends; Waste Time slows tempo)
+    let eventChance = 0.165;
+    if (LIVE_SIM.orders.WASTE) eventChance *= 0.68;
+    if (LIVE_SIM.orders.PRESS) eventChance *= 1.18;
+    if (LIVE_SIM.mentality === 2) eventChance *= 1.12;
+    if (LIVE_SIM.mentality === 0) eventChance *= 0.88;
 
     let pitchEventType = 'PLAY';
     let pitchAttSide = (Math.random() < hPossShare) ? 0 : 1;
 
     if (Math.random() < eventChance) {
-        const homeAttacks = Math.random() < hPossShare;
+        const homeAttacks = Math.random() < hAttShare;
         const attSide = homeAttacks ? 0 : 1;
         pitchAttSide = attSide;
         const defSide = 1 - attSide;
+        const attTeamIdx = attSide === 0 ? LIVE_SIM.homeIdx : LIVE_SIM.awayIdx;
+        const defTeamIdx = defSide === 0 ? LIVE_SIM.homeIdx : LIVE_SIM.awayIdx;
         const attIsUser = (attSide === (LIVE_SIM.userIsHome ? 0 : 1));
         const attXI = attIsUser ? LIVE_SIM.userXI : LIVE_SIM.oppXI;
         const defXI = attIsUser ? LIVE_SIM.oppXI : LIVE_SIM.userXI;
-        const attTeamName = TEAMS[attSide === 0 ? LIVE_SIM.homeIdx : LIVE_SIM.awayIdx]?.name || 'Team';
+        const attTeamName = TEAMS[attTeamIdx]?.name || 'Team';
+        const defTeamName = TEAMS[defTeamIdx]?.name || 'Team';
         const attPower = attSide === 0 ? hRat.att : aRat.att;
         const defPower = defSide === 0 ? hRat.def : aRat.def;
 
         const roll = Math.random();
-        if (roll < 0.10) {
-            // Card / Foul event
+        // High Press slightly raises tactical foul rate for the pressing team
+        const cardChance = 0.10 + (!attIsUser && LIVE_SIM.orders.PRESS ? 0.025 : 0);
+        if (roll < cardChance) {
+            // Card / Foul event — 50/50 split team kit color + card color!
             const culprit = pickLiveSimPlayerByRole(defXI, 'DEF');
             if (culprit && !culprit.redCard) {
-                if (culprit.yellowCards >= 1 && Math.random() < 0.30) {
+                if (culprit.yellowCards >= 1 && Math.random() < 0.28) {
                     culprit.redCard = true;
-                    addLiveSimEvent(LIVE_SIM.minute, '🟥', `RED CARD! ${culprit.data.name} receives a second booking and is sent off!`, 'bg-rose-500/20 border-rose-400/60 text-rose-200 font-black');
+                    culprit.rating = clampLiveSimRating((culprit.rating || 6.5) - 1.6);
+                    addLiveSimEvent(
+                        LIVE_SIM.minute,
+                        '🟥',
+                        `RED CARD! ${culprit.data.name} (${defTeamName}) receives a second booking and is sent off!`,
+                        'font-black',
+                        getLiveSimEventStyle(defTeamIdx, 'RED')
+                    );
                 } else {
                     culprit.yellowCards++;
-                    addLiveSimEvent(LIVE_SIM.minute, '🟨', `Yellow Card for ${culprit.data.name} after a late tactical foul.`, 'bg-amber-500/15 border-amber-400/40 text-amber-200');
+                    culprit.rating = clampLiveSimRating((culprit.rating || 6.5) - 0.4);
+                    addLiveSimEvent(
+                        LIVE_SIM.minute,
+                        '🟨',
+                        `Yellow Card for ${culprit.data.name} (${defTeamName}) after a late tactical foul.`,
+                        'font-bold',
+                        getLiveSimEventStyle(defTeamIdx, 'YELLOW')
+                    );
                 }
             }
         } else {
@@ -24337,7 +24723,11 @@ function tickLiveSimMinute() {
             const assister = pickLiveSimPlayerByRole(attXI, 'MID');
             const gk = pickLiveSimPlayerByRole(defXI, 'GK');
             LIVE_SIM.shots[attSide]++;
-            let quality = Math.max(0.05, Math.min(0.27, 0.11 + (attPower - defPower) * 0.0042 + (attIsUser && LIVE_SIM.orders.COUNTER ? 0.025 : 0)));
+
+            const gkEff = ((gk?.data?.ovr || 76) * (0.85 + 0.15 * ((gk?.stamina || 100) / 100)));
+            const counterBonus = (attIsUser && LIVE_SIM.orders.COUNTER) ? 0.022 : 0;
+            // OVR + Stamina + Tactical gap strongly governs conversion quality while leaving room for football variance!
+            let quality = Math.max(0.04, Math.min(0.32, 0.115 + (attPower - defPower) * 0.0062 + (78 - gkEff) * 0.0020 + counterBonus));
             LIVE_SIM.xg[attSide] = Math.round((LIVE_SIM.xg[attSide] + quality) * 100) / 100;
 
             const shotOutcome = Math.random();
@@ -24346,7 +24736,15 @@ function tickLiveSimMinute() {
                 pitchEventType = 'GOAL';
                 LIVE_SIM.shotsOn[attSide]++;
                 LIVE_SIM.score[attSide]++;
-                const assistTxt = (assister && assister.data.name !== striker.data.name) ? ` (Assist: ${assister.data.name})` : '';
+                if (striker) { striker.goals = (striker.goals || 0) + 1; striker.rating = clampLiveSimRating((striker.rating || 6.5) + 1.1); }
+                if (assister && striker && assister.data.name !== striker.data.name) {
+                    assister.assists = (assister.assists || 0) + 1;
+                    assister.rating = clampLiveSimRating((assister.rating || 6.5) + 0.6);
+                }
+                if (gk) gk.rating = clampLiveSimRating((gk.rating || 6.5) - 0.4);
+                defXI.slice(1, 5).forEach(d => { if (!d.redCard) d.rating = clampLiveSimRating((d.rating || 6.5) - 0.25); });
+
+                const assistTxt = (assister && striker && assister.data.name !== striker.data.name) ? ` (Assist: ${assister.data.name})` : '';
                 const flavors = [
                     `fires a rocket into the top corner!`,
                     `slots coolly past ${gk?.data?.name || 'the keeper'}!`,
@@ -24358,19 +24756,42 @@ function tickLiveSimMinute() {
                     LIVE_SIM.minute,
                     '⚽',
                     `GOAL! ${attTeamName} — ${striker.data.name} ${fl}${assistTxt} [${LIVE_SIM.score[0]}-${LIVE_SIM.score[1]}]`,
-                    attIsUser ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100 font-black' : 'bg-rose-500/25 border-rose-400 text-rose-100 font-black'
+                    'font-black',
+                    getLiveSimEventStyle(attTeamIdx, 'GOAL')
                 );
                 if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
-            } else if (shotOutcome < quality + 0.34) {
+            } else if (shotOutcome < quality + 0.33) {
                 pitchEventType = 'SAVE';
                 LIVE_SIM.shotsOn[attSide]++;
-                addLiveSimEvent(LIVE_SIM.minute, '🧤', `BIG SAVE! ${striker.data.name} strikes powerfully, but ${gk?.data?.name || 'the goalkeeper'} tips it wide!`, 'bg-cyan-500/10 border-cyan-400/30 text-cyan-100');
-            } else if (shotOutcome < quality + 0.44) {
+                if (gk) gk.rating = clampLiveSimRating((gk.rating || 6.5) + 0.45);
+                if (striker) striker.rating = clampLiveSimRating((striker.rating || 6.5) + 0.12);
+                addLiveSimEvent(
+                    LIVE_SIM.minute,
+                    '🧤',
+                    `BIG SAVE! ${striker.data.name} (${attTeamName}) strikes powerfully, but ${gk?.data?.name || 'the goalkeeper'} tips it wide!`,
+                    'font-bold',
+                    getLiveSimEventStyle(attTeamIdx, 'SAVE')
+                );
+            } else if (shotOutcome < quality + 0.43) {
                 pitchEventType = 'WOODWORK';
-                addLiveSimEvent(LIVE_SIM.minute, '💥', `WOODWORK! ${striker.data.name}'s ferocious strike rattles the crossbar!`, 'bg-amber-500/15 border-amber-400/35 text-amber-100');
+                if (striker) striker.rating = clampLiveSimRating((striker.rating || 6.5) + 0.18);
+                addLiveSimEvent(
+                    LIVE_SIM.minute,
+                    '💥',
+                    `WOODWORK! ${striker.data.name} (${attTeamName}) rattles the crossbar with a ferocious strike!`,
+                    'font-bold',
+                    getLiveSimEventStyle(attTeamIdx, 'WOODWORK')
+                );
             } else {
                 pitchEventType = 'CHANCE';
-                addLiveSimEvent(LIVE_SIM.minute, '🎯', `Close chance for ${attTeamName} — ${striker.data.name} drags a shot just past the post.`, 'bg-slate-900/80 border-slate-800 text-slate-300');
+                if (striker) striker.rating = clampLiveSimRating((striker.rating || 6.5) + 0.08);
+                addLiveSimEvent(
+                    LIVE_SIM.minute,
+                    '🎯',
+                    `Big chance for ${attTeamName} — ${striker.data.name} drags a shot just past the post.`,
+                    '',
+                    getLiveSimEventStyle(attTeamIdx, 'CHANCE')
+                );
             }
         }
     }
@@ -24394,7 +24815,6 @@ function tickLiveSimMinute() {
         addLiveSimEvent(105, '⏱️', `Half-Time in Extra Time — 15 minutes left to find a winner!`, 'bg-indigo-500/15 border-indigo-400/40 text-indigo-200');
     } else if (LIVE_SIM.phase === 'ET2' && LIVE_SIM.minute >= 120) {
         if (LIVE_SIM.score[0] === LIVE_SIM.score[1]) {
-            // Instant dramatic Penalty Shootout in commentary!
             let pH = 0, pA = 0;
             for (let k = 1; k <= 5; k++) {
                 if (Math.random() < 0.78) pH++;
@@ -24494,38 +24914,58 @@ function renderLiveSimUI() {
     if (!LIVE_SIM.fx) return;
     const hTeam = TEAMS[LIVE_SIM.homeIdx] || TEAMS[0];
     const aTeam = TEAMS[LIVE_SIM.awayIdx] || TEAMS[1];
+    const hKit = getLiveSimTeamKitHex(LIVE_SIM.homeIdx);
+    const aKit = getLiveSimTeamKitHex(LIVE_SIM.awayIdx);
+    const uKit = getLiveSimTeamKitHex(LEAGUE_CAREER.userTeamIdx);
+
     const formSel = document.getElementById('lsim-formation-sel');
     if (formSel && formSel.value !== LIVE_SIM.formation) formSel.value = LIVE_SIM.formation;
     const badge = document.getElementById('lsim-comp-badge');
     if (badge) badge.textContent = `${LIVE_SIM.fx.isDerby ? '🔥 DERBY • ' : ''}${LIVE_SIM.fx.label}`;
-    const hc = document.getElementById('lsim-home-crest'); if (hc) hc.innerHTML = renderClubCrestSVG(hTeam, 32, 32);
-    const ac = document.getElementById('lsim-away-crest'); if (ac) ac.innerHTML = renderClubCrestSVG(aTeam, 32, 32);
+    const hc = document.getElementById('lsim-home-crest'); if (hc) hc.innerHTML = renderClubCrestSVG(hTeam, 36, 36);
+    const ac = document.getElementById('lsim-away-crest'); if (ac) ac.innerHTML = renderClubCrestSVG(aTeam, 36, 36);
     const hn = document.getElementById('lsim-home-name'); if (hn) hn.textContent = hTeam.name;
     const an = document.getElementById('lsim-away-name'); if (an) an.textContent = aTeam.name;
     const sc = document.getElementById('lsim-score');
     if (sc) sc.textContent = `${LIVE_SIM.score[0]} - ${LIVE_SIM.score[1]}` + (LIVE_SIM.penWinnerSlot !== null ? ` (P ${LIVE_SIM.penScore[0]}-${LIVE_SIM.penScore[1]})` : '');
     const clk = document.getElementById('lsim-clock-pill');
     if (clk) clk.textContent = LIVE_SIM.phase === 'HT' ? 'HT 45\'' : (LIVE_SIM.phase === 'FT' ? 'FT' : `${LIVE_SIM.minute}'`);
+    const clkBar = document.getElementById('lsim-clock-bar');
+    if (clkBar) {
+        const maxMin = (LIVE_SIM.phase === 'ET1' || LIVE_SIM.phase === 'ET2' || LIVE_SIM.minute > 90) ? 120 : 90;
+        clkBar.style.width = `${Math.min(100, Math.round((LIVE_SIM.minute / maxMin) * 100))}%`;
+    }
 
     [0, 1, 2, 3].forEach(s => {
         const b = document.getElementById(`lsim-spd-${s}`);
         if (!b) return;
         b.className = (LIVE_SIM.speed === s)
-            ? 'px-2.5 py-1 rounded-lg text-[10px] font-black uppercase bg-emerald-400 text-slate-950'
-            : 'px-2.5 py-1 rounded-lg text-[10px] font-black uppercase text-slate-300 hover:bg-slate-800';
+            ? 'px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase bg-emerald-400 text-slate-950'
+            : 'px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase text-slate-300 hover:bg-slate-800';
     });
 
     const pTot = (LIVE_SIM.possAcc[0] + LIVE_SIM.possAcc[1]) || 1;
     const hPoss = Math.round((LIVE_SIM.possAcc[0] / pTot) * 100);
-    const pEl = document.getElementById('lsim-stat-poss'); if (pEl) pEl.textContent = `${hPoss}% — ${100 - hPoss}%`;
+    const aPoss = 100 - hPoss;
+    const pEl = document.getElementById('lsim-stat-poss'); if (pEl) pEl.textContent = `${hPoss}% — ${aPoss}%`;
+    const pbH = document.getElementById('lsim-poss-bar-h');
+    if (pbH) { pbH.style.width = `${hPoss}%`; pbH.style.background = hKit.c1; }
+    const pbA = document.getElementById('lsim-poss-bar-a');
+    if (pbA) { pbA.style.width = `${aPoss}%`; pbA.style.background = aKit.c1; }
+
     const sEl = document.getElementById('lsim-stat-shots'); if (sEl) sEl.textContent = `${LIVE_SIM.shots[0]} (${LIVE_SIM.shotsOn[0]}) — ${LIVE_SIM.shots[1]} (${LIVE_SIM.shotsOn[1]})`;
     const xEl = document.getElementById('lsim-stat-xg'); if (xEl) xEl.textContent = `${LIVE_SIM.xg[0].toFixed(2)} — ${LIVE_SIM.xg[1].toFixed(2)}`;
-    const sbEl = document.getElementById('lsim-stat-subs'); if (sbEl) sbEl.textContent = `Subs: ${LIVE_SIM.subsUsed} / 5`;
+    const uRat = computeLiveSimTeamRatings(LIVE_SIM.userXI, true);
+    const oRat = computeLiveSimTeamRatings(LIVE_SIM.oppXI, false);
+    const hOvr = LIVE_SIM.userIsHome ? uRat.effOvr : oRat.effOvr;
+    const aOvr = LIVE_SIM.userIsHome ? oRat.effOvr : uRat.effOvr;
+    const sbEl = document.getElementById('lsim-stat-subs');
+    if (sbEl) sbEl.textContent = `OVR ${hOvr} vs ${aOvr} • Subs ${LIVE_SIM.subsUsed}/5`;
 
     const mom = document.getElementById('lsim-momentum-badge');
     if (mom) {
-        const uPoss = LIVE_SIM.userIsHome ? hPoss : (100 - hPoss);
-        mom.textContent = LIVE_SIM.shoutTimer > 0 ? `🔥 SHOUT BOOST (${LIVE_SIM.shoutTimer}' left)` : (uPoss >= 56 ? '🟢 Your Club Dominating' : (uPoss <= 44 ? '🔴 Under Pressure' : '⚖️ Even Contest'));
+        const uPoss = LIVE_SIM.userIsHome ? hPoss : aPoss;
+        mom.textContent = LIVE_SIM.shoutTimer > 0 ? `🔥 SHOUT BOOST (${LIVE_SIM.shoutTimer}' left)` : (uPoss >= 55 ? '🟢 Your Club Dominating' : (uPoss <= 45 ? '🔴 Under Pressure' : '⚖️ Even Contest'));
     }
 
     // Mentality & Touchline Orders button states
@@ -24533,55 +24973,115 @@ function renderLiveSimUI() {
         const b = document.getElementById(`lsim-ment-${m}`);
         if (!b) return;
         b.className = (LIVE_SIM.mentality === m)
-            ? 'py-1.5 rounded-lg text-[10px] font-black uppercase bg-emerald-400 text-slate-950 shadow'
-            : 'py-1.5 rounded-lg text-[10px] font-black uppercase bg-slate-800 text-slate-300 border border-slate-700';
+            ? 'py-1 rounded-lg text-[9px] font-black uppercase bg-emerald-400 text-slate-950 shadow'
+            : 'py-1 rounded-lg text-[9px] font-black uppercase bg-slate-800 text-slate-300 border border-slate-700';
     });
     ['PRESS', 'COUNTER', 'WIDE', 'WASTE'].forEach(k => {
         const b = document.getElementById(`lsim-ord-${k}`);
         if (!b) return;
         b.className = LIVE_SIM.orders[k]
-            ? 'py-1.5 px-2 rounded-lg text-[10px] font-black uppercase bg-amber-400 text-slate-950 text-left shadow'
-            : 'py-1.5 px-2 rounded-lg text-[10px] font-black uppercase bg-slate-800 text-slate-200 border border-slate-700 text-left';
+            ? 'py-1 px-2 rounded-lg text-[9px] font-black uppercase bg-amber-400 text-slate-950 text-left shadow'
+            : 'py-1 px-2 rounded-lg text-[9px] font-black uppercase bg-slate-800 text-slate-200 border border-slate-700 text-left';
     });
     const shBtn = document.getElementById('lsim-shout-btn');
     if (shBtn) {
         shBtn.disabled = LIVE_SIM.shoutCooldown > 0 || LIVE_SIM.phase === 'FT';
         shBtn.textContent = LIVE_SIM.shoutCooldown > 0
-            ? `🗣️ Shout Cooling Down (${LIVE_SIM.shoutCooldown}' left)`
-            : '🗣️ Shout: Demand More! (+Morale & Attack)';
+            ? `🗣️ Shout (${LIVE_SIM.shoutCooldown}' CD)`
+            : '🗣️ Shout: Demand More!';
+    }
+    const autoBtn = document.getElementById('lsim-autosub-btn');
+    if (autoBtn) {
+        autoBtn.disabled = LIVE_SIM.subsUsed >= 5 || LIVE_SIM.phase === 'FT';
+        autoBtn.classList.toggle('opacity-40', autoBtn.disabled);
     }
 
-    // Commentary Feed
+    // Commentary Feed (Team-Colored Big Chances/Goals + 50/50 Split Yellow/Red Cards!)
     const feedEl = document.getElementById('lsim-feed');
     if (feedEl) {
         feedEl.innerHTML = LIVE_SIM.feed.map(ev => `
-            <div class="px-2.5 py-1.5 rounded-xl border ${ev.cls} flex items-start gap-2">
-                <span class="font-black tabular-nums opacity-75 shrink-0 w-7">${ev.min}'</span>
+            <div class="px-2.5 py-1.5 rounded-xl border ${ev.cls || 'border-slate-800'} flex items-start gap-2" ${ev.style ? `style="${ev.style}"` : ''}>
+                <span class="font-black tabular-nums opacity-85 shrink-0 w-7">${ev.min}'</span>
                 <span class="shrink-0">${ev.icon}</span>
                 <span class="leading-snug">${escapeHtml(ev.text)}</span>
             </div>`).join('');
     }
 
-    // Live XI & Bench Substitution Lists
-    const xiEl = document.getElementById('lsim-xi-list');
-    if (xiEl) {
-        xiEl.innerHTML = LIVE_SIM.userXI.map((p, idx) => {
+    // Sub Hint Text (Bidirectional Feedback)
+    const hintEl = document.getElementById('lsim-sub-hint');
+    if (hintEl) {
+        if (LIVE_SIM.subsUsed >= 5) hintEl.textContent = 'All 5 subs used';
+        else if (LIVE_SIM.selectedBenchIdx !== null) {
+            const sb = LIVE_SIM.userBench[LIVE_SIM.selectedBenchIdx];
+            hintEl.textContent = `Tap starter to bring on ${getShortDisplaySurname(sb?.data?.name || 'Sub')}`;
+            hintEl.className = 'text-[9px] font-black text-cyan-300 truncate';
+        } else if (LIVE_SIM.selectedXiIdx !== null) {
+            const st = LIVE_SIM.userXI[LIVE_SIM.selectedXiIdx];
+            hintEl.textContent = `Tap sub or starter to replace ${getShortDisplaySurname(st?.data?.name || '')}`;
+            hintEl.className = 'text-[9px] font-black text-amber-300 truncate';
+        } else {
+            hintEl.textContent = `Tap starter or sub (${5 - LIVE_SIM.subsUsed} left)`;
+            hintEl.className = 'text-[9px] font-bold text-slate-400 truncate';
+        }
+    }
+
+    // V9.1: MINI TEAM MANAGEMENT PITCH VIEW (Live Formation + Faces + Ratings + Stamina + Bidirectional Subs!)
+    const miniPitchEl = document.getElementById('lsim-mini-pitch-nodes');
+    if (miniPitchEl) {
+        const coords = getFormationBoardCoords(LIVE_SIM.formation || '4-3-3');
+        miniPitchEl.innerHTML = LIVE_SIM.userXI.map((p, idx) => {
+            const posC = coords[idx] || { left: 50, top: 50 };
+            const clampedTop = Math.max(17, Math.min(84, posC.top));
             const sel = LIVE_SIM.selectedXiIdx === idx;
+            const targetHighlight = LIVE_SIM.selectedBenchIdx !== null && !p.redCard;
             const st = Math.round(p.stamina);
-            const stCol = st > 55 ? 'text-emerald-300' : (st > 35 ? 'text-amber-300' : 'text-rose-400');
-            return `<button onclick="selectLiveSimPitchIdx(${idx})" class="w-full px-2 py-1 rounded-lg border text-left flex items-center justify-between gap-1 text-[10px] ${sel ? 'bg-amber-400/20 border-amber-400' : 'bg-slate-950/80 border-slate-800 hover:border-slate-600'} ${p.redCard ? 'opacity-45' : ''}">
-                <span class="truncate font-bold text-white"><span class="text-emerald-300 font-black mr-1">${p.slotPos}</span>${escapeHtml(getShortDisplaySurname(p.data.name))}${p.redCard ? ' 🟥' : (p.yellowCards > 0 ? ' 🟨' : '')}</span>
-                <span class="font-black shrink-0 ${stCol}">${st}%</span>
+            const stBarCol = st > 60 ? '#34d399' : (st > 38 ? '#fbbf24' : '#f43f5e');
+            const ratingVal = (p.rating || 6.5).toFixed(1);
+            const ratingCls = p.rating >= 7.5
+                ? 'bg-emerald-400 text-slate-950'
+                : (p.rating >= 6.5 ? 'bg-amber-400 text-slate-950' : 'bg-rose-500 text-white');
+            const ringCls = sel
+                ? 'ring-2 ring-amber-400 scale-110 z-20'
+                : (targetHighlight ? 'ring-2 ring-cyan-400 hover:scale-110 z-10' : 'hover:scale-105');
+            const faceHtml = (typeof renderPlayerFaceAvatarSVG === 'function')
+                ? renderPlayerFaceAvatarSVG(p.data, idx === 0, uKit.c1, uKit.c2, 24)
+                : `<div class="w-6 h-6 rounded-full flex items-center justify-center font-black text-[9px] text-white border border-white/60" style="background:${uKit.c1}">${p.data.num || (idx + 1)}</div>`;
+            return `<button onclick="selectLiveSimPitchIdx(${idx})" style="left:${posC.left}%; top:${clampedTop}%; transform:translate(-50%,-50%);" class="absolute flex flex-col items-center transition-all cursor-pointer ${p.redCard ? 'opacity-40' : ''}" title="${escapeHtml(p.data.name)} (${p.slotPos}) • Rating ${ratingVal} • Stamina ${st}%">
+                <div class="relative rounded-full ${ringCls}">
+                    ${faceHtml}
+                    <span class="absolute -top-1.5 -right-2 px-1 rounded text-[7px] font-black leading-tight shadow ${ratingCls}">${ratingVal}</span>
+                    <span class="absolute -bottom-0.5 -left-1.5 px-1 rounded bg-slate-950/90 border border-white/25 text-[7px] font-black text-white leading-tight">#${p.data.num || (idx + 1)}</span>
+                    ${p.goals > 0 ? `<span class="absolute -top-2 -left-2 text-[8px]">⚽</span>` : ''}
+                    ${p.redCard ? `<span class="absolute -bottom-1 -right-2 text-[8px]">🟥</span>` : (p.yellowCards > 0 ? `<span class="absolute -bottom-1 -right-2 text-[8px]">🟨</span>` : '')}
+                </div>
+                <div class="mt-0.5 px-1 py-0.5 rounded bg-slate-950/90 border border-slate-700/80 text-[7px] font-black text-white leading-none max-w-[54px] truncate">${escapeHtml(getShortDisplaySurname(p.data.name))}</div>
+                <div class="w-9 h-1 rounded-full bg-slate-950 border border-slate-700 overflow-hidden mt-0.5">
+                    <div style="width:${st}%; background:${stBarCol};" class="h-full"></div>
+                </div>
             </button>`;
         }).join('');
     }
+
+    // V9.1: CLICKABLE MATCHDAY SUBS (9 MAX — Always clickable when available for Bidirectional Selection!)
     const benchEl = document.getElementById('lsim-bench-list');
     if (benchEl) {
         benchEl.innerHTML = LIVE_SIM.userBench.map((b, bIdx) => {
-            const dis = b.subbedOff || b.unavail || LIVE_SIM.subsUsed >= 5 || LIVE_SIM.selectedXiIdx === null;
-            return `<button ${dis ? 'disabled' : ''} onclick="subLiveSimBenchIdx(${bIdx})" class="w-full px-2 py-1 rounded-lg border text-left flex items-center justify-between gap-1 text-[10px] ${dis ? 'bg-slate-950/40 border-slate-800/60 opacity-45 cursor-not-allowed' : 'bg-emerald-500/15 border-emerald-400/50 hover:bg-emerald-500/25 cursor-pointer'}">
-                <span class="truncate font-bold text-white"><span class="text-cyan-300 font-black mr-1">${b.data.pos}</span>${escapeHtml(getShortDisplaySurname(b.data.name))}</span>
-                <span class="font-black text-amber-300 shrink-0">${b.subbedOff ? 'OFF' : (b.unavail ? 'OUT' : b.data.ovr)}</span>
+            const dis = b.subbedOff || b.unavail || LIVE_SIM.subsUsed >= 5 || LIVE_SIM.phase === 'FT';
+            const isSel = LIVE_SIM.selectedBenchIdx === bIdx;
+            const readyToSub = !dis && LIVE_SIM.selectedXiIdx !== null;
+            const btnCls = dis
+                ? 'bg-slate-950/40 border-slate-800/60 opacity-40 cursor-not-allowed'
+                : (isSel
+                    ? 'bg-cyan-500/25 border-cyan-400 ring-1 ring-cyan-400 cursor-pointer'
+                    : (readyToSub
+                        ? 'bg-emerald-500/20 border-emerald-400/70 hover:bg-emerald-500/30 cursor-pointer'
+                        : 'bg-slate-950/85 border-slate-700 hover:border-cyan-400/60 cursor-pointer'));
+            return `<button ${dis ? 'disabled' : ''} onclick="subLiveSimBenchIdx(${bIdx})" class="w-full px-1.5 py-1 rounded-lg border text-left flex flex-col gap-0.5 text-[9px] transition-all ${btnCls}">
+                <div class="flex items-center justify-between gap-1 w-full">
+                    <span class="text-cyan-300 font-black">${b.data.pos}</span>
+                    <span class="font-black text-amber-300">${b.subbedOff ? 'OFF' : (b.unavail ? 'OUT' : b.data.ovr)}</span>
+                </div>
+                <span class="truncate font-bold text-white w-full">${escapeHtml(getShortDisplaySurname(b.data.name))}</span>
             </button>`;
         }).join('');
     }
@@ -24637,7 +25137,10 @@ function persistCurrentPitchLineupToLeague() {
                 }
                 return clean;
             }),
-            bench: (benchSquads[0] || []).map(b => {
+            bench: [
+                ...(benchSquads[0] || []),
+                ...(Array.isArray(MATCH._seasonReserves) ? MATCH._seasonReserves : [])
+            ].map(b => {
                 const c = { ...b, subbedOff: false };
                 delete c.outgoingStamina;
                 delete c._baseStats;
@@ -25968,7 +26471,7 @@ function syncPreMatchSettingsControls() {
     const tmCard = document.getElementById('prematch-team-mgmt-card');
     if (tmCard) tmCard.classList.toggle('hidden', isTourneyGlobal);
     const lgRoundsCard = document.getElementById('prematch-card-league-rounds');
-    if (lgRoundsCard) lgRoundsCard.classList.toggle('hidden', !(isLeagueMode && !NAV_FLOW.fromTournamentHub));
+    if (lgRoundsCard) lgRoundsCard.classList.add('hidden');
 
     const stepBadge = document.getElementById('prematch-step-badge');
     if (stepBadge) {
@@ -26099,8 +26602,7 @@ function confirmPreMatchSettingsAndProceed() {
         renderTournamentHubUI();
         document.getElementById('tournament-hub-screen').classList.remove('hidden');
     } else if (NAV_FLOW.mode === 'LEAGUE') {
-        const roundsSel = document.getElementById('prematch-league-rounds')?.value || 'SINGLE';
-        initLeagueSeason(NAV_FLOW.selectedLeagueId, selectedTeams[0], roundsSel);
+        initLeagueSeason(NAV_FLOW.selectedLeagueId, selectedTeams[0], getOfficialLeagueRounds(NAV_FLOW.selectedLeagueId));
         renderLeagueHubUI();
         document.getElementById('league-hub-screen').classList.remove('hidden');
         openSeasonSponsorModal();
@@ -26478,6 +26980,7 @@ function openTeamManagementModal(source = 'PAUSE', explicitSlot = null) {
 
     TEAM_MGMT_STATE.openedFrom = source;
     TEAM_MGMT_STATE.selectedPitchIdx = null;
+    TEAM_MGMT_STATE.selectedBenchIdx = null;
     TEAM_MGMT_STATE.activeTab = 'MY';
 
     if (source === 'HUD') {
@@ -26500,6 +27003,7 @@ function openTeamManagementModal(source = 'PAUSE', explicitSlot = null) {
 function closeTeamManagementModal() {
     document.getElementById('team-mgmt-modal').classList.add('hidden');
     TEAM_MGMT_STATE.selectedPitchIdx = null;
+    TEAM_MGMT_STATE.selectedBenchIdx = null;
     updateSubsBadgesUI();
     SFX.playUIClick();
 
@@ -26517,6 +27021,13 @@ function closeTeamManagementModal() {
 
 function handleTeamMgmtPitchClick(pitchIdx) {
     if (TEAM_MGMT_STATE.activeTab !== 'MY') return;
+    // V9.1 Bidirectional Sub: if a bench/reserve player was selected first, clicking ANY starter swaps them immediately!
+    if (TEAM_MGMT_STATE.selectedBenchIdx !== null && TEAM_MGMT_STATE.selectedBenchIdx !== undefined) {
+        const bIdx = TEAM_MGMT_STATE.selectedBenchIdx;
+        TEAM_MGMT_STATE.selectedBenchIdx = null;
+        executeSubstitution(TEAM_MGMT_STATE.teamIdx, pitchIdx, bIdx);
+        return;
+    }
     if (TEAM_MGMT_STATE.selectedPitchIdx === null) {
         TEAM_MGMT_STATE.selectedPitchIdx = pitchIdx;
         SFX.playUIClick();
@@ -26533,19 +27044,177 @@ function handleTeamMgmtPitchClick(pitchIdx) {
 function handleTeamMgmtBenchClick(benchIdx) {
     if (TEAM_MGMT_STATE.activeTab !== 'MY') return;
     const tSlot = TEAM_MGMT_STATE.teamIdx;
-    const bench = isTeamMgmtPreMatchContext()
+    const isPre = isTeamMgmtPreMatchContext();
+    const bench = isPre
         ? (getSquadSnapshotForSlot(tSlot).bench || [])
         : (benchSquads[tSlot] || []);
     const entry = bench[benchIdx];
-    if (!entry || entry.subbedOff) return;
-    if (TEAM_MGMT_STATE.selectedPitchIdx === null) {
-        const hint = document.getElementById('tm-status-hint');
-        if (hint) {
-            hint.innerHTML = `<span class="text-amber-300">Select a player on the pitch first</span>, then click <b>#${entry.num} ${entry.name}</b> to sub them on!`;
-        }
+    if (!entry || (!isPre && entry.subbedOff)) return;
+
+    // 1. Starter already selected -> execute substitution!
+    if (TEAM_MGMT_STATE.selectedPitchIdx !== null) {
+        TEAM_MGMT_STATE.selectedBenchIdx = null;
+        executeSubstitution(tSlot, TEAM_MGMT_STATE.selectedPitchIdx, benchIdx);
         return;
     }
-    executeSubstitution(tSlot, TEAM_MGMT_STATE.selectedPitchIdx, benchIdx);
+    // 2. Same bench player clicked again -> deselect
+    if (TEAM_MGMT_STATE.selectedBenchIdx === benchIdx) {
+        TEAM_MGMT_STATE.selectedBenchIdx = null;
+        SFX.playUIClick();
+        renderTeamManagementModal();
+        return;
+    }
+    // 3. Another bench/reserve player clicked pre-match -> swap their bench/reserve slots (promote Reserve into Top-9 Matchday Bench!)
+    if (isPre && TEAM_MGMT_STATE.selectedBenchIdx !== null && TEAM_MGMT_STATE.selectedBenchIdx !== undefined) {
+        const a = TEAM_MGMT_STATE.selectedBenchIdx;
+        const tmp = bench[a];
+        bench[a] = bench[benchIdx];
+        bench[benchIdx] = tmp;
+        TEAM_MGMT_STATE.selectedBenchIdx = null;
+        if (LEAGUE_CAREER.active && tSlot === 0) { LEAGUE_CAREER.savedLineup = getSquadSnapshotForSlot(0); saveCurrentLeague(); }
+        else if (TOURNAMENT.active && tSlot === 0) { TOURNAMENT.savedLineup = getSquadSnapshotForSlot(0); saveCurrentTournament(); }
+        else if (EUROCUP.active && tSlot === 0) { EUROCUP.savedLineup = getSquadSnapshotForSlot(0); saveCurrentEuroCup(); }
+        SFX.playUIClick();
+        renderTeamManagementModal();
+        return;
+    }
+    // 4. Select this bench/reserve player first!
+    TEAM_MGMT_STATE.selectedBenchIdx = benchIdx;
+    SFX.playUIClick();
+    renderTeamManagementModal();
+}
+
+// V9.1: 1-Click Smart Squad Auto-Manager (replaces injured, suspended, red-carded, or heavily tired starters with best position-matched fresh bench/reserve players!)
+function autoManageTeamSquad() {
+    if (TEAM_MGMT_STATE.activeTab !== 'MY') return;
+    const tSlot = TEAM_MGMT_STATE.teamIdx || 0;
+    const isPre = isTeamMgmtPreMatchContext();
+    const useSeasonMeta = (tSlot === 0 && typeof LEAGUE_CAREER !== 'undefined' && LEAGUE_CAREER.active && (TEAM_MGMT_STATE.openedFrom === 'LEAGUE_HUB' || MATCH.mode === 'LEAGUE') && typeof getSeasonPlayerMeta === 'function');
+    const swappedList = [];
+
+    if (isPre) {
+        const snap = getSquadSnapshotForSlot(tSlot);
+        if (!snap || !Array.isArray(snap.roster) || !Array.isArray(snap.bench) || !snap.bench.length) return;
+        for (let i = 0; i < snap.roster.length; i++) {
+            const st = snap.roster[i];
+            if (!st) continue;
+            const m = useSeasonMeta ? getSeasonPlayerMeta(st) : null;
+            const fit = m ? Math.round(m.fitness || 100) : 100;
+            const isInj = !!(m && m.injuredMatches > 0);
+            const isSusp = !!(m && m.suspendedMatches > 0);
+            const isTired = (fit < 72);
+            if (!isInj && !isSusp && !isTired) continue;
+
+            const slotPos = (i === 0) ? 'GK' : ((typeof POSITIONS_11 !== 'undefined' && POSITIONS_11[i]) || st.pos || 'CM');
+            const repIdx = pickBestPositionalReplacement(i, slotPos, snap.bench, useSeasonMeta);
+            if (repIdx === -1) continue;
+            const rep = snap.bench[repIdx];
+            const repFit = useSeasonMeta ? Math.round(getSeasonPlayerMeta(rep).fitness || 100) : 100;
+            // Only swap for fatigue if the replacement is meaningfully fresher!
+            if (!isInj && !isSusp && repFit < fit + 10) continue;
+
+            snap.bench[repIdx] = { ...st, subbedOff: false };
+            snap.roster[i] = { ...rep };
+            delete snap.roster[i].subbedOff;
+            const tag = isInj ? 'INJ' : (isSusp ? 'SUSP' : `${fit}%`);
+            swappedList.push(`${rep.name} (${rep.pos}) → ${st.name} (${tag})`);
+        }
+        if (LEAGUE_CAREER.active && tSlot === 0) { LEAGUE_CAREER.savedLineup = snap; saveCurrentLeague(); }
+        else if (TOURNAMENT.active && tSlot === 0) { TOURNAMENT.savedLineup = snap; saveCurrentTournament(); }
+        else if (EUROCUP.active && tSlot === 0) { EUROCUP.savedLineup = snap; saveCurrentEuroCup(); }
+        if (TEAM_MGMT_STATE.openedFrom === 'ONLINE_LOBBY') syncCustomLineupToOnlineLobby(tSlot);
+    } else {
+        // In-match 1-Click Auto-Fix: replace red-carded/exhausted (<58% stamina) starters within remaining match subs!
+        const starters = players.filter(p => p.teamIdx === tSlot).sort((a, b) => a.stamina - b.stamina);
+        for (const p of starters) {
+            const subsLeft = MAX_SUBS_PER_MATCH - (MATCH.subsUsed[tSlot] || 0);
+            if (subsLeft <= 0) break;
+            if (p.redCard) continue; // Cannot sub off a red-carded player during an active match
+            if (p.stamina >= 58) continue;
+            const bench = benchSquads[tSlot] || [];
+            const slotPos = (p.idx === 0) ? 'GK' : ((typeof POSITIONS_11 !== 'undefined' && POSITIONS_11[p.idx]) || p.data.pos || 'CM');
+            const repIdx = pickBestPositionalReplacement(p.idx, slotPos, bench, false);
+            if (repIdx === -1) continue;
+            const outName = p.data.name;
+            const outStam = Math.round(p.stamina);
+            const inName = bench[repIdx].name;
+            if (executeSubstitution(tSlot, p.idx, repIdx)) {
+                swappedList.push(`${inName} → ${outName} (${outStam}%)`);
+            }
+        }
+    }
+
+    TEAM_MGMT_STATE.selectedPitchIdx = null;
+    TEAM_MGMT_STATE.selectedBenchIdx = null;
+    renderTeamManagementModal();
+    SFX.playUIClick();
+    const hintEl = document.getElementById('tm-status-hint');
+    if (swappedList.length) {
+        const msg = `⚡ Auto-Fixed ${swappedList.length} slot${swappedList.length > 1 ? 's' : ''}: ${swappedList.slice(0, 3).join(' • ')}${swappedList.length > 3 ? ` (+${swappedList.length - 3} more)` : ''}`;
+        if (hintEl) hintEl.innerHTML = `<span class="text-emerald-300 font-black">${escapeHtml(msg)}</span>`;
+        showEventBanner(msg, 3.2);
+    } else {
+        if (hintEl) hintEl.innerHTML = `<span class="text-emerald-300 font-black">✅ Your Starting XI is already healthy, fresh &amp; ready!</span>`;
+    }
+}
+
+// V9.1: Stylized Player Portrait Face Avatar SVG (distinct skin tone, hair style, hair color, beard, club kit collar + jersey number!)
+function renderPlayerFaceAvatarSVG(pData, isGK, kitPriCss, kitSecCss, size = 42) {
+    const app = (typeof getPlayerAppearance === 'function')
+        ? getPlayerAppearance(pData, isGK)
+        : { skin: 0xebb188, hair: 0x2b1d14, hairStyle: 'FRINGE', beard: false };
+    const skinCss = hexNumToCss(app.skin || 0xebb188);
+    const hairCss = hexNumToCss(app.hair || 0x2b1d14);
+    const kitBg = isGK ? '#f59e0b' : (kitPriCss || '#10b981');
+    const kitTrim = isGK ? '#0f172a' : (kitSecCss || '#ffffff');
+    const st = app.hairStyle || 'FRINGE';
+
+    let hairSvg = '';
+    if (st === 'BALD') {
+        hairSvg = `<ellipse cx="22" cy="14" rx="5" ry="2" fill="rgba(255,255,255,0.22)"/>`;
+    } else if (st === 'AFRO') {
+        hairSvg = `<circle cx="22" cy="17" r="13.5" fill="${hairCss}"/><circle cx="13" cy="14" r="5" fill="${hairCss}"/><circle cx="31" cy="14" r="5" fill="${hairCss}"/>`;
+    } else if (st === 'DREADS') {
+        hairSvg = `<path d="M10,19 Q11,7 22,7 Q33,7 34,19 L35,28 L31,27 L31,18 Q22,13 13,18 L13,27 L9,28 Z" fill="${hairCss}"/>`;
+    } else if (st === 'LONG') {
+        hairSvg = `<path d="M10,20 Q10,6 22,6 Q34,6 34,20 L35,29 L31,28 L30,17 Q22,12 14,17 L13,28 L9,29 Z" fill="${hairCss}"/>`;
+    } else if (st === 'BUN') {
+        hairSvg = `<circle cx="22" cy="6.5" r="4.2" fill="${hairCss}"/><path d="M12,18 Q13,8 22,8 Q31,8 32,18 Q22,13 12,18 Z" fill="${hairCss}"/>`;
+    } else if (st === 'QUIFF') {
+        hairSvg = `<path d="M12,18 Q12,6 23,6 Q32,7 32,18 Q27,13 21,14 Q16,12 12,18 Z" fill="${hairCss}"/>`;
+    } else if (st === 'BUZZ') {
+        hairSvg = `<path d="M13,17 Q14,10 22,10 Q30,10 31,17 Q22,13 13,17 Z" fill="${hairCss}" opacity="0.82"/>`;
+    } else {
+        // FRINGE / FADE
+        hairSvg = `<path d="M12,18 Q12,8 22,8 Q32,8 32,18 Q27,14 22,14 Q17,14 12,18 Z" fill="${hairCss}"/>`;
+    }
+
+    const beardSvg = app.beard
+        ? `<path d="M14.5,24.5 Q22,32 29.5,24.5 Q28.5,29.5 22,30.5 Q15.5,29.5 14.5,24.5 Z" fill="${hairCss}" opacity="0.88"/>`
+        : '';
+
+    return `<svg width="${size}" height="${size}" viewBox="0 0 44 44" class="block rounded-full overflow-hidden">
+        <rect width="44" height="44" fill="#0f172a"/>
+        <circle cx="22" cy="22" r="21" fill="${kitBg}" opacity="0.26"/>
+        <!-- Shoulders / Club Kit Collar -->
+        <path d="M5,44 Q9,32 22,32 Q35,32 39,44 Z" fill="${kitBg}"/>
+        <path d="M16,32.5 Q22,37 28,32.5" fill="none" stroke="${kitTrim}" stroke-width="2"/>
+        <!-- Neck & Ears -->
+        <rect x="18.5" y="27" width="7" height="6.5" rx="2.5" fill="${skinCss}"/>
+        <circle cx="12.5" cy="21" r="2.2" fill="${skinCss}"/>
+        <circle cx="31.5" cy="21" r="2.2" fill="${skinCss}"/>
+        ${st === 'AFRO' ? hairSvg : ''}
+        <!-- Face -->
+        <ellipse cx="22" cy="20.5" rx="9.5" ry="10.5" fill="${skinCss}"/>
+        ${st !== 'AFRO' ? hairSvg : ''}
+        <!-- Eyes, Brows & Smile -->
+        <path d="M16.5,17.8 Q18.5,16.8 20,17.7" stroke="${hairCss}" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <path d="M24,17.7 Q25.5,16.8 27.5,17.8" stroke="${hairCss}" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <circle cx="18.5" cy="20.2" r="1.2" fill="#0f172a"/>
+        <circle cx="25.5" cy="20.2" r="1.2" fill="#0f172a"/>
+        <path d="M19.2,25.2 Q22,27.2 24.8,25.2" stroke="#7c2d12" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.75"/>
+        ${beardSvg}
+    </svg>`;
 }
 
 function rebuildPlayerMeshLive(p) {
@@ -26792,13 +27461,13 @@ function renderOpponentXIView(oppSlot) {
         oppNodes.innerHTML = oppStarters.map(p => {
             const coord = oppCoords[p.idx] || { x: 50, y: 50 };
             const slotPos = POSITIONS_11[p.idx] || p.data.pos;
-            const bg = p.isGK ? '#f59e0b' : priCss;
             const bd = p.isGK ? '#fef08a' : secCss;
-            const fg = p.isGK ? '#0f172a' : txtCss;
+            const faceSvg = renderPlayerFaceAvatarSVG(p.data, p.isGK, priCss, secCss, 38);
             return `
             <div style="left:${coord.x}%;top:${coord.y}%;" class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-                <div class="relative flex items-center justify-center w-9 h-9 rounded-full font-black text-xs shadow-lg border-2" style="background:${bg};border-color:${bd};color:${fg};">
-                    <span>${p.data.num}</span>
+                <div class="relative flex items-center justify-center w-10 h-10 rounded-full shadow-lg border-2 bg-slate-900" style="border-color:${bd};">
+                    ${faceSvg}
+                    <span class="absolute -bottom-1 -left-1.5 px-1 py-[1px] rounded bg-slate-950/95 border border-white/35 text-[8px] font-black text-white leading-none">#${p.data.num}</span>
                     <span class="absolute -top-1.5 -right-2 px-1 py-[1px] rounded bg-slate-950/95 border border-cyan-400/70 text-[8px] font-black text-cyan-300 leading-none">${p.data.ovr}</span>
                 </div>
                 <div class="mt-0.5 px-1.5 py-0.5 rounded-md bg-slate-950/90 border border-white/15 shadow text-center min-w-[66px] max-w-[88px]">
@@ -26937,44 +27606,67 @@ function renderTeamManagementModal() {
     }
 
     const selIdx = TEAM_MGMT_STATE.selectedPitchIdx;
+    const selBenchIdx = (TEAM_MGMT_STATE.selectedBenchIdx !== undefined) ? TEAM_MGMT_STATE.selectedBenchIdx : null;
     const subsLeft = isPre ? 99 : (MAX_SUBS_PER_MATCH - (MATCH.subsUsed[tSlot] || 0));
     const selP = (selIdx !== null) ? squadPitch.find(p => p.idx === selIdx) : null;
+    const selB = (selBenchIdx !== null && bench[selBenchIdx]) ? bench[selBenchIdx] : null;
+
+    // Update dynamic Bench + Reserves header
+    const benchTitleEl = document.getElementById('tm-bench-header-title');
+    const benchSubEl = document.getElementById('tm-bench-header-sub');
+    const reserveCount = Math.max(0, bench.length - 9);
+    if (benchTitleEl) {
+        benchTitleEl.textContent = reserveCount > 0
+            ? `🪑 MATCHDAY SUBS (${Math.min(9, bench.length)}) + RESERVES (${reserveCount})`
+            : `🪑 SUBSTITUTES BENCH (${bench.length})`;
+    }
+    if (benchSubEl) {
+        benchSubEl.textContent = isPre
+            ? (reserveCount > 0 ? 'TOP 9 PLAY IN MATCH' : 'CLICK ANY TO SWAP')
+            : '9 MATCHDAY SUBS';
+    }
 
     const hintEl = document.getElementById('tm-status-hint');
     if (hintEl) {
-        if (selP) {
+        if (selB) {
             hintEl.innerHTML = isPre
-                ? `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click any bench player to start them or another starter to swap positions.`
-                : `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click a bench player to sub (${subsLeft} left) or another starter on the pitch to swap.`;
+                ? `Selected <span class="text-cyan-300 font-black">#${selB.num} ${selB.name} (${selB.pos})</span> — click any starter on the pitch to start them, or click another bench/reserve slot to reorder!`
+                : `Selected Sub <span class="text-cyan-300 font-black">#${selB.num} ${selB.name} (${selB.pos})</span> — click any starter on the pitch to sub them on (${subsLeft} left)!`;
+        } else if (selP) {
+            hintEl.innerHTML = isPre
+                ? `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click any bench/reserve player to start them or another starter to swap.`
+                : `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click a bench player to sub (${subsLeft} left) or another starter to swap.`;
         } else if (isPre) {
             hintEl.textContent = (TEAM_MGMT_STATE.openedFrom === 'TOURNAMENT_HUB' || TEAM_MGMT_STATE.openedFrom === 'LEAGUE_HUB' || TEAM_MGMT_STATE.openedFrom === 'EUROCUP_HUB')
-                ? 'Set your starting XI, formation & mentality — watch Fitness %, 🔥/❄️ Form, 🏥 Injuries & 🟥 Bans!'
-                : 'Set your starting XI, formation & mentality before kickoff — unlimited changes pre-match!';
+                ? 'Click a starter OR a sub/reserve first to swap — top 9 subs travel on matchday! Or use ⚡ Auto-Fix Squad.'
+                : 'Click a starter or bench player first to swap — unlimited changes pre-match!';
         } else {
             hintEl.textContent = subsLeft > 0
-                ? 'Click any player on the pitch, then click a bench substitute to sub them on — or click another starter to swap positions.'
+                ? 'Click a starter OR a bench sub first to make a substitution — or click ⚡ Auto-Fix Squad for tired players!'
                 : 'All 5 substitutions used — click any two players on the pitch to swap their positions.';
         }
     }
 
     if (selStripEl) {
-        if (isPitchView && selP) {
-            const stam = Math.round(selP.stamina);
-            const maxStam = Math.round(selP.maxStamina !== undefined ? selP.maxStamina : 100);
+        if (isPitchView && (selP || selB)) {
+            const pObj = selP ? selP.data : selB;
+            const pPos = selP ? POSITIONS_11[selP.idx] : selB.pos;
+            const stam = selP ? Math.round(selP.stamina) : (useSeasonMeta ? Math.round(getSeasonPlayerMeta(selB).fitness || 100) : 100);
+            const maxStam = selP ? Math.round(selP.maxStamina !== undefined ? selP.maxStamina : 100) : stam;
             const stamColor = stam > 50 ? '#34d399' : (stam > 28 ? '#fbbf24' : '#f43f5e');
             selStripEl.classList.remove('hidden');
             selStripEl.innerHTML = `
                 <div class="flex items-center gap-2">
-                    <span class="px-1.5 py-0.5 rounded border text-[10px] ${getPosBadgeClass(POSITIONS_11[selP.idx])}">${POSITIONS_11[selP.idx]}</span>
-                    <span class="text-amber-300">#${selP.data.num} ${selP.data.name}${getSeasonTagHtml(selP.data)}</span>
-                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-white text-[10px]">OVR ${selP.data.ovr}</span>
+                    <span class="px-1.5 py-0.5 rounded border text-[10px] ${getPosBadgeClass(pPos)}">${pPos}</span>
+                    <span class="${selB ? 'text-cyan-300' : 'text-amber-300'}">#${pObj.num} ${pObj.name}${getSeasonTagHtml(pObj)}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-white text-[10px]">OVR ${pObj.ovr}</span>
                 </div>
                 <div class="flex items-center gap-2.5 text-[10px] text-slate-300">
-                    <span>PAC <b class="text-white">${selP.data.pac}</b></span>
-                    <span>SHO <b class="text-white">${selP.data.sho}</b></span>
-                    <span>PAS <b class="text-emerald-300">${selP.data.pas || 75}</b></span>
-                    <span>DEF <b class="text-white">${selP.data.def}</b></span>
-                    <span style="color:${stamColor}">⚡ ${stam}% <span class="text-slate-500">(MAX ${maxStam}%)</span></span>
+                    <span>PAC <b class="text-white">${pObj.pac}</b></span>
+                    <span>SHO <b class="text-white">${pObj.sho}</b></span>
+                    <span>PAS <b class="text-emerald-300">${pObj.pas || 75}</b></span>
+                    <span>DEF <b class="text-white">${pObj.def}</b></span>
+                    <span style="color:${stamColor}">⚡ ${stam}%${selP ? ` <span class="text-slate-500">(MAX ${maxStam}%)</span>` : ''}</span>
                 </div>`;
         } else {
             selStripEl.classList.add('hidden');
@@ -26986,36 +27678,36 @@ function renderTeamManagementModal() {
         const effKit = getEffectiveKitColors(tSlot);
         const kitPriCss = hexNumToCss(effKit.primary);
         const kitSecCss = hexNumToCss(effKit.secondary);
-        const kitTxtCss = getContrastTextHex(effKit.primary);
 
         pitchNodesEl.innerHTML = squadPitch.map(p => {
             const coord = activeBoardCoords[p.idx] || { x: 50, y: 50 };
             const isSel = (p.idx === selIdx);
+            const readyToSwapIn = (selBenchIdx !== null && subsLeft > 0);
             const slotPos = POSITIONS_11[p.idx] || p.data.pos;
             const stam = Math.round(p.stamina);
             const maxStam = Math.round(p.maxStamina !== undefined ? p.maxStamina : 100);
             const capLost = Math.max(0, Math.min(74, 100 - maxStam));
             const stamColor = stam > 50 ? '#34d399' : (stam > 28 ? '#fbbf24' : '#f43f5e');
 
-            const circleBg = p.isGK ? '#f59e0b' : kitPriCss;
-            const circleBorder = isSel ? '#fde047' : (p.isGK ? '#fef08a' : kitSecCss);
-            const circleTxt = p.isGK ? '#0f172a' : kitTxtCss;
+            const circleBorder = isSel ? '#fde047' : (readyToSwapIn ? '#22d3ee' : (p.isGK ? '#fef08a' : kitSecCss));
+            const faceSvg = renderPlayerFaceAvatarSVG(p.data, p.isGK, kitPriCss, kitSecCss, 40);
             const shortName = getShortDisplaySurname(p.data.name);
             const sm = useSeasonMeta ? getSeasonPlayerMeta(p.data) : null;
             const seasonIcon = sm ? (sm.injuredMatches > 0 ? '🏥' : (sm.suspendedMatches > 0 ? '🟥' : (sm.form >= 1 ? '🔥' : (sm.form <= -1 ? '❄️' : '')))) : '';
             const cardBadge = p.redCard ? '🟥' : (p.yellowCards > 0 ? '🟨' : seasonIcon);
-            const unavailCls = (p.redCard || (sm && (sm.injuredMatches > 0 || sm.suspendedMatches > 0))) ? 'opacity-50' : '';
+            const unavailCls = (p.redCard || (sm && (sm.injuredMatches > 0 || sm.suspendedMatches > 0))) ? 'opacity-55' : '';
 
             return `
             <button type="button" onclick="handleTeamMgmtPitchClick(${p.idx})"
-                style="left:${coord.x}%;top:${coord.y}%;"
+                style="left:${coord.x}%;top:${Math.max(12, Math.min(84, coord.y))}%;"
                 class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group transition-all duration-300 ${isSel ? 'scale-110 z-20' : 'hover:scale-105 z-10'} ${unavailCls}">
-                <div class="relative flex items-center justify-center w-9 h-9 rounded-full font-black text-xs shadow-lg border-2 ${isSel ? 'ring-4 ring-amber-400/75' : ''}"
-                    style="background:${circleBg};border-color:${circleBorder};color:${circleTxt};">
-                    <span>${p.data.num}</span>
-                    <span class="absolute -top-1.5 -right-2 px-1 py-[1px] rounded bg-slate-950/95 border border-amber-400/70 text-[8px] font-black text-amber-300 leading-none">${p.data.ovr}</span>
+                <div class="relative flex items-center justify-center w-10 h-10 rounded-full shadow-lg border-2 bg-slate-900 ${isSel ? 'ring-4 ring-amber-400/75' : (readyToSwapIn ? 'ring-2 ring-cyan-400/70' : '')}"
+                    style="border-color:${circleBorder};">
+                    ${faceSvg}
+                    <span class="absolute -bottom-1 -left-1.5 px-1 py-[1px] rounded bg-slate-950/95 border border-white/40 text-[8px] font-black text-white leading-none shadow">#${p.data.num}</span>
+                    <span class="absolute -top-1.5 -right-2 px-1 py-[1px] rounded bg-slate-950/95 border border-amber-400/70 text-[8px] font-black text-amber-300 leading-none shadow">${p.data.ovr}</span>
                 </div>
-                <div class="mt-0.5 px-1.5 py-0.5 rounded-md bg-slate-950/90 border ${isSel ? 'border-amber-400' : 'border-white/15'} shadow text-center min-w-[66px] max-w-[92px]">
+                <div class="mt-0.5 px-1.5 py-0.5 rounded-md bg-slate-950/90 border ${isSel ? 'border-amber-400' : (readyToSwapIn ? 'border-cyan-400/65' : 'border-white/15')} shadow text-center min-w-[66px] max-w-[92px]">
                     <div class="text-[9px] font-black text-white leading-tight truncate">
                         <span class="text-emerald-300 mr-0.5">${slotPos}</span>${shortName}${cardBadge}
                     </div>
@@ -27038,7 +27730,7 @@ function renderTeamManagementModal() {
             const stamColor = stam > 50 ? '#34d399' : (stam > 28 ? '#fbbf24' : '#f43f5e');
             const rowCls = isSel
                 ? 'border-amber-400 bg-amber-400/15 ring-1 ring-amber-400/60'
-                : 'border-slate-800 bg-slate-950/75 hover:border-slate-600';
+                : (selBenchIdx !== null ? 'border-cyan-400/60 bg-cyan-500/10 hover:bg-cyan-500/20' : 'border-slate-800 bg-slate-950/75 hover:border-slate-600');
             return `
             <button type="button" onclick="handleTeamMgmtPitchClick(${p.idx})" class="w-full text-left px-2.5 py-2 rounded-xl border ${rowCls} transition-all flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
@@ -27073,20 +27765,31 @@ function renderTeamManagementModal() {
             const seasonFit = bm ? Math.max(48, Math.min(100, Math.round(bm.fitness || 100))) : 100;
             const unavail = !!(bm && (bm.injuredMatches > 0 || bm.suspendedMatches > 0));
             const disabled = (!isPre && !!b.subbedOff) || unavail;
+            const isSelB = (bIdx === selBenchIdx);
             const canSubNow = (!disabled && selIdx !== null && subsLeft > 0);
+            const isReserve = (bIdx >= 9);
+            const dividerHtml = (bIdx === 9)
+                ? `<div class="pt-2 pb-1 px-1 flex items-center justify-between border-t border-indigo-400/35 mt-1.5"><span class="text-[9px] font-black uppercase tracking-wider text-indigo-300">📦 CLUB RESERVES (${bench.length - 9})</span><span class="text-[8px] font-bold text-slate-400">Swap into Top 9 for Matchday</span></div>`
+                : '';
             const rowCls = disabled
                 ? 'border-slate-800/60 bg-slate-950/35 opacity-50 cursor-not-allowed'
-                : (canSubNow
-                    ? 'border-emerald-400/70 bg-emerald-500/15 hover:bg-emerald-500/25 cursor-pointer'
-                    : 'border-slate-800 bg-slate-950/75 hover:border-amber-400/40 cursor-pointer');
+                : (isSelB
+                    ? 'border-cyan-400 bg-cyan-500/20 ring-1 ring-cyan-400/75 cursor-pointer'
+                    : (canSubNow
+                        ? 'border-emerald-400/70 bg-emerald-500/15 hover:bg-emerald-500/25 cursor-pointer'
+                        : (isReserve
+                            ? 'border-indigo-500/25 bg-slate-950/60 hover:border-indigo-400/60 cursor-pointer'
+                            : 'border-slate-800 bg-slate-950/75 hover:border-amber-400/40 cursor-pointer')));
             const badgeHtml = unavail
                 ? `<span class="px-1.5 py-0.5 rounded bg-rose-950/90 text-rose-300 text-[9px] font-black uppercase">${bm.injuredMatches > 0 ? `🏥 INJ ${bm.injuredMatches}g` : `🟥 SUSP ${bm.suspendedMatches}g`}</span>`
                 : (disabled
                     ? `<span class="px-1.5 py-0.5 rounded bg-rose-950/80 text-rose-300 text-[9px] font-black uppercase">SUBBED OFF</span>`
-                    : (canSubNow
-                        ? `<span class="px-1.5 py-0.5 rounded bg-emerald-400 text-slate-950 text-[9px] font-black uppercase">${isPre ? 'START' : 'SUB IN'}</span>`
-                        : `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[9px] font-black uppercase">${seasonFit}%</span>`));
-            return `
+                    : (isSelB
+                        ? `<span class="px-1.5 py-0.5 rounded bg-cyan-400 text-slate-950 text-[9px] font-black uppercase">SELECTED</span>`
+                        : (canSubNow
+                            ? `<span class="px-1.5 py-0.5 rounded bg-emerald-400 text-slate-950 text-[9px] font-black uppercase">${isPre ? 'START' : 'SUB IN'}</span>`
+                            : `<span class="px-1.5 py-0.5 rounded ${isReserve ? 'bg-indigo-500/20 text-indigo-300' : 'bg-emerald-500/15 text-emerald-300'} text-[9px] font-black uppercase">${isReserve ? `RES • ${seasonFit}%` : `${seasonFit}%`}</span>`)));
+            return `${dividerHtml}
             <button type="button" ${disabled ? 'disabled' : ''} onclick="handleTeamMgmtBenchClick(${bIdx})" class="w-full text-left px-2.5 py-2 rounded-xl border ${rowCls} transition-all flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-black w-9 text-center shrink-0 ${getPosBadgeClass(b.pos)}">${b.pos}</span>
@@ -27553,6 +28256,30 @@ function restartCurrentMatch() {
 }
 
 function requestQuitToMainMenu() {
+    // V9.1: After Season completion, let player choose Save & Exit OR Finish Without Saving (0 ELO penalty!)
+    const inCompletedSeason = !!(LEAGUE_CAREER.active && LEAGUE_CAREER.stage === 'COMPLETED' && (
+        !document.getElementById('league-hub-screen')?.classList.contains('hidden') ||
+        MATCH.mode === 'LEAGUE'
+    ));
+    if (inCompletedSeason) {
+        const lgName = CLUB_LEAGUE_MAP[LEAGUE_CAREER.leagueId]?.name || 'Club League';
+        const titleEl = document.getElementById('tourney-exit-title');
+        const descEl = document.getElementById('tourney-exit-desc');
+        const saveBtn = document.getElementById('btn-tourney-save-exit');
+        const forfeitBtn = document.getElementById('btn-tourney-forfeit-exit');
+        const cancelBtn = document.getElementById('btn-tourney-cancel-exit');
+        if (titleEl) titleEl.textContent = 'Season Complete — Exit to Menu?';
+        if (descEl) descEl.textContent = `Your ${lgName} Season ${LEAGUE_CAREER.season || 1} has finished! Save to continue into Season ${(LEAGUE_CAREER.season || 1) + 1} later, or finish without saving (zero ELO penalty).`;
+        if (saveBtn) saveBtn.textContent = '💾 Save Season & Exit';
+        if (forfeitBtn) {
+            forfeitBtn.textContent = '🏁 Finish Without Saving (No ELO Penalty)';
+            forfeitBtn.className = 'btn-arcade w-full py-3 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-400/50 font-black uppercase text-xs shadow-lg';
+        }
+        if (cancelBtn) cancelBtn.textContent = 'Cancel — Stay in Season';
+        document.getElementById('tourney-exit-modal').classList.remove('hidden');
+        return;
+    }
+
     // Active unfinished Tournament / Club League / European Cup: prompt Save vs Forfeit (-24 AI ELO)
     const inActiveTourney = !!(TOURNAMENT.active && TOURNAMENT.stage !== 'COMPLETED' && (
         !document.getElementById('tournament-hub-screen').classList.contains('hidden') ||
@@ -27567,7 +28294,18 @@ function requestQuitToMainMenu() {
         ['UCL', 'UEL', 'UECL'].includes(MATCH.mode)
     ));
     if (inActiveTourney || inActiveLeague || inActiveEuroCup) {
+        const titleEl = document.getElementById('tourney-exit-title');
         const descEl = document.getElementById('tourney-exit-desc');
+        const saveBtn = document.getElementById('btn-tourney-save-exit');
+        const forfeitBtn = document.getElementById('btn-tourney-forfeit-exit');
+        const cancelBtn = document.getElementById('btn-tourney-cancel-exit');
+        if (titleEl) titleEl.textContent = inActiveLeague ? 'Leave Season?' : 'Leave Tournament?';
+        if (saveBtn) saveBtn.textContent = inActiveLeague ? '💾 Save Season & Exit' : '💾 Save Tournament & Exit';
+        if (cancelBtn) cancelBtn.textContent = inActiveLeague ? 'Cancel — Stay in Season' : 'Cancel — Stay in Tournament';
+        if (forfeitBtn) {
+            forfeitBtn.textContent = inActiveLeague ? '🏳️ Forfeit Season (-24 AI ELO)' : '🏳️ Forfeit Tournament (-24 AI ELO)';
+            forfeitBtn.className = 'btn-arcade w-full py-3 rounded-xl bg-rose-500/90 hover:bg-rose-500 text-white font-black uppercase text-xs shadow-lg';
+        }
         if (descEl) {
             let tName = (TOURNAMENT.type === 'EURO') ? 'UEFA Euro' : 'World Cup';
             if (inActiveLeague) tName = (CLUB_LEAGUE_MAP[LEAGUE_CAREER.leagueId]?.name || 'Club League') + ' season';
@@ -27580,7 +28318,6 @@ function requestQuitToMainMenu() {
 
     // If the match (or competition) has already finished, return directly to Main Menu with no confirmation popup!
     const isCompletedHub = (TOURNAMENT.active && TOURNAMENT.stage === 'COMPLETED')
-        || (LEAGUE_CAREER.active && LEAGUE_CAREER.stage === 'COMPLETED')
         || (EUROCUP.active && EUROCUP.stage === 'COMPLETED');
     if (MATCH.state === 'FULLTIME' || MATCH.state === 'MENU' || isCompletedHub) {
         confirmQuitToMainMenu();
