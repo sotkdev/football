@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Football Stars - Competitive Edition V9.1</title>
+<title>Football Stars - Competitive Edition V9.2</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -91,7 +91,7 @@
                     <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
                         FOOTBALL <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">STARS</span>
                     </h1>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V9.1</span>
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V9.2</span>
                 </div>
                 <div class="hidden md:block text-[11px] font-black uppercase tracking-widest text-slate-400">
                     COMPETITIVE EDITION
@@ -789,9 +789,13 @@
                     <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">📊 Table</div>
                     <div class="text-[8px] xl:text-[9px] font-bold opacity-85 truncate">Standings</div>
                 </button>
-                <button id="league-tab-cups" onclick="switchLeagueHubTab('CUPS')" class="btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-left border border-slate-700">
-                    <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">🏆 Cups</div>
-                    <div class="text-[8px] xl:text-[9px] font-bold text-slate-400 truncate">Cup &amp; UEFA</div>
+                <button id="league-tab-cup" onclick="switchLeagueHubTab('CUP')" class="btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-left border border-slate-700">
+                    <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">🏅 Cup</div>
+                    <div class="text-[8px] xl:text-[9px] font-bold text-slate-400 truncate">Domestic</div>
+                </button>
+                <button id="league-tab-euro" onclick="switchLeagueHubTab('EURO')" class="btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-left border border-slate-700">
+                    <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">⭐ Europe</div>
+                    <div class="text-[8px] xl:text-[9px] font-bold text-slate-400 truncate">36-Club UEFA</div>
                 </button>
                 <button id="league-tab-playoffs" onclick="switchLeagueHubTab('PLAYOFFS')" class="hidden btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-amber-400/20 text-amber-300 text-left border border-amber-400/45">
                     <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">🔥 Playoffs</div>
@@ -809,12 +813,12 @@
                     <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">👟 Scorers</div>
                     <div class="text-[8px] xl:text-[9px] font-bold text-amber-200/70 truncate">Top Goals</div>
                 </button>
-                <button id="league-btn-transfers" onclick="openTransferMarketModal()" class="btn-arcade flex-[1.2] min-w-0 px-1.5 py-1.5 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-slate-950 text-left border border-emerald-300/60 shadow">
+                <button id="league-btn-transfers" onclick="openTransferMarketModal()" class="btn-arcade flex-[1.15] min-w-0 px-1.5 py-1.5 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-slate-950 text-left border border-emerald-300/60 shadow">
                     <div class="flex items-center justify-between gap-1">
                         <span class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">💼 Transfers</span>
                         <span id="league-window-mini" class="px-1 py-0.5 rounded bg-slate-950/25 text-[7px] font-black uppercase shrink-0">OPEN</span>
                     </div>
-                    <div class="text-[8px] xl:text-[9px] font-extrabold text-slate-950/80 truncate">Negotiate &amp; Deals</div>
+                    <div class="text-[8px] xl:text-[9px] font-extrabold text-slate-950/80 truncate">Deals &amp; Loans</div>
                 </button>
                 <button onclick="openTeamManagementModal('LEAGUE_HUB')" class="btn-arcade flex-1 min-w-0 px-1.5 py-1.5 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-300 text-slate-950 text-left border border-amber-200/70 shadow">
                     <div class="text-[10px] xl:text-[11px] font-black uppercase leading-tight truncate">📋 Squad</div>
@@ -851,14 +855,37 @@
             <!-- NEXT FIXTURE ACTION PANEL (SINGLE ROW WITH 3 MATCH MODES) -->
             <div id="league-next-match-panel" class="px-3 py-2.5 rounded-2xl bg-slate-900/95 border border-purple-400/35 flex flex-nowrap items-center justify-between gap-2 shrink-0 overflow-x-auto"></div>
 
-            <!-- TAB VIEWS -->
+            <!-- TAB VIEWS (SEPARATE FULL-WIDTH CUP & 36-CLUB EUROPEAN TOURNAMENT PAGES) -->
             <div id="league-inbox-view" class="hidden overflow-y-auto pr-1 flex-1"></div>
             <div id="league-table-view" class="overflow-y-auto pr-1 flex-1"></div>
-            <div id="league-cups-view" class="hidden overflow-y-auto pr-1 flex-1"></div>
+            <div id="league-cup-view" class="hidden overflow-y-auto pr-1 flex-1"></div>
+            <div id="league-euro-view" class="hidden overflow-y-auto pr-1 flex-1"></div>
             <div id="league-fixtures-view" class="hidden overflow-y-auto pr-1 flex-1"></div>
             <div id="league-club-view" class="hidden overflow-y-auto pr-1 flex-1"></div>
             <div id="league-scorers-view" class="hidden overflow-y-auto pr-1 flex-1"></div>
             <div id="league-playoffs-view" class="hidden overflow-y-auto pr-1 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- V9.2: PRE-MATCH INJURED / SUSPENDED SQUAD BLOCKER MODAL -->
+    <div id="season-squad-alert-modal" style="background:rgba(2,6,23,0.92);" class="hidden fixed inset-0 z-[75] flex items-center justify-center p-4">
+        <div style="background:#0b1120;" class="w-full max-w-lg rounded-3xl p-5 md:p-6 border border-rose-400/60 space-y-4 shadow-2xl text-left">
+            <div class="flex items-start gap-3 pb-3 border-b border-slate-800">
+                <div class="w-11 h-11 rounded-2xl bg-rose-500/20 border border-rose-400/50 flex items-center justify-center text-2xl shrink-0">⚠️</div>
+                <div>
+                    <div class="text-[10px] font-black uppercase tracking-widest text-rose-400">SQUAD SELECTION REQUIRED BEFORE KICK-OFF</div>
+                    <h3 class="text-lg font-black text-white uppercase">Unavailable Players in Matchday Squad</h3>
+                </div>
+            </div>
+            <p id="season-squad-alert-desc" class="text-xs font-bold text-slate-300 leading-relaxed">
+                You have injured or suspended players selected. Replace unavailable Starting XI players and move injured/suspended Matchday Subs to Reserves (or keep in Subs only if fewer than 9 healthy subs are available).
+            </p>
+            <div id="season-squad-alert-list" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
+            <div class="flex flex-col sm:flex-row gap-2 pt-2">
+                <button onclick="openTeamManagementFromSquadAlert()" class="btn-arcade flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-black uppercase text-xs shadow-lg">📋 Open Team Management</button>
+                <button onclick="autoFixSeasonSquadAndProceed()" class="btn-arcade flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black uppercase text-xs shadow-lg">⚡ Auto-Fix &amp; Continue</button>
+                <button onclick="closeSeasonSquadAlertModal()" class="btn-arcade px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-black uppercase text-xs border border-slate-700">Cancel</button>
+            </div>
         </div>
     </div>
 
@@ -2299,8 +2326,11 @@
             <!-- Two-Column Squad Layout: Interactive Pitch Formation vs Substitutes Bench -->
             <div id="tm-my-view" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                 <div class="lg:col-span-7 bg-slate-900/75 rounded-2xl border border-slate-800 p-3 flex flex-col gap-2">
-                    <div class="flex items-center justify-between px-1">
-                        <span id="tm-formation-title" class="text-[11px] font-black uppercase tracking-wider text-emerald-400">⚽ FORMATION 4-3-3 (11)</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="tm-formation-title" class="text-[11px] font-black uppercase tracking-wider text-emerald-400">⚽ FORMATION 4-3-3 (11)</span>
+                            <span id="tm-xi-ovr-badge" class="px-2 py-0.5 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] font-black uppercase tracking-wide">⭐ XI OVR: 80</span>
+                        </div>
                         <div class="flex items-center gap-1">
                             <button id="tm-view-PITCH" type="button" onclick="setTeamMgmtView('PITCH')" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase">🏟️ Pitch</button>
                             <button id="tm-view-LIST" type="button" onclick="setTeamMgmtView('LIST')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">📋 List</button>
@@ -7781,8 +7811,13 @@ const SFX = (() => {
 
     function updateCrowd(dt, isLiveMatch, isGoal) {
         if (!ctx || !crowdGain || !crowdFilter) return;
+        if (!isLiveMatch) {
+            crowdExcitement = 0;
+            crowdGain.gain.setTargetAtTime(0, ctx.currentTime, 0.08);
+            return;
+        }
         crowdExcitement = Math.max(0, crowdExcitement - dt * 0.35);
-        const baseLevel = isLiveMatch ? (isGoal ? 0.32 : 0.075) : 0.012;
+        const baseLevel = isGoal ? 0.32 : 0.075;
         const targetGain = Math.min(0.42, baseLevel + crowdExcitement * 0.22);
         const targetFreq = isGoal ? 1180 : (540 + crowdExcitement * 520);
         crowdGain.gain.setTargetAtTime(SETTINGS.soundEnabled ? targetGain : 0, ctx.currentTime, 0.14);
@@ -20728,8 +20763,15 @@ function selectEuroCupForPlay(compType) {
 
 // --- ROUND-ROBIN & MATCH SIMULATION HELPERS ---
 
-function generateRoundRobinSchedule(teamIndices, numRounds = 1) {
+function generateRoundRobinSchedule(teamIndices, numRounds = 1, randomize = true) {
     const arr = teamIndices.slice();
+    if (randomize) {
+        // V9.2: Fisher-Yates shuffle teams so every season has a genuinely fresh randomized fixture order!
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+    }
     if (arr.length % 2 === 1) arr.push(null); // bye slot
     const n = arr.length;
     const half = n / 2;
@@ -20742,18 +20784,25 @@ function generateRoundRobinSchedule(teamIndices, numRounds = 1) {
         const p1 = rot[0];
         if (p0 !== null && p1 !== null) {
             const flip = (r % 2 === 1);
-            md.push({ home: flip ? p1 : p0, away: flip ? p0 : p1, played: false, homeGoals: 0, awayGoals: 0 });
+            md.push({ home: flip ? p1 : p0, away: flip ? p0 : p1, played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null });
         }
         for (let i = 1; i < half; i++) {
             const a = rot[i];
             const b = rot[n - 1 - i];
             if (a !== null && b !== null) {
                 const flip = ((r + i) % 2 === 1);
-                md.push({ home: flip ? b : a, away: flip ? a : b, played: false, homeGoals: 0, awayGoals: 0 });
+                md.push({ home: flip ? b : a, away: flip ? a : b, played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null });
             }
         }
         singleRoundMDs.push(md);
         rot.unshift(rot.pop());
+    }
+
+    if (randomize) {
+        for (let i = singleRoundMDs.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [singleRoundMDs[i], singleRoundMDs[j]] = [singleRoundMDs[j], singleRoundMDs[i]];
+        }
     }
 
     const allMDs = [];
@@ -20764,7 +20813,9 @@ function generateRoundRobinSchedule(teamIndices, numRounds = 1) {
                 away: (rep % 2 === 0) ? f.away : f.home,
                 played: false,
                 homeGoals: 0,
-                awayGoals: 0
+                awayGoals: 0,
+                penHome: null,
+                penAway: null
             })));
         });
     }
@@ -21048,40 +21099,39 @@ function determineSeasonEuroType(leagueId, userTeamIdx, keepManagerCareer) {
 
 function buildSeasonEuropeanCup(euroType, userTeamIdx) {
     if (!euroType) {
-        return { active: false, type: null, name: 'No European Qualification', icon: '🌍', teamIndices: [], standings: [], fixtures: [], knockout: { QF: [], SF: [], FINAL: [] }, championIdx: null, userEliminated: true, userBestStage: 'NONE' };
+        return { active: false, type: null, name: 'No European Qualification', icon: '🌍', totalMatchdays: 0, teamIndices: [], standings: [], fixtures: [], top8Seeds: [], knockout: { PLAYOFF: [], R16: [], QF: [], SF: [], FINAL: [] }, championIdx: null, userEliminated: true, userBestStage: 'NONE' };
     }
     const metaMap = {
-        UCL:  { name: 'UEFA Champions League',  short: 'Champions League', icon: '⭐' },
-        UEL:  { name: 'UEFA Europa League',     short: 'Europa League',    icon: '🟠' },
-        UECL: { name: 'UEFA Conference League', short: 'Conference League',icon: '🟢' },
-        CONT: { name: 'Continental Cup',        short: 'Continental Cup',  icon: '🌎' }
+        UCL:  { name: 'UEFA Champions League',  short: 'Champions League', icon: '⭐', matchdays: 8 },
+        UEL:  { name: 'UEFA Europa League',     short: 'Europa League',    icon: '🟠', matchdays: 8 },
+        UECL: { name: 'UEFA Conference League', short: 'Conference League',icon: '🟢', matchdays: 6 },
+        CONT: { name: 'Continental Champions Cup', short: 'Continental Cup', icon: '🌎', matchdays: 8 }
     };
     const meta = metaMap[euroType] || metaMap.UCL;
 
-    // Select 15 peer clubs for a crisp 16-club European League Phase (4 MDs) + QF/SF/FINAL!
-    const allClubs = [];
-    for (let i = NATION_TEAM_COUNT; i < TEAMS.length; i++) {
-        const t = TEAMS[i];
-        if (!t || !t.isClub || i === userTeamIdx) continue;
-        if (euroType !== 'CONT' && !isUefaClubLeague(t.leagueId)) continue;
-        allClubs.push(i);
+    // V9.2: Official 36-Club UEFA League Phase (Top 8 -> R16 Direct, 9-24 -> Knockout Play-offs, 25-36 -> Eliminated!)
+    let field36 = [];
+    if (euroType !== 'CONT' && typeof buildUefa36ClubField === 'function') {
+        field36 = buildUefa36ClubField(euroType, userTeamIdx);
+    } else {
+        const pool = [];
+        for (let i = NATION_TEAM_COUNT; i < TEAMS.length; i++) {
+            const t = TEAMS[i];
+            if (!t || !t.isClub || i === userTeamIdx) continue;
+            pool.push(i);
+        }
+        pool.sort((a, b) => ((TEAMS[b].ovr || 0) + (Math.random() - 0.5) * 6) - ((TEAMS[a].ovr || 0) + (Math.random() - 0.5) * 6));
+        field36 = [userTeamIdx, ...pool.slice(0, 35)];
+        field36.sort((a, b) => (TEAMS[b].ovr || 0) - (TEAMS[a].ovr || 0));
     }
-    allClubs.sort((a, b) => (TEAMS[b].ovr || 0) - (TEAMS[a].ovr || 0));
-    let slice = allClubs.slice(0, 32);
-    if (euroType === 'UEL') slice = allClubs.slice(14, 52);
-    else if (euroType === 'UECL' || euroType === 'CONT') slice = allClubs.slice(28, 72);
-    if (slice.length < 15) slice = allClubs.slice(0, 30);
-    for (let i = slice.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [slice[i], slice[j]] = [slice[j], slice[i]];
-    }
-    const field16 = [userTeamIdx, ...slice.slice(0, 15)];
-    const standings = field16.map(idx => createTableRow(idx, 0));
+
+    const standings = field36.map(idx => createTableRow(idx, 0));
     sortStandingsRows(standings);
 
-    // 4 unique Swiss/League-Phase matchdays across the 16 clubs
-    const fullRR = generateRoundRobinSchedule(field16, 1);
-    const fixtures = fullRR.slice(0, 4);
+    const totalMDs = meta.matchdays || 8;
+    const fixtures = (typeof generateUefa36LeaguePhaseSchedule === 'function')
+        ? generateUefa36LeaguePhaseSchedule(field36, totalMDs)
+        : generateRoundRobinSchedule(field36, 1, true).slice(0, totalMDs);
 
     return {
         active: true,
@@ -21089,10 +21139,12 @@ function buildSeasonEuropeanCup(euroType, userTeamIdx) {
         name: meta.name,
         short: meta.short,
         icon: meta.icon,
-        teamIndices: field16,
+        totalMatchdays: totalMDs,
+        teamIndices: field36,
         standings,
         fixtures,
-        knockout: { QF: [], SF: [], FINAL: [] },
+        top8Seeds: [],
+        knockout: { PLAYOFF: [], R16: [], QF: [], SF: [], FINAL: [] },
         championIdx: null,
         userEliminated: false,
         userBestStage: 'LP'
@@ -21100,7 +21152,7 @@ function buildSeasonEuropeanCup(euroType, userTeamIdx) {
 }
 
 function buildUnifiedSeasonCalendar(totalRegMDs, domesticCup, seasonEuro) {
-    // Interleave Regular League MDs + Domestic Cup pre-final rounds + Euro LP/QF/SF across Months 1..9,
+    // Interleave Regular League MDs + Domestic Cup pre-final rounds + 36-Club Euro LP (6-8 MDs) + PLAYOFF/R16/QF/SF across Months 1..9,
     // leaving Month 10 (May) for League Playoffs (inserted dynamically) + Cup Final + Euro Final!
     const cal = [];
     const cupPreRounds = (domesticCup && domesticCup.rounds) ? domesticCup.rounds.slice(0, -1) : [];
@@ -21118,17 +21170,23 @@ function buildUnifiedSeasonCalendar(totalRegMDs, domesticCup, seasonEuro) {
 
     const euroSlots = [];
     if (seasonEuro && seasonEuro.active) {
-        const fracs = [0.16, 0.29, 0.42, 0.56, 0.72, 0.88];
-        const defs = [
-            { stageKey: 'LP', roundIndex: 0, label: `${seasonEuro.short} • Matchday 1` },
-            { stageKey: 'LP', roundIndex: 1, label: `${seasonEuro.short} • Matchday 2` },
-            { stageKey: 'LP', roundIndex: 2, label: `${seasonEuro.short} • Matchday 3` },
-            { stageKey: 'LP', roundIndex: 3, label: `${seasonEuro.short} • Matchday 4` },
-            { stageKey: 'QF', roundIndex: 0, label: `${seasonEuro.short} • Quarter-Final` },
-            { stageKey: 'SF', roundIndex: 0, label: `${seasonEuro.short} • Semi-Final` }
-        ];
+        const lpCount = (seasonEuro.fixtures && seasonEuro.fixtures.length) ? seasonEuro.fixtures.length : 8;
+        const defs = [];
+        for (let r = 0; r < lpCount; r++) {
+            defs.push({ stageKey: 'LP', roundIndex: r, label: `${seasonEuro.short} • League Phase MD ${r + 1}/${lpCount}` });
+        }
+        defs.push({ stageKey: 'PLAYOFF', roundIndex: 0, label: `${seasonEuro.short} • Knockout Play-off (9th–24th)` });
+        defs.push({ stageKey: 'R16', roundIndex: 0, label: `${seasonEuro.short} • Round of 16` });
+        defs.push({ stageKey: 'QF', roundIndex: 0, label: `${seasonEuro.short} • Quarter-Final` });
+        defs.push({ stageKey: 'SF', roundIndex: 0, label: `${seasonEuro.short} • Semi-Final` });
+
+        const totalDefs = defs.length;
+        let prevAfter = 1;
         defs.forEach((d, idx) => {
-            euroSlots.push({ afterMd: Math.min(totalRegMDs, Math.max(idx + 2, Math.round(totalRegMDs * fracs[idx]))), ...d });
+            const frac = 0.08 + (idx / Math.max(1, totalDefs - 1)) * 0.88;
+            const targetMd = Math.min(totalRegMDs, Math.max(prevAfter, Math.round(totalRegMDs * frac)));
+            prevAfter = targetMd;
+            euroSlots.push({ afterMd: targetMd, ...d });
         });
     }
 
@@ -21211,24 +21269,37 @@ function generateLoansPool(month = 1, season = 1) {
     for (let tIdx = 0; tIdx < TEAMS.length; tIdx++) {
         const tm = TEAMS[tIdx];
         if (!tm || !tm.isClub || tIdx === LEAGUE_CAREER.userTeamIdx) continue;
-        const roster = tm.roster || [];
-        for (let i = 0; i < roster.length; i++) {
-            const pl = roster[i];
+        const squad = [...(tm.roster || []), ...(tm.bench || [])];
+        for (let i = 0; i < squad.length; i++) {
+            const pl = squad[i];
             if (!pl || owned.has(pl.name)) continue;
-            if (pl.ovr >= 75 && pl.ovr <= 85) {
+            if (pl.ovr >= 74 && pl.ovr <= 85) {
                 candidates.push({ teamIdx: tIdx, club: tm.name, player: pl });
             }
         }
     }
-    const seedBase = season * 53 + month * 17;
-    candidates.sort((a, b) => (((a.teamIdx * 31 + seedBase) % 97) - ((b.teamIdx * 31 + seedBase) % 97)));
-    return candidates.slice(0, 8).map(c => ({
-        teamIdx: c.teamIdx,
-        club: c.club,
-        player: { ...c.player },
-        loanFee: Math.max(2.5, Math.round(estimatePlayerTransferFee(c.player.ovr) * 0.22 * 10) / 10),
-        signed: false
-    }));
+    // V9.2: Fisher-Yates shuffle across ALL clubs and pick at most 1 loan player per club (12 distinct clubs!)
+    for (let i = candidates.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+    }
+    const picked = [];
+    const usedClubs = new Set();
+    const usedNames = new Set();
+    for (let i = 0; i < candidates.length && picked.length < 12; i++) {
+        const c = candidates[i];
+        if (usedClubs.has(c.teamIdx) || usedNames.has(c.player.name)) continue;
+        usedClubs.add(c.teamIdx);
+        usedNames.add(c.player.name);
+        picked.push({
+            teamIdx: c.teamIdx,
+            club: c.club,
+            player: { ...c.player },
+            loanFee: Math.max(2.5, Math.round(estimatePlayerTransferFee(c.player.ovr) * 0.22 * 10) / 10),
+            signed: false
+        });
+    }
+    return picked;
 }
 
 function getOfficialLeagueRounds(leagueId) {
@@ -21396,10 +21467,20 @@ function addInboxMessage(cat, title, body, actionType = null, actionData = null)
     return id;
 }
 
+function markInboxMessageRead(msgId) {
+    const msg = (LEAGUE_CAREER.inbox || []).find(m => m.id === msgId);
+    if (!msg || msg.read) return;
+    msg.read = true;
+    saveCurrentLeague();
+    renderLeagueHubUI();
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+}
+
 function markAllInboxRead() {
     (LEAGUE_CAREER.inbox || []).forEach(m => { m.read = true; });
     saveCurrentLeague();
     renderLeagueHubUI();
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
 }
 
 function handleInboxAction(msgId, choice = 'PRIMARY') {
@@ -21455,30 +21536,33 @@ function renderSeasonInboxView() {
 
     const renderActionButtons = (m) => {
         if (m.resolved) return `<span class="px-2 py-1 rounded-lg bg-slate-800 text-emerald-400 text-[10px] font-black uppercase">✅ Handled</span>`;
-        if (m.actionType === 'OPEN_SQUAD') return `<button onclick="handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-black uppercase">📋 Open Squad</button>`;
-        if (m.actionType === 'OPEN_TRANSFERS') return `<button onclick="handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 text-[10px] font-black uppercase">💼 Transfers</button>`;
-        if (m.actionType === 'OPEN_BARGAINS') return `<button onclick="handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-orange-400 text-slate-950 text-[10px] font-black uppercase">🏷️ View Bargains</button>`;
-        if (m.actionType === 'RENEW_PLAYER') return `<button onclick="handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-purple-400 text-slate-950 text-[10px] font-black uppercase">✍️ Renew (+3 Yrs)</button>`;
-        if (m.actionType === 'RIVAL_BID' && LEAGUE_CAREER.pendingBid) return `<div class="flex gap-1.5"><button onclick="handleInboxAction('${m.id}','ACCEPT')" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-400 text-slate-950 text-[10px] font-black uppercase">✅ Accept</button><button onclick="handleInboxAction('${m.id}','REJECT')" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-rose-300 border border-rose-500/40 text-[10px] font-black uppercase">✕ Reject</button></div>`;
-        if (m.actionType === 'PLAYER_COMPLAINT') return `<div class="flex gap-1.5"><button onclick="handleInboxAction('${m.id}','PROMISE')" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-400 text-slate-950 text-[10px] font-black uppercase">🤝 Promise Starts</button><button onclick="handleInboxAction('${m.id}','DISMISS')" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-black uppercase">Dismiss</button></div>`;
-        if (m.actionType === 'OPEN_JOBS') return `<button onclick="handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-indigo-400 text-slate-950 text-[10px] font-black uppercase">🌍 Review Offers</button>`;
-        if (m.actionType === 'OPEN_AWARDS') return `<button onclick="handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-black uppercase">🏅 View Awards</button>`;
+        if (m.actionType === 'OPEN_SQUAD') return `<button onclick="event.stopPropagation(); handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-black uppercase">📋 Open Squad</button>`;
+        if (m.actionType === 'OPEN_TRANSFERS') return `<button onclick="event.stopPropagation(); handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 text-[10px] font-black uppercase">💼 Transfers</button>`;
+        if (m.actionType === 'OPEN_BARGAINS') return `<button onclick="event.stopPropagation(); handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-orange-400 text-slate-950 text-[10px] font-black uppercase">🏷️ View Bargains</button>`;
+        if (m.actionType === 'RENEW_PLAYER') return `<button onclick="event.stopPropagation(); handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-purple-400 text-slate-950 text-[10px] font-black uppercase">✍️ Renew (+3 Yrs)</button>`;
+        if (m.actionType === 'RIVAL_BID' && LEAGUE_CAREER.pendingBid) return `<div class="flex gap-1.5"><button onclick="event.stopPropagation(); handleInboxAction('${m.id}','ACCEPT')" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-400 text-slate-950 text-[10px] font-black uppercase">✅ Accept</button><button onclick="event.stopPropagation(); handleInboxAction('${m.id}','REJECT')" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-rose-300 border border-rose-500/40 text-[10px] font-black uppercase">✕ Reject</button></div>`;
+        if (m.actionType === 'PLAYER_COMPLAINT') return `<div class="flex gap-1.5"><button onclick="event.stopPropagation(); handleInboxAction('${m.id}','PROMISE')" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-400 text-slate-950 text-[10px] font-black uppercase">🤝 Promise Starts</button><button onclick="event.stopPropagation(); handleInboxAction('${m.id}','DISMISS')" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-black uppercase">Dismiss</button></div>`;
+        if (m.actionType === 'OPEN_JOBS') return `<button onclick="event.stopPropagation(); handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-indigo-400 text-slate-950 text-[10px] font-black uppercase">🌍 Review Offers</button>`;
+        if (m.actionType === 'OPEN_AWARDS') return `<button onclick="event.stopPropagation(); handleInboxAction('${m.id}')" class="btn-arcade px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-black uppercase">🏅 View Awards</button>`;
         return '';
     };
 
     return `<div class="space-y-2.5">
-        <div class="flex items-center justify-between px-1">
-            <div class="text-xs font-black uppercase text-purple-300">📬 Manager Inbox (${list.length} Messages • ${unread} Unread)</div>
-            ${unread > 0 ? `<button onclick="markAllInboxRead()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-black uppercase text-slate-300 border border-slate-700">✓ Mark All Read</button>` : ''}
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div>
+                <div class="text-xs font-black uppercase text-purple-300">📬 Manager Inbox (${list.length} Messages • ${unread} Unread)</div>
+                <div class="text-[10px] font-bold text-slate-400">Click anywhere on a message to mark it as read.</div>
+            </div>
+            <button id="inbox-mark-all-btn" ${unread > 0 ? '' : 'disabled'} onclick="markAllInboxRead()" class="btn-arcade px-3 py-1.5 rounded-lg text-[10px] font-black uppercase border ${unread > 0 ? 'bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-200 border-emerald-400/50 cursor-pointer' : 'bg-slate-900 text-slate-500 border-slate-800 cursor-not-allowed'}">✓ Mark All as Read</button>
         </div>
         ${list.length ? list.map(m => {
             const meta = catMeta[m.cat] || catMeta.BOARD;
-            return `<div class="p-3 rounded-2xl bg-slate-900/95 border ${!m.read ? 'border-emerald-400/60 ring-1 ring-emerald-400/20' : 'border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            return `<div data-inbox-id="${m.id}" onclick="markInboxMessageRead('${m.id}')" class="p-3 rounded-2xl bg-slate-900/95 border ${!m.read ? 'border-emerald-400/60 ring-1 ring-emerald-400/20 hover:border-emerald-300' : 'border-slate-800 hover:border-slate-700 opacity-85'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 cursor-pointer transition-all">
                 <div class="flex items-start gap-2.5 min-w-0">
                     <span class="w-9 h-9 rounded-xl border ${meta.cls} flex items-center justify-center text-base shrink-0">${meta.icon}</span>
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5 flex-wrap">
-                            ${!m.read ? `<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>` : ''}
+                            ${!m.read ? `<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Unread"></span>` : `<span class="text-[9px] font-black text-slate-500 uppercase">READ</span>`}
                             <span class="px-1.5 py-0.5 rounded bg-slate-950 text-[9px] font-black text-slate-400 uppercase">${m.month}</span>
                             <span class="text-xs font-black text-white">${escapeHtml(m.title)}</span>
                         </div>
@@ -22489,6 +22573,123 @@ function pickBestPositionalReplacement(slotIdx, targetPos, benchArr, checkSeason
     return bestIdx;
 }
 
+let _pendingSeasonMatchAction = null;
+
+function demoteUnavailableBenchSubsToReserves(snap) {
+    if (!snap || !Array.isArray(snap.bench) || snap.bench.length <= 9) return [];
+    const moved = [];
+    for (let i = 0; i < 9 && i < snap.bench.length; i++) {
+        const sub = snap.bench[i];
+        if (!sub) continue;
+        const m = getSeasonPlayerMeta(sub);
+        if (m.injuredMatches > 0 || m.suspendedMatches > 0) {
+            // Find a healthy reserve (index 9+) to swap up into the matchday bench
+            let healthyResIdx = -1;
+            for (let r = 9; r < snap.bench.length; r++) {
+                const rm = getSeasonPlayerMeta(snap.bench[r]);
+                if (rm.injuredMatches === 0 && rm.suspendedMatches === 0) {
+                    healthyResIdx = r;
+                    break;
+                }
+            }
+            if (healthyResIdx !== -1) {
+                const res = snap.bench[healthyResIdx];
+                snap.bench[healthyResIdx] = sub;
+                snap.bench[i] = res;
+                moved.push(`${sub.name} → Reserves (${res.name} promoted to Subs)`);
+            }
+        }
+    }
+    return moved;
+}
+
+function checkSeasonSquadAvailability() {
+    if (!LEAGUE_CAREER.active || !LEAGUE_CAREER.savedLineup) return { ok: true, issues: [] };
+    const snap = LEAGUE_CAREER.savedLineup;
+    const issues = [];
+    (snap.roster || []).forEach((st, idx) => {
+        if (!st) return;
+        const m = getSeasonPlayerMeta(st);
+        if (m.injuredMatches > 0 || m.suspendedMatches > 0) {
+            issues.push({
+                zone: 'STARTING XI',
+                idx,
+                player: st,
+                reason: m.injuredMatches > 0 ? `Injured (${m.injuredMatches}g)` : `Red Card / Suspended (${m.suspendedMatches}g)`,
+                icon: m.injuredMatches > 0 ? '🏥' : '🟥',
+                advice: 'Move to Reserves (or Subs if < 9 healthy subs available) and pick a fit starter.'
+            });
+        }
+    });
+    const bench = snap.bench || [];
+    const healthyReservesCount = bench.slice(9).filter(r => {
+        if (!r) return false;
+        const rm = getSeasonPlayerMeta(r);
+        return rm.injuredMatches === 0 && rm.suspendedMatches === 0;
+    }).length;
+    if (healthyReservesCount > 0) {
+        let remainingHealthyReserves = healthyReservesCount;
+        for (let i = 0; i < Math.min(9, bench.length); i++) {
+            const sub = bench[i];
+            if (!sub) continue;
+            const m = getSeasonPlayerMeta(sub);
+            if ((m.injuredMatches > 0 || m.suspendedMatches > 0) && remainingHealthyReserves > 0) {
+                remainingHealthyReserves--;
+                issues.push({
+                    zone: 'MATCHDAY SUBS',
+                    idx: i,
+                    player: sub,
+                    reason: m.injuredMatches > 0 ? `Injured (${m.injuredMatches}g)` : `Red Card / Suspended (${m.suspendedMatches}g)`,
+                    icon: m.injuredMatches > 0 ? '🏥' : '🟥',
+                    advice: 'Move this sub to Reserves so a healthy reserve can take the matchday bench spot.'
+                });
+            }
+        }
+    }
+    return { ok: issues.length === 0, issues };
+}
+
+function openSeasonSquadAlertModal(pendingAction, issues) {
+    _pendingSeasonMatchAction = pendingAction;
+    const listEl = document.getElementById('season-squad-alert-list');
+    if (listEl) {
+        listEl.innerHTML = (issues || []).map(it => `
+            <div class="p-2.5 rounded-xl bg-slate-950/90 border border-rose-500/40 flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                    <div class="font-black text-white flex items-center gap-1.5 flex-wrap">
+                        <span>${it.icon}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[9px] font-black">${it.zone}</span>
+                        <span>${escapeHtml(it.player.name)} (${it.player.pos})</span>
+                    </div>
+                    <div class="text-[10px] font-bold text-slate-400 mt-0.5">${escapeHtml(it.advice)}</div>
+                </div>
+                <span class="px-2 py-1 rounded-lg bg-rose-950 text-rose-300 text-[10px] font-black shrink-0">${escapeHtml(it.reason)}</span>
+            </div>`).join('');
+    }
+    document.getElementById('season-squad-alert-modal')?.classList.remove('hidden');
+    if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+}
+
+function closeSeasonSquadAlertModal() {
+    _pendingSeasonMatchAction = null;
+    document.getElementById('season-squad-alert-modal')?.classList.add('hidden');
+}
+
+function openTeamManagementFromSquadAlert() {
+    closeSeasonSquadAlertModal();
+    openTeamManagementModal('LEAGUE_HUB');
+}
+
+function autoFixSeasonSquadAndProceed() {
+    const action = _pendingSeasonMatchAction;
+    const swaps = autoPrepareAvailableSeasonLineup();
+    closeSeasonSquadAlertModal();
+    if (swaps.length) showEventBanner(`⚡ Auto-Fixed: ${swaps.slice(0, 2).join(' • ')}`, 3.0);
+    if (action === 'PLAY') playNextLeagueMatch(true);
+    else if (action === 'LIVE_SIM') startLiveTacticalSim(true);
+    else if (action === 'SIM') simNextLeagueMatchday(true, true);
+}
+
 function autoPrepareAvailableSeasonLineup() {
     if (!LEAGUE_CAREER.active || !LEAGUE_CAREER.savedLineup) return [];
     const snap = LEAGUE_CAREER.savedLineup;
@@ -22508,6 +22709,8 @@ function autoPrepareAvailableSeasonLineup() {
             }
         }
     }
+    const movedRes = demoteUnavailableBenchSubsToReserves(snap);
+    swaps.push(...movedRes);
     if (swaps.length) {
         PREMATCH_CUSTOM_SQUADS[0] = snap;
         saveCurrentLeague();
@@ -22684,18 +22887,61 @@ function populateDomesticCupNextRound(cup, finishedStageKey) {
 
 function populateSeasonEuroNextRound(euro, finishedStageKey) {
     if (!euro || !euro.active) return;
+    if (!euro.knockout) euro.knockout = { PLAYOFF: [], R16: [], QF: [], SF: [], FINAL: [] };
     if (finishedStageKey === 'LP') {
-        // After LP MD4, seed Top 8 into QF!
+        // V9.2: Official 36-Club UEFA Format:
+        // 1st–8th -> Auto-Qualify directly to Round of 16!
+        // 9th–24th -> Knockout Phase Play-offs (9–16 seeded vs 17–24 unseeded)
+        // 25th–36th -> Eliminated!
         sortStandingsRows(euro.standings);
-        const top8 = euro.standings.slice(0, 8).map(r => r.teamIdx);
-        euro.knockout.QF = [
-            { home: top8[0], away: top8[7], played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null },
-            { home: top8[3], away: top8[4], played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null },
-            { home: top8[1], away: top8[6], played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null },
-            { home: top8[2], away: top8[5], played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null }
+        const ranked = euro.standings.map(r => r.teamIdx);
+        euro.top8Seeds = ranked.slice(0, 8);
+        const seeded = ranked.slice(8, 16);
+        const unseeded = ranked.slice(16, 24);
+        euro.knockout.PLAYOFF = [
+            { home: seeded[0], away: unseeded[7], played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null },
+            { home: seeded[7], away: unseeded[0], played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null },
+            { home: seeded[1], away: unseeded[6], played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null },
+            { home: seeded[6], away: unseeded[1], played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null },
+            { home: seeded[2], away: unseeded[5], played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null },
+            { home: seeded[5], away: unseeded[2], played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null },
+            { home: seeded[3], away: unseeded[4], played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null },
+            { home: seeded[4], away: unseeded[3], played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null }
         ];
-        if (!top8.includes(LEAGUE_CAREER.userTeamIdx)) euro.userEliminated = true;
-        else euro.userBestStage = 'QF';
+        const uRank = ranked.indexOf(LEAGUE_CAREER.userTeamIdx) + 1;
+        if (uRank >= 1 && uRank <= 8) {
+            euro.userBestStage = 'R16';
+            showEventBanner(`${euro.icon} TOP 8 FINISH (#${uRank})! AUTO-QUALIFIED DIRECTLY TO ROUND OF 16!`, 3.8);
+        } else if (uRank >= 9 && uRank <= 24) {
+            euro.userBestStage = 'PLAYOFF';
+            showEventBanner(`${euro.icon} FINISHED #${uRank} — QUALIFIED FOR KNOCKOUT PLAY-OFFS!`, 3.6);
+        } else {
+            euro.userEliminated = true;
+        }
+    } else if (finishedStageKey === 'PLAYOFF') {
+        const poList = euro.knockout.PLAYOFF || [];
+        const poWinners = poList.map(m => m.winner);
+        const top8 = euro.top8Seeds || euro.standings.slice(0, 8).map(r => r.teamIdx);
+        euro.knockout.R16 = [];
+        for (let i = 0; i < 8; i++) {
+            if (top8[i] !== undefined && poWinners[i] !== undefined) {
+                euro.knockout.R16.push({
+                    home: top8[i], away: poWinners[i],
+                    played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null
+                });
+            }
+        }
+    } else if (finishedStageKey === 'R16') {
+        const list = euro.knockout.R16 || [];
+        euro.knockout.QF = [];
+        for (let i = 0; i < list.length; i += 2) {
+            if (list[i] && list[i + 1]) {
+                euro.knockout.QF.push({
+                    home: list[i].winner, away: list[i + 1].winner,
+                    played: false, homeGoals: 0, awayGoals: 0, penHome: null, penAway: null, winner: null
+                });
+            }
+        }
     } else if (finishedStageKey === 'QF') {
         const list = euro.knockout.QF || [];
         euro.knockout.SF = [
@@ -22741,7 +22987,7 @@ function resolveCalendarEventMatches(ev, userGoals, oppGoals, penWinnerSlot, isU
             const userIsHome = (m.home === u);
             const hg = userIsHome ? userGoals : oppGoals;
             const ag = userIsHome ? oppGoals : userGoals;
-            m.homeGoals = hg; m.awayGoals = ag; m.played = true;
+            m.homeGoals = hg; m.awayGoals = ag; m.penHome = null; m.penAway = null; m.played = true;
             if (isKnockout) {
                 if (hg > ag) m.winner = m.home;
                 else if (ag > hg) m.winner = m.away;
@@ -22792,7 +23038,8 @@ function resolveCalendarEventMatches(ev, userGoals, oppGoals, penWinnerSlot, isU
         populateDomesticCupNextRound(LEAGUE_CAREER.domesticCup, ev.stageKey);
     } else if (ev.comp === 'EURO' && LEAGUE_CAREER.seasonEuro) {
         if (ev.stageKey === 'LP') {
-            if (ev.roundIndex === 3) populateSeasonEuroNextRound(LEAGUE_CAREER.seasonEuro, 'LP');
+            const lastLpIdx = Math.max(0, (LEAGUE_CAREER.seasonEuro.fixtures?.length || 8) - 1);
+            if (ev.roundIndex === lastLpIdx) populateSeasonEuroNextRound(LEAGUE_CAREER.seasonEuro, 'LP');
         } else {
             populateSeasonEuroNextRound(LEAGUE_CAREER.seasonEuro, ev.stageKey);
         }
@@ -23725,10 +23972,9 @@ function closeSimMatchResultModal() {
     if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
 }
 
-function simNextLeagueMatchday(showResultModal = true) {
+function simNextLeagueMatchday(showResultModal = true, bypassCheck = false) {
     if (!LEAGUE_CAREER.active || LEAGUE_CAREER.stage === 'COMPLETED') return;
     LEAGUE_CAREER.lastMatchRecorded = false;
-    const swaps = autoPrepareAvailableSeasonLineup();
     const nextFx = getNextUserLeagueFixture();
     if (!nextFx || nextFx.bye) {
         recordLeagueMatchResult(0, 0, null, false);
@@ -23736,6 +23982,14 @@ function simNextLeagueMatchday(showResultModal = true) {
         if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
         return;
     }
+    if (!bypassCheck) {
+        const avail = checkSeasonSquadAvailability();
+        if (!avail.ok) {
+            openSeasonSquadAlertModal('SIM', avail.issues);
+            return;
+        }
+    }
+    const swaps = [];
 
     const u = LEAGUE_CAREER.userTeamIdx;
     const oppIdx = nextFx.opponentIdx;
@@ -24293,14 +24547,21 @@ function clampLiveSimRating(r) {
     return Math.max(4.0, Math.min(9.9, Math.round(r * 10) / 10));
 }
 
-function startLiveTacticalSim() {
+function startLiveTacticalSim(bypassCheck = false) {
     if (!LEAGUE_CAREER.active || LEAGUE_CAREER.stage === 'COMPLETED') return;
-    const swaps = autoPrepareAvailableSeasonLineup();
     const nextFx = getNextUserLeagueFixture();
     if (!nextFx || nextFx.bye) {
         simNextLeagueMatchday(true);
         return;
     }
+    if (!bypassCheck) {
+        const avail = checkSeasonSquadAvailability();
+        if (!avail.ok) {
+            openSeasonSquadAlertModal('LIVE_SIM', avail.issues);
+            return;
+        }
+    }
+    const swaps = [];
     if (LIVE_SIM.timerId) { clearInterval(LIVE_SIM.timerId); LIVE_SIM.timerId = null; }
 
     const u = LEAGUE_CAREER.userTeamIdx;
@@ -24759,7 +25020,10 @@ function tickLiveSimMinute() {
                     'font-black',
                     getLiveSimEventStyle(attTeamIdx, 'GOAL')
                 );
-                if (typeof SFX !== 'undefined' && SFX.playUIClick) SFX.playUIClick();
+                if (typeof SFX !== 'undefined' && LIVE_SIM.speed > 0) {
+                    if (SFX.playGoalCelebration) SFX.playGoalCelebration();
+                    else if (SFX.playUIClick) SFX.playUIClick();
+                }
             } else if (shotOutcome < quality + 0.33) {
                 pitchEventType = 'SAVE';
                 LIVE_SIM.shotsOn[attSide]++;
@@ -24772,6 +25036,7 @@ function tickLiveSimMinute() {
                     'font-bold',
                     getLiveSimEventStyle(attTeamIdx, 'SAVE')
                 );
+                if (typeof SFX !== 'undefined' && LIVE_SIM.speed > 0 && SFX.playCrowdGasp) SFX.playCrowdGasp();
             } else if (shotOutcome < quality + 0.43) {
                 pitchEventType = 'WOODWORK';
                 if (striker) striker.rating = clampLiveSimRating((striker.rating || 6.5) + 0.18);
@@ -24782,6 +25047,7 @@ function tickLiveSimMinute() {
                     'font-bold',
                     getLiveSimEventStyle(attTeamIdx, 'WOODWORK')
                 );
+                if (typeof SFX !== 'undefined' && LIVE_SIM.speed > 0 && SFX.playCrowdGasp) SFX.playCrowdGasp();
             } else {
                 pitchEventType = 'CHANCE';
                 if (striker) striker.rating = clampLiveSimRating((striker.rating || 6.5) + 0.08);
@@ -25087,13 +25353,20 @@ function renderLiveSimUI() {
     }
 }
 
-function playNextLeagueMatch() {
-    const swaps = autoPrepareAvailableSeasonLineup();
+function playNextLeagueMatch(bypassCheck = false) {
     const nextFx = getNextUserLeagueFixture();
     if (!nextFx || nextFx.bye) {
         simNextLeagueMatchday(true);
         return;
     }
+    if (!bypassCheck) {
+        const avail = checkSeasonSquadAvailability();
+        if (!avail.ok) {
+            openSeasonSquadAlertModal('PLAY', avail.issues);
+            return;
+        }
+    }
+    const swaps = [];
     LEAGUE_CAREER.currentFixture = nextFx;
     selectedTeams[0] = LEAGUE_CAREER.userTeamIdx;
     selectedTeams[1] = nextFx.opponentIdx;
@@ -25186,99 +25459,209 @@ function returnToLeagueHubAfterMatch() {
 
 function switchLeagueHubTab(tab) {
     LEAGUE_CAREER.activeTab = tab;
+    LEAGUE_CAREER.lastAutoSyncKey = `${LEAGUE_CAREER.leagueId}_S${LEAGUE_CAREER.season || 1}_C${LEAGUE_CAREER.calendarCursor}_${LEAGUE_CAREER.stage}`;
     renderLeagueHubUI();
 }
 
-function renderSeasonCupsView() {
+function switchSeasonEuroSubTab(sub) {
+    LEAGUE_CAREER.euroSubTab = sub;
+    renderLeagueHubUI();
+}
+
+function renderSeasonBracketColumnsHTML(bracketObj, roundKeys, accent, userTeamIdx) {
+    const labelMap = { PLAYOFF: 'Play-offs (9–24)', R16: 'Round of 16', QF: 'Quarter-Finals', SF: 'Semi-Finals', FINAL: 'GRAND FINAL' };
+    const colCls = roundKeys.length >= 5
+        ? 'grid-cols-1 md:grid-cols-3 xl:grid-cols-5'
+        : (roundKeys.length === 4 ? 'grid-cols-1 md:grid-cols-2 xl:grid-cols-4' : `grid-cols-1 md:grid-cols-${Math.max(1, roundKeys.length)}`);
+    return `<div class="grid ${colCls} gap-2.5">
+        ${roundKeys.map(rk => {
+            const list = (bracketObj && bracketObj[rk]) || [];
+            const cards = list.length ? list.map(m => {
+                const th = TEAMS[m.home], ta = TEAMS[m.away];
+                const isU = (m.home === userTeamIdx || m.away === userTeamIdx);
+                const hasPen = (m.played && m.penHome !== null && m.penHome !== undefined && m.penAway !== null && m.penAway !== undefined);
+                const pen = hasPen ? `<div class="text-[9px] font-black text-amber-400 text-center mt-0.5">PEN ${m.penHome}-${m.penAway}</div>` : '';
+                return `<div class="p-2.5 rounded-xl bg-slate-900/95 border ${isU ? 'border-emerald-400/75 ring-1 ring-emerald-400/30' : 'border-slate-800'} mb-2 text-[11px]">
+                    <div class="flex items-center justify-between py-0.5 ${m.winner === m.home ? 'text-emerald-300 font-black' : 'text-slate-200 font-bold'}"><div class="flex items-center gap-1.5 truncate"><div class="w-4 h-4 shrink-0">${th ? renderClubCrestSVG(th, 16, 16) : ''}</div><span class="truncate">${th ? th.name : 'TBD'}</span></div><span>${m.played ? m.homeGoals : '-'}</span></div>
+                    <div class="flex items-center justify-between py-0.5 border-t border-slate-800 ${m.winner === m.away ? 'text-emerald-300 font-black' : 'text-slate-200 font-bold'}"><div class="flex items-center gap-1.5 truncate"><div class="w-4 h-4 shrink-0">${ta ? renderClubCrestSVG(ta, 16, 16) : ''}</div><span class="truncate">${ta ? ta.name : 'TBD'}</span></div><span>${m.played ? m.awayGoals : '-'}</span></div>
+                    ${pen}
+                </div>`;
+            }).join('') : `<div class="text-[11px] text-slate-500 italic py-6 text-center rounded-xl bg-slate-900/40 border border-slate-800">TBD</div>`;
+            return `<div class="p-2.5 rounded-2xl bg-slate-950/70 border border-slate-800"><div class="text-[10px] font-black uppercase text-center mb-2 ${accent}">${labelMap[rk] || rk}</div>${cards}</div>`;
+        }).join('')}
+    </div>`;
+}
+
+function renderSeasonDomesticCupView() {
+    const u = LEAGUE_CAREER.userTeamIdx;
+    const cup = LEAGUE_CAREER.domesticCup;
+    if (!cup) {
+        return `<div class="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 text-center text-xs font-bold text-slate-400">No Domestic Cup active this season.</div>`;
+    }
+    const cupChamp = (cup.championIdx !== null && cup.championIdx !== undefined) ? TEAMS[cup.championIdx] : null;
+    return `<div class="p-4 md:p-5 rounded-2xl bg-slate-900/95 border border-amber-400/40 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+            <div>
+                <div class="text-[10px] font-black uppercase tracking-widest text-amber-400">DOMESTIC NATIONAL CUP • SINGLE-LEG KNOCKOUT TOURNAMENT</div>
+                <div class="text-xl font-black text-white uppercase mt-0.5">🏅 ${escapeHtml(cup.name)}</div>
+                <div class="text-xs font-bold text-slate-400 mt-0.5">Cup Winners qualify for UEFA competition next season and earn a major trophy prize bonus!</div>
+            </div>
+            <div class="flex items-center gap-2">
+                ${cupChamp
+                    ? `<span class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-black uppercase shadow">🏆 Winner: ${escapeHtml(cupChamp.name)}</span>`
+                    : `<span class="px-3 py-1.5 rounded-xl ${cup.userEliminated ? 'bg-rose-500/20 text-rose-300 border border-rose-400/40' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'} text-xs font-black uppercase">${cup.userEliminated ? '✕ Eliminated' : '✅ Active in Cup'}</span>`}
+            </div>
+        </div>
+        ${renderSeasonBracketColumnsHTML(cup.bracket, cup.rounds, 'text-amber-300', u)}
+    </div>`;
+}
+
+function renderSeasonEuropeView() {
     const u = LEAGUE_CAREER.userTeamIdx;
     const cup = LEAGUE_CAREER.domesticCup;
     const euro = LEAGUE_CAREER.seasonEuro;
-
-    const renderBracketHTML = (bracketObj, roundKeys, accent) => {
-        return `<div class="grid grid-cols-1 md:grid-cols-${roundKeys.length} gap-2.5">
-            ${roundKeys.map(rk => {
-                const list = (bracketObj && bracketObj[rk]) || [];
-                const cards = list.length ? list.map(m => {
-                    const th = TEAMS[m.home], ta = TEAMS[m.away];
-                    const isU = (m.home === u || m.away === u);
-                    const pen = (m.played && m.penHome !== null) ? `<div class="text-[9px] font-black text-amber-400 text-center mt-0.5">PEN ${m.penHome}-${m.penAway}</div>` : '';
-                    return `<div class="p-2.5 rounded-xl bg-slate-900/95 border ${isU ? 'border-emerald-400/75 ring-1 ring-emerald-400/30' : 'border-slate-800'} mb-2 text-[11px]">
-                        <div class="flex items-center justify-between py-0.5 ${m.winner === m.home ? 'text-emerald-300 font-black' : 'text-slate-200 font-bold'}"><div class="flex items-center gap-1.5 truncate"><div class="w-4 h-4 shrink-0">${th ? renderClubCrestSVG(th, 16, 16) : ''}</div><span class="truncate">${th ? th.name : 'TBD'}</span></div><span>${m.played ? m.homeGoals : '-'}</span></div>
-                        <div class="flex items-center justify-between py-0.5 border-t border-slate-800 ${m.winner === m.away ? 'text-emerald-300 font-black' : 'text-slate-200 font-bold'}"><div class="flex items-center gap-1.5 truncate"><div class="w-4 h-4 shrink-0">${ta ? renderClubCrestSVG(ta, 16, 16) : ''}</div><span class="truncate">${ta ? ta.name : 'TBD'}</span></div><span>${m.played ? m.awayGoals : '-'}</span></div>
-                        ${pen}
-                    </div>`;
-                }).join('') : `<div class="text-[11px] text-slate-500 italic py-5 text-center rounded-xl bg-slate-900/40 border border-slate-800">TBD</div>`;
-                return `<div class="p-2.5 rounded-2xl bg-slate-950/65 border border-slate-800"><div class="text-[10px] font-black uppercase text-center mb-2 ${accent}">${rk}</div>${cards}</div>`;
-            }).join('')}
-        </div>`;
-    };
-
-    const cupChamp = (cup && cup.championIdx !== null) ? TEAMS[cup.championIdx] : null;
-    const cupHtml = cup ? `
-        <div class="p-4 rounded-2xl bg-slate-900/90 border ${LEAGUE_CAREER.cupsFocus === 'CUP' ? 'border-amber-400 ring-1 ring-amber-400/40' : 'border-amber-400/35'} space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                    <div class="text-[10px] font-black uppercase tracking-wider text-amber-400">DOMESTIC NATIONAL CUP • SINGLE-LEG KNOCKOUT</div>
-                    <div class="text-base font-black text-white uppercase">🏅 ${cup.name}</div>
-                </div>
-                ${cupChamp
-                    ? `<span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">🏆 Winner: ${cupChamp.name}</span>`
-                    : `<span class="px-2.5 py-1 rounded-full ${cup.userEliminated ? 'bg-rose-500/20 text-rose-300 border border-rose-400/40' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'} text-[10px] font-black uppercase">${cup.userEliminated ? 'Eliminated' : 'Active in Cup'}</span>`}
-            </div>
-            ${renderBracketHTML(cup.bracket, cup.rounds, 'text-amber-300')}
-        </div>` : '';
-
-    let euroHtml = '';
-    if (euro && euro.active) {
-        const euroChamp = (euro.championIdx !== null) ? TEAMS[euro.championIdx] : null;
-        euroHtml = `
-        <div class="p-4 rounded-2xl bg-slate-900/90 border ${LEAGUE_CAREER.cupsFocus === 'EURO' ? 'border-indigo-400 ring-1 ring-indigo-400/50' : 'border-indigo-400/40'} space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                    <div class="text-[10px] font-black uppercase tracking-wider text-indigo-300">CONTINENTAL COMPETITION • 16-CLUB LEAGUE PHASE (TOP 8 → QF)</div>
-                    <div class="text-base font-black text-white uppercase">${euro.icon} ${euro.name}</div>
-                </div>
-                ${euroChamp
-                    ? `<span class="px-3 py-1 rounded-full bg-indigo-400 text-slate-950 text-[10px] font-black uppercase">🏆 Winner: ${euroChamp.name}</span>`
-                    : `<span class="px-2.5 py-1 rounded-full ${euro.userEliminated ? 'bg-rose-500/20 text-rose-300 border border-rose-400/40' : 'bg-indigo-500/25 text-indigo-200 border border-indigo-400/45'} text-[10px] font-black uppercase">${euro.userEliminated ? 'Eliminated' : 'Active in Europe'}</span>`}
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                <div class="rounded-xl bg-slate-950/75 border border-slate-800 overflow-hidden">
-                    <div class="px-3 py-1.5 bg-indigo-500/15 border-b border-slate-800 text-[10px] font-black uppercase text-indigo-200">League Phase Table (Top 8 Advance to QF)</div>
-                    <table class="w-full text-[11px] text-left">
-                        <thead class="text-[9px] text-slate-400 uppercase bg-slate-950"><tr><th class="py-1.5 px-2">#</th><th class="py-1.5 px-1">Club</th><th class="py-1.5 px-1 text-center">P</th><th class="py-1.5 px-1 text-center">GD</th><th class="py-1.5 px-2 text-center text-white">PTS</th></tr></thead>
-                        <tbody class="divide-y divide-slate-800/60">
-                            ${euro.standings.map((r, i) => {
-                                const t = TEAMS[r.teamIdx];
-                                const isU = r.teamIdx === u;
-                                return `<tr class="${isU ? 'bg-emerald-500/15' : (i < 8 ? 'bg-indigo-500/5' : '')}">
-                                    <td class="py-1 px-2 font-black ${i < 8 ? 'text-indigo-300' : 'text-slate-500'}">${i + 1}</td>
-                                    <td class="py-1 px-1"><div class="flex items-center gap-1.5"><div class="w-4 h-4 shrink-0">${renderClubCrestSVG(t, 16, 16)}</div><span class="truncate font-black ${isU ? 'text-emerald-300' : 'text-white'}">${t.name}</span></div></td>
-                                    <td class="py-1 px-1 text-center text-slate-400 font-bold">${r.p}</td>
-                                    <td class="py-1 px-1 text-center text-slate-300 font-bold">${r.gd >= 0 ? '+' + r.gd : r.gd}</td>
-                                    <td class="py-1 px-2 text-center font-black text-white">${r.pts}</td>
-                                </tr>`;
-                            }).join('')}
-                        </tbody>
-                    </table>
-                </div>
-                <div class="space-y-2">
-                    <div class="text-[10px] font-black uppercase text-indigo-200">European Knockout Bracket (QF → SF → FINAL)</div>
-                    ${renderBracketHTML(euro.knockout, ['QF', 'SF', 'FINAL'], 'text-indigo-300')}
-                </div>
-            </div>
-        </div>`;
-    } else {
-        euroHtml = `<div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 text-center space-y-1.5">
-            <div class="text-2xl">🌍</div>
-            <div class="text-sm font-black text-white uppercase">Not Qualified for Europe This Season</div>
-            <div class="text-xs font-bold text-slate-400">Finish Top 7 in the League or win the ${cup ? cup.name : 'Domestic Cup'} to qualify for UCL / UEL / UECL next season!</div>
+    if (!euro || !euro.active) {
+        return `<div class="p-8 rounded-2xl bg-slate-900/90 border border-slate-800 text-center space-y-2">
+            <div class="text-3xl">🌍</div>
+            <div class="text-base font-black text-white uppercase">Not Qualified for Europe This Season</div>
+            <div class="text-xs font-bold text-slate-400 max-w-md mx-auto">Finish in the European qualification spots in your League or win the ${cup ? escapeHtml(cup.name) : 'Domestic Cup'} to enter the 36-club Champions League, Europa League, or Conference League next season!</div>
         </div>`;
     }
-    // Put the active competition (Europe vs Domestic Cup) right at the TOP!
-    return (LEAGUE_CAREER.cupsFocus === 'EURO')
-        ? `<div class="space-y-4">${euroHtml}${cupHtml}</div>`
-        : `<div class="space-y-4">${cupHtml}${euroHtml}</div>`;
+
+    sortStandingsRows(euro.standings);
+    const uRank = euro.standings.findIndex(r => r.teamIdx === u) + 1;
+    const euroChamp = (euro.championIdx !== null && euro.championIdx !== undefined) ? TEAMS[euro.championIdx] : null;
+    const hasKnockoutStarted = (euro.knockout?.PLAYOFF?.length || 0) > 0;
+    const subTab = LEAGUE_CAREER.euroSubTab || (hasKnockoutStarted ? 'BRACKET' : 'TABLE');
+    const totalMDs = euro.fixtures?.length || euro.totalMatchdays || 8;
+    const playedMDs = (euro.fixtures || []).filter(md => md.some(m => m.played)).length;
+
+    const statusPill = euroChamp
+        ? `<span class="px-3.5 py-1.5 rounded-xl bg-indigo-400 text-slate-950 text-xs font-black uppercase shadow">🏆 Winner: ${escapeHtml(euroChamp.name)}</span>`
+        : (euro.userEliminated
+            ? `<span class="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-400/45 text-xs font-black uppercase">✕ Eliminated (Rank #${uRank || '-'})</span>`
+            : `<span class="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/45 text-xs font-black uppercase">${uRank <= 8 ? `⭐ #${uRank} Auto-R16 Zone` : (uRank <= 24 ? `⚔️ #${uRank} Play-off Zone` : `⚠️ #${uRank} Outside Top 24`)}</span>`);
+
+    const subTabBtn = (key, label) => `<button onclick="switchSeasonEuroSubTab('${key}')" class="btn-arcade px-3.5 py-1.5 rounded-xl text-[11px] font-black uppercase border ${subTab === key ? 'bg-indigo-500 text-white border-indigo-300/70 shadow' : 'bg-slate-950 text-slate-300 border-slate-700 hover:bg-slate-800'}">${label}</button>`;
+
+    let bodyHtml = '';
+    if (subTab === 'TABLE') {
+        bodyHtml = `<div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[10px] font-black uppercase">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/45 text-emerald-300">1–8 Auto Round of 16</span>
+                    <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/45 text-amber-300">9–24 Knockout Play-offs</span>
+                    <span class="px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/35 text-rose-300">25–36 Eliminated</span>
+                </div>
+                <span class="text-slate-400">League Phase Progress: MD ${playedMDs}/${totalMDs} • 36 Clubs</span>
+            </div>
+            <div class="rounded-2xl bg-slate-950/80 border border-slate-800 overflow-x-auto">
+                <table class="w-full text-xs text-left">
+                    <thead class="text-[10px] text-slate-400 uppercase bg-slate-950 border-b border-slate-800">
+                        <tr>
+                            <th class="py-2 px-3 w-10">#</th>
+                            <th class="py-2 px-2">Club</th>
+                            <th class="py-2 px-2 text-center">Zone</th>
+                            <th class="py-2 px-2 text-center">P</th>
+                            <th class="py-2 px-2 text-center">W</th>
+                            <th class="py-2 px-2 text-center">D</th>
+                            <th class="py-2 px-2 text-center">L</th>
+                            <th class="py-2 px-2 text-center">GF</th>
+                            <th class="py-2 px-2 text-center">GA</th>
+                            <th class="py-2 px-2 text-center">GD</th>
+                            <th class="py-2 px-3 text-center text-white">PTS</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/60">
+                        ${euro.standings.map((r, i) => {
+                            const t = TEAMS[r.teamIdx];
+                            const isU = r.teamIdx === u;
+                            const rank = i + 1;
+                            const rowBg = isU
+                                ? 'bg-emerald-500/20'
+                                : (rank <= 8 ? 'bg-emerald-500/5' : (rank <= 24 ? 'bg-amber-500/5' : 'bg-rose-950/15'));
+                            const rankCol = rank <= 8 ? 'text-emerald-300' : (rank <= 24 ? 'text-amber-300' : 'text-rose-400');
+                            const zoneBadge = rank <= 8
+                                ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-black">R16</span>`
+                                : (rank <= 24
+                                    ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-black">PO</span>`
+                                    : `<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400 text-[9px] font-black">OUT</span>`);
+                            return `<tr class="${rowBg}">
+                                <td class="py-1.5 px-3 font-black ${rankCol}">${rank}</td>
+                                <td class="py-1.5 px-2"><div class="flex items-center gap-2"><div class="w-5 h-5 shrink-0">${renderClubCrestSVG(t, 20, 20)}</div><span class="truncate font-black ${isU ? 'text-emerald-300' : 'text-white'}">${escapeHtml(t.name)}</span><span class="text-[9px] font-bold text-slate-500">(${t.ovr})</span></div></td>
+                                <td class="py-1.5 px-2 text-center">${zoneBadge}</td>
+                                <td class="py-1.5 px-2 text-center text-slate-300 font-bold">${r.p}</td>
+                                <td class="py-1.5 px-2 text-center text-emerald-300 font-bold">${r.w}</td>
+                                <td class="py-1.5 px-2 text-center text-amber-300 font-bold">${r.d}</td>
+                                <td class="py-1.5 px-2 text-center text-rose-300 font-bold">${r.l}</td>
+                                <td class="py-1.5 px-2 text-center text-slate-400 font-bold">${r.gf}</td>
+                                <td class="py-1.5 px-2 text-center text-slate-400 font-bold">${r.ga}</td>
+                                <td class="py-1.5 px-2 text-center font-bold ${r.gd >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${r.gd >= 0 ? '+' + r.gd : r.gd}</td>
+                                <td class="py-1.5 px-3 text-center font-black text-white">${r.pts}</td>
+                            </tr>`;
+                        }).join('')}
+                    </tbody>
+                </table>
+            </div>
+        </div>`;
+    } else if (subTab === 'BRACKET') {
+        const koRounds = ['PLAYOFF', 'R16', 'QF', 'SF', 'FINAL'];
+        bodyHtml = `<div class="space-y-3">
+            <div class="px-3 py-2 rounded-xl bg-indigo-500/15 border border-indigo-400/35 text-[11px] font-bold text-indigo-200">
+                ⚔️ <b>Official 36-Club Knockout Path:</b> Top 8 skip Play-offs straight to <b>Round of 16</b> • Ranks 9th–16th face 17th–24th in <b>Knockout Play-offs</b> → winners join Top 8 in R16 → QF → SF → <b>GRAND FINAL</b>!
+            </div>
+            ${renderSeasonBracketColumnsHTML(euro.knockout, koRounds, 'text-indigo-300', u)}
+        </div>`;
+    } else {
+        const myFixtures = [];
+        (euro.fixtures || []).forEach((md, idx) => {
+            const m = md.find(x => x.home === u || x.away === u);
+            if (m) myFixtures.push({ label: `League Phase MD ${idx + 1}/${totalMDs}`, m });
+        });
+        ['PLAYOFF', 'R16', 'QF', 'SF', 'FINAL'].forEach(rk => {
+            const m = ((euro.knockout && euro.knockout[rk]) || []).find(x => x.home === u || x.away === u);
+            if (m) myFixtures.push({ label: `Knockout • ${rk}`, m });
+        });
+        bodyHtml = `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${myFixtures.map(({ label, m }) => {
+                const isHome = m.home === u;
+                const opp = TEAMS[isHome ? m.away : m.home];
+                const hasPen = (m.played && m.penHome !== null && m.penHome !== undefined && m.penAway !== null && m.penAway !== undefined);
+                const sc = m.played
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-slate-950 font-black ${(isHome ? m.homeGoals > m.awayGoals : m.awayGoals > m.homeGoals) ? 'text-emerald-300' : (m.homeGoals === m.awayGoals ? 'text-amber-300' : 'text-rose-300')}">${m.homeGoals} - ${m.awayGoals}${hasPen ? ` (P ${m.penHome}-${m.penAway})` : ''}</span>`
+                    : `<span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-200 text-[10px] font-black uppercase">UPCOMING</span>`;
+                return `<div class="p-3 rounded-xl bg-slate-950/85 border border-slate-800 flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                        <div class="text-[9px] font-black uppercase text-indigo-300">${label}</div>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-black ${isHome ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-300'}">${isHome ? '🏠 H' : '✈️ A'}</span>
+                            <div class="w-5 h-5 shrink-0">${opp ? renderClubCrestSVG(opp, 20, 20) : ''}</div>
+                            <span class="font-black text-white truncate">${opp ? escapeHtml(opp.name) : 'TBD'}</span>
+                        </div>
+                    </div>
+                    ${sc}
+                </div>`;
+            }).join('')}
+        </div>`;
+    }
+
+    return `<div class="p-4 md:p-5 rounded-2xl bg-slate-900/95 border border-indigo-400/45 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+            <div>
+                <div class="text-[10px] font-black uppercase tracking-widest text-indigo-300">OFFICIAL 36-CLUB UEFA FORMAT • ${totalMDs} LEAGUE PHASE MATCHES • TOP 8 → R16</div>
+                <div class="text-xl font-black text-white uppercase mt-0.5">${euro.icon} ${escapeHtml(euro.name)}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                ${statusPill}
+            </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            ${subTabBtn('TABLE', '📊 36-Club League Table')}
+            ${subTabBtn('BRACKET', '⚔️ Knockout Bracket (PO → Final)')}
+            ${subTabBtn('FIXTURES', '📅 My Euro Fixtures')}
+        </div>
+        ${bodyHtml}
+    </div>`;
 }
 
 function renderSeasonCalendarView() {
@@ -25302,8 +25685,9 @@ function renderSeasonCalendarView() {
         if (m) {
             const isHome = (m.home === u);
             const opp = TEAMS[isHome ? m.away : m.home];
+            const hasPen = (m.penHome !== null && m.penHome !== undefined && m.penAway !== null && m.penAway !== undefined);
             const scoreStr = m.played
-                ? `<span class="px-2 py-0.5 rounded bg-slate-950 font-black ${(isHome ? m.homeGoals > m.awayGoals : m.awayGoals > m.homeGoals) ? 'text-emerald-300' : (m.homeGoals === m.awayGoals ? 'text-amber-300' : 'text-rose-300')}">${m.homeGoals} - ${m.awayGoals}${m.penHome !== null ? ` (P ${m.penHome}-${m.penAway})` : ''}</span>`
+                ? `<span class="px-2 py-0.5 rounded bg-slate-950 font-black ${(isHome ? m.homeGoals > m.awayGoals : m.awayGoals > m.homeGoals) ? 'text-emerald-300' : (m.homeGoals === m.awayGoals ? 'text-amber-300' : 'text-rose-300')}">${m.homeGoals} - ${m.awayGoals}${hasPen ? ` (P ${m.penHome}-${m.penAway})` : ''}</span>`
                 : `<span class="text-amber-300 font-black">UPCOMING</span>`;
             matchSummary = `<div class="flex items-center justify-between gap-2 flex-1 min-w-0">
                 <div class="flex items-center gap-2 min-w-0">
@@ -25591,17 +25975,17 @@ function renderLeagueHubUI() {
     const nextPanel = document.getElementById('league-next-match-panel');
     const nextFx = getNextUserLeagueFixture();
     const syncKey = `${LEAGUE_CAREER.leagueId}_S${seasonNum}_C${LEAGUE_CAREER.calendarCursor}_${LEAGUE_CAREER.stage}`;
+    if (LEAGUE_CAREER.activeTab === 'CUPS') LEAGUE_CAREER.activeTab = 'CUP';
     if (LEAGUE_CAREER.lastAutoSyncKey !== syncKey) {
         LEAGUE_CAREER.lastAutoSyncKey = syncKey;
         if (LEAGUE_CAREER.stage === 'COMPLETED') {
             LEAGUE_CAREER.activeTab = 'TABLE';
         } else if (nextFx && !nextFx.bye) {
             if (nextFx.comp === 'EURO') {
-                LEAGUE_CAREER.activeTab = 'CUPS';
-                LEAGUE_CAREER.cupsFocus = 'EURO';
+                LEAGUE_CAREER.activeTab = 'EURO';
+                if (nextFx.stageKey !== 'LP') LEAGUE_CAREER.euroSubTab = 'BRACKET';
             } else if (nextFx.comp === 'CUP') {
-                LEAGUE_CAREER.activeTab = 'CUPS';
-                LEAGUE_CAREER.cupsFocus = 'CUP';
+                LEAGUE_CAREER.activeTab = 'CUP';
             } else if (nextFx.comp === 'PLAYOFF' && hasPlayoffs) {
                 LEAGUE_CAREER.activeTab = 'PLAYOFFS';
             } else if (nextFx.comp === 'LEAGUE') {
@@ -25610,8 +25994,8 @@ function renderLeagueHubUI() {
         }
     }
 
-    // Engaging Descriptive Top Navigation Bar Active Styling (STRICTLY 1 SINGLE ROW — 9 buttons fit cleanly!)
-    const tabs = ['INBOX', 'TABLE', 'CUPS', 'FIXTURES', 'CLUB', 'SCORERS', 'PLAYOFFS'];
+    // Engaging Descriptive Top Navigation Bar Active Styling (STRICTLY 1 SINGLE ROW — Separate Cup & Europe Pages!)
+    const tabs = ['INBOX', 'TABLE', 'CUP', 'EURO', 'FIXTURES', 'CLUB', 'SCORERS', 'PLAYOFFS'];
     tabs.forEach(t => {
         const btn = document.getElementById('league-tab-' + t.toLowerCase());
         const view = document.getElementById('league-' + t.toLowerCase() + '-view');
@@ -25632,9 +26016,12 @@ function renderLeagueHubUI() {
     if (LEAGUE_CAREER.activeTab === 'INBOX') {
         const el = document.getElementById('league-inbox-view');
         if (el) el.innerHTML = renderSeasonInboxView();
-    } else if (LEAGUE_CAREER.activeTab === 'CUPS') {
-        const el = document.getElementById('league-cups-view');
-        if (el) el.innerHTML = renderSeasonCupsView();
+    } else if (LEAGUE_CAREER.activeTab === 'CUP') {
+        const el = document.getElementById('league-cup-view');
+        if (el) el.innerHTML = renderSeasonDomesticCupView();
+    } else if (LEAGUE_CAREER.activeTab === 'EURO') {
+        const el = document.getElementById('league-euro-view');
+        if (el) el.innerHTML = renderSeasonEuropeView();
     } else if (LEAGUE_CAREER.activeTab === 'CLUB') {
         const el = document.getElementById('league-club-view');
         if (el) el.innerHTML = renderSeasonClubFinancesView();
@@ -27019,13 +27406,61 @@ function closeTeamManagementModal() {
     }
 }
 
+function isSeasonPlayerUnavailable(pData, tSlot) {
+    if (tSlot !== 0 || typeof LEAGUE_CAREER === 'undefined' || !LEAGUE_CAREER.active || typeof getSeasonPlayerMeta !== 'function') return false;
+    const m = getSeasonPlayerMeta(pData);
+    return !!(m && (m.injuredMatches > 0 || m.suspendedMatches > 0));
+}
+
+function moveBenchSubToReserves(benchIdx) {
+    const tSlot = TEAM_MGMT_STATE.teamIdx || 0;
+    if (!isTeamMgmtPreMatchContext()) return false;
+    const snap = getSquadSnapshotForSlot(tSlot);
+    if (!snap || !Array.isArray(snap.bench) || benchIdx < 0 || benchIdx >= snap.bench.length) return false;
+    const target = snap.bench[benchIdx];
+    if (!target) return false;
+    // If reserves (index 9+) exist, swap with the first healthy reserve (or move to end of bench list)
+    let healthyResIdx = -1;
+    for (let r = 9; r < snap.bench.length; r++) {
+        if (!isSeasonPlayerUnavailable(snap.bench[r], tSlot)) { healthyResIdx = r; break; }
+    }
+    if (healthyResIdx !== -1) {
+        const res = snap.bench[healthyResIdx];
+        snap.bench[healthyResIdx] = target;
+        snap.bench[benchIdx] = res;
+    } else if (snap.bench.length > 1) {
+        snap.bench.splice(benchIdx, 1);
+        snap.bench.push(target);
+    }
+    TEAM_MGMT_STATE.selectedBenchIdx = null;
+    TEAM_MGMT_STATE.selectedPitchIdx = null;
+    if (LEAGUE_CAREER.active && tSlot === 0) { LEAGUE_CAREER.savedLineup = snap; PREMATCH_CUSTOM_SQUADS[0] = snap; saveCurrentLeague(); }
+    else if (TOURNAMENT.active && tSlot === 0) { TOURNAMENT.savedLineup = snap; saveCurrentTournament(); }
+    else if (EUROCUP.active && tSlot === 0) { EUROCUP.savedLineup = snap; saveCurrentEuroCup(); }
+    SFX.playUIClick();
+    renderTeamManagementModal();
+    const hintEl = document.getElementById('tm-status-hint');
+    if (hintEl) hintEl.innerHTML = `<span class="text-indigo-300 font-black">📦 Moved ${escapeHtml(target.name)} to Reserves!</span>`;
+    return true;
+}
+
 function handleTeamMgmtPitchClick(pitchIdx) {
     if (TEAM_MGMT_STATE.activeTab !== 'MY') return;
+    const tSlot = TEAM_MGMT_STATE.teamIdx;
+    const isPre = isTeamMgmtPreMatchContext();
     // V9.1 Bidirectional Sub: if a bench/reserve player was selected first, clicking ANY starter swaps them immediately!
     if (TEAM_MGMT_STATE.selectedBenchIdx !== null && TEAM_MGMT_STATE.selectedBenchIdx !== undefined) {
         const bIdx = TEAM_MGMT_STATE.selectedBenchIdx;
+        const bench = isPre ? (getSquadSnapshotForSlot(tSlot).bench || []) : (benchSquads[tSlot] || []);
+        const bEntry = bench[bIdx];
+        if (bEntry && isSeasonPlayerUnavailable(bEntry, tSlot)) {
+            const hintEl = document.getElementById('tm-status-hint');
+            if (hintEl) hintEl.innerHTML = `<span class="text-rose-300 font-black">⚠️ ${escapeHtml(bEntry.name)} is injured/suspended and cannot enter the Starting XI — click a Reserve slot or → RES to move them to Reserves!</span>`;
+            SFX.playUIClick();
+            return;
+        }
         TEAM_MGMT_STATE.selectedBenchIdx = null;
-        executeSubstitution(TEAM_MGMT_STATE.teamIdx, pitchIdx, bIdx);
+        executeSubstitution(tSlot, pitchIdx, bIdx);
         return;
     }
     if (TEAM_MGMT_STATE.selectedPitchIdx === null) {
@@ -27037,7 +27472,7 @@ function handleTeamMgmtPitchClick(pitchIdx) {
         SFX.playUIClick();
         renderTeamManagementModal();
     } else {
-        swapPitchPlayers(TEAM_MGMT_STATE.teamIdx, TEAM_MGMT_STATE.selectedPitchIdx, pitchIdx);
+        swapPitchPlayers(tSlot, TEAM_MGMT_STATE.selectedPitchIdx, pitchIdx);
     }
 }
 
@@ -27050,9 +27485,17 @@ function handleTeamMgmtBenchClick(benchIdx) {
         : (benchSquads[tSlot] || []);
     const entry = bench[benchIdx];
     if (!entry || (!isPre && entry.subbedOff)) return;
+    const entryUnavail = isSeasonPlayerUnavailable(entry, tSlot);
+    if (!isPre && entryUnavail) return;
 
-    // 1. Starter already selected -> execute substitution!
+    // 1. Starter already selected -> execute substitution (block if incoming bench player is injured/suspended)!
     if (TEAM_MGMT_STATE.selectedPitchIdx !== null) {
+        if (entryUnavail) {
+            const hintEl = document.getElementById('tm-status-hint');
+            if (hintEl) hintEl.innerHTML = `<span class="text-rose-300 font-black">⚠️ ${escapeHtml(entry.name)} is injured/suspended and cannot enter the Starting XI — pick a fit player instead!</span>`;
+            SFX.playUIClick();
+            return;
+        }
         TEAM_MGMT_STATE.selectedBenchIdx = null;
         executeSubstitution(tSlot, TEAM_MGMT_STATE.selectedPitchIdx, benchIdx);
         return;
@@ -27064,7 +27507,7 @@ function handleTeamMgmtBenchClick(benchIdx) {
         renderTeamManagementModal();
         return;
     }
-    // 3. Another bench/reserve player clicked pre-match -> swap their bench/reserve slots (promote Reserve into Top-9 Matchday Bench!)
+    // 3. Another bench/reserve player clicked pre-match -> swap their bench/reserve slots (including moving injured subs into Reserves!)
     if (isPre && TEAM_MGMT_STATE.selectedBenchIdx !== null && TEAM_MGMT_STATE.selectedBenchIdx !== undefined) {
         const a = TEAM_MGMT_STATE.selectedBenchIdx;
         const tmp = bench[a];
@@ -27078,13 +27521,13 @@ function handleTeamMgmtBenchClick(benchIdx) {
         renderTeamManagementModal();
         return;
     }
-    // 4. Select this bench/reserve player first!
+    // 4. Select this bench/reserve player first (works even for injured/suspended subs pre-match so you can move them to Reserves!)
     TEAM_MGMT_STATE.selectedBenchIdx = benchIdx;
     SFX.playUIClick();
     renderTeamManagementModal();
 }
 
-// V9.1: 1-Click Smart Squad Auto-Manager (replaces injured, suspended, red-carded, or heavily tired starters with best position-matched fresh bench/reserve players!)
+// V9.1 + V9.2: 1-Click Smart Squad Auto-Manager (replaces injured/suspended/tired starters AND moves injured/suspended subs to Reserves!)
 function autoManageTeamSquad() {
     if (TEAM_MGMT_STATE.activeTab !== 'MY') return;
     const tSlot = TEAM_MGMT_STATE.teamIdx || 0;
@@ -27118,6 +27561,10 @@ function autoManageTeamSquad() {
             delete snap.roster[i].subbedOff;
             const tag = isInj ? 'INJ' : (isSusp ? 'SUSP' : `${fit}%`);
             swappedList.push(`${rep.name} (${rep.pos}) → ${st.name} (${tag})`);
+        }
+        if (useSeasonMeta && typeof demoteUnavailableBenchSubsToReserves === 'function') {
+            const movedRes = demoteUnavailableBenchSubsToReserves(snap);
+            swappedList.push(...movedRes);
         }
         if (LEAGUE_CAREER.active && tSlot === 0) { LEAGUE_CAREER.savedLineup = snap; saveCurrentLeague(); }
         else if (TOURNAMENT.active && tSlot === 0) { TOURNAMENT.savedLineup = snap; saveCurrentTournament(); }
@@ -27154,7 +27601,7 @@ function autoManageTeamSquad() {
         if (hintEl) hintEl.innerHTML = `<span class="text-emerald-300 font-black">${escapeHtml(msg)}</span>`;
         showEventBanner(msg, 3.2);
     } else {
-        if (hintEl) hintEl.innerHTML = `<span class="text-emerald-300 font-black">✅ Your Starting XI is already healthy, fresh &amp; ready!</span>`;
+        if (hintEl) hintEl.innerHTML = `<span class="text-emerald-300 font-black">✅ Your Starting XI &amp; Matchday Bench are already healthy, fresh &amp; ready!</span>`;
     }
 }
 
@@ -27605,6 +28052,25 @@ function renderTeamManagementModal() {
         bench = benchSquads[tSlot] || [];
     }
 
+    // V9.2: Compute & Display Live Starting XI Overall Rating (Overall + ATT / MID / DEF breakdown!)
+    const xiOvrEl = document.getElementById('tm-xi-ovr-badge');
+    if (xiOvrEl && squadPitch.length) {
+        const xiSum = squadPitch.reduce((s, p) => s + (p.data?.ovr || 75), 0);
+        const xiOvr = Math.round(xiSum / squadPitch.length);
+        let attS = 0, attN = 0, midS = 0, midN = 0, defS = 0, defN = 0;
+        squadPitch.forEach(p => {
+            const ov = p.data?.ovr || 75;
+            const pos = (POSITIONS_11[p.idx] || p.data?.pos || 'CM').toUpperCase();
+            if (['ST', 'CF', 'LW', 'RW'].includes(pos)) { attS += ov; attN++; }
+            else if (['CM', 'CDM', 'CAM', 'LM', 'RM'].includes(pos)) { midS += ov; midN++; }
+            else { defS += ov; defN++; }
+        });
+        const attAvg = attN ? Math.round(attS / attN) : xiOvr;
+        const midAvg = midN ? Math.round(midS / midN) : xiOvr;
+        const defAvg = defN ? Math.round(defS / defN) : xiOvr;
+        xiOvrEl.innerHTML = `⭐ XI OVR: <span class="text-white">${xiOvr}</span> <span class="text-slate-300 font-bold ml-1">ATT ${attAvg} • MID ${midAvg} • DEF ${defAvg}</span>`;
+    }
+
     const selIdx = TEAM_MGMT_STATE.selectedPitchIdx;
     const selBenchIdx = (TEAM_MGMT_STATE.selectedBenchIdx !== undefined) ? TEAM_MGMT_STATE.selectedBenchIdx : null;
     const subsLeft = isPre ? 99 : (MAX_SUBS_PER_MATCH - (MATCH.subsUsed[tSlot] || 0));
@@ -27629,16 +28095,19 @@ function renderTeamManagementModal() {
     const hintEl = document.getElementById('tm-status-hint');
     if (hintEl) {
         if (selB) {
-            hintEl.innerHTML = isPre
-                ? `Selected <span class="text-cyan-300 font-black">#${selB.num} ${selB.name} (${selB.pos})</span> — click any starter on the pitch to start them, or click another bench/reserve slot to reorder!`
-                : `Selected Sub <span class="text-cyan-300 font-black">#${selB.num} ${selB.name} (${selB.pos})</span> — click any starter on the pitch to sub them on (${subsLeft} left)!`;
+            const selBUnavail = isSeasonPlayerUnavailable(selB, tSlot);
+            hintEl.innerHTML = selBUnavail
+                ? `Selected <span class="text-rose-300 font-black">#${selB.num} ${selB.name} (Unavailable)</span> — click any Reserve slot below to move them to Reserves!`
+                : (isPre
+                    ? `Selected <span class="text-cyan-300 font-black">#${selB.num} ${selB.name} (${selB.pos})</span> — click any starter on the pitch to start them, or click another bench/reserve slot to reorder!`
+                    : `Selected Sub <span class="text-cyan-300 font-black">#${selB.num} ${selB.name} (${selB.pos})</span> — click any starter on the pitch to sub them on (${subsLeft} left)!`);
         } else if (selP) {
             hintEl.innerHTML = isPre
-                ? `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click any bench/reserve player to start them or another starter to swap.`
+                ? `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click any fit bench/reserve player to start them or another starter to swap.`
                 : `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click a bench player to sub (${subsLeft} left) or another starter to swap.`;
         } else if (isPre) {
             hintEl.textContent = (TEAM_MGMT_STATE.openedFrom === 'TOURNAMENT_HUB' || TEAM_MGMT_STATE.openedFrom === 'LEAGUE_HUB' || TEAM_MGMT_STATE.openedFrom === 'EUROCUP_HUB')
-                ? 'Click a starter OR a sub/reserve first to swap — top 9 subs travel on matchday! Or use ⚡ Auto-Fix Squad.'
+                ? 'Click a starter OR a sub/reserve first to swap — injured/suspended subs can be moved to Reserves! Or use ⚡ Auto-Fix Squad.'
                 : 'Click a starter or bench player first to swap — unlimited changes pre-match!';
         } else {
             hintEl.textContent = subsLeft > 0
@@ -27682,7 +28151,7 @@ function renderTeamManagementModal() {
         pitchNodesEl.innerHTML = squadPitch.map(p => {
             const coord = activeBoardCoords[p.idx] || { x: 50, y: 50 };
             const isSel = (p.idx === selIdx);
-            const readyToSwapIn = (selBenchIdx !== null && subsLeft > 0);
+            const readyToSwapIn = (selBenchIdx !== null && subsLeft > 0 && !(selB && isSeasonPlayerUnavailable(selB, tSlot)));
             const slotPos = POSITIONS_11[p.idx] || p.data.pos;
             const stam = Math.round(p.stamina);
             const maxStam = Math.round(p.maxStamina !== undefined ? p.maxStamina : 100);
@@ -27764,31 +28233,43 @@ function renderTeamManagementModal() {
             const bm = useSeasonMeta ? getSeasonPlayerMeta(b) : null;
             const seasonFit = bm ? Math.max(48, Math.min(100, Math.round(bm.fitness || 100))) : 100;
             const unavail = !!(bm && (bm.injuredMatches > 0 || bm.suspendedMatches > 0));
-            const disabled = (!isPre && !!b.subbedOff) || unavail;
+            // V9.2: Pre-match, injured/suspended bench players stay clickable so they can be moved to Reserves!
+            const disabled = (!isPre && (!!b.subbedOff || unavail));
             const isSelB = (bIdx === selBenchIdx);
-            const canSubNow = (!disabled && selIdx !== null && subsLeft > 0);
+            const canSubNow = (!disabled && !unavail && selIdx !== null && subsLeft > 0);
+            const canSwapBenchSlot = (isPre && selBenchIdx !== null && selBenchIdx !== bIdx);
             const isReserve = (bIdx >= 9);
+            const showMoveToResBtn = (isPre && unavail && !isReserve && bench.length > 9);
             const dividerHtml = (bIdx === 9)
-                ? `<div class="pt-2 pb-1 px-1 flex items-center justify-between border-t border-indigo-400/35 mt-1.5"><span class="text-[9px] font-black uppercase tracking-wider text-indigo-300">📦 CLUB RESERVES (${bench.length - 9})</span><span class="text-[8px] font-bold text-slate-400">Swap into Top 9 for Matchday</span></div>`
+                ? `<div class="pt-2 pb-1 px-1 flex items-center justify-between border-t border-indigo-400/35 mt-1.5"><span class="text-[9px] font-black uppercase tracking-wider text-indigo-300">📦 CLUB RESERVES (${bench.length - 9})</span><span class="text-[8px] font-bold text-slate-400">Click any to swap with Matchday Subs</span></div>`
                 : '';
             const rowCls = disabled
                 ? 'border-slate-800/60 bg-slate-950/35 opacity-50 cursor-not-allowed'
                 : (isSelB
                     ? 'border-cyan-400 bg-cyan-500/20 ring-1 ring-cyan-400/75 cursor-pointer'
-                    : (canSubNow
-                        ? 'border-emerald-400/70 bg-emerald-500/15 hover:bg-emerald-500/25 cursor-pointer'
-                        : (isReserve
-                            ? 'border-indigo-500/25 bg-slate-950/60 hover:border-indigo-400/60 cursor-pointer'
-                            : 'border-slate-800 bg-slate-950/75 hover:border-amber-400/40 cursor-pointer')));
+                    : (canSwapBenchSlot
+                        ? 'border-indigo-400/70 bg-indigo-500/15 hover:bg-indigo-500/25 cursor-pointer'
+                        : (canSubNow
+                            ? 'border-emerald-400/70 bg-emerald-500/15 hover:bg-emerald-500/25 cursor-pointer'
+                            : (unavail
+                                ? 'border-rose-500/45 bg-rose-950/20 hover:border-rose-400 cursor-pointer'
+                                : (isReserve
+                                    ? 'border-indigo-500/25 bg-slate-950/60 hover:border-indigo-400/60 cursor-pointer'
+                                    : 'border-slate-800 bg-slate-950/75 hover:border-amber-400/40 cursor-pointer')))));
             const badgeHtml = unavail
                 ? `<span class="px-1.5 py-0.5 rounded bg-rose-950/90 text-rose-300 text-[9px] font-black uppercase">${bm.injuredMatches > 0 ? `🏥 INJ ${bm.injuredMatches}g` : `🟥 SUSP ${bm.suspendedMatches}g`}</span>`
                 : (disabled
                     ? `<span class="px-1.5 py-0.5 rounded bg-rose-950/80 text-rose-300 text-[9px] font-black uppercase">SUBBED OFF</span>`
                     : (isSelB
                         ? `<span class="px-1.5 py-0.5 rounded bg-cyan-400 text-slate-950 text-[9px] font-black uppercase">SELECTED</span>`
-                        : (canSubNow
-                            ? `<span class="px-1.5 py-0.5 rounded bg-emerald-400 text-slate-950 text-[9px] font-black uppercase">${isPre ? 'START' : 'SUB IN'}</span>`
-                            : `<span class="px-1.5 py-0.5 rounded ${isReserve ? 'bg-indigo-500/20 text-indigo-300' : 'bg-emerald-500/15 text-emerald-300'} text-[9px] font-black uppercase">${isReserve ? `RES • ${seasonFit}%` : `${seasonFit}%`}</span>`)));
+                        : (canSwapBenchSlot
+                            ? `<span class="px-1.5 py-0.5 rounded bg-indigo-400 text-slate-950 text-[9px] font-black uppercase">SWAP SLOT</span>`
+                            : (canSubNow
+                                ? `<span class="px-1.5 py-0.5 rounded bg-emerald-400 text-slate-950 text-[9px] font-black uppercase">${isPre ? 'START' : 'SUB IN'}</span>`
+                                : `<span class="px-1.5 py-0.5 rounded ${isReserve ? 'bg-indigo-500/20 text-indigo-300' : 'bg-emerald-500/15 text-emerald-300'} text-[9px] font-black uppercase">${isReserve ? `RES • ${seasonFit}%` : `${seasonFit}%`}</span>`))));
+            const moveResPill = showMoveToResBtn
+                ? `<span role="button" onclick="event.stopPropagation(); moveBenchSubToReserves(${bIdx})" title="Move injured/suspended sub to Reserves" class="px-1.5 py-0.5 rounded bg-indigo-500 hover:bg-indigo-400 text-white text-[9px] font-black uppercase cursor-pointer shadow">📦 → RES</span>`
+                : '';
             return `${dividerHtml}
             <button type="button" ${disabled ? 'disabled' : ''} onclick="handleTeamMgmtBenchClick(${bIdx})" class="w-full text-left px-2.5 py-2 rounded-xl border ${rowCls} transition-all flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
@@ -27799,7 +28280,8 @@ function renderTeamManagementModal() {
                         <div class="text-[9px] font-bold text-slate-400">PAC ${b.pac} • SHO ${b.sho} • <span class="text-emerald-300">PAS ${b.pas || 75}</span> • DEF ${b.def}</div>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex items-center gap-1.5 shrink-0">
+                    ${moveResPill}
                     ${badgeHtml}
                     <span class="w-7 h-7 rounded-lg bg-slate-800 text-cyan-300 font-black text-xs flex items-center justify-center border border-slate-700">${b.ovr}</span>
                 </div>
@@ -28785,7 +29267,10 @@ function animate(now) {
     updateCrowdAnimation(dt);
     WEATHER_SYS.update(dt);
     updateOffsideLineVisual(dt);
-    SFX.updateCrowd(dt, MATCH.state === 'PLAYING' || MATCH.state === 'PENALTY_SHOOTOUT', MATCH.state === 'GOAL_CELEBRATION' || MATCH.state === 'GOAL_REPLAY' || MATCH.state === 'TROPHY_CEREMONY');
+    const isLive3DCrowd = (MATCH.state === 'PLAYING' || MATCH.state === 'PENALTY_SHOOTOUT' || MATCH.state === 'GOAL_CELEBRATION' || MATCH.state === 'GOAL_REPLAY' || TROPHY_CEREMONY.active);
+    const isLiveSimCrowd = (typeof LIVE_SIM !== 'undefined' && LIVE_SIM.active && LIVE_SIM.phase !== 'FT' && LIVE_SIM.phase !== 'HT' && LIVE_SIM.speed > 0);
+    const isGoalCrowd = (MATCH.state === 'GOAL_CELEBRATION' || MATCH.state === 'GOAL_REPLAY' || TROPHY_CEREMONY.active);
+    SFX.updateCrowd(dt, isLive3DCrowd || isLiveSimCrowd, isGoalCrowd);
     renderer.render(scene, camera);
     if (!TROPHY_CEREMONY.active) renderOverheadHUDAndRadar();
 
