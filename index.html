@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Football Stars - Competitive Edition V10.0</title>
+<title>Football Stars - Competitive Edition V10.1</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -259,7 +259,7 @@
                     <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
                         FOOTBALL <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">STARS</span>
                     </h1>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V10.0</span>
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V10.1</span>
                 </div>
                 <div class="hidden md:block text-[11px] font-black uppercase tracking-widest text-slate-400">
                     COMPETITIVE EDITION
@@ -15090,8 +15090,8 @@ function executeKick(kicker, actionType, rawPower, opts = null) {
             showEventBanner(`🌈 LOBBED THROUGH BALL BY ${kicker.data.name}!`, 1.3);
         }
 
-        const pasRating = (kicker.data && kicker.data.pas) ? kicker.data.pas : 76;
-        const pasSkill = Math.max(0, Math.min(1, (pasRating - 52) / 43));
+        const pasRating = (kicker.data && kicker.data.pas) ? kicker.data.pas : 72;
+        const pasSkill = Math.max(0, Math.min(1, (pasRating - 40) / 55));
         const target = findBestPassTeammate(kicker, isThru, launchAngle);
         let speed = (isThru ? 30.5 : 27.5) + pasSkill * 3.5;
         let launchVy = wasThrowIn ? 2.2 : (wasGkHandRelease ? 2.6 : (actionType === 'THROUGH' ? 0.95 : 0.45));
@@ -15258,7 +15258,8 @@ function executeKick(kicker, actionType, rawPower, opts = null) {
         BALL.shotOriginDist = shotDist;
 
         const longFactor = Math.max(0, (shotDist - 16.0) / 26.0);
-        const shoSkill = Math.max(0, Math.min(1, ((kicker.data.sho || 78) - 55) / 40));
+        const shoRating = (kicker.data && kicker.data.sho) ? kicker.data.sho : 72;
+        const shoSkill = Math.max(0, Math.min(1, (shoRating - 40) / 55));
         const staminaNorm = Math.max(0.15, Math.min(1, (kicker.stamina || 100) / 100));
         const fatiguePenalty = (1 - staminaNorm) * 0.28;
         if (wasDirectFK) {
@@ -15267,7 +15268,22 @@ function executeKick(kicker, actionType, rawPower, opts = null) {
         }
 
         const cornerAssistScale = Math.max(0.42, 1.0 - longFactor * 0.45);
-        let aimZ = isHumanKicker ? (inp.z * 4.35 * cornerAssistScale) : (kicker.z * 0.25);
+        let aimZ;
+        if (isHumanKicker) {
+            aimZ = inp.z * 4.35 * cornerAssistScale;
+        } else {
+            // V10.1: AI Corner-Seeking Shot Placement — pick the open post away from the opposing GK, scaled by SHO!
+            const oppGk = players.find(op => op.teamIdx !== kicker.teamIdx && op.isGK);
+            const gkZ = oppGk ? oppGk.z : 0;
+            let cornerSign;
+            if (Math.abs(gkZ) > 0.35) {
+                cornerSign = (gkZ > 0) ? -1 : 1; // Aim away from goalkeeper's positioning!
+            } else {
+                cornerSign = (Math.abs(kicker.z) > 1.8) ? (kicker.z > 0 ? -1 : 1) : (Math.random() < 0.5 ? -1 : 1);
+            }
+            const cornerDepth = (1.35 + shoSkill * 2.15) * cornerAssistScale; // 45 SHO -> ~1.5m, 95 SHO -> ~3.45m right inside post!
+            aimZ = cornerSign * cornerDepth;
+        }
         if (wasDirectFK && prevSetPiece && Number.isFinite(prevSetPiece.aimZ)) {
             aimZ = prevSetPiece.aimZ;
         } else if (isHumanKicker && Math.abs(inp.z) < 0.08) {
@@ -15278,9 +15294,10 @@ function executeKick(kicker, actionType, rawPower, opts = null) {
         const isChip = (actionType === 'CHIP');
         const isLowDriven = (actionType === 'LOW_DRIVEN');
 
-        const accuracyMult = isFinesse ? 0.62 : (isLowDriven ? 0.85 : 1.0);
-        const distSpreadZ = (longFactor * longFactor * (9.0 - shoSkill * 2.4) + longFactor * (3.2 - shoSkill * 0.9)) * (1 + fatiguePenalty) * accuracyMult;
-        const closeSpreadZ = ((1 - shoSkill) * 0.42 + fatiguePenalty * 0.80) * accuracyMult;
+        const aiClinicalMult = (!isHumanKicker && shoSkill >= 0.70) ? 0.78 : ((!isHumanKicker && shoSkill < 0.35) ? 1.25 : 1.0);
+        const accuracyMult = (isFinesse ? 0.62 : (isLowDriven ? 0.80 : 1.0)) * aiClinicalMult;
+        const distSpreadZ = (longFactor * longFactor * (9.2 - shoSkill * 3.0) + longFactor * (3.2 - shoSkill * 1.15)) * (1 + fatiguePenalty) * accuracyMult;
+        const closeSpreadZ = ((1 - shoSkill) * 0.52 + fatiguePenalty * 0.80) * accuracyMult;
         if (distSpreadZ + closeSpreadZ > 0.01 && !wasDirectFK) {
             const rSpread = ((Math.random() * 2 - 1) * 0.55) + ((Math.random() + Math.random() - 1) * 0.45);
             aimZ += rSpread * (distSpreadZ + closeSpreadZ);
@@ -15304,7 +15321,7 @@ function executeKick(kicker, actionType, rawPower, opts = null) {
         const shotAngle = Math.atan2(dz, dx);
         kicker.facing = shotAngle;
 
-        let shotSpeed = 24.8 + pwr * 18.2 + ((kicker.data.sho || 78) - 75) * 0.16;
+        let shotSpeed = 24.4 + pwr * 18.4 + (shoRating - 72) * 0.18;
         if (isFinesse) shotSpeed *= 0.89;
         else if (isChip) shotSpeed = 14.8 + pwr * 7.8 + shoSkill * 2.0;
         else if (isLowDriven) shotSpeed = (29.5 + pwr * 14.5) * (SETTINGS.weather === 'RAIN' ? 1.07 : 1.0);
@@ -16523,8 +16540,8 @@ function updateSimulation(dt) {
 
         if (p.loseBallCooldown > 0) p.loseBallCooldown = Math.max(0, p.loseBallCooldown - dt);
         const stamFactor = 0.72 + 0.28 * ((Number.isFinite(p.stamina) ? p.stamina : 100) / 100);
-        const pacStat = Number.isFinite(p.data?.pac) ? p.data.pac : (Number.isFinite(p.data?.ovr) ? p.data.ovr : 76);
-        const baseSpeed = (6.8 + (pacStat - 70) * 0.08) * stamFactor;
+        const pacStat = Number.isFinite(p.data?.pac) ? p.data.pac : (Number.isFinite(p.data?.ovr) ? p.data.ovr : 72);
+        const baseSpeed = Math.max(4.65, 6.25 + (pacStat - 60) * 0.088) * stamFactor;
 
         if (isHuman && p.isGK) {
             if (BALL.owner === p && p.gkHoldingBall) {
@@ -17379,15 +17396,18 @@ boostCrowdEnergy(0.6);
         const predZ = BALL.z + (BALL.vz / BALL.vx) * (goalX - BALL.x);
         targetZ = Math.max(-GOAL_W * 0.48, Math.min(GOAL_W * 0.48, predZ));
     }
-    const retreatGain = 4.5 + longShotReadiness * 2.5;
-    const shuffleGain = 5.6 + longShotReadiness * 3.4;
+    const gkRating = gk.data.div || gk.data.ovr || gk.data.def || 72;
+    const gkTier = Math.max(0, Math.min(1, (gkRating - 42) / 52));
+    const retreatGain = 4.2 + gkTier * 1.4 + longShotReadiness * 2.5;
+    const shuffleGain = 4.8 + gkTier * 2.0 + longShotReadiness * 3.4;
+    const maxShuffle = 4.4 + gkTier * 2.6;
     gk.vx = (goalX - gk.x) * retreatGain;
-    gk.vz = Math.max(-5.8, Math.min(5.8, (targetZ - gk.z) * shuffleGain));
+    gk.vz = Math.max(-maxShuffle, Math.min(maxShuffle, (targetZ - gk.z) * shuffleGain));
     gk.facing = baseFacing;
 
     // 6. PHYSICAL SHOT-TO-GOALPOST DIVE COMMITMENT
     // Keepers shuffle on their feet while long-range shots travel in, and only launch their dive when the ball is near!
-    const gkDiffScale = 1.0;
+    const gkDiffScale = 0.78 + gkTier * 0.38;
     const diveMaxDist = 15.5 - longShotReadiness * 5.0;       // 15.5m max for close rockets -> 10.5m max for long-range shots
     const diveCommitWindow = 0.46 - longShotReadiness * 0.08; // 0.46s before arrival -> 0.38s for long-range shots
     if (BALL.isShot && !BALL.owner && movingTowardGoal && distToGoalX <= diveMaxDist && distToGoalX > 0.6 && !gk.diveCommitted) {
@@ -17558,12 +17578,18 @@ function computeTeamTacticsContext() {
             });
 
             let slotIdx = 0;
-            // V10.0: Second-Man Press (hold E / RB / Mobile 🛡️ 2ND PRESS while defending -> nearest AI teammate sprints hard to press the ball carrier!)
+            // V10.0/V10.1: Second-Man Press (Human via E/RB/Touch, OR Elite CPU teams OVR >= 76 double-teaming in their defensive third!)
             const isHumanDefTeam = (t === 0) || (MATCH.mode === 'LOCAL_2P' && t === 1);
+            const cpuOvr = (TEAMS[selectedTeams[t]]?.ovr) || 72;
             if (isHumanDefTeam && available.length > 0 && isSecondPressHeld(t)) {
                 const presser = available[slotIdx++];
                 ctx.roles.set(presser, 'SECOND_MAN_PRESS');
                 ctx.secondPressPlayer = presser;
+            } else if (isTeam1Cpu && available.length > 0 && cpuOvr >= 76 && (ctx.boxDanger > 0.28 || (BALL.x * attackSign < -6))) {
+                const presser = available[slotIdx++];
+                const useHardPress = (cpuOvr >= 82 && ctx.boxDanger > 0.42);
+                ctx.roles.set(presser, useHardPress ? 'SECOND_MAN_PRESS' : 'PRESS_CONTAIN');
+                if (useHardPress) ctx.secondPressPlayer = presser;
             } else if (t === 0 && available.length > 0) {
                 const userP = controlledPlayer[0];
                 const userDist = userP ? Math.hypot(userP.x - BALL.x, userP.z - BALL.z) : 99;
@@ -17610,6 +17636,40 @@ function computeTeamTacticsContext() {
     }
 }
 
+// V10.1: Team OVR-Driven AI Skill Profile (Strictly scaled by Team OVR on 40..97 scale — zero artificial difficulty picker!)
+function getTeamAISkillProfile(teamData) {
+    const ovr = Number(teamData?.ovr) || 72;
+    const tier = Math.max(0, Math.min(1, (ovr - 45) / 47)); // 45 OVR -> 0.00, 68 -> 0.49, 80 -> 0.74, 92+ -> 1.00
+    return {
+        tier,
+        decisionCd: Math.max(0.45, 0.92 - tier * 0.44),     // 0.92s (weak) -> 0.48s (elite) — deliberate build-up, no ping-pong!
+        tackleAgg: 0.65 + tier * 1.25,                      // 0.65 (weak) -> 1.90 (elite)
+        sprintCap: 1.05 + tier * 0.22,                      // 1.05x (weak) -> 1.27x (elite, matches human sprint!)
+        passVision: 0.22 + tier * 0.78,                     // Lane-blocking awareness, 1-2s, through-balls, cutbacks
+        shotIQ: 0.18 + tier * 0.82,                         // Corner/finesse/low-driven/chip shot intelligence
+        shotSkillMod: (tier - 0.45) * 0.30
+    };
+}
+
+function isPassLaneBlocked(fromP, toP, oppTeamIdx, margin = 1.65) {
+    const ax = fromP.x, az = fromP.z;
+    const bx = toP.x, bz = toP.z;
+    const abx = bx - ax, abz = bz - az;
+    const abLenSq = abx * abx + abz * abz;
+    if (abLenSq < 1.0) return false;
+    for (let i = 0; i < players.length; i++) {
+        const op = players[i];
+        if (op.teamIdx !== oppTeamIdx || op.isGK || op.redCard) continue;
+        const apx = op.x - ax, apz = op.z - az;
+        const t = (apx * abx + apz * abz) / abLenSq;
+        if (t <= 0.08 || t >= 0.94) continue;
+        const cx = ax + abx * t, cz = az + abz * t;
+        const dist = Math.hypot(op.x - cx, op.z - cz);
+        if (dist < margin) return true;
+    }
+    return false;
+}
+
 function updateOutfieldAI(p, dt, baseSpeed) {
     if (p.redCard) {
         p.vx = 0; p.vz = 0;
@@ -17622,12 +17682,9 @@ function updateOutfieldAI(p, dt, baseSpeed) {
     const teamData = TEAMS[selectedTeams[p.teamIdx]] || {};
     const teamStyle = teamData.style || 'Balanced'; // 'Attacking', 'Balanced', 'Counter-Attack'
     const isCpuTeam = (p.teamIdx === 1) && !(MATCH.mode === 'ONLINE' && ONLINE.active) && MATCH.mode !== 'LOCAL_2P';
-    const teamOvrNorm = Math.max(-1, Math.min(1, ((teamData.ovr || 80) - 80) / 14));
-    const aiDiff = {
-        decisionCd: Math.max(0.38, Math.min(0.78, 0.55 - teamOvrNorm * 0.14)),
-        tackleAgg: Math.max(0.70, Math.min(1.18, 0.95 + teamOvrNorm * 0.18)),
-        shotSkillMod: teamOvrNorm * 0.08
-    };
+    const aiDiff = getTeamAISkillProfile(teamData);
+    const cpuSprintEnergy = Math.max(0, Math.min(1, ((p.stamina || 100) - 10) / 30));
+    const cpuSprintMult = 1.0 + (aiDiff.sprintCap - 1.0) * cpuSprintEnergy;
 
     if (p.aiDecisionCooldown > 0) {
         p.aiDecisionCooldown = Math.max(0, p.aiDecisionCooldown - dt);
@@ -17640,8 +17697,9 @@ function updateOutfieldAI(p, dt, baseSpeed) {
             const dx = BALL.crossLandX - p.x;
             const dz = BALL.crossLandZ - p.z;
             if (dLand > 0.5) {
-                p.vx = (dx / dLand) * baseSpeed * 1.06;
-                p.vz = (dz / dLand) * baseSpeed * 1.06;
+                const spd = baseSpeed * (isCpuTeam ? Math.max(1.06, cpuSprintMult * 0.96) : 1.06);
+                p.vx = (dx / dLand) * spd;
+                p.vz = (dz / dLand) * spd;
                 p.facing = Math.atan2(dz, dx);
             } else {
                 p.vx = 0; p.vz = 0;
@@ -17649,9 +17707,9 @@ function updateOutfieldAI(p, dt, baseSpeed) {
             }
             const dBall = Math.hypot(BALL.x - p.x, BALL.z - p.z);
             if (dBall <= 2.45 && BALL.y >= 0.85 && BALL.y <= 2.95 && BALL.vy <= 2.5) {
-                // AI contests the header (giving user a brief timing advantage when user is also in range)
+                // AI contests the header scaled by team OVR!
                 const userClose = controlledPlayer[0] && Math.hypot(BALL.x - controlledPlayer[0].x, BALL.z - controlledPlayer[0].z) < 2.6;
-                const chance = (p.teamIdx === 1) ? (userClose ? 0.14 : 0.34) : 0.22;
+                const chance = (p.teamIdx === 1) ? (userClose ? (0.14 + aiDiff.tier * 0.16) : (0.34 + aiDiff.tier * 0.22)) : 0.22;
                 if (Math.random() < chance) {
                     executeHeaderStrike(p);
                 }
@@ -17675,8 +17733,9 @@ function updateOutfieldAI(p, dt, baseSpeed) {
             const dz = (BALL.z + BALL.vz * 0.14) - p.z;
             const d = Math.hypot(dx, dz);
             if (d > 0.35) {
-                p.vx = (dx / d) * baseSpeed * 1.06;
-                p.vz = (dz / d) * baseSpeed * 1.06;
+                const spd = baseSpeed * (isCpuTeam ? Math.max(1.06, cpuSprintMult * 0.96) : 1.06);
+                p.vx = (dx / d) * spd;
+                p.vz = (dz / d) * spd;
                 p.facing = Math.atan2(dz, dx);
             } else {
                 p.vx = 0; p.vz = 0;
@@ -17696,7 +17755,7 @@ function updateOutfieldAI(p, dt, baseSpeed) {
         const dzR = runZ - p.z;
         const dR = Math.hypot(dxR, dzR) || 1;
         if (dR > 0.75) {
-            const burstMult = isOneTwo ? 1.16 : 1.12;
+            const burstMult = isOneTwo ? Math.max(1.16, cpuSprintMult) : Math.max(1.12, cpuSprintMult * 0.96);
             p.vx = (dxR / dR) * baseSpeed * burstMult;
             p.vz = (dzR / dR) * baseSpeed * burstMult;
             p.facing = Math.atan2(dzR, dxR);
@@ -17704,31 +17763,45 @@ function updateOutfieldAI(p, dt, baseSpeed) {
         }
     }
 
-    // 2. CPU Ball Carrier Logic (Team 1 in AI/Tournament modes) — Plays Style-Aware Passing, Crossing, Evasive Dribbling & Shooting
+    // 2. V10.1 CPU Ball Carrier Logic (Team 1) — OVR-Driven Passing Vision, 1-2s, Through Balls, Cutbacks, Skill Moves & Clinical Finishing!
     if (BALL.owner === p && isCpuTeam) {
         const distToGoal = Math.hypot(oppGoalX - p.x, -p.z);
 
-        // Evaluate immediate defender threat ahead
+        // Evaluate immediate defender threat ahead & overall pressure
         let nearestThreat = null;
         let nearestThreatDist = 99;
         let threatsClose = 0;
+        let frontBlocker = false;
         players.forEach(op => {
             if (op.teamIdx !== 0 || op.isGK || op.redCard) return;
             const d = Math.hypot(op.x - p.x, op.z - p.z);
             if (d < nearestThreatDist) { nearestThreatDist = d; nearestThreat = op; }
-            if (d < 5.2) threatsClose++;
+            if (d < 5.4) threatsClose++;
+            const inFront = (op.x - p.x) * attackSign > 0.4 && (op.x - p.x) * attackSign < 6.5 && Math.abs(op.z - p.z) < 2.2;
+            if (inFront) frontBlocker = true;
         });
 
-        // Shoot when inside clear shooting range (AI can use Finesse or Chip on higher difficulties!)
-        const shootRange = (teamStyle === 'Attacking') ? 22.5 : 20.5;
-        if (distToGoal < shootRange && (Math.abs(p.z) < 14.5 || distToGoal < 14.0)) {
-            if (distToGoal < 14.5 || nearestThreatDist > 2.2 || Math.random() < (0.08 + Math.max(0, aiDiff.shotSkillMod) * 0.25)) {
-                const shotPwr = Math.max(0.38, Math.min(0.84, 0.50 + Math.random() * 0.24 + aiDiff.shotSkillMod * 0.15));
+        // 2A. CLINICAL SHOOTING (Corner-seeking, Finesse Curlers, Low Driven 1v1s, Chips over rushing GK!)
+        const pSho = Number(p.data?.sho) || 70;
+        const shootRange = ((teamStyle === 'Attacking') ? 23.5 : 21.5) + (pSho >= 82 ? 3.5 : 0);
+        const goodAngle = (Math.abs(p.z) < 15.0 || distToGoal < 14.5);
+        if (distToGoal < shootRange && goodAngle) {
+            const clearSight = !frontBlocker || distToGoal < 13.5;
+            const shootTrigger =
+                (distToGoal < 14.0 && (clearSight || nearestThreatDist < 2.8)) ||
+                (distToGoal < 19.5 && clearSight && Math.random() < (0.12 + aiDiff.shotIQ * 0.24)) ||
+                (clearSight && pSho >= 82 && Math.random() < (0.06 + aiDiff.shotIQ * 0.14));
+            if (shootTrigger) {
+                // Optimal power curve: lethal placement inside box, driven rockets from edge of box
+                const idealPwr = distToGoal < 12.5 ? (0.50 + aiDiff.shotIQ * 0.16) : (0.64 + aiDiff.shotIQ * 0.18);
+                const shotPwr = Math.max(0.42, Math.min(0.84, idealPwr + (Math.random() - 0.5) * 0.14));
                 let aiShotOpts = null;
                 const oppGk = players.find(op => op.teamIdx === 0 && op.isGK);
-                if (oppGk && Math.abs(oppGk.x - oppGoalX) > 7.5 && distToGoal < 19 && Math.random() < 0.45) {
+                if (oppGk && Math.abs(oppGk.x - oppGoalX) > 6.8 && distToGoal < 20 && Math.random() < (0.35 + aiDiff.shotIQ * 0.40)) {
                     aiShotOpts = { chip: true };
-                } else if (distToGoal > 13.5 && Math.abs(p.z) > 4.5 && Math.random() < (0.28 + Math.max(0, aiDiff.shotSkillMod))) {
+                } else if (distToGoal < 13.5 && Math.abs(p.z) < 8.5 && Math.random() < (0.25 + aiDiff.shotIQ * 0.45)) {
+                    aiShotOpts = { lowDriven: true };
+                } else if (distToGoal > 13.0 && Math.abs(p.z) > 4.0 && Math.random() < (0.22 + aiDiff.shotIQ * 0.52)) {
                     aiShotOpts = { finesse: true };
                 }
                 executeKick(p, 'SHOOT', shotPwr, aiShotOpts);
@@ -17736,30 +17809,47 @@ function updateOutfieldAI(p, dt, baseSpeed) {
             }
         }
 
-        // Look for supporting attacking teammates (passing, through-balls, and crosses from the wing!)
+        // 2B. INTELLIGENT PASSING, CUTBACKS, ONE-TWO GIVE & GO & THROUGH BALLS
         if (p.aiDecisionCooldown <= 0) {
-            const isWideNearBox = (p.x * attackSign > 20 && Math.abs(p.z) > 12.5);
+            // Wing Cutback or Whipped Cross when near the opponent's byline!
+            const isWideNearBox = (p.x * attackSign > 21 && Math.abs(p.z) > 12.0);
             if (isWideNearBox) {
-                const boxMate = players.find(tm => tm.teamIdx === 1 && !tm.isGK && !tm.redCard && tm !== p && tm.x * attackSign > 24 && Math.abs(tm.z) < 11);
+                // First look for a deadly low cutback pass to an unmarked teammate near the penalty spot!
+                const cutbackMate = players.find(tm =>
+                    tm.teamIdx === 1 && !tm.isGK && !tm.redCard && tm !== p &&
+                    tm.x * attackSign > 24 && tm.x * attackSign < 38 && Math.abs(tm.z) < 9.5 &&
+                    !isPassLaneBlocked(p, tm, 0, 1.45)
+                );
+                if (cutbackMate && Math.random() < (0.45 + aiDiff.passVision * 0.35)) {
+                    p.facing = Math.atan2(cutbackMate.z - p.z, cutbackMate.x - p.x);
+                    p.aiDecisionCooldown = aiDiff.decisionCd;
+                    executeKick(p, 'PASS', 0.64);
+                    return;
+                }
+                // Otherwise whip an aerial cross to a striker attacking the box!
+                const boxMate = players.find(tm => tm.teamIdx === 1 && !tm.isGK && !tm.redCard && tm !== p && tm.x * attackSign > 23 && Math.abs(tm.z) < 11.5);
                 if (boxMate) {
                     p.facing = Math.atan2(boxMate.z - p.z, boxMate.x - p.x);
                     p.aiDecisionCooldown = aiDiff.decisionCd;
-                    executeKick(p, 'CROSS', 0.56);
+                    executeKick(p, 'CROSS', 0.58 + aiDiff.passVision * 0.14);
                     return;
                 }
             }
 
-            // Score open teammates making supporting attacking runs (Playstyle modifies passing preferences!)
-            const stylePassRate = (teamStyle === 'Balanced') ? 1.28 : ((teamStyle === 'Counter-Attack') ? 0.92 : 1.05);
-            const styleThroughBias = (teamStyle === 'Counter-Attack') ? 1.55 : ((teamStyle === 'Attacking') ? 1.15 : 0.95);
+            // Score open teammates with passing-lane obstruction awareness!
+            const stylePassRate = (teamStyle === 'Balanced') ? 1.25 : ((teamStyle === 'Counter-Attack') ? 1.02 : 1.15);
+            const styleThroughBias = (teamStyle === 'Counter-Attack') ? 1.50 : ((teamStyle === 'Attacking') ? 1.25 : 1.05);
             let bestMate = null;
-            let bestMateScore = 0;
+            let bestMateScore = -99;
+            let bestMateLaneOpen = true;
             players.forEach(tm => {
                 if (tm.teamIdx !== 1 || tm.isGK || tm.redCard || tm === p) return;
                 const dMate = Math.hypot(tm.x - p.x, tm.z - p.z);
-                if (dMate < 5.5 || dMate > (teamStyle === 'Counter-Attack' ? 35 : 28)) return;
-                const forwardGain = (tm.x - p.x) * attackSign; // Positive means tm is closer to opponent's goal
-                if (forwardGain < -5.0 && threatsClose < 2) return;
+                if (dMate < 4.5 || dMate > (teamStyle === 'Counter-Attack' ? 38 : 32)) return;
+                const forwardGain = (tm.x - p.x) * attackSign;
+                // Only pass backwards/sideways when genuinely under pressure — otherwise ALWAYS progress forward!
+                if (nearestThreatDist > 3.2 && forwardGain < 3.5) return;
+                if (forwardGain < -6.5) return;
                 let minOppToMate = 99;
                 players.forEach(op => {
                     if (op.teamIdx === 0 && !op.isGK && !op.redCard) {
@@ -17767,66 +17857,103 @@ function updateOutfieldAI(p, dt, baseSpeed) {
                         if (d < minOppToMate) minOppToMate = d;
                     }
                 });
-                const openness = Math.min(10, minOppToMate);
-                const score = forwardGain * 1.15 * styleThroughBias + openness * 1.35 - Math.abs(tm.z) * 0.12 - dMate * 0.15;
-                if (score > bestMateScore && minOppToMate > 3.2) {
+                const laneBlocked = isPassLaneBlocked(p, tm, 0, 1.55);
+                // Elite teams strongly avoid blocked passing lanes; weaker teams occasionally misplace passes into defenders
+                if (laneBlocked && Math.random() < (0.35 + aiDiff.passVision * 0.62)) return;
+                const openness = Math.min(11, minOppToMate);
+                const runBonus = ((tm.oneTwoRunTimer || 0) > 0) ? 10.5 : 0;
+                const finalThirdBonus = (tm.x * attackSign > 22 && minOppToMate > 2.6) ? 7.5 : 0;
+                const score = forwardGain * 1.45 * styleThroughBias + openness * 1.35 + runBonus + finalThirdBonus - Math.abs(tm.z) * 0.08 - dMate * 0.12 - (laneBlocked ? 8.0 : 0);
+                if (score > bestMateScore && minOppToMate > (2.6 - aiDiff.passVision * 0.6)) {
                     bestMateScore = score;
                     bestMate = tm;
+                    bestMateLaneOpen = !laneBlocked;
                 }
             });
 
-            const shouldPass = bestMate && (
-                (nearestThreatDist < 3.6 && Math.random() < 0.16 * stylePassRate) ||
-                (threatsClose >= 2 && Math.random() < 0.22 * stylePassRate) ||
-                (bestMateScore > 14.5 && Math.random() < 0.055 * stylePassRate)
+            const underImmediatePressure = (nearestThreatDist < 3.1 || threatsClose >= 2 || (frontBlocker && nearestThreatDist < 4.2));
+            const inShootZoneOpen = (distToGoal < 24.5 && nearestThreatDist > 2.6 && !frontBlocker);
+            const passProbPressure = (0.14 + aiDiff.passVision * 0.24) * stylePassRate;
+            const passProbBuildUp = (0.032 + aiDiff.passVision * 0.058) * stylePassRate;
+            const shouldPass = bestMate && !inShootZoneOpen && (
+                (underImmediatePressure && Math.random() < passProbPressure) ||
+                ((bestMate.oneTwoRunTimer || 0) > 0 && bestMateLaneOpen && Math.random() < 0.45) ||
+                (bestMateScore > (16.5 - aiDiff.passVision * 3.5) && Math.random() < passProbBuildUp)
             );
+
             if (shouldPass) {
-                const isThrough = ((bestMate.x - p.x) * attackSign > (teamStyle === 'Counter-Attack' ? 5.0 : 6.5) && bestMate.x * attackSign < 34);
+                const fwdDelta = (bestMate.x - p.x) * attackSign;
+                const mateBehindLine = (bestMate.x * attackSign > 8 && bestMate.x * attackSign < 36);
+                const isThrough = (fwdDelta > (teamStyle === 'Counter-Attack' ? 4.5 : 6.0) && mateBehindLine && (bestMateLaneOpen || aiDiff.passVision > 0.65));
+                const isLobThrough = isThrough && !bestMateLaneOpen && aiDiff.passVision > 0.65 && Math.random() < 0.48;
+                const isOneTwo = !isThrough && aiDiff.passVision > 0.52 && (p.x * attackSign > -4 && p.x * attackSign < 26) && (p.idx >= 5) && Math.random() < (0.20 + aiDiff.passVision * 0.22);
+
                 p.facing = Math.atan2(bestMate.z - p.z, bestMate.x - p.x);
-                p.aiDecisionCooldown = aiDiff.decisionCd * 0.82;
-                executeKick(p, isThrough ? 'THROUGH' : 'PASS', 0.60);
+                p.aiDecisionCooldown = aiDiff.decisionCd;
+                bestMate.aiDecisionCooldown = Math.max(bestMate.aiDecisionCooldown || 0, aiDiff.decisionCd * 0.72);
+                const kickType = isLobThrough ? 'LOB_THROUGH' : (isThrough ? 'THROUGH' : (isOneTwo ? 'ONE_TWO' : 'PASS'));
+                executeKick(p, kickType, isThrough ? 0.68 : 0.60);
                 return;
             }
         }
 
-        // Smart evasive dribble toward goal
+        // 2C. SMART EVASIVE DRIBBLING, 1v1 SKILL MOVES & TACTICAL SPRINTING
         let desiredDirX = (oppGoalX - p.x);
-        let desiredDirZ = (-p.z * 0.42);
+        let desiredDirZ = (-p.z * 0.36);
         const norm = Math.hypot(desiredDirX, desiredDirZ) || 1;
         desiredDirX /= norm;
         desiredDirZ /= norm;
 
-        if (nearestThreat && nearestThreatDist < 5.2) {
-            // Curve subtly away from the closest oncoming defender
+        if (nearestThreat && nearestThreatDist < 5.8) {
+            // Elite dribblers (OVR >= 82) can execute a crisp 1v1 skill move to beat the oncoming defender!
+            if (nearestThreatDist < 3.4 && nearestThreatDist > 1.7 && (p.data?.ovr || 70) >= 82 && (p.skillTimer || 0) <= 0 && Math.random() < (0.04 + aiDiff.tier * 0.06)) {
+                triggerSkillMove(p);
+            }
+            // Cut sharply into open space away from the oncoming defender
             const awayZ = (p.z >= nearestThreat.z) ? 1 : -1;
-            const avoidWeight = (1 - nearestThreatDist / 5.2) * 0.72;
+            const avoidWeight = (1 - nearestThreatDist / 5.8) * (0.72 + aiDiff.tier * 0.32);
             desiredDirZ += awayZ * avoidWeight;
             const n2 = Math.hypot(desiredDirX, desiredDirZ) || 1;
             desiredDirX /= n2;
             desiredDirZ /= n2;
         }
 
+        // Sprint into open space / counter-attacks (draining CPU stamina fairly just like human!)
+        const wantsSprint = (nearestThreatDist > 3.2 || p.x * attackSign > 8) && (p.stamina || 100) > 22;
+        const dribbleMult = wantsSprint ? cpuSprintMult : (1.02 + aiDiff.tier * 0.06);
+        if (wantsSprint && aiDiff.tier > 0.25) {
+            p.stamina = Math.max(8, (p.stamina || 100) - dt * (2.6 + aiDiff.tier * 1.4));
+        }
+
         p.facing = Math.atan2(desiredDirZ, desiredDirX);
-        p.vx = desiredDirX * baseSpeed * 1.04;
-        p.vz = desiredDirZ * baseSpeed * 1.04;
+        p.vx = desiredDirX * baseSpeed * dribbleMult;
+        p.vz = desiredDirZ * baseSpeed * dribbleMult;
         return;
     }
 
-    // 3. Primary Presser on CPU (Team 1) — never approaches a goalkeeper holding the ball in hand!
+    // 3. Primary Presser on CPU (Team 1) — OVR-Driven Sprint Recovery, Goal-Side Jockey & Disciplined Tackling!
     if (isCpuTeam && p === controlledPlayer[1] && !ctx.oppGkHolding && (!BALL.owner || BALL.owner.teamIdx === 0)) {
-        const leadX = BALL.owner ? (BALL.x + BALL.owner.vx * 0.14 - attackSign * 0.85) : BALL.x;
-        const leadZ = BALL.owner ? (BALL.z + BALL.owner.vz * 0.14) : BALL.z;
+        const leadTime = 0.12 + aiDiff.tier * 0.10;
+        const goalSideOffset = attackSign * (0.95 - aiDiff.tier * 0.25);
+        const leadX = BALL.owner ? (BALL.x + BALL.owner.vx * leadTime - goalSideOffset) : BALL.x;
+        const leadZ = BALL.owner ? (BALL.z + BALL.owner.vz * leadTime) : BALL.z;
         const dx = leadX - p.x;
         const dz = leadZ - p.z;
         const d = Math.hypot(dx, dz);
         p.facing = Math.atan2(BALL.z - p.z, BALL.x - p.x);
-        const stylePressBoost = (teamStyle === 'Attacking') ? 1.05 : ((teamStyle === 'Counter-Attack') ? 0.96 : 1.0);
-        const pressSpd = baseSpeed * (ctx.boxDanger > 0.45 ? 1.08 : 1.04) * stylePressBoost;
-        p.vx = (dx / (d || 1)) * pressSpd;
-        p.vz = (dz / (d || 1)) * pressSpd;
+        const stylePressBoost = (teamStyle === 'Attacking') ? 1.04 : ((teamStyle === 'Counter-Attack') ? 0.98 : 1.01);
+        const pressMult = Math.min(1.28, (ctx.boxDanger > 0.35 ? cpuSprintMult : (1.04 + (cpuSprintMult - 1.0) * 0.85)) * stylePressBoost);
+        if (d > 2.8 && (p.stamina || 100) > 18) {
+            p.stamina = Math.max(8, (p.stamina || 100) - dt * 2.2);
+        }
+        p.vx = (dx / (d || 1)) * baseSpeed * pressMult;
+        p.vz = (dz / (d || 1)) * baseSpeed * pressMult;
         const trueDist = Math.hypot(BALL.x - p.x, BALL.z - p.z);
-        if (BALL.owner && trueDist < 1.80 && Math.random() < (0.048 + ctx.boxDanger * 0.035) * aiDiff.tackleAgg) {
+        if (BALL.owner && trueDist < 1.88 && Math.random() < (0.068 + ctx.boxDanger * 0.045) * aiDiff.tackleAgg) {
             attemptStandingTackle(p);
+        } else if (BALL.owner && aiDiff.tier >= 0.62 && trueDist > 1.85 && trueDist < 2.85 && Math.abs(p.x - ownGoalX) > GK_BOX_DEPTH + 2.5 && Math.random() < 0.012 * aiDiff.tackleAgg) {
+            // Smart tactical slide tackle outside the penalty area when trying to stop a breakaway!
+            triggerSlideTackle(p);
         }
         return;
     }
@@ -17837,8 +17964,9 @@ function updateOutfieldAI(p, dt, baseSpeed) {
         const dz = (BALL.z + BALL.vz * 0.15) - p.z;
         const d = Math.hypot(dx, dz);
         p.facing = Math.atan2(dz, dx);
-        p.vx = (dx / (d || 1)) * baseSpeed * 1.06;
-        p.vz = (dz / (d || 1)) * baseSpeed * 1.06;
+        const chaseMult = isCpuTeam ? Math.max(1.06, cpuSprintMult * 0.96) : 1.06;
+        p.vx = (dx / (d || 1)) * baseSpeed * chaseMult;
+        p.vz = (dz / (d || 1)) * baseSpeed * chaseMult;
         return;
     }
 
