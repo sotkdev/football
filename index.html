@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Football Stars - Competitive Edition V10.1</title>
+<title>Football Stars - Competitive Edition V10.2</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -259,7 +259,7 @@
                     <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
                         FOOTBALL <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">STARS</span>
                     </h1>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V10.1</span>
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V10.2</span>
                 </div>
                 <div class="hidden md:block text-[11px] font-black uppercase tracking-widest text-slate-400">
                     COMPETITIVE EDITION
@@ -2157,9 +2157,17 @@
         </div>
 
         <!-- BOTTOM-CENTER LARGE PITCH RADAR & NOTIFICATIONS -->
-        <div id="hud-radar-container" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+        <div id="hud-radar-container" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5">
             <div id="event-banner" class="hidden px-4 sm:px-5 py-1.5 sm:py-2 rounded-2xl bg-slate-950/90 border border-emerald-400/50 text-[11px] sm:text-sm font-black uppercase tracking-widest text-emerald-300 shadow-2xl whitespace-nowrap">
                 ⚽ KICK OFF — PASS THE BALL TO START!
+            </div>
+            <!-- V10.2: LIVE BROADCAST STAT POPUP (JUST OVER THE RADAR MAP) -->
+            <div id="hud-stat-popup" style="background:rgba(2,6,23,0.92);" class="hidden pointer-events-none px-3.5 py-1.5 rounded-xl border border-cyan-400/60 shadow-2xl backdrop-blur-md flex items-center gap-2 max-w-[340px] transition-all duration-300">
+                <span id="hud-stat-popup-icon" class="text-sm shrink-0">📊</span>
+                <div class="min-w-0 leading-tight">
+                    <div id="hud-stat-popup-title" class="text-[10px] font-black uppercase tracking-wider text-cyan-300 truncate">LIVE MATCH STAT</div>
+                    <div id="hud-stat-popup-detail" class="text-[11px] font-bold text-white truncate">Possession &amp; Shot Telemetry</div>
+                </div>
             </div>
             <div id="hud-radar-wrap" class="origin-bottom">
                 <canvas id="radar-canvas" width="272" height="142" class="radar-box rounded-xl"></canvas>
@@ -8952,10 +8960,115 @@ const SFX = (() => {
         });
     }
 
+    function playCrowdChant(intensity = 0.75) {
+        const c = ensureContext();
+        if (!c || !noiseBuf) return;
+        const now = c.currentTime;
+        const lvl = Math.max(0.3, Math.min(1.0, intensity));
+        crowdExcitement = Math.min(1.0, crowdExcitement + 0.25 * lvl);
+
+        // Rhythmic 4-beat stadium bass drum + crowd chant swell ("BOOM-BOOM • CLAP!")
+        const beats = [0, 0.28, 0.56, 0.92, 1.20, 1.48];
+        beats.forEach((t, idx) => {
+            const osc = c.createOscillator();
+            const g = c.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(idx % 3 === 2 ? 96 : 74, now + t);
+            osc.frequency.exponentialRampToValueAtTime(38, now + t + 0.16);
+            g.gain.setValueAtTime(0.001, now + t);
+            g.gain.linearRampToValueAtTime(0.16 * lvl, now + t + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.001, now + t + 0.18);
+            osc.connect(g); g.connect(masterGain);
+            osc.start(now + t); osc.stop(now + t + 0.20);
+        });
+
+        // Filtered crowd vocal chant swell
+        const src = c.createBufferSource();
+        src.buffer = noiseBuf;
+        const filt = c.createBiquadFilter();
+        filt.type = 'bandpass';
+        filt.frequency.setValueAtTime(480, now);
+        filt.frequency.linearRampToValueAtTime(760, now + 0.75);
+        filt.frequency.linearRampToValueAtTime(520, now + 1.75);
+        filt.Q.value = 1.8;
+        const cg = c.createGain();
+        cg.gain.setValueAtTime(0.001, now);
+        cg.gain.linearRampToValueAtTime(0.14 * lvl, now + 0.35);
+        cg.gain.setValueAtTime(0.12 * lvl, now + 1.25);
+        cg.gain.exponentialRampToValueAtTime(0.001, now + 1.85);
+        src.connect(filt); filt.connect(cg); cg.connect(masterGain);
+        src.start(now, Math.random() * 0.6, 1.9);
+    }
+
+    function playCrowdWhistleBoo() {
+        const c = ensureContext();
+        if (!c || !noiseBuf) return;
+        const now = c.currentTime;
+        // Tense crowd whistles + low murmur boo when opponent stalls late!
+        [1780, 2120].forEach((baseF, idx) => {
+            const osc = c.createOscillator();
+            const g = c.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(baseF, now + idx * 0.14);
+            osc.frequency.exponentialRampToValueAtTime(baseF * 0.74, now + idx * 0.14 + 0.55);
+            g.gain.setValueAtTime(0.001, now + idx * 0.14);
+            g.gain.linearRampToValueAtTime(0.032, now + idx * 0.14 + 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.62);
+            osc.connect(g); g.connect(masterGain);
+            osc.start(now + idx * 0.14); osc.stop(now + idx * 0.14 + 0.65);
+        });
+        const src = c.createBufferSource();
+        src.buffer = noiseBuf;
+        const filt = c.createBiquadFilter();
+        filt.type = 'bandpass';
+        filt.frequency.value = 340;
+        filt.Q.value = 1.6;
+        const bg = c.createGain();
+        bg.gain.setValueAtTime(0.001, now);
+        bg.gain.linearRampToValueAtTime(0.15, now + 0.18);
+        bg.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+        src.connect(filt); filt.connect(bg); bg.connect(masterGain);
+        src.start(now, Math.random() * 0.8, 1.1);
+    }
+
+    function playMatchWalkoutDrum() {
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime;
+        // Epic tournament walkout drum cadence + brass chord
+        const pattern = [0, 0.22, 0.44, 0.66, 0.96, 1.18, 1.40];
+        pattern.forEach((t, i) => {
+            const osc = c.createOscillator();
+            const g = c.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(i === pattern.length - 1 ? 110 : 84, now + t);
+            osc.frequency.exponentialRampToValueAtTime(36, now + t + 0.17);
+            g.gain.setValueAtTime(0.001, now + t);
+            g.gain.linearRampToValueAtTime(i === pattern.length - 1 ? 0.22 : 0.14, now + t + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.001, now + t + 0.20);
+            osc.connect(g); g.connect(masterGain);
+            osc.start(now + t); osc.stop(now + t + 0.22);
+        });
+        [261.63, 329.63, 392.0].forEach((freq, idx) => {
+            const osc = c.createOscillator();
+            const filt = c.createBiquadFilter();
+            const g = c.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now + 1.38);
+            filt.type = 'lowpass'; filt.frequency.value = 1100;
+            g.gain.setValueAtTime(0.001, now + 1.38);
+            g.gain.linearRampToValueAtTime(0.042, now + 1.48);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 2.35);
+            osc.connect(filt); filt.connect(g); g.connect(masterGain);
+            osc.start(now + 1.38); osc.stop(now + 2.40);
+        });
+    }
+
     return {
         unlock, setVolume, setEnabled, updateCrowd,
         playKick, playBounce, playNetHit, playSave, playTackle,
-        playWhistle, playGoalCelebration, playCrowdGasp, playUIClick, playAchievement
+        playWhistle, playGoalCelebration, playCrowdGasp, playCrowdChant, playCrowdWhistleBoo, playMatchWalkoutDrum,
+        playUIClick, playAchievement
     };
 })();
 
@@ -9231,7 +9344,24 @@ function setWeatherMode(mode) {
 
     WEATHER_SYS.rainLines.visible = (SETTINGS.weather === 'RAIN');
     WEATHER_SYS.snowPoints.visible = (SETTINGS.weather === 'SNOW');
+    if (typeof updateAllPlayerKitWeatherSheen === 'function') updateAllPlayerKitWeatherSheen();
     updateLightingTime(SETTINGS.daytime);
+}
+
+function updateAllPlayerKitWeatherSheen() {
+    if (typeof players === 'undefined' || !Array.isArray(players)) return;
+    const isRain = (SETTINGS.weather === 'RAIN');
+    const isSnow = (SETTINGS.weather === 'SNOW');
+    const kitRough = isRain ? 0.24 : (isSnow ? 0.44 : 0.56);
+    const kitMetal = isRain ? 0.14 : 0.04;
+    players.forEach(p => {
+        if (!p || !p.mesh || !p.mesh.kitMats) return;
+        p.mesh.kitMats.forEach(m => {
+            if (!m) return;
+            m.roughness = kitRough;
+            m.metalness = kitMetal;
+        });
+    });
 }
 
 function updateLightingTime(mode) {
@@ -10265,21 +10395,41 @@ function updateCrowdAnimation(dt) {
             }
         }
     }
+
+    // V10.2: Animated Stadium Atmosphere (Scrolling LED Boards, Goal-Flash, Cloth Corner Flags, Tifo Banners & Confetti!)
+    updateStadiumAtmosphere(dt);
 }
 
-function buildStadiumBowl() {
-    // 1. LED Perimeter Advertising Hoardings
+const STADIUM_ATMOSPHERE = {
+    adTex: null,
+    adCanvas: null,
+    adCtx: null,
+    adMat: null,
+    goalFlashTimer: 0,
+    goalFlashPhase: 0,
+    goalTeamName: '',
+    goalPrimaryHex: '#10b981',
+    goalSecondaryHex: '#facc15',
+    cornerFlags: [],
+    tifoBanners: [],
+    confettiPoints: null,
+    confettiVels: [],
+    confettiLife: 0
+};
+
+function drawDefaultLedBoards() {
+    if (!STADIUM_ATMOSPHERE.adCtx || !STADIUM_ATMOSPHERE.adCanvas) return;
+    const c = STADIUM_ATMOSPHERE.adCanvas;
+    const ctx = STADIUM_ATMOSPHERE.adCtx;
+    const hName = (typeof TEAMS !== 'undefined' && TEAMS[selectedTeams?.[0]]?.name) ? TEAMS[selectedTeams[0]].name.toUpperCase() : 'FOOTBALL STARS';
+    const aName = (typeof TEAMS !== 'undefined' && TEAMS[selectedTeams?.[1]]?.name) ? TEAMS[selectedTeams[1]].name.toUpperCase() : 'WORLD TOUR 2026';
     const adBrands = [
-        { bg: '#1d4ed8', fg: '#facc15', accent: '#60a5fa', text: 'FOOTBALL STARS' },
-        { bg: '#065f46', fg: '#ecfdf5', accent: '#34d399', text: 'ASTRALS PRO BOOTS' },
+        { bg: '#1d4ed8', fg: '#facc15', accent: '#60a5fa', text: 'FOOTBALL STARS V10' },
+        { bg: '#065f46', fg: '#ecfdf5', accent: '#34d399', text: hName.slice(0, 18) },
         { bg: '#b91c1c', fg: '#fef08a', accent: '#f87171', text: 'TURBO ENERGY' },
         { bg: '#0f172a', fg: '#38bdf8', accent: '#facc15', text: 'CHAMPIONS ARENA' },
-        { bg: '#1e40af', fg: '#fde047', accent: '#93c5fd', text: 'WORLD TOUR 2026' }
+        { bg: '#1e40af', fg: '#fde047', accent: '#93c5fd', text: aName.slice(0, 18) }
     ];
-
-    const c = document.createElement('canvas');
-    c.width = 2048; c.height = 128;
-    const ctx = c.getContext('2d');
     const segW = c.width / adBrands.length;
     adBrands.forEach((b, i) => {
         ctx.fillStyle = b.bg;
@@ -10288,16 +10438,186 @@ function buildStadiumBowl() {
         ctx.fillRect(i * segW, 0, 14, c.height);
         ctx.fillRect(i * segW, c.height - 10, segW, 10);
         ctx.fillStyle = b.fg;
-        ctx.font = '900 42px Inter, sans-serif';
+        ctx.font = '900 40px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(b.text, i * segW + segW / 2, c.height / 2 - 2);
     });
+    if (STADIUM_ATMOSPHERE.adTex) STADIUM_ATMOSPHERE.adTex.needsUpdate = true;
+}
+
+function drawGoalFlashLedBoards(altBeat) {
+    if (!STADIUM_ATMOSPHERE.adCtx || !STADIUM_ATMOSPHERE.adCanvas) return;
+    const c = STADIUM_ATMOSPHERE.adCanvas;
+    const ctx = STADIUM_ATMOSPHERE.adCtx;
+    const bg = altBeat ? STADIUM_ATMOSPHERE.goalPrimaryHex : '#0f172a';
+    const fg = altBeat ? '#ffffff' : STADIUM_ATMOSPHERE.goalSecondaryHex;
+    const segW = c.width / 4;
+    for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = bg;
+        ctx.fillRect(i * segW, 0, segW, c.height);
+        ctx.fillStyle = STADIUM_ATMOSPHERE.goalSecondaryHex;
+        ctx.fillRect(i * segW, 0, segW, 10);
+        ctx.fillRect(i * segW, c.height - 10, segW, 10);
+        ctx.fillStyle = fg;
+        ctx.font = '900 48px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`⚽ GOAL!! ${STADIUM_ATMOSPHERE.goalTeamName}`, i * segW + segW / 2, c.height / 2);
+    }
+    if (STADIUM_ATMOSPHERE.adTex) STADIUM_ATMOSPHERE.adTex.needsUpdate = true;
+}
+
+function refreshStadiumTeamTifos() {
+    if (!STADIUM_ATMOSPHERE.tifoBanners.length || typeof TEAMS === 'undefined') return;
+    drawDefaultLedBoards();
+    [0, 1].forEach(slot => {
+        const tifo = STADIUM_ATMOSPHERE.tifoBanners[slot];
+        const tm = TEAMS[selectedTeams?.[slot]];
+        if (!tifo || !tm) return;
+        const pri = '#' + (tm.primary || 0x1d4ed8).toString(16).padStart(6, '0');
+        const sec = '#' + (tm.secondary || 0xfacc15).toString(16).padStart(6, '0');
+        const ctx = tifo.ctx;
+        ctx.fillStyle = pri;
+        ctx.fillRect(0, 0, 512, 160);
+        ctx.fillStyle = sec;
+        ctx.fillRect(0, 0, 512, 22);
+        ctx.fillRect(0, 138, 512, 22);
+        // Diagonal stadium tifo sheen
+        ctx.fillStyle = 'rgba(255,255,255,0.12)';
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(180, 0); ctx.lineTo(90, 160); ctx.lineTo(0, 160); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 7;
+        ctx.font = '900 44px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const label = (tm.name || 'CLUB').toUpperCase().slice(0, 16);
+        ctx.strokeText(label, 256, 82);
+        ctx.fillText(label, 256, 82);
+        tifo.tex.needsUpdate = true;
+        tifo.pulseTimer = 4.5;
+    });
+}
+
+function triggerStadiumGoalAtmosphere(scoringTeamIdx) {
+    const tm = (typeof TEAMS !== 'undefined') ? TEAMS[selectedTeams?.[scoringTeamIdx]] : null;
+    STADIUM_ATMOSPHERE.goalTeamName = (tm?.code || tm?.name || 'GOAL').toUpperCase().slice(0, 12);
+    STADIUM_ATMOSPHERE.goalPrimaryHex = '#' + ((tm?.primary) || 0x10b981).toString(16).padStart(6, '0');
+    STADIUM_ATMOSPHERE.goalSecondaryHex = '#' + ((tm?.secondary) || 0xfacc15).toString(16).padStart(6, '0');
+    STADIUM_ATMOSPHERE.goalFlashTimer = 5.2;
+    STADIUM_ATMOSPHERE.goalFlashPhase = 0;
+    drawGoalFlashLedBoards(true);
+
+    // Pulse the scoring team's Tifo banner
+    if (STADIUM_ATMOSPHERE.tifoBanners[scoringTeamIdx]) {
+        STADIUM_ATMOSPHERE.tifoBanners[scoringTeamIdx].pulseTimer = 5.5;
+    }
+
+    // Launch celebratory 3D Confetti Burst behind the scored-in goal!
+    if (STADIUM_ATMOSPHERE.confettiPoints) {
+        const goalSign = getTeamAttackSign(scoringTeamIdx);
+        const cx = goalSign * (PITCH_W / 2 + 2.8);
+        const pos = STADIUM_ATMOSPHERE.confettiPoints.geometry.attributes.position.array;
+        const col = STADIUM_ATMOSPHERE.confettiPoints.geometry.attributes.color.array;
+        const c1 = new THREE.Color(STADIUM_ATMOSPHERE.goalPrimaryHex);
+        const c2 = new THREE.Color(STADIUM_ATMOSPHERE.goalSecondaryHex);
+        const c3 = new THREE.Color(0xffffff);
+        for (let i = 0; i < STADIUM_ATMOSPHERE.confettiVels.length; i++) {
+            pos[i * 3] = cx + (Math.random() - 0.5) * 3.5;
+            pos[i * 3 + 1] = 2.0 + Math.random() * 2.5;
+            pos[i * 3 + 2] = (Math.random() - 0.5) * 18.0;
+            STADIUM_ATMOSPHERE.confettiVels[i] = {
+                vx: -goalSign * (2.5 + Math.random() * 5.0) + (Math.random() - 0.5) * 3.0,
+                vy: 5.5 + Math.random() * 6.5,
+                vz: (Math.random() - 0.5) * 5.5
+            };
+            const pick = (i % 3 === 0) ? c1 : ((i % 3 === 1) ? c2 : c3);
+            col[i * 3] = pick.r; col[i * 3 + 1] = pick.g; col[i * 3 + 2] = pick.b;
+        }
+        STADIUM_ATMOSPHERE.confettiPoints.geometry.attributes.position.needsUpdate = true;
+        STADIUM_ATMOSPHERE.confettiPoints.geometry.attributes.color.needsUpdate = true;
+        STADIUM_ATMOSPHERE.confettiPoints.visible = true;
+        STADIUM_ATMOSPHERE.confettiLife = 4.5;
+    }
+}
+
+function updateStadiumAtmosphere(dt) {
+    // 1. Scroll perimeter LED boards & alternate goal flash
+    if (STADIUM_ATMOSPHERE.adTex) {
+        const scrollSpd = STADIUM_ATMOSPHERE.goalFlashTimer > 0 ? 0.24 : 0.052;
+        STADIUM_ATMOSPHERE.adTex.offset.x = (STADIUM_ATMOSPHERE.adTex.offset.x + dt * scrollSpd) % 1;
+        if (STADIUM_ATMOSPHERE.goalFlashTimer > 0) {
+            const prevBeat = Math.floor(STADIUM_ATMOSPHERE.goalFlashPhase * 3.5);
+            STADIUM_ATMOSPHERE.goalFlashTimer = Math.max(0, STADIUM_ATMOSPHERE.goalFlashTimer - dt);
+            STADIUM_ATMOSPHERE.goalFlashPhase += dt;
+            const curBeat = Math.floor(STADIUM_ATMOSPHERE.goalFlashPhase * 3.5);
+            if (STADIUM_ATMOSPHERE.goalFlashTimer === 0) {
+                drawDefaultLedBoards();
+            } else if (curBeat !== prevBeat) {
+                drawGoalFlashLedBoards(curBeat % 2 === 0);
+            }
+        }
+    }
+
+    // 2. Cloth-Animated 3D Corner Flags reacting to wind & weather!
+    const weatherWind = (typeof SETTINGS !== 'undefined' && (SETTINGS.weather === 'RAIN' || SETTINGS.weather === 'SNOW')) ? 1.85 : 1.0;
+    const tNow = CROWD_ANIM.time || 0;
+    for (let i = 0; i < STADIUM_ATMOSPHERE.cornerFlags.length; i++) {
+        const cf = STADIUM_ATMOSPHERE.cornerFlags[i];
+        const gust = Math.sin(tNow * 4.8 * weatherWind + i * 1.3);
+        cf.cloth1.rotation.y = 0.25 + gust * 0.28 * weatherWind;
+        cf.cloth2.rotation.y = Math.sin(tNow * 6.4 * weatherWind + i * 1.3 - 0.8) * 0.42 * weatherWind;
+        cf.pole.rotation.z = Math.sin(tNow * 2.6 * weatherWind + i) * 0.03 * weatherWind;
+    }
+
+    // 3. Tifo Banners behind goals rise & pulse during kickoff/goals
+    for (let i = 0; i < STADIUM_ATMOSPHERE.tifoBanners.length; i++) {
+        const tf = STADIUM_ATMOSPHERE.tifoBanners[i];
+        if (tf.pulseTimer > 0) {
+            tf.pulseTimer = Math.max(0, tf.pulseTimer - dt);
+            tf.mesh.position.y = tf.baseY + 0.65 + Math.sin(tNow * 5.2) * 0.22;
+        } else {
+            tf.mesh.position.y += (tf.baseY - tf.mesh.position.y) * Math.min(1, dt * 3.5);
+        }
+    }
+
+    // 4. Celebratory 3D Confetti physics
+    if (STADIUM_ATMOSPHERE.confettiLife > 0 && STADIUM_ATMOSPHERE.confettiPoints) {
+        STADIUM_ATMOSPHERE.confettiLife = Math.max(0, STADIUM_ATMOSPHERE.confettiLife - dt);
+        const pos = STADIUM_ATMOSPHERE.confettiPoints.geometry.attributes.position.array;
+        const vels = STADIUM_ATMOSPHERE.confettiVels;
+        for (let i = 0; i < vels.length; i++) {
+            const v = vels[i];
+            v.vy -= 7.8 * dt;
+            v.vx *= (1 - 0.9 * dt);
+            v.vz *= (1 - 0.9 * dt);
+            pos[i * 3] += (v.vx + Math.sin(tNow * 4 + i) * 0.6) * dt;
+            pos[i * 3 + 1] = Math.max(0.15, pos[i * 3 + 1] + v.vy * dt);
+            pos[i * 3 + 2] += (v.vz + Math.cos(tNow * 3.5 + i) * 0.6) * dt;
+        }
+        STADIUM_ATMOSPHERE.confettiPoints.geometry.attributes.position.needsUpdate = true;
+        if (STADIUM_ATMOSPHERE.confettiLife === 0) {
+            STADIUM_ATMOSPHERE.confettiPoints.visible = false;
+        }
+    }
+}
+
+function buildStadiumBowl() {
+    // 1. V10.2 Animated Scrolling LED Perimeter Advertising Hoardings
+    const c = document.createElement('canvas');
+    c.width = 2048; c.height = 128;
+    const ctx = c.getContext('2d');
     const adTex = new THREE.CanvasTexture(c);
     adTex.wrapS = THREE.RepeatWrapping;
     adTex.repeat.set(2, 1);
+    STADIUM_ATMOSPHERE.adCanvas = c;
+    STADIUM_ATMOSPHERE.adCtx = ctx;
+    STADIUM_ATMOSPHERE.adTex = adTex;
+    drawDefaultLedBoards();
 
-    const adMat = new THREE.MeshStandardMaterial({ map: adTex, roughness: 0.38, metalness: 0.08 });
+    const adMat = new THREE.MeshStandardMaterial({ map: adTex, roughness: 0.34, metalness: 0.10, emissive: 0x111827, emissiveIntensity: 0.35 });
+    STADIUM_ATMOSPHERE.adMat = adMat;
     const topBoard = new THREE.Mesh(new THREE.BoxGeometry(94, 1.15, 0.35), adMat);
     topBoard.position.set(0, 0.58, -30.2);
     topBoard.castShadow = true;
@@ -10309,6 +10629,62 @@ function buildStadiumBowl() {
         sideBoard.castShadow = true;
         scene.add(sideBoard);
     });
+
+    // 1b. V10.2 Cloth-Animated 3D Corner Flags (All 4 Pitch Corners)
+    const cfPoleMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35 });
+    const cfClothMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.52, side: THREE.DoubleSide });
+    const cfTrimMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.52, side: THREE.DoubleSide });
+    const hw = PITCH_W / 2, hh = PITCH_H / 2;
+    [[-hw, -hh], [-hw, hh], [hw, -hh], [hw, hh]].forEach(([fx, fz]) => {
+        const pole = new THREE.Group();
+        pole.position.set(fx, 0, fz);
+        const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, 1.55, 8), cfPoleMat);
+        stick.position.y = 0.775;
+        stick.castShadow = true;
+        pole.add(stick);
+        const cloth1 = new THREE.Group();
+        cloth1.position.set(0, 1.38, 0);
+        const seg1 = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.28), cfClothMat);
+        seg1.position.set(0.18, 0, 0);
+        cloth1.add(seg1);
+        const cloth2 = new THREE.Group();
+        cloth2.position.set(0.36, 0, 0);
+        const seg2 = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.24), cfTrimMat);
+        seg2.position.set(0.16, 0, 0);
+        cloth2.add(seg2);
+        cloth1.add(cloth2);
+        pole.add(cloth1);
+        scene.add(pole);
+        STADIUM_ATMOSPHERE.cornerFlags.push({ pole, cloth1, cloth2 });
+    });
+
+    // 1c. V10.2 Dynamic Team-Colored 3D Tifo Banners Behind Both Goals
+    [-51.8, 51.8].forEach((tx, idx) => {
+        const tc = document.createElement('canvas');
+        tc.width = 512; tc.height = 160;
+        const tctx = tc.getContext('2d');
+        const ttex = new THREE.CanvasTexture(tc);
+        const tmat = new THREE.MeshStandardMaterial({ map: ttex, roughness: 0.58, side: THREE.DoubleSide });
+        const tmesh = new THREE.Mesh(new THREE.PlaneGeometry(18.5, 4.4), tmat);
+        tmesh.position.set(tx, 5.2, 0);
+        tmesh.rotation.y = (idx === 0) ? (Math.PI / 2) : (-Math.PI / 2);
+        scene.add(tmesh);
+        STADIUM_ATMOSPHERE.tifoBanners.push({ mesh: tmesh, canvas: tc, ctx: tctx, tex: ttex, baseY: 5.2, pulseTimer: 0 });
+    });
+
+    // 1d. V10.2 3D Celebratory Confetti Pool
+    const confCount = 160;
+    const confGeo = new THREE.BufferGeometry();
+    const confPos = new Float32Array(confCount * 3);
+    const confCol = new Float32Array(confCount * 3);
+    confGeo.setAttribute('position', new THREE.BufferAttribute(confPos, 3));
+    confGeo.setAttribute('color', new THREE.BufferAttribute(confCol, 3));
+    const confMat = new THREE.PointsMaterial({ size: 0.42, vertexColors: true, transparent: true, opacity: 0.92 });
+    const confPts = new THREE.Points(confGeo, confMat);
+    confPts.visible = false;
+    scene.add(confPts);
+    STADIUM_ATMOSPHERE.confettiPoints = confPts;
+    STADIUM_ATMOSPHERE.confettiVels = new Array(confCount).fill(null).map(() => ({ vx: 0, vy: 0, vz: 0 }));
 
     // 2. Crisp Stylized Supporter Banners (Matching Blue/Yellow & Sky-Blue/White Banners in Illustration!)
     function createBannerTexture(bg, stripe, text, textColor) {
@@ -11561,19 +11937,28 @@ function createHumanPlayerMesh(teamIdx, team, pData, isGK, isCaptain = false) {
         wristBand.position.y = -0.195;
         elbow.add(wristBand);
 
-        // Chunky Stylized Sculpted Fist (or Distinct Colored Goalkeeper Glove!)
+        // Chunky Stylized Sculpted Fist (or Distinct Colored Goalkeeper Glove with Pro Latex Cuff!)
         const hand = new THREE.Mesh(
-            new THREE.SphereGeometry(isGK ? 0.092 : 0.074, 12, 12),
-            isGK ? new THREE.MeshStandardMaterial({ color: app.gloveColor || 0xf8fafc, roughness: 0.36 }) : skinMat
+            new THREE.SphereGeometry(isGK ? 0.094 : 0.074, 12, 12),
+            isGK ? new THREE.MeshStandardMaterial({ color: app.gloveColor || 0xf8fafc, roughness: 0.24, metalness: 0.08 }) : skinMat
         );
-        hand.scale.set(isGK ? 1.15 : 1.05, isGK ? 1.25 : 1.08, isGK ? 0.85 : 0.92);
+        hand.scale.set(isGK ? 1.16 : 1.05, isGK ? 1.26 : 1.08, isGK ? 0.86 : 0.92);
         hand.position.y = -0.255;
         elbow.add(hand);
+
+        if (isGK) {
+            const gloveStrap = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.074, 0.072, 0.042, 12),
+                new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.42 })
+            );
+            gloveStrap.position.y = -0.205;
+            elbow.add(gloveStrap);
+        }
 
         // Subtle sculpted thumb nub on the fist/glove
         const thumb = new THREE.Mesh(
             new THREE.SphereGeometry(isGK ? 0.036 : 0.028, 8, 8),
-            isGK ? new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.42 }) : skinMat
+            isGK ? new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.34 }) : skinMat
         );
         thumb.position.set(0.048, -0.235, -Math.sign(zOffset) * 0.032);
         elbow.add(thumb);
@@ -11696,8 +12081,9 @@ function createHumanPlayerMesh(teamIdx, team, pData, isGK, isCaptain = false) {
     }
     const leftLeg = makeHumanLeg(-0.138, false);
     const rightLeg = makeHumanLeg(0.138, true);
+    const kitMats = [jerseyMat, shortsMat, priMat, trimMat];
 
-    return { root, bodyGroup, spineGroup, headGroup, leftArm, rightArm, leftLeg, rightLeg, spineBaseY };
+    return { root, bodyGroup, spineGroup, headGroup, leftArm, rightArm, leftLeg, rightLeg, spineBaseY, kitMats };
 }
 
 // ============================================================================
@@ -12503,6 +12889,8 @@ function spawnMatchSquads() {
                 bicycleAnimTimer: 0,
                 headerQueueTimer: 0,
                 stumbleTimer: 0,
+                crampTimer: 0,
+                crampCooldown: 0,
                 loseBallCooldown: 0,
                 skillTimer: 0,
                 skillCooldown: 0,
@@ -12536,6 +12924,7 @@ function spawnMatchSquads() {
 
     controlledPlayer[0] = players.find(p => p.teamIdx === 0 && p.idx === 9);
     controlledPlayer[1] = players.find(p => p.teamIdx === 1 && p.idx === 9);
+    if (typeof updateAllPlayerKitWeatherSheen === 'function') updateAllPlayerKitWeatherSheen();
     initMatchOfficials();
 }
 
@@ -15374,6 +15763,13 @@ function executeKick(kicker, actionType, rawPower, opts = null) {
             BALL.shotOnTargetCounted = true;
             MATCH.stats.shotsOnTarget[kicker.teamIdx]++;
         }
+
+        // V10.2: Broadcast Shot Speed Telemetry Popup over the Radar Map!
+        const shotKmh = Math.round(shotSpeed * 3.6);
+        BALL.lastShotKmh = shotKmh;
+        if (shotKmh >= 108 && MATCH.mode !== 'PRACTICE' && typeof showBroadcastStatPopup === 'function') {
+            showBroadcastStatPopup('🚀', `SHOT SPEED — ${shotKmh} KM/H!`, `${kicker.data.name} unleashes a thunderbolt!`, 'gold', 3.4);
+        }
     }
 
     SFX.playKick(isShotAction ? 'SHOOT' : actionType, pwr);
@@ -16143,6 +16539,134 @@ function sampleMatchBallHeatmap(dt) {
     MATCH.stats.heatGrid[gz * 12 + gx] = (MATCH.stats.heatGrid[gz * 12 + gx] || 0) + 1;
 }
 
+// ============================================================================
+// V10.2: BROADCAST STAT POPUPS (OVER RADAR), ADAPTIVE CPU TACTICS & CROWD CHANTS
+// ============================================================================
+const BROADCAST_POPUP_STATE = {
+    timer: 0,
+    chantTimer: 11.0,
+    lastMilestoneMin: 0,
+    adaptiveAnnounced: ''
+};
+
+function showBroadcastStatPopup(icon, title, detail, accent = 'cyan', duration = 3.8) {
+    const el = document.getElementById('hud-stat-popup');
+    const ic = document.getElementById('hud-stat-popup-icon');
+    const ti = document.getElementById('hud-stat-popup-title');
+    const de = document.getElementById('hud-stat-popup-detail');
+    if (!el || !ti || !de) return;
+    if (ic) ic.textContent = icon || '📊';
+    ti.textContent = String(title || 'MATCH TELEMETRY');
+    de.textContent = String(detail || '');
+    const palette = {
+        cyan: { border: 'border-cyan-400/60', text: 'text-cyan-300' },
+        gold: { border: 'border-amber-400/75', text: 'text-amber-300' },
+        red: { border: 'border-rose-400/75', text: 'text-rose-300' },
+        emerald: { border: 'border-emerald-400/70', text: 'text-emerald-300' }
+    }[accent] || { border: 'border-cyan-400/60', text: 'text-cyan-300' };
+    el.className = `pointer-events-none px-3.5 py-1.5 rounded-xl bg-slate-950/92 ${palette.border} border shadow-2xl backdrop-blur-md flex items-center gap-2 max-w-[340px] transition-all duration-300`;
+    ti.className = `text-[10px] font-black uppercase tracking-wider ${palette.text} truncate`;
+    el.classList.remove('hidden');
+    BROADCAST_POPUP_STATE.timer = Math.max(1.5, duration);
+}
+
+function hideBroadcastStatPopup() {
+    const el = document.getElementById('hud-stat-popup');
+    if (el) el.classList.add('hidden');
+    BROADCAST_POPUP_STATE.timer = 0;
+}
+
+function updateAdaptiveCpuTactics(dt) {
+    if (MATCH.state !== 'PLAYING' || MATCH.mode === 'PRACTICE' || MATCH.mode === 'LOCAL_2P' || MATCH.mode === 'ONLINE') return;
+    const min = MATCH.timeElapsed || 0;
+    const diff = (MATCH.score[1] || 0) - (MATCH.score[0] || 0); // positive = CPU leading, negative = CPU trailing
+    const cpuTeam = TEAMS[selectedTeams[1]];
+    if (!cpuTeam) return;
+
+    let desiredMode = 'NORMAL';
+    let desiredTactic = 1;
+    if (min >= 72 && diff <= -1 && diff >= -2) {
+        desiredMode = 'ALL_OUT_ATTACK';
+        desiredTactic = 2;
+    } else if (min >= 80 && diff >= 1 && diff <= 2) {
+        desiredMode = 'LOW_BLOCK';
+        desiredTactic = 0;
+    } else if (min >= 65 && diff <= -3) {
+        desiredMode = 'HIGH_PRESS';
+        desiredTactic = 2;
+    }
+
+    if (desiredMode !== (MATCH.cpuAdaptiveMode || 'NORMAL')) {
+        MATCH.cpuAdaptiveMode = desiredMode;
+        if (desiredMode !== 'NORMAL') {
+            SETTINGS.tactics[1] = desiredTactic;
+        }
+        if (desiredMode === 'ALL_OUT_ATTACK') {
+            emitCommentary(`🔥 TACTICAL SHIFT! ${cpuTeam.name} throw bodies forward — ALL-OUT ATTACK in search of a late equalizer!`, 2);
+            showBroadcastStatPopup('🔥', `${cpuTeam.name} → ALL-OUT ATTACK`, `${Math.floor(min)}' — Pushing extra men forward!`, 'red', 4.2);
+        } else if (desiredMode === 'LOW_BLOCK') {
+            emitCommentary(`🛡️ TACTICAL SHIFT! ${cpuTeam.name} drop into a compact LOW BLOCK to protect their late lead!`, 2);
+            showBroadcastStatPopup('🛡️', `${cpuTeam.name} → LOW BLOCK`, `${Math.floor(min)}' — Parking the bus to see it out!`, 'gold', 4.2);
+        } else if (desiredMode === 'HIGH_PRESS') {
+            emitCommentary(`⚡ ${cpuTeam.name} crank up the high press to salvage pride!`, 1);
+        }
+    }
+}
+
+function updateMatchAtmosphereAndBroadcastPopups(dt) {
+    if (BROADCAST_POPUP_STATE.timer > 0) {
+        BROADCAST_POPUP_STATE.timer = Math.max(0, BROADCAST_POPUP_STATE.timer - dt);
+        if (BROADCAST_POPUP_STATE.timer === 0) {
+            hideBroadcastStatPopup();
+        }
+    }
+
+    if (MATCH.state !== 'PLAYING' || MATCH.mode === 'PRACTICE') return;
+
+    // 1. Periodic Live Match Telemetry Popups (15', 30', 60', 75', 85') directly over the radar map
+    const minNow = Math.floor(MATCH.timeElapsed || 0);
+    const milestones = [15, 30, 60, 75, 85];
+    for (let i = 0; i < milestones.length; i++) {
+        const m = milestones[i];
+        if (minNow >= m && (BROADCAST_POPUP_STATE.lastMilestoneMin || 0) < m) {
+            BROADCAST_POPUP_STATE.lastMilestoneMin = m;
+            const t0 = TEAMS[selectedTeams[0]];
+            const t1 = TEAMS[selectedTeams[1]];
+            const totP = Math.max(0.01, (MATCH.stats.possessionTime[0] || 0) + (MATCH.stats.possessionTime[1] || 0));
+            const p0 = Math.round(((MATCH.stats.possessionTime[0] || 0) / totP) * 100);
+            const p1 = 100 - p0;
+            const s0 = MATCH.stats.shots[0] || 0;
+            const s1 = MATCH.stats.shots[1] || 0;
+            const sot0 = MATCH.stats.shotsOnTarget[0] || 0;
+            const sot1 = MATCH.stats.shotsOnTarget[1] || 0;
+            if (m === 15 || m === 60) {
+                showBroadcastStatPopup('📊', `POSSESSION (${m}')`, `${t0.code} ${p0}%  —  ${p1}% ${t1.code}  |  SHOTS ${s0}-${s1}`, 'cyan', 4.2);
+            } else if (m === 30 || m === 75) {
+                showBroadcastStatPopup('🎯', `MATCH TELEMETRY (${m}')`, `SHOTS ${t0.code} ${s0} (${sot0} ON) vs ${s1} (${sot1} ON) ${t1.code}`, 'emerald', 4.2);
+            } else if (m === 85) {
+                const diff = Math.abs((MATCH.score[0] || 0) - (MATCH.score[1] || 0));
+                showBroadcastStatPopup('⏱️', diff <= 1 ? `NAIL-BITING FINISH (${m}')` : `FINAL 5 MINUTES (${m}')`, `${t0.code} ${MATCH.score[0]}-${MATCH.score[1]} ${t1.code} • POSS ${p0}%-${p1}%`, diff <= 1 ? 'gold' : 'cyan', 4.2);
+            }
+            break;
+        }
+    }
+
+    // 2. Context-Aware Dynamic Crowd Chants & Away Time-Wasting Whistles/Boos
+    BROADCAST_POPUP_STATE.chantTimer = (BROADCAST_POPUP_STATE.chantTimer || 0) - dt;
+    if (BROADCAST_POPUP_STATE.chantTimer <= 0) {
+        BROADCAST_POPUP_STATE.chantTimer = 15 + Math.random() * 9;
+        const closeGame = Math.abs((MATCH.score[0] || 0) - (MATCH.score[1] || 0)) <= 1;
+        const awayLeadingLate = (minNow >= 78 && (MATCH.score[1] || 0) > (MATCH.score[0] || 0));
+        const awayHoldingDeep = BALL.owner && BALL.owner.teamIdx === 1 && (BALL.x * getTeamAttackSign(1) < -6);
+        if (awayLeadingLate && awayHoldingDeep && SFX.playCrowdWhistleBoo) {
+            SFX.playCrowdWhistleBoo();
+        } else if (SFX.playCrowdChant) {
+            const intensity = (minNow >= 75 && closeGame) ? 0.95 : (closeGame ? 0.72 : 0.55);
+            SFX.playCrowdChant(intensity);
+        }
+    }
+}
+
 function updateSimulation(dt) {
     if (MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost) {
         updateOnlineGuestInterpolation(dt);
@@ -16267,6 +16791,8 @@ function updateSimulation(dt) {
         MATCH.timeElapsed += dt * (45 / (SETTINGS.halfMinutes * 60));
         sampleMatchBallHeatmap(dt);
         updateCpuManagerLogic(dt);
+        updateAdaptiveCpuTactics(dt);
+        updateMatchAtmosphereAndBroadcastPopups(dt);
         updateQuickSubSuggestion(dt);
 
         const regEnd = (MATCH.half === 1) ? 45 : (MATCH.half === 2 ? 90 : (MATCH.half === 3 ? 105 : 120));
@@ -16539,9 +17065,26 @@ function updateSimulation(dt) {
         }
 
         if (p.loseBallCooldown > 0) p.loseBallCooldown = Math.max(0, p.loseBallCooldown - dt);
+        if (p.crampTimer > 0) p.crampTimer = Math.max(0, p.crampTimer - dt);
+        if (p.crampCooldown > 0) p.crampCooldown = Math.max(0, p.crampCooldown - dt);
+
+        const isLateFatigued = (!p.isGK && MATCH.mode !== 'PRACTICE' && (MATCH.timeElapsed || 0) >= 68 && (p.stamina || 0) < 20);
+        if (isLateFatigued && p.crampTimer <= 0 && (p.crampCooldown || 0) <= 0) {
+            const pushingHard = (isHuman && isSprinting && uInp.len > 0.25) || (!isHuman && Math.hypot(p.vx, p.vz) > 4.2);
+            if (pushingHard && Math.random() < (dt * 0.24)) {
+                p.crampTimer = 2.1;
+                p.crampCooldown = 22.0;
+                emitCommentary(`😫 ${p.data.name} pulls up with late-game cramp! Fresh legs are urgently needed!`, 2);
+                if (p.teamIdx === getMyActiveTeamIdx()) {
+                    showBroadcastStatPopup('😫', `${p.data.name} CRAMPING!`, `Stamina ${Math.round(p.stamina)}% — Use One-Tap Quick Sub!`, 'red', 4.2);
+                }
+            }
+        }
+
         const stamFactor = 0.72 + 0.28 * ((Number.isFinite(p.stamina) ? p.stamina : 100) / 100);
+        const crampSlow = (p.crampTimer > 0) ? 0.56 : (isLateFatigued ? 0.88 : 1.0);
         const pacStat = Number.isFinite(p.data?.pac) ? p.data.pac : (Number.isFinite(p.data?.ovr) ? p.data.ovr : 72);
-        const baseSpeed = Math.max(4.65, 6.25 + (pacStat - 60) * 0.088) * stamFactor;
+        const baseSpeed = Math.max(3.6, 6.25 + (pacStat - 60) * 0.088) * stamFactor * crampSlow;
 
         if (isHuman && p.isGK) {
             if (BALL.owner === p && p.gkHoldingBall) {
@@ -16591,11 +17134,12 @@ function updateSimulation(dt) {
             }
         } else if (isHuman) {
             const sprintEnergy = Math.max(0, Math.min(1, (p.stamina - 6) / 28));
-            const knockBoost = (p.knockOnTimer > 0) ? 1.15 : 1.0;
+            const knockBoost = (p.knockOnTimer > 0 && p.crampTimer <= 0) ? 1.15 : 1.0;
             const holdingChip = isChipHeld(p.teamIdx);
             const isShielding = holdingChip && BALL.owner === p;
             const isJockeying = holdingChip && BALL.owner !== p;
-            const sprintMult = (isSprinting && !isShielding && !isJockeying) ? (1.0 + 0.30 * sprintEnergy) : 1.0;
+            const fatigueSprintScale = (p.crampTimer > 0) ? 0.0 : (isLateFatigued ? 0.42 : 1.0);
+            const sprintMult = (isSprinting && !isShielding && !isJockeying) ? (1.0 + 0.30 * sprintEnergy * fatigueSprintScale) : 1.0;
             const stanceMult = isShielding ? 0.72 : (isJockeying ? 0.80 : 1.0);
             const topSpeed = baseSpeed * sprintMult * knockBoost * stanceMult;
             if (uInp.len > 0.06) {
@@ -16845,6 +17389,10 @@ const GK_BOX_HALF_Z = 15.5;  // Exact 18-yard box half-width matching createPitc
 
 // Keep any goalkeeper strictly inside his own 18-yard penalty area territory
 function clampGoalkeeperToBox(gk) {
+    if (gk.cornerRushTimer > 0) {
+        gk.cornerRushTimer = Math.max(0, gk.cornerRushTimer - (1 / 60));
+        return;
+    }
     const hw = PITCH_W / 2;
     const margin = 0.65;
     if (getTeamAttackSign(gk.teamIdx) === 1) {
@@ -17089,10 +17637,15 @@ function checkPhysicalGoalkeeperSave(prevX, prevY, prevZ) {
 
         if (BALL.isShot) {
             MATCH.stats.saves[gk.teamIdx]++;
-markLastShotOutcome('SAVED', 1 - gk.teamIdx);
-boostCrowdEnergy(0.6);
+            markLastShotOutcome('SAVED', 1 - gk.teamIdx);
+            boostCrowdEnergy(0.6);
             bumpPlayerMatchStat(gk.teamIdx, gk.data.name, 'saves', 1, 'GK');
             if (gk.teamIdx === getMyActiveTeamIdx()) onUserTeamGoalkeeperSave();
+            if (hb.isDiving && SFX.playCrowdGasp) SFX.playCrowdGasp();
+            const gkSaves = MATCH.stats.saves[gk.teamIdx] || 0;
+            if ((gkSaves === 3 || gkSaves >= 5) && typeof showBroadcastStatPopup === 'function') {
+                showBroadcastStatPopup('🧤', `${gk.data.name} — ${gkSaves} BIG SAVES!`, `Brick wall between the sticks for ${TEAMS[selectedTeams[gk.teamIdx]].name}!`, 'emerald', 3.8);
+            }
         }
 
         // Catch cleanly if centered on body/gloves at controllable pace; parry/deflect wide on rockets or fingertip touches
@@ -18402,6 +18955,9 @@ function updateBallPhysics(dt) {
                     SFX.playCrowdGasp();
                     showEventBanner(hitBar ? '💥 OFF THE CROSSBAR!' : '💥 OFF THE POST!', 1.8);
                     emitCommentary(hitBar ? 'OH! IT CRASHES AGAINST THE CROSSBAR! Inches away!' : 'CLANG! Off the upright! So close!', 2);
+                    if (typeof showBroadcastStatPopup === 'function') {
+                        showBroadcastStatPopup('💥', hitBar ? 'OFF THE CROSSBAR!' : 'OFF THE UPRIGHT!', 'Agonizingly close — the woodwork saves the keeper!', 'gold', 3.4);
+                    }
                     continue;
                 }
             }
@@ -18512,6 +19068,18 @@ function updateBallPhysics(dt) {
                         // Keep gameplay camera steady for ~1.45s so player can pick a celebration before cutting to replay!
                         MATCH.goalTimer = isHumanScorer ? 1.45 : 1.05;
                         SFX.playGoalCelebration();
+                        if (typeof triggerStadiumGoalAtmosphere === 'function') triggerStadiumGoalAtmosphere(scoringTeam);
+                        if (typeof showBroadcastStatPopup === 'function') {
+                            const gCount = scorerStat ? (scorerStat.goals || 1) : 1;
+                            const kmhTag = BALL.lastShotKmh ? ` • ${BALL.lastShotKmh} km/h` : '';
+                            if (gCount >= 3) {
+                                showBroadcastStatPopup('🎩', `HAT-TRICK HERO — ${scorerName}!`, `${gCount} goals today for ${TEAMS[selectedTeams[scoringTeam]].name}${kmhTag}`, 'gold', 4.6);
+                            } else if (gCount === 2) {
+                                showBroadcastStatPopup('🔥', `BRACE! ${scorerName} (${gCount}G)`, `On fire for ${TEAMS[selectedTeams[scoringTeam]].name}${kmhTag}`, 'gold', 4.2);
+                            } else {
+                                showBroadcastStatPopup('⚽', `GOAL — ${scorerName} (${goalMin}')`, `${TEAMS[selectedTeams[scoringTeam]].name}${assistName ? ' • Ast: ' + assistName : ''}${kmhTag}`, 'emerald', 3.8);
+                            }
+                        }
                         triggerGamepadRumble(360, 0.65, 0.95);
 
                         const tagLabels = {
@@ -18738,6 +19306,23 @@ function handleOutOfBoundsEndline(xSign, skipWhistle = false) {
             boxAttackers[i].z = attSpots[i].z;
             boxAttackers[i].vx = 0; boxAttackers[i].vz = 0;
             boxAttackers[i].facing = Math.atan2(0 - boxAttackers[i].z, xSign * PITCH_W / 2 - boxAttackers[i].x);
+        }
+
+        // V10.2: 86'+ Last-Gasp Corner Drama — Trailing-by-1 team sends its Goalkeeper up into the penalty box!
+        const trailingByOneLate = ((MATCH.timeElapsed || 0) >= 86 && ((MATCH.score[attackingTeam] || 0) - (MATCH.score[1 - attackingTeam] || 0) === -1));
+        if (trailingByOneLate && MATCH.mode !== 'PRACTICE') {
+            const attGk = players.find(p => p.teamIdx === attackingTeam && p.isGK && !p.redCard);
+            if (attGk) {
+                attGk.x = xSign * (PITCH_W / 2 - 7.8);
+                attGk.z = -cornerZSign * 1.6;
+                attGk.vx = 0; attGk.vz = 0;
+                attGk.cornerRushTimer = 6.0;
+                attGk.facing = Math.atan2(0 - attGk.z, xSign * PITCH_W / 2 - attGk.x);
+                emitCommentary(`🧤 UNBELIEVABLE SCENES! Goalkeeper ${attGk.data.name} sprints ALL THE WAY UP into the box for a last-gasp corner!`, 2);
+                if (typeof showBroadcastStatPopup === 'function') {
+                    showBroadcastStatPopup('🧤', `KEEPER UP FOR THE CORNER!`, `${attGk.data.name} joins the attack in the ${Math.floor(MATCH.timeElapsed)}' minute!`, 'red', 4.2);
+                }
+            }
         }
 
         const defSpots = [
@@ -19263,28 +19848,38 @@ function syncPlayer3D(p, dt) {
             rightArm.shoulder.rotation.x = 0.16;
             rightArm.elbow.rotation.z = 0.92;
         } else {
-            bodyGroup.position.y = 0;
-            bodyGroup.rotation.z = -0.02;
-            spineGroup.rotation.y = 0;
-            spineGroup.rotation.x = 0;
-            spineGroup.position.y = spineBaseY + breath * 0.4;
+            const sway = Math.sin(performance.now() * 0.0018 + p.idx * 1.7) * 0.032;
+            const fatiguedHunch = ((p.stamina || 100) < 22 && (MATCH.timeElapsed || 0) >= 68) ? 0.14 : 0;
+            bodyGroup.position.y = Math.abs(sway) * 0.18;
+            bodyGroup.rotation.z = -0.02 - fatiguedHunch;
+            spineGroup.rotation.y = sway * 1.2;
+            spineGroup.rotation.x = sway * 0.75;
+            spineGroup.position.y = spineBaseY + breath * 0.55;
 
-            leftLeg.hip.rotation.z = 0.05;
-            leftLeg.knee.rotation.z = -0.10;
+            leftLeg.hip.rotation.z = 0.05 + sway * 0.6;
+            leftLeg.knee.rotation.z = -0.10 - fatiguedHunch * 0.35;
             leftLeg.ankle.rotation.z = 0.05;
 
-            rightLeg.hip.rotation.z = -0.05;
-            rightLeg.knee.rotation.z = -0.10;
+            rightLeg.hip.rotation.z = -0.05 - sway * 0.6;
+            rightLeg.knee.rotation.z = -0.10 - fatiguedHunch * 0.35;
             rightLeg.ankle.rotation.z = 0.05;
 
-            leftArm.shoulder.rotation.z = -0.05;
-            leftArm.shoulder.rotation.x = -0.08;
-            leftArm.elbow.rotation.z = 0.36;
+            leftArm.shoulder.rotation.z = -0.05 + fatiguedHunch * 0.5;
+            leftArm.shoulder.rotation.x = -0.08 - sway * 0.5;
+            leftArm.elbow.rotation.z = 0.36 + fatiguedHunch * 0.4;
 
-            rightArm.shoulder.rotation.z = 0.05;
-            rightArm.shoulder.rotation.x = 0.08;
-            rightArm.elbow.rotation.z = 0.36;
+            rightArm.shoulder.rotation.z = 0.05 + fatiguedHunch * 0.5;
+            rightArm.shoulder.rotation.x = 0.08 + sway * 0.5;
+            rightArm.elbow.rotation.z = 0.36 + fatiguedHunch * 0.4;
         }
+    }
+
+    // V10.2: Cramp Hobble Overlay (noticeable limp & hunched posture while cramping!)
+    if (p.crampTimer > 0) {
+        const hobble = Math.sin(performance.now() * 0.016) * 0.16;
+        bodyGroup.rotation.z -= 0.24;
+        spineGroup.rotation.x += 0.14 + hobble;
+        rightLeg.knee.rotation.z -= 0.35;
     }
 }
 
@@ -19507,6 +20102,17 @@ function renderOverheadHUDAndRadar() {
                 hudCtx.shadowColor = 'rgba(0,0,0,0.9)';
                 hudCtx.shadowBlur = 4;
                 hudCtx.fillText('🏃 RUN ▲', rh.x, rh.y - 10);
+                hudCtx.restore();
+            }
+            if (pl.crampTimer > 0) {
+                const ch = projectToScreen(pl.x, 2.65, pl.z);
+                hudCtx.save();
+                hudCtx.font = '900 10px Inter, sans-serif';
+                hudCtx.textAlign = 'center';
+                hudCtx.fillStyle = '#fb7185';
+                hudCtx.shadowColor = 'rgba(0,0,0,0.95)';
+                hudCtx.shadowBlur = 5;
+                hudCtx.fillText('😫 CRAMP', ch.x, ch.y - 12);
                 hudCtx.restore();
             }
         });
@@ -29018,6 +29624,14 @@ function startKickOffMatch(mode) {
         resolveDistinctMatchKits(mode === 'AI' || mode === 'LOCAL_2P' || mode === 'PRACTICE');
     }
     spawnMatchSquads();
+    if (typeof refreshStadiumTeamTifos === 'function') refreshStadiumTeamTifos();
+    MATCH.cpuAdaptiveMode = 'NORMAL';
+    if (typeof BROADCAST_POPUP_STATE !== 'undefined') {
+        BROADCAST_POPUP_STATE.timer = 0;
+        BROADCAST_POPUP_STATE.chantTimer = 10.0;
+        BROADCAST_POPUP_STATE.lastMilestoneMin = 0;
+    }
+    if (typeof hideBroadcastStatPopup === 'function') hideBroadcastStatPopup();
     updateScorebugUI();
     resetPositionsForKickoff(0);
     setCameraMode(SETTINGS.cameraMode || 'TELEVISION');
@@ -29026,12 +29640,20 @@ function startKickOffMatch(mode) {
     syncV6DisplayTogglesUI();
     updateControllerStatusUI();
     SFX.playWhistle('KICKOFF');
+    const isBigFixture = (mode === 'WORLDCUP' || mode === 'EURO' || mode === 'UCL' || mode === 'UEL' || mode === 'UECL' ||
+        (LEAGUE_CAREER && LEAGUE_CAREER.active && LEAGUE_CAREER.currentFixtureType && LEAGUE_CAREER.currentFixtureType !== 'LEAGUE'));
+    if (isBigFixture && SFX.playMatchWalkoutDrum) {
+        SFX.playMatchWalkoutDrum();
+    }
     updateAuthUI();
 
     if (mode !== 'PRACTICE') {
         const t0Name = TEAMS[selectedTeams[0]].name;
         const t1Name = TEAMS[selectedTeams[1]].name;
         emitCommentary(`Welcome to matchday! ${t0Name} vs ${t1Name} is underway!`, 2);
+        if (typeof showBroadcastStatPopup === 'function') {
+            showBroadcastStatPopup(isBigFixture ? '🏆' : '🏟️', isBigFixture ? 'BIG MATCH ATMOSPHERE' : 'KICK-OFF', `${t0Name} vs ${t1Name} • ${SETTINGS.weather || 'CLEAR'}`, isBigFixture ? 'gold' : 'cyan', 3.6);
+        }
     }
 }
 
