@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Football Stars - Competitive Edition V10.2</title>
+<title>Football Stars - Competitive Edition V10.3</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -259,7 +259,7 @@
                     <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
                         FOOTBALL <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">STARS</span>
                     </h1>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V10.2</span>
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black tracking-widest uppercase">V10.3</span>
                 </div>
                 <div class="hidden md:block text-[11px] font-black uppercase tracking-widest text-slate-400">
                     COMPETITIVE EDITION
@@ -2516,28 +2516,94 @@
         </div>
     </div>
 
-    <!-- TEAM MANAGEMENT, TACTICS & OPPONENT SCOUTING MODAL -->
-    <div id="team-mgmt-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md overflow-y-auto">
-        <div class="w-full max-w-4xl rounded-3xl glass-panel p-5 md:p-6 space-y-4 my-auto max-h-[94vh] overflow-y-auto border border-amber-400/35 shadow-2xl">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-                <div class="flex items-center gap-3">
-                    <div id="tm-team-flag" class="w-10 h-7 rounded overflow-hidden border border-white/20 shrink-0"></div>
-                    <div>
-                        <div class="text-[10px] font-black uppercase tracking-widest text-amber-400">📋 TEAM MANAGEMENT &amp; TACTICS</div>
-                        <h2 id="tm-team-name" class="text-lg md:text-xl font-black text-white uppercase tracking-wide">ARGENTINA SQUAD</h2>
+    <!-- TEAM MANAGEMENT, TACTICS & OPPONENT SCOUTING MODAL (V10.3 REDESIGN) -->
+    <div id="team-mgmt-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4 bg-slate-950/90 backdrop-blur-md overflow-y-auto">
+        <div class="w-full max-w-5xl rounded-3xl p-4 md:p-5 space-y-3.5 my-auto max-h-[96vh] overflow-y-auto border border-slate-800 shadow-2xl" style="background: radial-gradient(circle at 88% 12%, rgba(16,185,129,0.14), transparent 40%), #0b1220;">
+            <!-- TOP ROW: Header + Tabs + Formation/Mentality (Left) | Squad Overall & Stats Card (Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                <!-- Left 7 Cols -->
+                <div class="lg:col-span-7 flex flex-col justify-between gap-3">
+                    <!-- Club Crest + Title -->
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div id="tm-team-flag" class="w-11 h-11 rounded-full bg-slate-900 border-2 border-slate-700/80 flex items-center justify-center overflow-hidden shrink-0 shadow-lg"></div>
+                            <div class="min-w-0">
+                                <div class="text-[10px] font-black uppercase tracking-widest text-amber-400 flex items-center gap-1.5">📋 TEAM MANAGEMENT &amp; TACTICS</div>
+                                <h2 id="tm-team-name" class="text-xl md:text-2xl font-black text-white uppercase tracking-tight truncate">ARGENTINA SQUAD</h2>
+                            </div>
+                        </div>
+                        <span id="tm-subs-counter" class="px-2.5 py-1 rounded-xl bg-amber-400/15 border border-amber-400/40 text-[10px] font-black text-amber-300 uppercase shrink-0">
+                            🔁 SUBS: 0 / 5
+                        </span>
+                    </div>
+
+                    <!-- My Squad / Opponent Squad Pill Switcher + Auto-Fix Button -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div id="tm-squad-tabs" class="inline-flex items-center gap-1 bg-slate-900/95 p-1 rounded-xl border border-slate-800">
+                            <button id="tm-tab-MY" type="button" onclick="setTeamMgmtTab('MY')" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[11px] font-black uppercase tracking-wide shadow">👥 MY SQUAD</button>
+                            <button id="tm-tab-OPP" type="button" onclick="setTeamMgmtTab('OPP')" class="px-3.5 py-1.5 rounded-lg bg-transparent text-slate-300 hover:text-white text-[11px] font-black uppercase tracking-wide">⚔️ OPPONENT SQUAD</button>
+                        </div>
+                        <button id="tm-autofix-btn" type="button" onclick="autoManageTeamSquad()" title="1-Click Smart Fix: Automatically replace tired, injured, suspended or red-carded starters with the best position-matched fresh bench/reserve players" class="btn-arcade px-3.5 py-1.5 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[11px] font-black uppercase tracking-wide shadow">⚡ AUTO-FIX SQUAD</button>
+                    </div>
+
+                    <!-- Formation & Team Mentality Row -->
+                    <div id="tm-controls-bar" class="flex flex-wrap items-end justify-between gap-3">
+                        <div id="tm-formation-controls" class="flex flex-col gap-1 min-w-[175px] flex-1 sm:flex-initial">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">📐 FORMATION:</span>
+                            <select id="tm-formation-select" onchange="setTeamMgmtFormation(this.value)" class="bg-slate-900/95 border border-slate-700/90 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-emerald-400">
+                                <option value="4-3-3">4-3-3 Attack</option>
+                                <option value="4-4-2">4-4-2 Classic</option>
+                                <option value="4-2-3-1">4-2-3-1 Modern</option>
+                                <option value="3-5-2">3-5-2 Wing-Backs</option>
+                                <option value="5-3-2">5-3-2 Fortress</option>
+                                <option value="4-1-4-1">4-1-4-1 Holding</option>
+                            </select>
+                        </div>
+                        <div id="tm-mentality-controls" class="flex flex-col gap-1">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">⚽ TEAM MENTALITY:</span>
+                            <div class="inline-flex items-center gap-1.5 bg-slate-900/95 p-1 rounded-xl border border-slate-800">
+                                <button id="tm-tac-0" onclick="setTeamMgmtTactic(0)" class="btn-arcade px-3 py-1.5 rounded-lg bg-slate-800/80 text-slate-300 text-[10px] font-black uppercase">DEFENSIVE</button>
+                                <button id="tm-tac-1" onclick="setTeamMgmtTactic(1)" class="btn-arcade px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase shadow">BALANCED</button>
+                                <button id="tm-tac-2" onclick="setTeamMgmtTactic(2)" class="btn-arcade px-3 py-1.5 rounded-lg bg-slate-800/80 text-slate-300 text-[10px] font-black uppercase">ATTACK</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <div id="tm-squad-tabs" class="flex items-center gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
-                        <button id="tm-tab-MY" type="button" onclick="setTeamMgmtTab('MY')" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase">⚽ My Squad</button>
-                        <button id="tm-tab-OPP" type="button" onclick="setTeamMgmtTab('OPP')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase">👀 Opponent XI</button>
+
+                <!-- Right 5 Cols: SQUAD OVERALL & STATS Card -->
+                <div class="lg:col-span-5 rounded-2xl p-4 border border-emerald-500/30 flex flex-col justify-between gap-3 shadow-lg" style="background: linear-gradient(145deg, rgba(16,185,129,0.12) 0%, rgba(15,23,42,0.92) 65%);">
+                    <div class="text-[10px] font-black uppercase tracking-widest text-emerald-300/90 flex items-center gap-1.5">☷ SQUAD OVERALL &amp; STATS</div>
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-400 text-xl shadow-inner">★</div>
+                            <div>
+                                <div class="text-[9px] font-black uppercase tracking-wider text-slate-400">STARTING XI OVR:</div>
+                                <div id="tm-xi-ovr-num" class="text-2xl font-black text-amber-400 leading-none mt-0.5">80</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div id="tm-bench-ovr-num" class="w-11 h-11 rounded-xl bg-slate-800/90 border border-slate-700 flex items-center justify-center text-white text-lg font-black shadow-inner">76</div>
+                            <div>
+                                <div class="text-[9px] font-black uppercase tracking-wider text-slate-400">BENCH OVR:</div>
+                                <div id="tm-bench-count-lbl" class="text-[11px] font-bold text-slate-300 mt-0.5">9 PLAYERS</div>
+                            </div>
+                        </div>
                     </div>
-                    <span id="tm-subs-counter" class="px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300 uppercase">
-                        🔁 SUBS: 0 / 5
-                    </span>
-                    <button onclick="closeTeamManagementModal()" class="btn-arcade px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black uppercase text-xs">
-                        ✓ Done
-                    </button>
+                    <div class="grid grid-cols-3 gap-2.5 pt-2 border-t border-slate-800/80">
+                        <div>
+                            <div class="flex items-center justify-between text-[10px] font-black mb-1"><span class="text-rose-400">ATT:</span><span id="tm-stat-att" class="text-white">80</span></div>
+                            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden"><div id="tm-bar-att" class="h-full rounded-full bg-gradient-to-r from-rose-500 to-orange-400" style="width:80%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between text-[10px] font-black mb-1"><span class="text-emerald-400">MID:</span><span id="tm-stat-mid" class="text-white">82</span></div>
+                            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden"><div id="tm-bar-mid" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-300" style="width:82%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between text-[10px] font-black mb-1"><span class="text-sky-400">DEF:</span><span id="tm-stat-def" class="text-white">80</span></div>
+                            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden"><div id="tm-bar-def" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-blue-400" style="width:80%"></div></div>
+                        </div>
+                    </div>
+                    <span id="tm-xi-ovr-badge" class="hidden"></span>
                 </div>
             </div>
 
@@ -2546,42 +2612,16 @@
                 ⏸ ONLINE PAUSE • 30s REMAINING
             </div>
 
-            <!-- Team Mentality + Formation Selector + Helper Prompt -->
-            <div id="tm-controls-bar" class="flex flex-col gap-2.5 bg-slate-900/90 p-3 rounded-2xl border border-slate-800">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-                    <div id="tm-status-hint" class="text-xs font-bold text-slate-300">
-                        Click a starter on the pitch, then click a bench player to make a substitution — or click another starter to swap positions.
-                    </div>
-                    <div id="tm-formation-controls" class="flex items-center gap-2 shrink-0">
-                        <span class="text-[10px] font-black uppercase text-cyan-400">📐 FORMATION:</span>
-                        <select id="tm-formation-select" onchange="setTeamMgmtFormation(this.value)" class="bg-slate-950 border border-cyan-500/45 rounded-lg px-2.5 py-1 text-[11px] font-black text-white focus:outline-none focus:border-cyan-400">
-                            <option value="4-3-3">4-3-3 Attack</option>
-                            <option value="4-4-2">4-4-2 Classic</option>
-                            <option value="4-2-3-1">4-2-3-1 Modern</option>
-                            <option value="3-5-2">3-5-2 Wing-Backs</option>
-                            <option value="5-3-2">5-3-2 Fortress</option>
-                            <option value="4-1-4-1">4-1-4-1 Holding</option>
-                        </select>
-                    </div>
-                </div>
-                <div id="tm-mentality-controls" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/70">
-                    <button id="tm-autofix-btn" type="button" onclick="autoManageTeamSquad()" title="1-Click Smart Fix: Automatically replace tired, injured, suspended or red-carded starters with the best position-matched fresh bench/reserve players" class="btn-arcade px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-[10px] font-black uppercase shadow">⚡ Auto-Fix Squad</button>
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="text-[10px] font-black uppercase text-slate-400 mr-1">TEAM MENTALITY:</span>
-                        <button id="tm-tac-0" onclick="setTeamMgmtTactic(0)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">🛡️ Defensive</button>
-                        <button id="tm-tac-1" onclick="setTeamMgmtTactic(1)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase border border-emerald-400">⚖️ Balanced</button>
-                        <button id="tm-tac-2" onclick="setTeamMgmtTactic(2)" class="btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">🔥 Attack</button>
-                    </div>
-                </div>
-            </div>
+            <!-- Contextual Hint (compact) -->
+            <div id="tm-status-hint" class="hidden text-[11px] font-bold text-slate-300 px-1"></div>
 
             <!-- Opponent XI Read-Only View -->
             <div id="tm-opp-view" class="hidden space-y-3">
                 <div id="tm-opp-header" class="p-3 rounded-2xl bg-slate-900/90 border border-cyan-500/30 flex items-center justify-between gap-3"></div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    <div class="lg:col-span-7 bg-slate-900/75 rounded-2xl border border-slate-800 p-3">
+                    <div class="lg:col-span-7 bg-[#0d1526] rounded-2xl border border-slate-800 p-3">
                         <div id="tm-opp-formation-title" class="text-[11px] font-black uppercase tracking-wider text-cyan-300 mb-2 px-1">👀 OPPONENT STARTING XI (4-3-3)</div>
-                        <div class="relative w-full h-[390px] rounded-2xl overflow-hidden border-2 border-cyan-400/30 shadow-inner select-none" style="background: repeating-linear-gradient(to bottom, #15803d 0px, #15803d 39px, #166534 39px, #166534 78px);">
+                        <div class="relative w-full h-[430px] rounded-2xl overflow-hidden border-2 border-cyan-400/30 shadow-inner select-none" style="background: repeating-linear-gradient(to bottom, #15803d 0px, #15803d 43px, #166534 43px, #166534 86px);">
                             <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none opacity-45">
                                 <rect x="3" y="3" width="94" height="94" fill="none" stroke="#ffffff" stroke-width="0.6"/>
                                 <line x1="3" y1="50" x2="97" y2="50" stroke="#ffffff" stroke-width="0.6"/>
@@ -2592,62 +2632,68 @@
                             <div id="tm-opp-pitch-nodes" class="absolute inset-0"></div>
                         </div>
                     </div>
-                    <div class="lg:col-span-5 bg-slate-900/75 rounded-2xl border border-slate-800 p-3 flex flex-col">
+                    <div class="lg:col-span-5 bg-[#0d1526] rounded-2xl border border-slate-800 p-3 flex flex-col">
                         <div class="text-[11px] font-black uppercase tracking-wider text-cyan-300 mb-2 px-1">📋 OPPONENT SQUAD RATINGS</div>
-                        <div id="tm-opp-list" class="space-y-1.5 max-h-[390px] overflow-y-auto pr-1"></div>
+                        <div id="tm-opp-list" class="space-y-1.5 max-h-[430px] overflow-y-auto pr-1"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Two-Column Squad Layout: Interactive Pitch Formation vs Substitutes Bench -->
+            <!-- MAIN TWO-COLUMN SQUAD LAYOUT: Interactive Pitch Formation vs Substitutes Bench -->
             <div id="tm-my-view" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <div class="lg:col-span-7 bg-slate-900/75 rounded-2xl border border-slate-800 p-3 flex flex-col gap-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span id="tm-formation-title" class="text-[11px] font-black uppercase tracking-wider text-emerald-400">⚽ FORMATION 4-3-3 (11)</span>
-                            <span id="tm-xi-ovr-badge" class="px-2 py-0.5 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] font-black uppercase tracking-wide">⭐ XI OVR: 80</span>
-                        </div>
+                <!-- Left 7 Cols: Starting XI Pitch -->
+                <div class="lg:col-span-7 bg-[#0d1526] rounded-2xl border border-slate-800/90 p-3.5 flex flex-col gap-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
+                        <span id="tm-formation-title" class="text-xs font-black uppercase tracking-wider text-emerald-400">🏟️ STARTING XI • 4-3-3 ATTACK</span>
                         <div class="flex items-center gap-1">
-                            <button id="tm-view-PITCH" type="button" onclick="setTeamMgmtView('PITCH')" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase">🏟️ Pitch</button>
-                            <button id="tm-view-LIST" type="button" onclick="setTeamMgmtView('LIST')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">📋 List</button>
+                            <button id="tm-view-PITCH" type="button" onclick="setTeamMgmtView('PITCH')" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase">Pitch</button>
+                            <button id="tm-view-LIST" type="button" onclick="setTeamMgmtView('LIST')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700">List</button>
                         </div>
                     </div>
 
                     <!-- Interactive Tactical Pitch Board -->
-                    <div id="tm-pitch-board" class="relative w-full h-[405px] rounded-2xl overflow-hidden border-2 border-emerald-400/35 shadow-inner select-none" style="background: repeating-linear-gradient(to bottom, #15803d 0px, #15803d 40.5px, #166534 40.5px, #166534 81px);">
-                        <!-- Crisp White Pitch Markings SVG -->
+                    <div id="tm-pitch-board" class="relative w-full h-[455px] rounded-2xl overflow-hidden border-2 border-emerald-400/35 shadow-inner select-none" style="background: repeating-linear-gradient(to bottom, #16803c 0px, #16803c 45.5px, #136f34 45.5px, #136f34 91px);">
                         <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none opacity-45">
-                            <rect x="3" y="3" width="94" height="94" fill="none" stroke="#ffffff" stroke-width="0.6"/>
-                            <line x1="3" y1="50" x2="97" y2="50" stroke="#ffffff" stroke-width="0.6"/>
-                            <ellipse cx="50" cy="50" rx="13" ry="10.5" fill="none" stroke="#ffffff" stroke-width="0.6"/>
+                            <rect x="3" y="3" width="94" height="94" fill="none" stroke="#ffffff" stroke-width="0.65"/>
+                            <line x1="3" y1="50" x2="97" y2="50" stroke="#ffffff" stroke-width="0.65"/>
+                            <ellipse cx="50" cy="50" rx="13" ry="10.5" fill="none" stroke="#ffffff" stroke-width="0.65"/>
                             <circle cx="50" cy="50" r="0.9" fill="#ffffff"/>
-                            <!-- Top Attacking Box -->
-                            <rect x="23" y="3" width="54" height="17" fill="none" stroke="#ffffff" stroke-width="0.6"/>
-                            <rect x="36" y="3" width="28" height="7" fill="none" stroke="#ffffff" stroke-width="0.6"/>
-                            <path d="M 41 20 Q 50 25 59 20" fill="none" stroke="#ffffff" stroke-width="0.6"/>
-                            <rect x="43" y="1.2" width="14" height="1.8" fill="none" stroke="#ffffff" stroke-width="0.7"/>
-                            <!-- Bottom Defending Box -->
-                            <rect x="23" y="80" width="54" height="17" fill="none" stroke="#ffffff" stroke-width="0.6"/>
-                            <rect x="36" y="90" width="28" height="7" fill="none" stroke="#ffffff" stroke-width="0.6"/>
-                            <path d="M 41 80 Q 50 75 59 80" fill="none" stroke="#ffffff" stroke-width="0.6"/>
-                            <rect x="43" y="97" width="14" height="1.8" fill="none" stroke="#ffffff" stroke-width="0.7"/>
+                            <rect x="23" y="3" width="54" height="17" fill="none" stroke="#ffffff" stroke-width="0.65"/>
+                            <rect x="36" y="3" width="28" height="7" fill="none" stroke="#ffffff" stroke-width="0.65"/>
+                            <path d="M 41 20 Q 50 25 59 20" fill="none" stroke="#ffffff" stroke-width="0.65"/>
+                            <rect x="23" y="80" width="54" height="17" fill="none" stroke="#ffffff" stroke-width="0.65"/>
+                            <rect x="36" y="90" width="28" height="7" fill="none" stroke="#ffffff" stroke-width="0.65"/>
+                            <path d="M 41 80 Q 50 75 59 80" fill="none" stroke="#ffffff" stroke-width="0.65"/>
                         </svg>
-                        <div class="absolute top-1.5 left-3 text-[9px] font-black uppercase tracking-widest text-white/60 pointer-events-none">▲ ATTACK</div>
                         <div id="tm-pitch-nodes" class="absolute inset-0"></div>
                     </div>
 
-                    <!-- Selected Starter Quick Stats Bar (shown in Pitch View) -->
+                    <!-- Selected Starter Quick Stats Bar -->
                     <div id="tm-selected-strip" class="hidden px-3 py-2 rounded-xl bg-slate-950/90 border border-amber-400/40 flex flex-wrap items-center justify-between gap-2 text-[11px] font-black"></div>
 
                     <!-- Optional Compact List View -->
-                    <div id="tm-pitch-list" class="hidden space-y-1.5 max-h-[405px] overflow-y-auto pr-1"></div>
+                    <div id="tm-pitch-list" class="hidden space-y-1.5 max-h-[455px] overflow-y-auto pr-1"></div>
                 </div>
-                <div class="lg:col-span-5 bg-slate-900/75 rounded-2xl border border-slate-800 p-3 flex flex-col">
-                    <div class="flex items-center justify-between mb-2 px-1">
-                        <span id="tm-bench-header-title" class="text-[11px] font-black uppercase tracking-wider text-amber-400">🪑 SUBSTITUTES BENCH (9)</span>
-                        <span id="tm-bench-header-sub" class="text-[10px] font-bold text-slate-400">TOP 9 MATCHDAY</span>
+
+                <!-- Right 5 Cols: Substitutes Bench + Action Footer -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-3">
+                    <div class="bg-[#0d1526] rounded-2xl border border-slate-800/90 p-3.5 flex flex-col flex-1">
+                        <div class="flex items-center justify-between mb-2.5 px-0.5">
+                            <span id="tm-bench-header-title" class="text-xs font-black uppercase tracking-wider text-amber-400">🪑 SUBSTITUTES BENCH (9)</span>
+                            <span id="tm-bench-header-sub" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">TAP OR DRAG TO SWAP</span>
+                        </div>
+                        <div id="tm-bench-list" class="space-y-2 max-h-[430px] overflow-y-auto pr-1.5"></div>
                     </div>
-                    <div id="tm-bench-list" class="space-y-1.5 max-h-[435px] overflow-y-auto pr-1"></div>
+
+                    <!-- Footer Cancel / Done Buttons -->
+                    <div class="flex items-center justify-end gap-2.5">
+                        <button type="button" onclick="closeTeamManagementModal()" class="btn-arcade px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-black uppercase text-xs tracking-wider">
+                            ✕ CANCEL
+                        </button>
+                        <button type="button" onclick="closeTeamManagementModal()" class="btn-arcade px-6 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black uppercase text-xs tracking-wider shadow-lg shadow-emerald-500/25">
+                            ✓ DONE
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -8513,15 +8559,7 @@ function emitCommentary(text, priority = 1) {
     if (priority < 2 && now - _lastCommentaryMs < 2400) return;
     _lastCommentaryMs = now;
     const bar = document.getElementById('hud-commentary-bar');
-    const txt = document.getElementById('hud-commentary-text');
-    if (bar && txt && MATCH.state !== 'MENU') {
-        txt.textContent = text;
-        bar.classList.remove('hidden');
-        if (_commentaryHideTimer) clearTimeout(_commentaryHideTimer);
-        _commentaryHideTimer = setTimeout(() => {
-            if (bar) bar.classList.add('hidden');
-        }, priority >= 2 ? 5200 : 3800);
-    }
+    if (bar) bar.classList.add('hidden');
     if (SETTINGS.voiceAnnouncer && priority >= 2 && typeof window.speechSynthesis !== 'undefined') {
         try {
             window.speechSynthesis.cancel();
@@ -10513,32 +10551,9 @@ function triggerStadiumGoalAtmosphere(scoringTeamIdx) {
     if (STADIUM_ATMOSPHERE.tifoBanners[scoringTeamIdx]) {
         STADIUM_ATMOSPHERE.tifoBanners[scoringTeamIdx].pulseTimer = 5.5;
     }
-
-    // Launch celebratory 3D Confetti Burst behind the scored-in goal!
     if (STADIUM_ATMOSPHERE.confettiPoints) {
-        const goalSign = getTeamAttackSign(scoringTeamIdx);
-        const cx = goalSign * (PITCH_W / 2 + 2.8);
-        const pos = STADIUM_ATMOSPHERE.confettiPoints.geometry.attributes.position.array;
-        const col = STADIUM_ATMOSPHERE.confettiPoints.geometry.attributes.color.array;
-        const c1 = new THREE.Color(STADIUM_ATMOSPHERE.goalPrimaryHex);
-        const c2 = new THREE.Color(STADIUM_ATMOSPHERE.goalSecondaryHex);
-        const c3 = new THREE.Color(0xffffff);
-        for (let i = 0; i < STADIUM_ATMOSPHERE.confettiVels.length; i++) {
-            pos[i * 3] = cx + (Math.random() - 0.5) * 3.5;
-            pos[i * 3 + 1] = 2.0 + Math.random() * 2.5;
-            pos[i * 3 + 2] = (Math.random() - 0.5) * 18.0;
-            STADIUM_ATMOSPHERE.confettiVels[i] = {
-                vx: -goalSign * (2.5 + Math.random() * 5.0) + (Math.random() - 0.5) * 3.0,
-                vy: 5.5 + Math.random() * 6.5,
-                vz: (Math.random() - 0.5) * 5.5
-            };
-            const pick = (i % 3 === 0) ? c1 : ((i % 3 === 1) ? c2 : c3);
-            col[i * 3] = pick.r; col[i * 3 + 1] = pick.g; col[i * 3 + 2] = pick.b;
-        }
-        STADIUM_ATMOSPHERE.confettiPoints.geometry.attributes.position.needsUpdate = true;
-        STADIUM_ATMOSPHERE.confettiPoints.geometry.attributes.color.needsUpdate = true;
-        STADIUM_ATMOSPHERE.confettiPoints.visible = true;
-        STADIUM_ATMOSPHERE.confettiLife = 4.5;
+        STADIUM_ATMOSPHERE.confettiPoints.visible = false;
+        STADIUM_ATMOSPHERE.confettiLife = 0;
     }
 }
 
@@ -14275,9 +14290,14 @@ window.addEventListener('keydown', e => {
         } else if (isPassKey) {
             CHARGE.active = false;
             queueGuestOnlineAction('PASS', 0.58);
-        } else if (isThroughKey) {
-            CHARGE.active = false;
-            queueGuestOnlineAction('THROUGH', 0.72);
+        } else if (isThroughKey && !CHARGE.active) {
+            CHARGE.active = true;
+            CHARGE.type = 'THROUGH';
+            CHARGE.source = 'KEYBOARD';
+            CHARGE.padBtn = -1;
+            CHARGE.kicker = controlledPlayer[1];
+            CHARGE.holdTime = 0;
+            CHARGE.power = 0.20;
         } else if (isSwitchKey) {
             queueGuestOnlineAction('SWITCH', 0.5);
         }
@@ -14293,6 +14313,8 @@ window.addEventListener('keydown', e => {
                 LOCAL_P2_CHARGE.active = true; LOCAL_P2_CHARGE.type = 'SHOOT'; LOCAL_P2_CHARGE.kicker = p2Owns; LOCAL_P2_CHARGE.holdTime = 0; LOCAL_P2_CHARGE.power = 0.18;
             } else if (code === 'KeyN' && !LOCAL_P2_CHARGE.active) {
                 LOCAL_P2_CHARGE.active = true; LOCAL_P2_CHARGE.type = 'CROSS'; LOCAL_P2_CHARGE.kicker = p2Owns; LOCAL_P2_CHARGE.holdTime = 0; LOCAL_P2_CHARGE.power = 0.20;
+            } else if (code === 'KeyO' && !LOCAL_P2_CHARGE.active) {
+                LOCAL_P2_CHARGE.active = true; LOCAL_P2_CHARGE.type = isFinesseHeld(1) ? 'LOB_THROUGH' : 'THROUGH'; LOCAL_P2_CHARGE.kicker = p2Owns; LOCAL_P2_CHARGE.holdTime = 0; LOCAL_P2_CHARGE.power = 0.18;
             } else if (code === 'KeyU') {
                 if (LOCAL_P2_CHARGE.active && LOCAL_P2_CHARGE.type === 'SHOOT') {
                     LOCAL_P2_CHARGE.active = false;
@@ -14300,8 +14322,6 @@ window.addEventListener('keydown', e => {
                 } else {
                     executeKick(p2Owns, isFinesseHeld(1) ? 'ONE_TWO' : 'PASS', 0.58);
                 }
-            } else if (code === 'KeyO') {
-                executeKick(p2Owns, isFinesseHeld(1) ? 'LOB_THROUGH' : 'THROUGH', 0.72);
             } else if (code === 'KeyP') {
                 triggerSkillMove(p2Owns);
             }
@@ -14387,9 +14407,14 @@ window.addEventListener('keydown', e => {
         } else if (isPassKey) {
             CHARGE.active = false;
             fireOrBufferUserKick(isFinesseHeld(0) ? 'ONE_TWO' : 'PASS', 0.58);
-        } else if (isThroughKey) {
-            CHARGE.active = false;
-            fireOrBufferUserKick(isFinesseHeld(0) ? 'LOB_THROUGH' : 'THROUGH', 0.72);
+        } else if (isThroughKey && !CHARGE.active) {
+            CHARGE.active = true;
+            CHARGE.type = isFinesseHeld(0) ? 'LOB_THROUGH' : 'THROUGH';
+            CHARGE.source = 'KEYBOARD';
+            CHARGE.padBtn = -1;
+            CHARGE.kicker = cand;
+            CHARGE.holdTime = 0;
+            CHARGE.power = 0.18;
         }
     } else {
         if (!uCtrl) return;
@@ -14417,11 +14442,15 @@ window.addEventListener('keyup', e => {
     const isShootKey = isCustomKeyMatch(code, 'shoot');
     const isPassKey = isCustomKeyMatch(code, 'pass');
     const isCrossKey = isCustomKeyMatch(code, 'cross');
+    const isThroughKey = isCustomKeyMatch(code, 'through');
 
-    // Local 2P Keyboard release for P2 charged Shoot/Cross
-    if (MATCH.mode === 'LOCAL_2P' && LOCAL_P2_CHARGE.active && ((LOCAL_P2_CHARGE.type === 'SHOOT' && code === 'KeyH') || (LOCAL_P2_CHARGE.type === 'CROSS' && code === 'KeyN'))) {
+    // Local 2P Keyboard release for P2 charged Shoot/Cross/Through
+    const isP2Thru = (LOCAL_P2_CHARGE.type === 'THROUGH' || LOCAL_P2_CHARGE.type === 'LOB_THROUGH');
+    if (MATCH.mode === 'LOCAL_2P' && LOCAL_P2_CHARGE.active && ((LOCAL_P2_CHARGE.type === 'SHOOT' && code === 'KeyH') || (LOCAL_P2_CHARGE.type === 'CROSS' && code === 'KeyN') || (isP2Thru && code === 'KeyO'))) {
         const pwr = Math.max(0.18, LOCAL_P2_CHARGE.power);
-        const cType = (LOCAL_P2_CHARGE.type === 'SHOOT') ? (isChipHeld(1) ? 'CHIP' : (isFinesseHeld(1) ? 'FINESSE' : 'SHOOT')) : 'CROSS';
+        const cType = (LOCAL_P2_CHARGE.type === 'SHOOT')
+            ? (isChipHeld(1) ? 'CHIP' : (isFinesseHeld(1) ? 'FINESSE' : 'SHOOT'))
+            : (isP2Thru ? (isFinesseHeld(1) ? 'LOB_THROUGH' : 'THROUGH') : 'CROSS');
         const kr = LOCAL_P2_CHARGE.kicker;
         LOCAL_P2_CHARGE.active = false;
         LOCAL_P2_CHARGE.kicker = null;
@@ -14443,13 +14472,16 @@ window.addEventListener('keyup', e => {
     }
 
     const isShootCharge = (CHARGE.type === 'SHOOT' || CHARGE.type === 'FINESSE' || CHARGE.type === 'CHIP' || CHARGE.type === 'LOW_DRIVEN');
-    if (CHARGE.active && CHARGE.source === 'KEYBOARD' && ((isShootCharge && isShootKey) || (CHARGE.type === 'CROSS' && isCrossKey))) {
+    const isThruCharge = (CHARGE.type === 'THROUGH' || CHARGE.type === 'LOB_THROUGH');
+    if (CHARGE.active && CHARGE.source === 'KEYBOARD' && ((isShootCharge && isShootKey) || (CHARGE.type === 'CROSS' && isCrossKey) || (isThruCharge && isThroughKey))) {
         const pwr = CHARGE.power;
         let cType = CHARGE.type;
         // Re-check modifiers on release so holding E/C right before release works naturally too
         if (isShootCharge) {
             if (isChipHeld(0)) cType = 'CHIP';
             else if (isFinesseHeld(0)) cType = 'FINESSE';
+        } else if (isThruCharge) {
+            cType = isFinesseHeld(0) ? 'LOB_THROUGH' : 'THROUGH';
         }
         CHARGE.displayPower = pwr;
         CHARGE.fadeTimer = 0.85;
@@ -14457,7 +14489,7 @@ window.addEventListener('keyup', e => {
         CHARGE.kicker = null;
         CHARGE.source = null;
         if (MATCH.mode === 'ONLINE' && ONLINE.active && !ONLINE.isHost) {
-            queueGuestOnlineAction(cType === 'CROSS' ? 'CROSS' : 'SHOOT', pwr);
+            queueGuestOnlineAction(cType === 'CROSS' ? 'CROSS' : (isThruCharge ? 'THROUGH' : 'SHOOT'), pwr);
         } else {
             fireOrBufferUserKick(cType, pwr);
         }
@@ -14665,7 +14697,12 @@ function triggerTouchAction(action, isDown, btnEl = null) {
             } else if (action === 'PASS') {
                 queueGuestOnlineAction('PASS', 0.58);
             } else if (action === 'THROUGH') {
-                queueGuestOnlineAction('THROUGH', 0.72);
+                CHARGE.active = true;
+                CHARGE.type = 'THROUGH';
+                CHARGE.source = 'TOUCH';
+                CHARGE.padBtn = -1;
+                CHARGE.holdTime = 0;
+                CHARGE.power = 0.18;
             }
             return;
         }
@@ -14700,9 +14737,14 @@ function triggerTouchAction(action, isDown, btnEl = null) {
             } else if (action === 'PASS') {
                 CHARGE.active = false;
                 fireOrBufferUserKick(TOUCH_INPUT.finesse ? 'ONE_TWO' : 'PASS', 0.58);
-            } else if (action === 'THROUGH') {
-                CHARGE.active = false;
-                fireOrBufferUserKick(TOUCH_INPUT.finesse ? 'LOB_THROUGH' : 'THROUGH', 0.72);
+            } else if (action === 'THROUGH' && !CHARGE.active) {
+                CHARGE.active = true;
+                CHARGE.type = TOUCH_INPUT.finesse ? 'LOB_THROUGH' : 'THROUGH';
+                CHARGE.source = 'TOUCH';
+                CHARGE.padBtn = -1;
+                CHARGE.kicker = striker;
+                CHARGE.holdTime = 0;
+                CHARGE.power = 0.18;
             }
         } else {
             const u = controlledPlayer[0];
@@ -14718,10 +14760,11 @@ function triggerTouchAction(action, isDown, btnEl = null) {
                 attemptStandingTackle(u);
             }
         }
-    } else if (CHARGE.active && CHARGE.source === 'TOUCH' && (CHARGE.type === action || (action === 'SHOOT' && (CHARGE.type === 'FINESSE' || CHARGE.type === 'CHIP')))) {
+    } else if (CHARGE.active && CHARGE.source === 'TOUCH' && (CHARGE.type === action || (action === 'SHOOT' && (CHARGE.type === 'FINESSE' || CHARGE.type === 'CHIP')) || (action === 'THROUGH' && CHARGE.type === 'LOB_THROUGH'))) {
         const pwr = CHARGE.power;
         let cType = CHARGE.type;
         if (cType === 'SHOOT' && TOUCH_INPUT.finesse) cType = 'FINESSE';
+        else if (cType === 'THROUGH' && TOUCH_INPUT.finesse) cType = 'LOB_THROUGH';
         CHARGE.displayPower = pwr;
         CHARGE.fadeTimer = 0.85;
         CHARGE.active = false;
@@ -15175,9 +15218,9 @@ function pollGamepadInput(dt) {
             if (justPressed(bPass)) {
                 CHARGE.active = false; CHARGE.source = null; CHARGE.padBtn = -1;
                 queueGuestOnlineAction('PASS', 0.58);
-            } else if (justPressed(bThrough)) {
-                CHARGE.active = false; CHARGE.source = null; CHARGE.padBtn = -1;
-                queueGuestOnlineAction('THROUGH', 0.72);
+            } else if (justPressed(bThrough) && !CHARGE.active) {
+                CHARGE.active = true; CHARGE.type = 'THROUGH'; CHARGE.source = 'GAMEPAD'; CHARGE.padBtn = bThrough;
+                CHARGE.kicker = controlledPlayer[1]; CHARGE.holdTime = 0; CHARGE.power = 0.20;
             } else if (justPressed(bShoot) && !CHARGE.active) {
                 CHARGE.active = true; CHARGE.type = 'SHOOT'; CHARGE.source = 'GAMEPAD'; CHARGE.padBtn = bShoot;
                 CHARGE.kicker = controlledPlayer[1]; CHARGE.holdTime = 0; CHARGE.power = 0.22;
@@ -15223,9 +15266,11 @@ function pollGamepadInput(dt) {
                             CHARGE.active = false; CHARGE.source = null; CHARGE.padBtn = -1;
                             fireOrBufferUserKick(GAMEPAD_STATE.finesse ? 'ONE_TWO' : 'PASS', 0.58);
                         }
-                    } else if (justPressed(bThrough)) {
-                        CHARGE.active = false; CHARGE.source = null; CHARGE.padBtn = -1;
-                        fireOrBufferUserKick(GAMEPAD_STATE.finesse ? 'LOB_THROUGH' : 'THROUGH', 0.72);
+                    } else if (justPressed(bThrough) && !CHARGE.active) {
+                        CHARGE.active = true;
+                        CHARGE.type = GAMEPAD_STATE.finesse ? 'LOB_THROUGH' : 'THROUGH';
+                        CHARGE.source = 'GAMEPAD'; CHARGE.padBtn = bThrough;
+                        CHARGE.kicker = cand; CHARGE.holdTime = 0; CHARGE.power = 0.18;
                     } else if (justPressed(bFinesse) && BALL.owner === cand && !CHARGE.active) {
                         triggerSkillMove(cand);
                     } else if (justPressed(bSwitch) && BALL.owner === cand) {
@@ -15460,8 +15505,11 @@ function executeKick(kicker, actionType, rawPower, opts = null) {
     }
 
     if (actionType === 'PASS' || actionType === 'THROUGH' || actionType === 'ONE_TWO' || actionType === 'LOB_THROUGH') {
-        CHARGE.displayPower = 0;
-        CHARGE.fadeTimer = 0;
+        const isThru = (actionType === 'THROUGH' || actionType === 'LOB_THROUGH');
+        if (!isThru) {
+            CHARGE.displayPower = 0;
+            CHARGE.fadeTimer = 0;
+        }
         BALL.isShot = false;
         BALL.isCross = (actionType === 'LOB_THROUGH');
         BALL.crossTeamIdx = (actionType === 'LOB_THROUGH') ? kicker.teamIdx : -1;
@@ -15469,7 +15517,6 @@ function executeKick(kicker, actionType, rawPower, opts = null) {
         bumpPlayerMatchStat(kicker.teamIdx, kicker.data.name, 'passes', 1, kicker.data.pos);
         BALL.lastPasserByTeam[kicker.teamIdx] = { name: kicker.data.name, time: MATCH.timeElapsed || 0 };
         BALL.lastKickType = actionType;
-        const isThru = (actionType === 'THROUGH' || actionType === 'LOB_THROUGH');
         if (kicker.teamIdx === getMyActiveTeamIdx()) onUserTeamPassEvent(isThru);
 
         if (actionType === 'ONE_TWO') {
@@ -15482,20 +15529,75 @@ function executeKick(kicker, actionType, rawPower, opts = null) {
         const pasRating = (kicker.data && kicker.data.pas) ? kicker.data.pas : 72;
         const pasSkill = Math.max(0, Math.min(1, (pasRating - 40) / 55));
         const target = findBestPassTeammate(kicker, isThru, launchAngle);
-        let speed = (isThru ? 30.5 : 27.5) + pasSkill * 3.5;
-        let launchVy = wasThrowIn ? 2.2 : (wasGkHandRelease ? 2.6 : (actionType === 'THROUGH' ? 0.95 : 0.45));
+        let speed = (isThru ? (18.5 + pwr * 23.5) : 27.5) + pasSkill * 3.5;
+        let launchVy = wasThrowIn ? 2.2 : (wasGkHandRelease ? 2.6 : (actionType === 'THROUGH' ? (0.65 + pwr * 0.65) : 0.45));
 
-        if (target) {
-            const attackSign = getTeamAttackSign(kicker.teamIdx);
+        if (isThru) {
+            // V10.3: Directional Power-Charged Through Pass!
+            // Ball moves strictly in the direction the player is targeting, with speed driven by the power gauge.
+            const errScale = Math.pow(1 - pasSkill, 1.35);
+            const maxAngleErr = 0.085 * errScale + 0.004;
+            let finalAngle = launchAngle;
+            let chaseRunner = null;
+
+            // Find best teammate along the player's targeted corridor so they sprint onto the ball
+            const dirX = Math.cos(launchAngle);
+            const dirZ = Math.sin(launchAngle);
+            const estDist = Math.max(8, Math.min(44, 10 + pwr * 30));
+            const landX = Math.max(-PITCH_W / 2 + 1.5, Math.min(PITCH_W / 2 - 1.5, kicker.x + dirX * estDist));
+            const landZ = Math.max(-PITCH_H / 2 + 1.5, Math.min(PITCH_H / 2 - 1.5, kicker.z + dirZ * estDist));
+
+            let bestScore = Infinity;
+            players.forEach(m => {
+                if (m.teamIdx !== kicker.teamIdx || m === kicker || m.isGK || m.redCard) return;
+                const dToLand = Math.hypot(m.x - landX, m.z - landZ);
+                const toMX = m.x - kicker.x;
+                const toMZ = m.z - kicker.z;
+                const mDist = Math.hypot(toMX, toMZ);
+                if (mDist < 2.0) return;
+                const dot = (toMX * dirX + toMZ * dirZ) / mDist;
+                if (dot > 0.35 && dToLand < bestScore) {
+                    bestScore = dToLand;
+                    chaseRunner = m;
+                }
+            });
+
+            // Only apply subtle 18% directional blend if a teammate is already tightly aligned (< 22 deg)
+            if (chaseRunner) {
+                const toRX = chaseRunner.x + chaseRunner.vx * 0.45 - kicker.x;
+                const toRZ = chaseRunner.z + chaseRunner.vz * 0.45 - kicker.z;
+                let diffAng = Math.atan2(toRZ, toRX) - launchAngle;
+                while (diffAng > Math.PI) diffAng -= Math.PI * 2;
+                while (diffAng < -Math.PI) diffAng += Math.PI * 2;
+                if (Math.abs(diffAng) < 0.38) {
+                    finalAngle = launchAngle + diffAng * 0.18;
+                }
+            }
+
+            launchAngle = finalAngle + ((Math.random() + Math.random()) - 1) * maxAngleErr;
+            speed = Math.min(44.0, Math.max(17.5, (17.5 + pwr * 23.5 + pasSkill * 3.2) * (1 + (Math.random() - 0.5) * errScale * 0.10)));
+
+            if (actionType === 'LOB_THROUGH') {
+                launchVy = Math.max(6.2, Math.min(11.6, 5.8 + pwr * 5.6));
+                speed = Math.max(14.5, Math.min(29.5, 13.5 + pwr * 14.5 + pasSkill * 2.0));
+                BALL.crossLandX = landX;
+                BALL.crossLandZ = landZ;
+                BALL.spinX = -1.2;
+            }
+
+            BALL.passTarget = chaseRunner || target || null;
+            BALL.passAssistTimer = Math.max(0.85, Math.min(1.9, 0.75 + pwr * 1.05));
+            const switchTo = chaseRunner || target;
+            if (switchTo && !switchTo.isGK) {
+                if (kicker.teamIdx === 0) controlledPlayer[0] = switchTo;
+                else if (kicker.teamIdx === 1 && MATCH.mode === 'LOCAL_2P') controlledPlayer[1] = switchTo;
+            }
+        } else if (target) {
             const rawDist = Math.hypot(target.x - kicker.x, target.z - kicker.z);
-            speed = isThru
-                ? Math.min(41.5, Math.max(25.5, 21.0 + rawDist * 0.84 + pasSkill * 4.0))
-                : Math.min(40.0, Math.max(24.5, 19.5 + rawDist * 0.90 + pasSkill * 3.8));
+            speed = Math.min(40.0, Math.max(24.5, 19.5 + rawDist * 0.90 + pasSkill * 3.8));
 
             const tArrive = Math.min(1.15, rawDist / Math.max(16, speed * 0.86));
-            const leadX = isThru
-                ? (attackSign * (4.4 + pasSkill * 1.6) + target.vx * tArrive * 0.48)
-                : (target.vx * tArrive * 0.55);
+            const leadX = target.vx * tArrive * 0.55;
             const leadZ = target.vz * tArrive * 0.55;
 
             const aimX = Math.max(-PITCH_W / 2 + 1.5, Math.min(PITCH_W / 2 - 1.5, target.x + leadX));
@@ -15505,18 +15607,9 @@ function executeKick(kicker, actionType, rawPower, opts = null) {
             launchAngle = Math.atan2(dz, dx);
 
             const errScale = Math.pow(1 - pasSkill, 1.35);
-            const maxAngleErr = (isThru ? 0.145 : 0.135) * errScale + 0.005;
+            const maxAngleErr = 0.135 * errScale + 0.005;
             launchAngle += ((Math.random() + Math.random()) - 1) * maxAngleErr;
             speed *= (1 + (Math.random() - 0.5) * errScale * 0.16);
-
-            if (actionType === 'LOB_THROUGH') {
-                launchVy = Math.max(6.8, Math.min(11.4, 6.2 + rawDist * 0.15));
-                const tF = (2 * launchVy) / 19.5;
-                speed = Math.max(15.5, Math.min(28.0, (Math.hypot(dx, dz) / Math.max(0.55, tF)) * 1.06));
-                BALL.crossLandX = aimX;
-                BALL.crossLandZ = aimZ;
-                BALL.spinX = -1.2;
-            }
 
             BALL.passTarget = target;
             BALL.passAssistTimer = Math.max(0.85, Math.min(1.85, tArrive + 0.65));
@@ -15528,7 +15621,6 @@ function executeKick(kicker, actionType, rawPower, opts = null) {
         } else {
             BALL.passTarget = null;
             BALL.passAssistTimer = 0;
-            if (actionType === 'LOB_THROUGH') launchVy = 8.4;
         }
 
         kicker.facing = launchAngle;
@@ -16092,6 +16184,69 @@ function triggerSlideTackle(p) {
     checkSlideTackleSteal(p);
 }
 
+// V10.3: Stat-Based Ball Trajectory Interception when tackling across a pass/shot path!
+function tryTackleTrajectoryIntercept(p, isSlide) {
+    if (BALL.owner || p.redCard) return false;
+    const maxY = isSlide ? 1.55 : 1.75;
+    if (BALL.y > maxY) return false;
+
+    const bSpd = Math.hypot(BALL.vx, BALL.vz);
+    const defStat = Number.isFinite(p.data?.def) ? p.data.def : 72;
+    const pacStat = Number.isFinite(p.data?.pac) ? p.data.pac : 72;
+    const statReachBonus = Math.max(-0.22, Math.min(0.45, (defStat - 68) * 0.012 + (pacStat - 70) * 0.004));
+    const reach = (isSlide ? 2.25 : 1.88) + statReachBonus;
+
+    // Measure shortest distance from tackler to the ball's immediate trajectory segment (next 0.18s)
+    let closestDist = Math.hypot(BALL.x - p.x, BALL.z - p.z);
+    if (bSpd > 2.5) {
+        const segX = BALL.vx * 0.18;
+        const segZ = BALL.vz * 0.18;
+        const segLenSq = segX * segX + segZ * segZ;
+        if (segLenSq > 0.01) {
+            const t = Math.max(0, Math.min(1, ((p.x - BALL.x) * segX + (p.z - BALL.z) * segZ) / segLenSq));
+            const projX = BALL.x + segX * t;
+            const projZ = BALL.z + segZ * t;
+            closestDist = Math.min(closestDist, Math.hypot(projX - p.x, projZ - p.z));
+        }
+    }
+
+    if (closestDist > reach) return false;
+
+    // Stat-driven interception probability: high DEF/PAC cleanly trap even fast passes; lower DEF deflects or misses
+    const speedPenalty = Math.max(0, bSpd - 20.0) * 0.013;
+    const shotPenalty = BALL.isShot ? 0.12 : 0;
+    const cleanProb = Math.max(0.20, Math.min(0.94, 0.44 + (defStat - 65) * 0.014 + (pacStat - 70) * 0.004 + (isSlide ? 0.08 : 0) - speedPenalty - shotPenalty));
+    const roll = Math.random();
+
+    if (roll < cleanProb) {
+        awardTacklePossession(p, null);
+        if (bSpd > 10.5 && BALL.lastTouchTeam !== p.teamIdx) {
+            showEventBanner(`🛡️ INTERCEPTION BY ${p.data.name}!`, 1.4);
+        }
+        return true;
+    } else if (roll < Math.min(0.96, cleanProb + 0.28)) {
+        // Partial deflection / block off the tackler's boots!
+        const deflAng = Math.atan2(p.z - BALL.z, p.x - BALL.x) + (Math.random() - 0.5) * 1.1;
+        const dampSpd = Math.max(4.5, Math.min(13.5, bSpd * 0.36));
+        BALL.vx = -Math.cos(deflAng) * dampSpd + p.vx * 0.35;
+        BALL.vz = -Math.sin(deflAng) * dampSpd + p.vz * 0.35;
+        BALL.vy = Math.max(2.2, Math.min(5.2, 2.4 + bSpd * 0.08));
+        BALL.isShot = false;
+        BALL.isCross = false;
+        BALL.passTarget = null;
+        BALL.lastTouchTeam = p.teamIdx;
+        BALL.lastKicker = p;
+        BALL.kickIgnoreTimer = 0.22;
+        SFX.playBounce(-10);
+        tackleFeedbackRings.push({ x: p.x, z: p.z, timer: 0.40, success: true });
+        if (bSpd > 12.0) {
+            showEventBanner(`🛡️ BLOCKED BY ${p.data.name}!`, 1.4);
+        }
+        return true;
+    }
+    return false;
+}
+
 function checkSlideTackleSteal(p) {
     if (p.slideCheckedSteal || p.redCard) return;
     if (BALL.owner && BALL.owner.teamIdx !== p.teamIdx) {
@@ -16118,11 +16273,9 @@ function checkSlideTackleSteal(p) {
                 }
             }
         }
-    } else if (!BALL.owner && BALL.y < 1.35) {
-        const distBall = Math.hypot(BALL.x - p.x, BALL.z - p.z);
-        if (distBall <= 1.65) {
+    } else if (!BALL.owner) {
+        if (tryTackleTrajectoryIntercept(p, true)) {
             p.slideCheckedSteal = true;
-            awardTacklePossession(p, null);
         }
     }
 }
@@ -16168,11 +16321,8 @@ function attemptStandingTackle(p) {
                 }
             }
         }
-    } else if (!BALL.owner && BALL.y < 1.45) {
-        const newDistBall = Math.hypot(BALL.x - p.x, BALL.z - p.z);
-        if (newDistBall <= 1.60) {
-            awardTacklePossession(p, null);
-        }
+    } else if (!BALL.owner) {
+        tryTackleTrajectoryIntercept(p, false);
     }
 }
 
@@ -17299,10 +17449,10 @@ function applyGameplayCamera(dt, snapImmediate) {
         desiredY = 30.5 * distScale;
         desiredZ = bz * 0.44 + 34.0 * distScale;
     } else {
-        // TELEVISION: Classic elevated broadcast gantry view
-        desiredX = bx * 0.62;
-        desiredY = 34.0 * distScale;
-        desiredZ = bz * 0.35 + 46.0 * distScale;
+        // TELEVISION: Slightly zoomed-in classic elevated broadcast gantry view
+        desiredX = bx * 0.66;
+        desiredY = 29.8 * distScale;
+        desiredZ = bz * 0.38 + 40.5 * distScale;
     }
 
     if (snapImmediate || !Number.isFinite(camera.position.x) || !Number.isFinite(camera.position.y) || !Number.isFinite(camera.position.z)) {
@@ -17326,7 +17476,7 @@ function applyGameplayCamera(dt, snapImmediate) {
         camera.lookAt(camera.position.x * 0.92, 0.8, camera.position.z - 43.5 * distScale);
     } else {
         camera.up.set(0, 1, 0);
-        camera.lookAt(camera.position.x * 0.85, 0, camera.position.z - 48.0 * distScale);
+        camera.lookAt(camera.position.x * 0.86, 0, camera.position.z - 42.2 * distScale);
     }
 }
 
@@ -30454,6 +30604,45 @@ function renderOpponentXIView(oppSlot) {
     }
 }
 
+// V10.3: Drag-and-Drop Swap Support for Team Management (Pitch <-> Bench & Pitch <-> Pitch)
+let _tmDragPayload = null;
+function tmDragStart(ev, kind, idx) {
+    _tmDragPayload = { kind, idx };
+    try { ev.dataTransfer.setData('text/plain', JSON.stringify(_tmDragPayload)); ev.dataTransfer.effectAllowed = 'move'; } catch (e) {}
+}
+function tmDropOnPitch(ev, targetPitchIdx) {
+    ev.preventDefault();
+    let p = _tmDragPayload;
+    if (!p) { try { p = JSON.parse(ev.dataTransfer.getData('text/plain')); } catch (e) {} }
+    _tmDragPayload = null;
+    if (!p) return;
+    if (p.kind === 'PITCH' && p.idx !== targetPitchIdx) {
+        TEAM_MGMT_STATE.selectedPitchIdx = p.idx;
+        TEAM_MGMT_STATE.selectedBenchIdx = null;
+        handleTeamMgmtPitchClick(targetPitchIdx);
+    } else if (p.kind === 'BENCH') {
+        TEAM_MGMT_STATE.selectedPitchIdx = null;
+        TEAM_MGMT_STATE.selectedBenchIdx = p.idx;
+        handleTeamMgmtPitchClick(targetPitchIdx);
+    }
+}
+function tmDropOnBench(ev, targetBenchIdx) {
+    ev.preventDefault();
+    let p = _tmDragPayload;
+    if (!p) { try { p = JSON.parse(ev.dataTransfer.getData('text/plain')); } catch (e) {} }
+    _tmDragPayload = null;
+    if (!p) return;
+    if (p.kind === 'PITCH') {
+        TEAM_MGMT_STATE.selectedPitchIdx = p.idx;
+        TEAM_MGMT_STATE.selectedBenchIdx = null;
+        handleTeamMgmtBenchClick(targetBenchIdx);
+    } else if (p.kind === 'BENCH' && p.idx !== targetBenchIdx) {
+        TEAM_MGMT_STATE.selectedPitchIdx = null;
+        TEAM_MGMT_STATE.selectedBenchIdx = p.idx;
+        handleTeamMgmtBenchClick(targetBenchIdx);
+    }
+}
+
 function renderTeamManagementModal() {
     const tSlot = TEAM_MGMT_STATE.teamIdx || 0;
     const oppSlot = 1 - tSlot;
@@ -30461,7 +30650,7 @@ function renderTeamManagementModal() {
     const myTeam = TEAMS[selectedTeams[tSlot]] || TEAMS[0];
     const flagEl = document.getElementById('tm-team-flag');
     const nameEl = document.getElementById('tm-team-name');
-    if (flagEl) flagEl.innerHTML = renderFlagSVG(myTeam, 40, 28);
+    if (flagEl) flagEl.innerHTML = renderFlagSVG(myTeam, 44, 44);
     if (nameEl) nameEl.textContent = `${myTeam.name} SQUAD`;
     updateSubsBadgesUI();
 
@@ -30469,10 +30658,17 @@ function renderTeamManagementModal() {
     const activeBoardCoords = getFormationBoardCoords(activeFormKey);
     const fSel = document.getElementById('tm-formation-select');
     if (fSel && fSel.value !== activeFormKey) fSel.value = activeFormKey;
+    const formDisplayNames = {
+        '4-3-3': '4-3-3 ATTACK',
+        '4-4-2': '4-4-2 CLASSIC',
+        '4-2-3-1': '4-2-3-1 MODERN',
+        '3-5-2': '3-5-2 WING-BACKS',
+        '5-3-2': '5-3-2 FORTRESS',
+        '4-1-4-1': '4-1-4-1 HOLDING'
+    };
     const fTitle = document.getElementById('tm-formation-title');
-    if (fTitle) fTitle.textContent = `ON PITCH (${activeFormKey})`;
+    if (fTitle) fTitle.textContent = `🏟️ STARTING XI • ${formDisplayNames[activeFormKey] || activeFormKey}`;
 
-    // Show Opponent XI tab whenever an opponent is defined (vs AI pre-match, Online Lobby, in-match, or Tournament Hub with next fixture)
     const hasOpponent = !!TEAMS[selectedTeams[oppSlot]] && (
         (TEAM_MGMT_STATE.openedFrom !== 'TOURNAMENT_HUB' || !!getNextUserTournamentFixture()) &&
         (TEAM_MGMT_STATE.openedFrom !== 'LEAGUE_HUB' || !!(getNextUserLeagueFixture() && getNextUserLeagueFixture().opponentIdx !== undefined)) &&
@@ -30486,13 +30682,13 @@ function renderTeamManagementModal() {
     const isOppTab = (TEAM_MGMT_STATE.activeTab === 'OPP');
     if (tabMyBtn) {
         tabMyBtn.className = !isOppTab
-            ? 'px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase'
-            : 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase';
+            ? 'px-3.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[11px] font-black uppercase tracking-wide shadow'
+            : 'px-3.5 py-1.5 rounded-lg bg-transparent text-slate-300 hover:text-white text-[11px] font-black uppercase tracking-wide';
     }
     if (tabOppBtn) {
         tabOppBtn.className = isOppTab
-            ? 'px-3 py-1.5 rounded-lg bg-cyan-400 text-slate-950 text-[10px] font-black uppercase'
-            : 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase';
+            ? 'px-3.5 py-1.5 rounded-lg bg-cyan-400 text-slate-950 text-[11px] font-black uppercase tracking-wide shadow'
+            : 'px-3.5 py-1.5 rounded-lg bg-transparent text-slate-300 hover:text-white text-[11px] font-black uppercase tracking-wide';
     }
 
     const myViewEl = document.getElementById('tm-my-view');
@@ -30513,8 +30709,8 @@ function renderTeamManagementModal() {
         if (!b) return;
         const active = (curTac === v);
         b.className = active
-            ? 'btn-arcade px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase border border-emerald-400'
-            : 'btn-arcade px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-black uppercase border border-slate-700';
+            ? 'btn-arcade px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase shadow'
+            : 'btn-arcade px-3 py-1.5 rounded-lg bg-slate-800/80 text-slate-300 hover:text-white text-[10px] font-black uppercase';
     });
 
     const isPitchView = (TEAM_MGMT_STATE.viewMode !== 'LIST');
@@ -30563,9 +30759,8 @@ function renderTeamManagementModal() {
         bench = benchSquads[tSlot] || [];
     }
 
-    // V9.2: Compute & Display Live Starting XI Overall Rating (Overall + ATT / MID / DEF breakdown!)
-    const xiOvrEl = document.getElementById('tm-xi-ovr-badge');
-    if (xiOvrEl && squadPitch.length) {
+    // V10.3: Populate Top-Right SQUAD OVERALL & STATS Card!
+    if (squadPitch.length) {
         const xiSum = squadPitch.reduce((s, p) => s + (p.data?.ovr || 75), 0);
         const xiOvr = Math.round(xiSum / squadPitch.length);
         let attS = 0, attN = 0, midS = 0, midN = 0, defS = 0, defN = 0;
@@ -30579,7 +30774,23 @@ function renderTeamManagementModal() {
         const attAvg = attN ? Math.round(attS / attN) : xiOvr;
         const midAvg = midN ? Math.round(midS / midN) : xiOvr;
         const defAvg = defN ? Math.round(defS / defN) : xiOvr;
-        xiOvrEl.innerHTML = `⭐ XI OVR: <span class="text-white">${xiOvr}</span> <span class="text-slate-300 font-bold ml-1">ATT ${attAvg} • MID ${midAvg} • DEF ${defAvg}</span>`;
+
+        const matchdayBench = bench.slice(0, 9);
+        const benchOvr = matchdayBench.length
+            ? Math.round(matchdayBench.reduce((s, b) => s + (b?.ovr || 70), 0) / matchdayBench.length)
+            : 0;
+
+        const setElTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = String(v); };
+        const setBarW = (id, v) => { const e = document.getElementById(id); if (e) e.style.width = `${Math.max(15, Math.min(100, v))}%`; };
+        setElTxt('tm-xi-ovr-num', xiOvr);
+        setElTxt('tm-bench-ovr-num', benchOvr);
+        setElTxt('tm-bench-count-lbl', `${matchdayBench.length} PLAYERS`);
+        setElTxt('tm-stat-att', attAvg);
+        setElTxt('tm-stat-mid', midAvg);
+        setElTxt('tm-stat-def', defAvg);
+        setBarW('tm-bar-att', attAvg);
+        setBarW('tm-bar-mid', midAvg);
+        setBarW('tm-bar-def', defAvg);
     }
 
     const selIdx = TEAM_MGMT_STATE.selectedPitchIdx;
@@ -30588,42 +30799,32 @@ function renderTeamManagementModal() {
     const selP = (selIdx !== null) ? squadPitch.find(p => p.idx === selIdx) : null;
     const selB = (selBenchIdx !== null && bench[selBenchIdx]) ? bench[selBenchIdx] : null;
 
-    // Update dynamic Bench + Reserves header
     const benchTitleEl = document.getElementById('tm-bench-header-title');
     const benchSubEl = document.getElementById('tm-bench-header-sub');
     const reserveCount = Math.max(0, bench.length - 9);
     if (benchTitleEl) {
         benchTitleEl.textContent = reserveCount > 0
-            ? `🪑 MATCHDAY SUBS (${Math.min(9, bench.length)}) + RESERVES (${reserveCount})`
+            ? `🪑 SUBSTITUTES BENCH (${Math.min(9, bench.length)}) + RES (${reserveCount})`
             : `🪑 SUBSTITUTES BENCH (${bench.length})`;
     }
     if (benchSubEl) {
-        benchSubEl.textContent = isPre
-            ? (reserveCount > 0 ? 'TOP 9 PLAY IN MATCH' : 'CLICK ANY TO SWAP')
-            : '9 MATCHDAY SUBS';
+        benchSubEl.textContent = 'TAP OR DRAG TO SWAP';
     }
 
     const hintEl = document.getElementById('tm-status-hint');
     if (hintEl) {
-        if (selB) {
-            const selBUnavail = isSeasonPlayerUnavailable(selB, tSlot);
-            hintEl.innerHTML = selBUnavail
-                ? `Selected <span class="text-rose-300 font-black">#${selB.num} ${selB.name} (Unavailable)</span> — click any Reserve slot below to move them to Reserves!`
-                : (isPre
-                    ? `Selected <span class="text-cyan-300 font-black">#${selB.num} ${selB.name} (${selB.pos})</span> — click any starter on the pitch to start them, or click another bench/reserve slot to reorder!`
-                    : `Selected Sub <span class="text-cyan-300 font-black">#${selB.num} ${selB.name} (${selB.pos})</span> — click any starter on the pitch to sub them on (${subsLeft} left)!`);
-        } else if (selP) {
-            hintEl.innerHTML = isPre
-                ? `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click any fit bench/reserve player to start them or another starter to swap.`
-                : `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click a bench player to sub (${subsLeft} left) or another starter to swap.`;
-        } else if (isPre) {
-            hintEl.textContent = (TEAM_MGMT_STATE.openedFrom === 'TOURNAMENT_HUB' || TEAM_MGMT_STATE.openedFrom === 'LEAGUE_HUB' || TEAM_MGMT_STATE.openedFrom === 'EUROCUP_HUB')
-                ? 'Click a starter OR a sub/reserve first to swap — injured/suspended subs can be moved to Reserves! Or use ⚡ Auto-Fix Squad.'
-                : 'Click a starter or bench player first to swap — unlimited changes pre-match!';
+        if (selB || selP) {
+            hintEl.classList.remove('hidden');
+            if (selB) {
+                const selBUnavail = isSeasonPlayerUnavailable(selB, tSlot);
+                hintEl.innerHTML = selBUnavail
+                    ? `Selected <span class="text-rose-300 font-black">#${selB.num} ${selB.name} (Unavailable)</span> — click any Reserve slot below to move them to Reserves!`
+                    : `Selected <span class="text-cyan-300 font-black">#${selB.num} ${selB.name} (${selB.pos})</span> — click any starter on the pitch to swap${!isPre ? ` (${subsLeft} subs left)` : ''}.`;
+            } else {
+                hintEl.innerHTML = `Selected <span class="text-amber-300 font-black">#${selP.data.num} ${selP.data.name} (${POSITIONS_11[selP.idx]})</span> — click a bench player to sub or another starter to swap.`;
+            }
         } else {
-            hintEl.textContent = subsLeft > 0
-                ? 'Click a starter OR a bench sub first to make a substitution — or click ⚡ Auto-Fix Squad for tired players!'
-                : 'All 5 substitutions used — click any two players on the pitch to swap their positions.';
+            hintEl.classList.add('hidden');
         }
     }
 
@@ -30667,29 +30868,33 @@ function renderTeamManagementModal() {
             const stam = Math.round(p.stamina);
             const maxStam = Math.round(p.maxStamina !== undefined ? p.maxStamina : 100);
             const capLost = Math.max(0, Math.min(74, 100 - maxStam));
-            const stamColor = stam > 50 ? '#34d399' : (stam > 28 ? '#fbbf24' : '#f43f5e');
+            const stamColor = stam > 50 ? '#2dd4bf' : (stam > 28 ? '#fbbf24' : '#f43f5e');
 
-            const circleBorder = isSel ? '#fde047' : (readyToSwapIn ? '#22d3ee' : (p.isGK ? '#fef08a' : kitSecCss));
-            const faceSvg = renderPlayerFaceAvatarSVG(p.data, p.isGK, kitPriCss, kitSecCss, 40);
-            const shortName = getShortDisplaySurname(p.data.name);
+            const circleBorder = isSel ? '#fde047' : (readyToSwapIn ? '#22d3ee' : '#34d399');
+            const faceSvg = renderPlayerFaceAvatarSVG(p.data, p.isGK, kitPriCss, kitSecCss, 46);
+            const shortName = getShortDisplaySurname(p.data.name).toUpperCase();
             const sm = useSeasonMeta ? getSeasonPlayerMeta(p.data) : null;
             const seasonIcon = sm ? (sm.injuredMatches > 0 ? '🏥' : (sm.suspendedMatches > 0 ? '🟥' : (sm.form >= 1 ? '🔥' : (sm.form <= -1 ? '❄️' : '')))) : '';
             const cardBadge = p.redCard ? '🟥' : (p.yellowCards > 0 ? '🟨' : seasonIcon);
             const unavailCls = (p.redCard || (sm && (sm.injuredMatches > 0 || sm.suspendedMatches > 0))) ? 'opacity-55' : '';
 
             return `
-            <button type="button" onclick="handleTeamMgmtPitchClick(${p.idx})"
-                style="left:${coord.x}%;top:${Math.max(12, Math.min(84, coord.y))}%;"
-                class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group transition-all duration-300 ${isSel ? 'scale-110 z-20' : 'hover:scale-105 z-10'} ${unavailCls}">
-                <div class="relative flex items-center justify-center w-10 h-10 rounded-full shadow-lg border-2 bg-slate-900 ${isSel ? 'ring-4 ring-amber-400/75' : (readyToSwapIn ? 'ring-2 ring-cyan-400/70' : '')}"
+            <button type="button" draggable="true"
+                ondragstart="tmDragStart(event, 'PITCH', ${p.idx})"
+                ondragover="event.preventDefault()"
+                ondrop="tmDropOnPitch(event, ${p.idx})"
+                onclick="handleTeamMgmtPitchClick(${p.idx})"
+                style="left:${coord.x}%;top:${Math.max(12, Math.min(90, coord.y))}%;"
+                class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group transition-all duration-200 ${isSel ? 'scale-110 z-20' : 'hover:scale-105 z-10'} ${unavailCls}">
+                <div class="relative flex items-center justify-center w-12 h-12 rounded-full shadow-xl border-2 bg-slate-900 ${isSel ? 'ring-4 ring-amber-400/80' : (readyToSwapIn ? 'ring-2 ring-cyan-400/75' : '')}"
                     style="border-color:${circleBorder};">
                     ${faceSvg}
-                    <span class="absolute -bottom-1 -left-1.5 px-1 py-[1px] rounded bg-slate-950/95 border border-white/40 text-[8px] font-black text-white leading-none shadow">#${p.data.num}</span>
-                    <span class="absolute -top-1.5 -right-2 px-1 py-[1px] rounded bg-slate-950/95 border border-amber-400/70 text-[8px] font-black text-amber-300 leading-none shadow">${p.data.ovr}</span>
+                    <span class="absolute -bottom-1 -left-1.5 px-1.5 py-[1px] rounded-md bg-slate-950/95 border border-slate-600/80 text-[8px] font-black text-slate-200 leading-none shadow">#${p.data.num}</span>
+                    <span class="absolute -top-1.5 -right-2 px-1.5 py-[2px] rounded-md bg-amber-950/95 border border-amber-400/85 text-[9px] font-black text-amber-300 leading-none shadow-md">${p.data.ovr}</span>
                 </div>
-                <div class="mt-0.5 px-1.5 py-0.5 rounded-md bg-slate-950/90 border ${isSel ? 'border-amber-400' : (readyToSwapIn ? 'border-cyan-400/65' : 'border-white/15')} shadow text-center min-w-[66px] max-w-[92px]">
-                    <div class="text-[9px] font-black text-white leading-tight truncate">
-                        <span class="text-emerald-300 mr-0.5">${slotPos}</span>${shortName}${cardBadge}
+                <div class="mt-1 px-2 py-0.5 rounded-lg bg-slate-950/92 border ${isSel ? 'border-amber-400' : (readyToSwapIn ? 'border-cyan-400/70' : 'border-emerald-400/25')} shadow-lg text-center min-w-[74px] max-w-[104px]">
+                    <div class="text-[9px] font-black text-white leading-tight truncate tracking-wide">
+                        <span class="text-emerald-400 mr-1">${slotPos}</span>${shortName}${cardBadge}
                     </div>
                     <div class="relative w-full h-1 rounded-full bg-slate-800 overflow-hidden mt-0.5">
                         <div class="h-full" style="width:${stam}%;background:${stamColor}"></div>
@@ -30710,15 +30915,15 @@ function renderTeamManagementModal() {
             const stamColor = stam > 50 ? '#34d399' : (stam > 28 ? '#fbbf24' : '#f43f5e');
             const rowCls = isSel
                 ? 'border-amber-400 bg-amber-400/15 ring-1 ring-amber-400/60'
-                : (selBenchIdx !== null ? 'border-cyan-400/60 bg-cyan-500/10 hover:bg-cyan-500/20' : 'border-slate-800 bg-slate-950/75 hover:border-slate-600');
+                : (selBenchIdx !== null ? 'border-cyan-400/60 bg-cyan-500/10 hover:bg-cyan-500/20' : 'border-slate-800 bg-slate-900/75 hover:border-slate-600');
             return `
-            <button type="button" onclick="handleTeamMgmtPitchClick(${p.idx})" class="w-full text-left px-2.5 py-2 rounded-xl border ${rowCls} transition-all flex items-center justify-between gap-2">
+            <button type="button" onclick="handleTeamMgmtPitchClick(${p.idx})" class="w-full text-left px-3 py-2 rounded-xl border ${rowCls} transition-all flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-black w-9 text-center shrink-0 ${getPosBadgeClass(slotPos)}">${slotPos}</span>
-                    <span class="text-[11px] font-black text-slate-400 w-5 text-right shrink-0">#${p.data.num}</span>
+                    <span class="text-[11px] font-black text-slate-400 w-6 text-right shrink-0">#${p.data.num}</span>
                     <div class="min-w-0">
-                        <div class="text-xs font-black text-white truncate">${p.data.name}${p.redCard ? ' 🟥' : (p.yellowCards > 0 ? ' 🟨' : '')}${getSeasonTagHtml(p.data)}</div>
-                        <div class="text-[9px] font-bold text-slate-400">PAC ${p.data.pac} • SHO ${p.data.sho} • <span class="text-emerald-300">PAS ${p.data.pas || 75}</span> • DEF ${p.data.def}</div>
+                        <div class="text-xs font-black text-white uppercase truncate">${p.data.name}${p.redCard ? ' 🟥' : (p.yellowCards > 0 ? ' 🟨' : '')}${getSeasonTagHtml(p.data)}</div>
+                        <div class="text-[9px] font-bold text-slate-400">PAC ${p.data.pac} · SHO ${p.data.sho} · PAS ${p.data.pas || 75} · DEF ${p.data.def}</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-2.5 shrink-0">
@@ -30732,7 +30937,7 @@ function renderTeamManagementModal() {
                             <div class="absolute top-0 right-0 h-full bg-rose-950/95 border-l border-rose-400/80" style="width:${capLost}%"></div>
                         </div>
                     </div>
-                    <span class="w-7 h-7 rounded-lg bg-slate-800 text-amber-300 font-black text-xs flex items-center justify-center border border-slate-700">${p.data.ovr}</span>
+                    <span class="w-8 h-8 rounded-lg bg-slate-800/90 text-amber-300 font-black text-xs flex items-center justify-center border border-slate-700">${p.data.ovr}</span>
                 </div>
             </button>`;
         }).join('');
@@ -30744,7 +30949,6 @@ function renderTeamManagementModal() {
             const bm = useSeasonMeta ? getSeasonPlayerMeta(b) : null;
             const seasonFit = bm ? Math.max(48, Math.min(100, Math.round(bm.fitness || 100))) : 100;
             const unavail = !!(bm && (bm.injuredMatches > 0 || bm.suspendedMatches > 0));
-            // V9.2: Pre-match, injured/suspended bench players stay clickable so they can be moved to Reserves!
             const disabled = (!isPre && (!!b.subbedOff || unavail));
             const isSelB = (bIdx === selBenchIdx);
             const canSubNow = (!disabled && !unavail && selIdx !== null && subsLeft > 0);
@@ -30752,49 +30956,58 @@ function renderTeamManagementModal() {
             const isReserve = (bIdx >= 9);
             const showMoveToResBtn = (isPre && unavail && !isReserve && bench.length > 9);
             const dividerHtml = (bIdx === 9)
-                ? `<div class="pt-2 pb-1 px-1 flex items-center justify-between border-t border-indigo-400/35 mt-1.5"><span class="text-[9px] font-black uppercase tracking-wider text-indigo-300">📦 CLUB RESERVES (${bench.length - 9})</span><span class="text-[8px] font-bold text-slate-400">Click any to swap with Matchday Subs</span></div>`
+                ? `<div class="pt-2 pb-1 px-1 flex items-center justify-between border-t border-indigo-400/35 mt-1.5"><span class="text-[9px] font-black uppercase tracking-wider text-indigo-300">📦 CLUB RESERVES (${bench.length - 9})</span><span class="text-[8px] font-bold text-slate-400">Tap or drag to swap</span></div>`
                 : '';
             const rowCls = disabled
-                ? 'border-slate-800/60 bg-slate-950/35 opacity-50 cursor-not-allowed'
+                ? 'border-slate-800/60 bg-slate-900/35 opacity-50 cursor-not-allowed'
                 : (isSelB
-                    ? 'border-cyan-400 bg-cyan-500/20 ring-1 ring-cyan-400/75 cursor-pointer'
+                    ? 'border-cyan-400 bg-cyan-500/15 ring-1 ring-cyan-400/75 cursor-pointer'
                     : (canSwapBenchSlot
                         ? 'border-indigo-400/70 bg-indigo-500/15 hover:bg-indigo-500/25 cursor-pointer'
                         : (canSubNow
-                            ? 'border-emerald-400/70 bg-emerald-500/15 hover:bg-emerald-500/25 cursor-pointer'
+                            ? 'border-emerald-400/75 bg-emerald-500/15 hover:bg-emerald-500/25 cursor-pointer'
                             : (unavail
-                                ? 'border-rose-500/45 bg-rose-950/20 hover:border-rose-400 cursor-pointer'
+                                ? 'border-rose-500/60 bg-rose-950/25 hover:border-rose-400 cursor-pointer'
                                 : (isReserve
-                                    ? 'border-indigo-500/25 bg-slate-950/60 hover:border-indigo-400/60 cursor-pointer'
-                                    : 'border-slate-800 bg-slate-950/75 hover:border-amber-400/40 cursor-pointer')))));
+                                    ? 'border-indigo-500/25 bg-slate-900/60 hover:border-indigo-400/60 cursor-pointer'
+                                    : 'border-slate-800/90 bg-[#111b2e] hover:border-emerald-400/45 cursor-pointer')))));
             const badgeHtml = unavail
-                ? `<span class="px-1.5 py-0.5 rounded bg-rose-950/90 text-rose-300 text-[9px] font-black uppercase">${bm.injuredMatches > 0 ? `🏥 INJ ${bm.injuredMatches}g` : `🟥 SUSP ${bm.suspendedMatches}g`}</span>`
+                ? `<span class="px-2 py-0.5 rounded-md bg-rose-950/90 border border-rose-500/40 text-rose-300 text-[10px] font-black uppercase">${bm.injuredMatches > 0 ? `🩹 INJ ${bm.injuredMatches}g` : `🟥 SUSP ${bm.suspendedMatches}g`}</span>`
                 : (disabled
-                    ? `<span class="px-1.5 py-0.5 rounded bg-rose-950/80 text-rose-300 text-[9px] font-black uppercase">SUBBED OFF</span>`
+                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-950/80 text-rose-300 text-[9px] font-black uppercase">OUT</span>`
                     : (isSelB
-                        ? `<span class="px-1.5 py-0.5 rounded bg-cyan-400 text-slate-950 text-[9px] font-black uppercase">SELECTED</span>`
+                        ? `<span class="px-2 py-0.5 rounded-md bg-cyan-400 text-slate-950 text-[9px] font-black uppercase">SELECTED</span>`
                         : (canSwapBenchSlot
-                            ? `<span class="px-1.5 py-0.5 rounded bg-indigo-400 text-slate-950 text-[9px] font-black uppercase">SWAP SLOT</span>`
+                            ? `<span class="px-2 py-0.5 rounded-md bg-indigo-400 text-slate-950 text-[9px] font-black uppercase">SWAP</span>`
                             : (canSubNow
-                                ? `<span class="px-1.5 py-0.5 rounded bg-emerald-400 text-slate-950 text-[9px] font-black uppercase">${isPre ? 'START' : 'SUB IN'}</span>`
-                                : `<span class="px-1.5 py-0.5 rounded ${isReserve ? 'bg-indigo-500/20 text-indigo-300' : 'bg-emerald-500/15 text-emerald-300'} text-[9px] font-black uppercase">${isReserve ? `RES • ${seasonFit}%` : `${seasonFit}%`}</span>`))));
+                                ? `<span class="px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 text-[9px] font-black uppercase">${isPre ? 'START' : 'SUB IN'}</span>`
+                                : `<span class="px-2 py-0.5 rounded-md ${isReserve ? 'bg-indigo-500/20 text-indigo-300' : 'bg-emerald-500/15 text-emerald-300'} text-[10px] font-black">${seasonFit}%</span>`))));
             const moveResPill = showMoveToResBtn
-                ? `<span role="button" onclick="event.stopPropagation(); moveBenchSubToReserves(${bIdx})" title="Move injured/suspended sub to Reserves" class="px-1.5 py-0.5 rounded bg-indigo-500 hover:bg-indigo-400 text-white text-[9px] font-black uppercase cursor-pointer shadow">📦 → RES</span>`
+                ? `<span role="button" onclick="event.stopPropagation(); moveBenchSubToReserves(${bIdx})" title="Move injured/suspended sub to Reserves" class="px-1.5 py-0.5 rounded bg-indigo-500 hover:bg-indigo-400 text-white text-[9px] font-black uppercase cursor-pointer shadow">→ RES</span>`
                 : '';
+            const isGkSub = (b.pos === 'GK');
+            const statsLine = isGkSub
+                ? `PAC ${b.pac} · REF ${b.def || b.ovr} · HAN ${b.pas || b.ovr} · POS ${b.ovr}`
+                : `PAC ${b.pac} · SHO ${b.sho} · PAS ${b.pas || 75} · DEF ${b.def}`;
             return `${dividerHtml}
-            <button type="button" ${disabled ? 'disabled' : ''} onclick="handleTeamMgmtBenchClick(${bIdx})" class="w-full text-left px-2.5 py-2 rounded-xl border ${rowCls} transition-all flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
+            <button type="button" ${disabled ? 'disabled' : ''} draggable="${disabled ? 'false' : 'true'}"
+                ondragstart="tmDragStart(event, 'BENCH', ${bIdx})"
+                ondragover="event.preventDefault()"
+                ondrop="tmDropOnBench(event, ${bIdx})"
+                onclick="handleTeamMgmtBenchClick(${bIdx})"
+                class="w-full text-left px-3 py-2.5 rounded-xl border ${rowCls} transition-all flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
                     <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-black w-9 text-center shrink-0 ${getPosBadgeClass(b.pos)}">${b.pos}</span>
-                    <span class="text-[11px] font-black text-slate-400 w-5 text-right shrink-0">#${b.num}</span>
+                    <span class="text-[11px] font-bold text-slate-400 w-6 text-right shrink-0">#${b.num}</span>
                     <div class="min-w-0">
-                        <div class="text-xs font-black text-white truncate">${b.name}${getSeasonTagHtml(b)}</div>
-                        <div class="text-[9px] font-bold text-slate-400">PAC ${b.pac} • SHO ${b.sho} • <span class="text-emerald-300">PAS ${b.pas || 75}</span> • DEF ${b.def}</div>
+                        <div class="text-xs font-black text-white uppercase tracking-wide truncate">${b.name}</div>
+                        <div class="text-[9px] font-semibold text-slate-400 truncate">${statsLine}</div>
                     </div>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
+                <div class="flex items-center gap-2 shrink-0">
                     ${moveResPill}
                     ${badgeHtml}
-                    <span class="w-7 h-7 rounded-lg bg-slate-800 text-cyan-300 font-black text-xs flex items-center justify-center border border-slate-700">${b.ovr}</span>
+                    <span class="w-8 h-8 rounded-lg bg-slate-800/95 text-slate-100 font-black text-xs flex items-center justify-center border border-slate-700/80">${b.ovr}</span>
                 </div>
             </button>`;
         }).join('');
